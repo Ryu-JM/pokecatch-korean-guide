@@ -15,7 +15,7 @@
   if(arrival)return {label:"교환 직후 진화",extra:0,level:0};
   const day=DAY_ITEMS.has(edge.id),night=NIGHT_ITEMS.has(edge.id);
   const level=/^Lv\.(\d+)/.exec(edge.cond);
-  return {label:edge.cond.replace(/^道具：/,"")+(day?" · 낮":night?" · 밤":""),extra:Number(!level)+Number(day||night),level:level?Number(level[1]):0};
+  return {label:edge.cond.replace(/^道具：/,"")+(day?" · 낮":night?" · 밤":""),extra:Number(!level)+Number(day||night||edge.cond.includes(" · ")),level:level?Number(level[1]):0};
  };
  function makeTradeDex(dex,grid,evolutions){
   const byId=new Map(dex.map(m=>[m.id,m]));
