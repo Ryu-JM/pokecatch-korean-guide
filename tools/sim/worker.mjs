@@ -1,0 +1,1 @@
+import {simulate} from "./winRate.mjs";self.onmessage=({data})=>{try{const result=simulate(data,p=>self.postMessage({progress:p}));self.postMessage({result})}catch(error){self.postMessage({error:true,message:String(error?.message||error)})}};
