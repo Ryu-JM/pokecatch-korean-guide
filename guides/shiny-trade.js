@@ -30,8 +30,8 @@
     "아이템: Deep Sea Tooth (Ch.34 Abandoned Ship drop, 10%)":"아이템: 심해의이빨 (챕터 34 버려진 배 드롭, 10%)",
     "아이템: Deep Sea Scale (Ch.41 Underwater drop, 10%)":"아이템: 심해의비늘 (챕터 41 해저 드롭, 10%)",
     "아이템: Oval Stone":"아이템: 동글동글돌",
-    "아이템: Sachet (Ch.87 drop, 10%, or ₽500,000 in shop)":"아이템: 향기주머니 (챕터 87 드롭 10% 또는 상점 500,000원)",
-    "아이템: Whipped Dream (Ch.86 drop, 10%, or ₽500,000 in shop)":"아이템: 휘핑팝 (챕터 86 드롭 10% 또는 상점 500,000원)",
+    "아이템: Sachet (Ch.87 drop, 10%, or ₽500,000 in shop)":"아이템: 향기주머니 (챕터 87 드롭 10% 또는 상점 500,000 게임 머니)",
+    "아이템: Whipped Dream (Ch.86 drop, 10%, or ₽500,000 in shop)":"아이템: 휘핑팝 (챕터 86 드롭 10% 또는 상점 500,000 게임 머니)",
     "Level up with Remoraid in party":"총어와 함께 레벨업",
     "Level up with Shelmet in party":"쪼마리와 함께 레벨업",
     "Level up with Karrablast in party":"딱정곤과 함께 레벨업",
@@ -114,7 +114,7 @@
   $("#prev").disabled=page<=1;$("#next").disabled=page>=pages;
  }
  function render(){
-  $("#trade-terms").innerHTML="기본 등록 수수료 <b>"+TERMS[tier].fee+"원</b> · 일일 거래 제한 <b>"+TERMS[tier].quota+"</b> (지역별 배수 미적용)";
+  $("#trade-terms").innerHTML="기본 등록 수수료 <b>"+TERMS[tier].fee+" 게임 머니</b> · 일일 거래 제한 <b>"+TERMS[tier].quota+"</b> (지역별 배수 미적용)";
   const r=region(),count=r.ids.filter(id=>known.has(id)).length,progress=bonus(count,r.total);
   $("#progress").innerHTML='<div class="progress-main"><b>'+REGION_NAMES[r.key]+' 이로치 도감</b><strong>'+count+' / '+r.total+'</strong></div><div class="progress-track"><i style="width:'+(count/r.total*100)+'%"></i></div><div class="progress-foot"><span>현재 능력치 보너스 <b>+'+progress.bonus+'%</b></span><span>'+(progress.next===null?"최대 보너스 달성": "다음 +"+(progress.bonus+2)+"%까지 "+(progress.next-count)+"종")+'</span></div>';
   $("#editor").hidden=!editing;$("#edit-toggle").textContent=editing?"도감 편집 닫기":"보유 이로치 체크";
