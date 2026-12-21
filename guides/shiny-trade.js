@@ -7,6 +7,7 @@
  const DAY_ITEMS=new Set([113,196,315,448]);
  const NIGHT_ITEMS=new Set([197,358,461,472]);
  const STORAGE_KEY="pc-shiny-trade-dex";
+ const TERMS={common:{fee:"75,000",quota:"2–5회"},uncommon:{fee:"300,000",quota:"2회"},rare:{fee:"1,125,000",quota:"1회"}};
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const baseId=(id,grid)=>grid.baseById[id]??id;
  const compare=(a,b)=>b.gain-a.gain||a.extra-b.extra||a.steps.length-b.steps.length||a.level-b.level||a.id-b.id;
@@ -98,6 +99,7 @@
   $("#prev").disabled=page<=1;$("#next").disabled=page>=pages;
  }
  function render(){
+  $("#trade-terms").innerHTML="기본 등록 수수료 <b>"+TERMS[tier].fee+"원</b> · 일일 거래 제한 <b>"+TERMS[tier].quota+"</b> (지역별 배수 미적용)";
   const r=region(),count=r.ids.filter(id=>known.has(id)).length,progress=bonus(count,r.total);
   $("#progress").innerHTML='<div class="progress-main"><b>'+REGION_NAMES[r.key]+' 이로치 도감</b><strong>'+count+' / '+r.total+'</strong></div><div class="progress-track"><i style="width:'+(count/r.total*100)+'%"></i></div><div class="progress-foot"><span>현재 능력치 보너스 <b>+'+progress.bonus+'%</b></span><span>'+(progress.next===null?"최대 보너스 달성": "다음 +"+(progress.bonus+2)+"%까지 "+(progress.next-count)+"종")+'</span></div>';
   $("#editor").hidden=!editing;$("#edit-toggle").textContent=editing?"도감 편집 닫기":"보유 이로치 체크";
