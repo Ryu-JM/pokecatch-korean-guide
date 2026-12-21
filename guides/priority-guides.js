@@ -1,1 +1,57 @@
-const $=s=>document.querySelector(s);let data,dex,kind=document.body.dataset.kind,rows=[];const ko=s=>String(s||"").replace(/传说宝石池/g,"전설 보석").replace(/稀有宝石池/g,"희귀 보석").replace(/罕见宝石池/g,"일반 보석").replace(/异色（闪光）/g,"이로치").replace(/异色/g,"이로치").replace(/满口味性格（Taste）/g,"맛 보정 최대").replace(/满口味/g,"최대 맛 보정").replace(/Rank /g,"R").replace(/地下宝石/g,"지하 보석").replace(/全属性/g,"전체 능력치").replace(/培育屋/g,"보육원").replace(/孵蛋/g,"알 부화").replace(/抓捕初阶/g,"기본형 포획").replace(/放入/g,"맡기고").replace(/配异色亲代与靛莓果/g,"이로치 부모와 벨루열매를 사용해").replace(/出闪/g,"이로치 부화").replace(/靛莓果/g,"벨루열매").replace(/精英/g,"정예").replace(/方块首领/g,"포켓블록 보스").replace(/地下通道/g,"지하 통로").replace(/糖果工厂/g,"사탕 공장").replace(/需闪/g,"이로치 필요").replace(/需味/g,"맛 보정 필요").replace(/场/g,"회").replace(/次/g,"회").replace(/主题/g,"테마").replace(/冲层/g,"고층 도전").replace(/低保/g,"기본 보상").replace(/物攻/g,"물리공격").replace(/特攻/g,"특수공격").replace(/辣/g,"매운맛").replace(/涩/g,"떫은맛").replace(/甜/g,"단맛").replace(/酸/g,"신맛").replace(/苦/g,"쓴맛").replace(/物攻手/g,"물리공격형").replace(/特攻手/g,"특수공격형").replace(/双刀偏特攻/g,"물리·특수 겸용(특수 중심)").replace(/直接喂满/g,"전량 급여").replace(/颗/g,"개").replace(/起步/g,"초기 목표").replace(/终局/g,"최종 목표").replace(/优先消耗/g,"우선 사용 ").replace(/避开紧缺的/g,"부족한 ").replace(/宝石/g," 보석").replace(/虫/g,"벌레").replace(/钢/g,"강철").replace(/恶/g,"악").replace(/岩石/g,"바위").replace(/地面/g,"땅").replace(/超能力/g,"에스퍼").replace(/草/g,"풀").replace(/水/g,"물").replace(/龙/g,"드래곤").replace(/火/g,"불꽃").replace(/电/g,"전기").replace(/冰/g,"얼음").replace(/飞行/g,"비행").replace(/格斗/g,"격투").replace(/毒/g,"독").replace(/对战塔/g,"배틀타워").replace(/华蓝道馆/g,"관동 블루체육관").replace(/小霞/g,"이슬").replace(/蓝色徽章/g,"블루 배지").replace(/亲代含异色/g,"이로치 부모 포함").replace(/百变怪喂/g,"메타몽에게 급여한").replace(/击败/g,"클리어").replace(/兑换/g,"교환").replace(/最多存/g,"최대 보관").replace(/每颗作用于下/g,"각각 다음").replace(/颗蛋/g,"개 알").replace(/（/g,"(").replace(/）/g,")").replace(/，/g,", ").replace(/；/g," · ");function name(x){const p=dex.find(p=>p.id===x.id);return p?.nameKo||x.name||x.nameEn||"포켓몬 #"+x.id}function card(x){const flavor=x.flavorMain||x.flavor;const hate=x.flavorHate||x.hate;const plan=x.plan?.label||x.plan;const target=x.targetBuild||x.targetTier||x.target;return '<article class="card"><div class="pk-feature">'+window.pkImage(x.id,name(x),92)+'<div><span class="rank">#'+x.rank+' · '+(x.tier||"")+'</span><b>'+name(x)+'</b><div class="muted">도감 #'+x.id+' · 점수 '+(x.score??"-")+'</div>'+(flavor?'<p>'+ko(flavor)+(hate?' / 비선호 맛: '+ko(hate):"")+'</p>':"")+(plan?'<p>추천 성장: '+ko(plan)+'</p>':"")+(target?'<p>목표 세팅: '+ko(target)+'</p>':"")+(x.obtainTip?'<p>'+ko(x.obtainTip)+'</p>':"")+(x.scenes?.length?'<ul>'+x.scenes.map(s=>'<li>'+ko(s)+'</li>').join("")+'</ul>':"")+'</article>'}function render(){let list=rows;const q=$("#q").value.trim().toLowerCase();if(q)list=list.filter(x=>(name(x)+" "+x.id).toLowerCase().includes(q));$("#count").textContent=list.length+"개 항목";$("#items").innerHTML=list.map(card).join("")||"<p>검색 결과가 없습니다.</p>"}Promise.all([fetch("../data/"+(kind==="rank"?"rank-priority.json":kind==="shiny"?"shiny-priority.json":"taste-priority.json")).then(r=>r.json()),fetch("../data/pokedex.json").then(r=>r.json())]).then(([d,p])=>{data=d;dex=p.list;if(kind==="rank"){const pools=Object.entries(d.pools);$("#pool").innerHTML=pools.map(([k,v])=>'<option value="'+k+'">'+ko(v.name)+'</option>').join("");$("#intro").innerHTML='<h2>랭크 성장 배율</h2><div class="wrap"><table><thead><tr><th>랭크</th><th>누적 보석</th><th>능력치 배율</th><th>경험치 배율</th></tr></thead><tbody>'+d.rankTable.map(x=>'<tr><td>R'+x.rank+'</td><td>'+x.totalGems+'</td><td>'+ko(x.statMult)+'</td><td>'+x.xpMult+'</td></tr>').join("")+'</tbody></table></div>';rows=d.pools.legend.items;$("#pool").addEventListener("change",()=>{rows=d.pools[$("#pool").value].items;render()})}else if(kind==="shiny"){const m=d.pensionMechanics;$("#intro").innerHTML='<h2>이로치 획득 기본 확률</h2><p>야생 '+ko(m.wildShinyRate)+' · 기본 알 '+ko(m.eggBaseShinyRate)+' · 이로치 부모 '+ko(m.eggShinyParentRate)+' · 이로치 부모+열매 '+ko(m.eggShinyParentWithBerry)+'</p><p class="muted">알 생성 '+m.eggTimeHours+'시간 + 부화 '+m.hatchTimeHours+'시간. 보육원 해금: '+ko(m.unlock)+'</p>';$("#pool").innerHTML='<option value="all">전체 추천</option><option value="S">S 티어</option><option value="A">A 티어</option>';rows=d.items;$("#pool").addEventListener("change",()=>{rows=d.items.filter(x=>$("#pool").value==="all"||x.tier===$("#pool").value);render()})}else{$("#intro").innerHTML='<h2>맛 보정 원칙</h2><p>'+ko(d.rules.summary)+'</p><p>'+ko(d.rules.stepsNote)+'</p>';$("#pool").innerHTML='<option value="legend">전설·환상</option><option value="nonLegend">비전설</option>';rows=d.legendTop;$("#pool").addEventListener("change",()=>{rows=$("#pool").value==="legend"?d.legendTop:d.nonLegendTop;render()})}$("#version").textContent="원본 데이터 버전 "+d.gameVersion+" · 생성 "+d.generatedAt+" · 현재 게임 버전과 다를 수 있습니다.";render()}).catch(e=>{$("#count").textContent="데이터 로딩 실패: "+e.message});$("#q").addEventListener("input",render);
+(() => {
+ const $ = s => document.querySelector(s);
+ const kind = document.body.dataset.kind || "rank";
+ const typeNames = {normal:"노말",fire:"불꽃",water:"물",electric:"전기",grass:"풀",ice:"얼음",fighting:"격투",poison:"독",ground:"땅",flying:"비행",psychic:"에스퍼",bug:"벌레",rock:"바위",ghost:"고스트",dragon:"드래곤",dark:"악",steel:"강철",fairy:"페어리"};
+ const zh = value => {
+  let s=String(value ?? "");
+  const terms=[
+   [/传说宝石池/g,"전설 보석"],[/稀有宝石池/g,"희귀 보석"],[/罕见宝石池/g,"일반 보석"],[/传说/g,"전설"],[/稀有/g,"희귀"],[/罕见/g,"일반"],
+   [/异色（闪光）/g,"이로치"],[/异色/g,"이로치"],[/满口味性格（Taste）/g,"최대 맛 보정"],[/满口味/g,"최대 맛 보정"],[/地下宝石/g,"지하 보석"],
+   [/全属性/g,"모든 능력치"],[/培育屋/g,"보육원"],[/孵蛋/g,"알 부화"],[/抓捕初阶/g,"기본형 포획"],[/放入/g,"맡기고"],[/配异色亲代与靛莓果/g,"이로치 부모와 벨루열매를 사용해"],[/出闪/g,"이로치 부화"],[/靛莓果/g,"벨루열매"],
+   [/精英/g,"정예"],[/方块首领/g,"블록 보스"],[/地下通道/g,"지하 통로"],[/糖果工厂/g,"사탕 공장"],[/需闪/g,"이로치 필요"],[/需味/g,"맛 보정 필요"],[/升阶/g,"랭크 상승"],
+   [/场/g,"회"],[/次/g,"회"],[/主题/g,"개 테마"],[/冲层/g,"고층 도전"],[/低保/g,"기본 보상"],[/物攻/g,"물리공격"],[/特攻/g,"특수공격"],[/辣/g,"매운맛"],[/涩/g,"떫은맛"],[/甜/g,"단맛"],[/酸/g,"신맛"],[/苦/g,"쓴맛"],
+   [/物攻手/g,"물리공격형"],[/特攻手/g,"특수공격형"],[/双刀偏特攻/g,"쌍두형(특수 중심)"],[/直接喂满/g,"최대치까지 급여"],[/颗/g,"개"],[/起步/g,"초기 목표"],[/终局/g,"최종 목표"],[/优先消耗/g,"우선 사용"],[/避开紧缺的/g,"부족한"],[/宝石/g,"보석"],[/对战塔/g,"배틀타워"],[/华蓝道馆/g,"관동 블루체육관"],[/小霞/g,"이슬"],[/蓝色徽章/g,"블루 배지"],[/亲代含异色/g,"이로치 부모 포함"],[/百变怪喂/g,"메타몽에게 급여한"],[/击败/g,"격파"],[/兑换/g,"교환"],[/最多存/g,"최대 보관"],[/每颗作用于下/g,"각각 다음"],[/颗蛋/g,"개 알"],[/无法/g,"불가"],[/最高/g,"최대"],[/碎片/g,"조각"],[/直购/g,"직접 구매"],[/晶洞/g,"수정 동굴"],[/（/g,"("],[/）/g,")"],[/，/g,", "],[/；/g," · "]
+  ];
+  for(const pair of terms) s=s.replace(pair[0],pair[1]);
+  return s;
+ };
+ const esc=s=>String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const getName=(item,dex)=>{const p=dex.find(x=>x.id===item.id)||dex.find(x=>x.num===item.num);return p?.nameKo||item.nameKo||item.name||("포켓몬 #"+item.id)};
+ const fmt=v=>Number.isFinite(Number(v))?Number(v).toFixed(1):"—";
+ const category=item=>kind==="rank"?({3:"전설 보석",2:"희귀 보석",1:"일반 보석"})[item.gemTier]||"기타":(item.isLegend?"전설·환상":"일반 포켓몬");
+ const breed=item=>item.breedKind==="no-egg"?"알 부화 불가":item.breedKind==="fossil"?"화석 부활 후 보육원 부화":item.breedKind==="breed"?"보육원 부화 가능":"";
+ const card=(item,index,dex)=>{
+  const name=getName(item,dex),types=(item.types||[]).map(t=>typeNames[t]||t).join(" · ");
+  let meta=kind==="rank"?category(item)+" · 교환 조각 "+Number(item.shardPrice||0).toLocaleString()+"개":kind==="shiny"?breed(item):zh(item.tasteMain||"");
+  let extra=kind==="rank"?"보석 등급 "+(item.gemTier||"—")+" · "+category(item):kind==="shiny"?"활용처: 정예 "+(item.hits?.elite??0)+"회 · 블록 보스 "+(item.hits?.bloc??0)+"회 · 지하 통로 "+(item.hits?.ug??0)+"회":"주요 활용처: 정예 "+(item.hits?.elite??0)+"회 · 블록 보스 "+(item.hits?.bloc??0)+"회";
+  return '<article class="priority-card"><div class="priority-top"><div class="priority-rank">'+(index+1)+'</div>'+window.pkImage(item.spriteId||item.id,name,84)+'<div class="priority-name"><strong>'+esc(name)+'</strong><small>#'+(item.num||item.id)+' · '+esc(types)+'</small><small>'+esc(meta)+'</small></div></div><div class="priority-scores"><span><small>종합</small><b>'+fmt(item.combo)+'</b></span><span><small>최종 콘텐츠</small><b>'+fmt(item.end)+'</b></span><span><small>자원 효율</small><b>'+fmt(item.res)+'</b></span></div><p>'+esc(extra)+'</p></article>';
+ };
+ Promise.all([
+  fetch("../data/priority-2d.json").then(r=>{if(!r.ok)throw Error("우선순위 데이터를 불러오지 못했습니다.");return r.json()}),
+  fetch("../data/pokedex.json").then(r=>{if(!r.ok)throw Error("도감 데이터를 불러오지 못했습니다.");return r.json()})
+ ]).then(([data,pokedex])=>{
+  const payload=data.systems[kind];if(!payload?.items?.length)throw Error("해당 우선순위 데이터가 비어 있습니다.");
+  const dex=pokedex.list||[],all=payload.items.slice(),pool=$("#pool"),metric=$("#metric");
+  if(kind==="rank")pool.innerHTML='<option value="all">모든 보석</option><option value="3">전설 보석</option><option value="2">희귀 보석</option><option value="1">일반 보석</option>';
+  else pool.innerHTML='<option value="all">전체 포켓몬</option><option value="legend">전설·환상</option><option value="regular">일반 포켓몬</option>';
+  $("#intro").innerHTML=kind==="rank"?'<h2>랭크 투자 기준</h2><p>원본 랭크 추천 데이터 '+all.length+'종을 표시합니다. 종합 점수뿐 아니라 최종 콘텐츠 성능과 자원 효율을 함께 비교할 수 있습니다.</p>':kind==="shiny"?'<h2>이로치 육성 우선순위</h2><p>원본 추천 데이터 '+all.length+'종을 표시합니다. 종합 점수, 최종 콘텐츠 성능, 자원 효율과 보육원 부화 가능 여부를 비교하세요.</p>':'<h2>맛 보정 우선순위</h2><p>원본 추천 데이터 '+all.length+'종을 표시합니다. 추천 맛과 종합 점수, 최종 콘텐츠 성능, 자원 효율을 함께 확인할 수 있습니다.</p>';
+  const render=()=>{
+   const q=$("#q").value.trim().toLowerCase();
+   let list=all.filter(item=>{
+    const p=pool.value;
+    if(kind==="rank"&&p!=="all"&&String(item.gemTier)!==p)return false;
+    if(kind!=="rank"&&p==="legend"&&!item.isLegend)return false;
+    if(kind!=="rank"&&p==="regular"&&item.isLegend)return false;
+    if(!q)return true;
+    const name=getName(item,dex).toLowerCase(),id=String(item.id),types=(item.types||[]).map(t=>typeNames[t]||t).join(" ").toLowerCase();
+    return name.includes(q)||id.includes(q)||types.includes(q)||zh(item.breedLabel||item.tasteMain||item.gemTierZh||"").toLowerCase().includes(q);
+   });
+   list.sort((a,b)=>Number(b[metric.value]||0)-Number(a[metric.value]||0));
+   $("#count").textContent=list.length+" / "+all.length+"종";
+   $("#items").innerHTML=list.map((item,i)=>card(item,i,dex)).join("")||'<p class="empty">검색 결과가 없습니다.</p>';
+  };
+  $("#q").addEventListener("input",render);pool.addEventListener("change",render);metric.addEventListener("change",render);
+  $("#version").textContent="원본 데이터 v"+data.gameVersion+" · 생성 "+new Date(data.generatedAt).toLocaleDateString("ko-KR")+" · 원본 데이터 스냅샷이며 현재 게임 밸런스와 다를 수 있습니다.";
+  render();
+ }).catch(error=>{$("#count").textContent="데이터 로딩 실패";$("#items").innerHTML='<p class="empty">'+esc(error.message)+'</p>'});
+})();
