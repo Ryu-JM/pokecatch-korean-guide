@@ -19,7 +19,7 @@
  const getName=(item,dex)=>{const p=dex.find(x=>x.id===item.id)||dex.find(x=>x.num===item.num);return p?.nameKo||item.nameKo||item.name||("포켓몬 #"+item.id)};
  const category=item=>kind==="rank"?({3:"전설 보석",2:"희귀 보석",1:"일반 보석"})[item.gemTier]||"기타":(item.isLegend?"전설·환상":"일반 포켓몬");
  const breed=item=>item.breedKind==="no-egg"?"알 부화 불가":item.breedKind==="fossil"?"화석 부활 후 보육원 부화":item.breedKind==="breed"?"보육원 부화 가능":"";
- const card=(item,index,dex,translate)=>{
+ const card=(item,index,dex,translate,rank)=>{
   const name=getName(item,dex),types=(item.types||[]).map(t=>typeNames[t]||t).join(" · ");
   const meta=kind==="rank"?category(item)+" · 보석 조각 "+Number(item.shardPrice||0).toLocaleString()+"개":kind==="shiny"?breed(item):translate(item.tasteMain||"");
   const detail=kind==="rank"?"추천 보석 등급 "+(item.gemTier||"—")+" · "+category(item):kind==="shiny"?(translate(item.breedLabel||"")||breed(item)):"추천 보정: "+translate(item.tasteMain||"");
@@ -27,7 +27,7 @@
   const bars=metrics.map(([label,value])=>'<div class="priority-bar"><div><small>'+label+'</small><b>'+fmt(value)+'</b></div><span><i style="width:'+Math.max(0,Math.min(100,Number(value)||0))+'%"></i></span></div>').join("");
   const hits=item.hits||{};
   const usage='정예 '+(hits.elite??0)+'회 · 블록 보스 '+(hits.bloc??0)+'회 · 사탕 공장 '+(hits.candy??0)+'회 · 지하 통로 '+(hits.ug??0)+'회';
-  return '<article class="priority-card"><div class="priority-top"><div class="priority-rank">'+(index+1)+'</div>'+window.pkImage(item.spriteId||item.id,name,84)+'<div class="priority-name"><strong>'+esc(name)+'</strong><small>#'+(item.num||item.id)+' · '+esc(types)+'</small><small>'+esc(meta)+'</small></div></div><div class="priority-bars">'+bars+'</div><p>'+esc(detail)+'</p><details><summary>활용 지표 자세히 보기</summary><p>'+esc(usage)+'</p><p>최종 콘텐츠 점수: 정예 '+fmt(item.endDetail?.elite)+' · 블록 보스 '+fmt(item.endDetail?.bloc)+' · 사탕 공장 '+fmt(item.endDetail?.candy)+' · 지하 통로 '+fmt(item.endDetail?.ug)+'</p><p>자원 점수: 지하 통로 '+fmt(item.resDetail?.ug)+' · 블록 보스 '+fmt(item.resDetail?.bloc)+' · 사탕 공장 '+fmt(item.resDetail?.candy)+'</p></details></article>';
+  return '<article class="priority-card"><div class="priority-top"><div class="priority-rank">'+rank+'</div>'+window.pkImage(item.spriteId||item.id,name,84)+'<div class="priority-name"><strong>'+esc(name)+'</strong><small>#'+(item.num||item.id)+' · '+esc(types)+'</small><small>'+esc(meta)+'</small></div></div><div class="priority-bars">'+bars+'</div><p>'+esc(detail)+'</p><details><summary>활용 지표 자세히 보기</summary><p>'+esc(usage)+'</p><p>최종 콘텐츠 점수: 정예 '+fmt(item.endDetail?.elite)+' · 블록 보스 '+fmt(item.endDetail?.bloc)+' · 사탕 공장 '+fmt(item.endDetail?.candy)+' · 지하 통로 '+fmt(item.endDetail?.ug)+'</p><p>자원 점수: 지하 통로 '+fmt(item.resDetail?.ug)+' · 블록 보스 '+fmt(item.resDetail?.bloc)+' · 사탕 공장 '+fmt(item.resDetail?.candy)+'</p></details></article>';
  };
  Promise.all([
   fetch("../data/priority-2d.json").then(r=>{if(!r.ok)throw Error("우선순위 데이터를 불러오지 못했습니다.");return r.json()}),
@@ -45,19 +45,21 @@
   $("#intro").innerHTML=kind==="rank"?'<h2>랭크 투자 기준</h2><p>원본 추천 모델 데이터 '+all.length+'종을 표시합니다. 보석 등급과 조각 비용을 확인하고 종합 점수·최종 콘텐츠·자원 효율을 비교하세요.</p>':kind==="shiny"?'<h2>이로치 육성 우선순위</h2><p>원본 추천 모델 데이터 '+all.length+'종을 표시합니다. 보육원 부화 가능 여부와 주요 활용처를 함께 확인하세요.</p>':'<h2>맛 보정 우선순위</h2><p>원본 추천 모델 데이터 '+all.length+'종을 표시합니다. 추천 맛과 활용 점수를 비교하세요.</p>';
   const render=()=>{
    const q=$("#q").value.trim().toLowerCase(),p=pool.value,b=breedFilter.value;
-   let list=all.filter(item=>{
+   let ranked=all.filter(item=>{
     if(kind==="rank"&&p!=="all"&&String(item.gemTier)!==p)return false;
     if(kind!=="rank"&&p==="legend"&&!item.isLegend)return false;
     if(kind!=="rank"&&p==="regular"&&item.isLegend)return false;
+    return true;
+   }).sort((a,b)=>Number(b[metric.value]||0)-Number(a[metric.value]||0)).map((item,i)=>({...item,position:i+1}));
+   let list=ranked.filter(item=>{
     if(kind==="shiny"&&b!=="all"&&item.breedKind!==b)return false;
     if(!q)return true;
     const name=getName(item,dex).toLowerCase(),id=String(item.id),types=(item.types||[]).map(t=>typeNames[t]||t).join(" ").toLowerCase();
     return name.includes(q)||id.includes(q)||types.includes(q)||translate(item.breedLabel||item.tasteMain||item.gemTierZh||"").toLowerCase().includes(q);
    });
-   list.sort((a,b)=>Number(b[metric.value]||0)-Number(a[metric.value]||0));
    const total=list.length,limit=top.value==="all"?total:Number(top.value),shown=list.slice(0,limit);
    $("#count").textContent=shown.length+" / "+total+"종 표시 · 전체 데이터 "+all.length+"종";
-   $("#items").innerHTML=shown.map((item,i)=>card(item,i,dex,translate)).join("")||'<p class="empty">검색 결과가 없습니다.</p>';
+   $("#items").innerHTML=shown.map(item=>card(item,item.position-1,dex,translate,item.position)).join("")||'<p class="empty">검색 결과가 없습니다.</p>';
   };
   [$("#q"),pool,metric,top,breedFilter].forEach(el=>el.addEventListener(el.tagName==="INPUT"?"input":"change",render));
   $("#version").textContent="추천 모델 데이터 v"+data.gameVersion+" · 생성 "+new Date(data.generatedAt).toLocaleDateString("ko-KR")+" · 현재 게임 버전과 추천 모델 생성 시점은 다를 수 있습니다.";
