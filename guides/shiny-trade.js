@@ -23,8 +23,23 @@
   for(const m of byId.values())m.evoTo=[];
   for(const edge of Object.values(evolutions)){
    const from=byNum.get(edge.fromNum);if(!from)continue;
+   const special={
+    "아이템: Shed Shell":"아이템: 아름다운껍질",
+    "아이템: Prism Scale (Ch.40 Ice Room drop, 10%)":"아이템: 고운비늘 (챕터 40 얼음 방 드롭, 10%)",
+    "아이템: Reaper Cloth":"아이템: 영계의천",
+    "아이템: Deep Sea Tooth (Ch.34 Abandoned Ship drop, 10%)":"아이템: 심해의이빨 (챕터 34 버려진 배 드롭, 10%)",
+    "아이템: Deep Sea Scale (Ch.41 Underwater drop, 10%)":"아이템: 심해의비늘 (챕터 41 해저 드롭, 10%)",
+    "아이템: Oval Stone":"아이템: 동글동글돌",
+    "아이템: Sachet (Ch.87 drop, 10%, or ₽500,000 in shop)":"아이템: 향기주머니 (챕터 87 드롭 10% 또는 상점 500,000원)",
+    "아이템: Whipped Dream (Ch.86 drop, 10%, or ₽500,000 in shop)":"아이템: 휘핑팝 (챕터 86 드롭 10% 또는 상점 500,000원)",
+    "Level up with Remoraid in party":"총어와 함께 레벨업",
+    "Level up with Shelmet in party":"쪼마리와 함께 레벨업",
+    "Level up with Karrablast in party":"딱정곤과 함께 레벨업",
+    "Lv.30 · Turn device upside down":"Lv.30 · 기기를 거꾸로 뒤집기",
+    "Lv.50 · Rain or Storm or Fog":"Lv.50 · 비·폭풍·안개 날씨"
+   };
    const level=/(?:레벨|Lv\.|Level)\s*(\d+)/i.exec(edge.condition)||/(?:Level)\s*(\d+)/i.exec(edge.conditionEn||"");
-   const cond=level?"Lv."+level[1]:"道具："+edge.condition;
+   const cond=level&&edge.condition.startsWith("Lv.")? "Lv."+level[1]+(special[edge.condition]?" · "+special[edge.condition].split(" · ").slice(1).join(" · "):""):level?"Lv."+level[1]:"道具："+(special[edge.condition]||edge.condition);
    const condEn=level?"Level "+level[1]:"Item: "+(edge.conditionEn||edge.condition);
    const itemSource=/통신 케이블|Link Cable/i.test(edge.condition+" "+edge.conditionEn)?{id:"link-cable"}:undefined;
    from.evoTo.push({id:edge.toNum,cond,condEn,itemSource});
