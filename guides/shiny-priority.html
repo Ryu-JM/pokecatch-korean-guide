@@ -1,1 +1,22 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>이로치 우선순위 | PokeCatch 한국어 가이드</title><link rel="stylesheet" href="../style.css"><style>.data-page{max-width:1050px;margin:auto;padding:28px 20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;margin:14px 0}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.filters select,.filters input{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{background:#1b2941}.muted{font-size:12px;color:var(--muted)}.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#52637b33;margin-right:4px}</style></head><body><header class="topbar"><a class="brand" href="../">PokeCatch <span>한국어 가이드</span></a></header><main class="data-page"><p class="eyebrow">GROWTH · SHINY PRIORITY</p><h1>이로치 우선순위</h1><p class="lead">이로치 육성 추천 28종의 우선순위, 획득 방법, 활용처를 확인합니다.</p><section class="panel"><p class="muted" id="mechanics"></p><div class="filters"><input id="q" placeholder="포켓몬 검색"><select id="tier"><option value="">모든 등급</option><option>S</option><option>A</option><option>B</option></select></div><div class="table-wrap"><table><thead><tr><th>순위</th><th>포켓몬</th><th>점수</th><th>획득·육성 방법</th><th>목표 세팅</th></tr></thead><tbody id="rows"></tbody></table></div></section></main><script src="../pokemon-images.js"></script><script src="shiny-priority.js"></script></body></html>
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="이로치 우선순위 - PokeCatch 한국어 가이드"><title>이로치 우선순위 | PokeCatch 한국어 가이드</title><link rel="stylesheet" href="../style.css">
+<style>
+.data-page{max-width:1180px;margin:auto;padding:30px 22px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.filters input,.filters select{padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);min-width:180px}
+.priority-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.priority-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}
+.priority-top{display:flex;align-items:center;gap:10px}.priority-top .pk-image{width:84px;height:84px;flex:none}.priority-rank{font-size:22px;font-weight:900;color:var(--accent);min-width:28px}
+.priority-name{display:grid;gap:4px;min-width:0}.priority-name strong{font-size:17px}.priority-name small{font-size:11px;color:var(--muted)}
+.priority-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.priority-scores span{display:grid;text-align:center;background:#0b1020;border:1px solid var(--line);border-radius:8px;padding:7px 3px}
+.priority-scores small{font-size:10px;color:var(--muted)}.priority-scores b{font-size:16px}.priority-card p{font-size:12px;color:var(--muted);margin:8px 0 0}
+#intro p{color:var(--muted);margin-bottom:0}.empty{color:var(--muted);padding:16px}
+@media(max-width:600px){.data-page{padding:20px 12px}.filters input,.filters select{width:100%}}
+</style></head>
+<body data-kind="shiny">
+<header class="topbar"><a class="brand" href="../">PokeCatch <span>한국어 가이드</span></a><a class="source" href="https://eeeeeeeedison.github.io/pokecatch-online-guide/en/guide/shiny-priority" target="_blank" rel="noreferrer">원본 페이지 ↗</a></header>
+<main class="data-page"><p class="eyebrow">GROWTH · SHINY PRIORITY</p><h1>이로치 우선순위</h1><p class="lead">이로치 포켓몬의 육성 가치와 최종 콘텐츠 활용도를 확인합니다.</p>
+<section class="panel" id="intro"><p>데이터를 불러오는 중입니다.</p></section>
+<div class="filters"><input id="q" type="search" placeholder="포켓몬 이름·도감 번호·타입 검색" aria-label="포켓몬 검색"><select id="pool" aria-label="대상 필터"></select>
+<select id="metric" aria-label="정렬 기준"><option value="combo">종합 점수순</option><option value="end">최종 콘텐츠순</option><option value="res">자원 효율순</option></select></div>
+<p id="count" class="muted" aria-live="polite"></p><section class="priority-grid" id="items" aria-live="polite"></section><p class="muted" id="version"></p></main>
+<script src="../pokemon-images.js"></script><script src="priority-guides.js"></script></body></html>
