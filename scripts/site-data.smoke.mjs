@@ -64,7 +64,9 @@ const priorityScript = await readFile(new URL('../guides/priority-guides.js', im
 const legendaryGuideScript = await readFile(new URL('../guides/legendary-challenges.js', import.meta.url), 'utf8');
 const shinyPage = await readFile(new URL('../shiny.html', import.meta.url), 'utf8');
 const idleFarmingScript = await readFile(new URL('../guides/idle-farming.js', import.meta.url), 'utf8');
-assert.ok(shinyPage.includes('비전설 추천 후보') && shinyPage.includes('<b>5개</b><span>희귀도 구분</span>'), 'Shiny summary labels match the non-legendary pool and five rarity groups');
+const shinyScript = await readFile(new URL('../shiny-v2.js', import.meta.url), 'utf8');
+assert.ok(shinyPage.includes('점수 평가된 비전설') && !shinyPage.includes('id="shiny-rarity"') && !shinyPage.includes('value="rarity"'), 'Shiny page removes rarity-only ranking controls');
+assert.ok(shinyScript.includes('!x.evaluated') && !shinyScript.includes('rarityOrder'), 'Shiny list excludes unscored Pokémon and rarity sorting');
 assert.ok(idleFarmingScript.includes('kind==="gold"&&sort==="money"?fmt(mean(s.total))'), 'Idle farming top cards display total gold value when sorted by total value');
 assert.ok(idleFarmingScript.includes('판매 가치 포함'), 'Idle farming gold cards distinguish wallet gold from item sale value');
 const undergroundPage = await readFile(new URL('../guides/underground.html', import.meta.url), 'utf8');
