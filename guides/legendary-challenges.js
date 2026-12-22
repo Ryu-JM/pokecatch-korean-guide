@@ -78,7 +78,14 @@ $("#region").addEventListener("change",()=>{const list=filteredBosses();if(!list
 $("#tier").addEventListener("change",render);
 $("#sort").addEventListener("change",render);
 Promise.all([fetch("../data/legend-challenges-lite.json").then(r=>{if(!r.ok)throw Error("challenge data");return r.json()}),fetch("../data/pokedex.json").then(r=>{if(!r.ok)throw Error("pokedex");return r.json()})]).then(([a,b])=>{
- d=a;dex=b.list||[];selectedId=d.bosses[0]?.foeId??null;
+ d=a;if(!Array.isArray(d?.bosses)||!d.bosses.length)throw Error("보스 데이터 형식이 올바르지 않습니다.");dex=b.list||[];selectedId=d.bosses[0]?.foeId??null;
  $("#q").placeholder="예: 프리저, 뮤츠, 144, 한카리아스";
  renderList();render();
-}).catch(err=>{$("#boss-list").innerHTML='<p class="empty">데이터를 불러오지 못했습니다.</p>';$("#teams").innerHTML='<p class="empty">새로고침 후 다시 시도해 주세요.</p>';console.error(err);});
+}).catch(err=>{
+ $("#boss-count").textContent="오류";
+ $("#boss-list").innerHTML='<p class="empty">보스 데이터를 불러오지 못했습니다.</p>';
+ $("#title").textContent="데이터 로딩 실패";
+ $("#meta").textContent=String(err?.message||err);
+ $("#teams").innerHTML='<p class="empty">네트워크 연결과 데이터 파일 경로를 확인한 뒤 새로고침해 주세요.</p>';
+ console.error("Boss guide loading failed:",err);
+});
