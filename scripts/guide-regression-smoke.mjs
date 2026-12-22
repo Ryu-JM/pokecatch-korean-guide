@@ -35,6 +35,13 @@ try {
   assert.ok(await firstChapter.locator(".party .mon-card").count()>=6,"recommended party should render six Pokémon");
   assert.ok(await firstChapter.locator(".pokemon-list .pokemon-pill").count()>0,"chapter obtainable Pokémon should render when habitat data exists");
   assert.ok((await firstChapter.innerText()).includes("진입 조건") && (await firstChapter.innerText()).includes("다음 진행 기준"),"each chapter should show entry and next-stage gates");
+  assert.ok((await firstChapter.innerText()).includes("공략 요점"),"each chapter branch should include an actionable clear strategy");
+  await page.locator("#chapter-search").fill("신오");
+  await ensureOpen(page.locator("#region-list .region-panel").nth(3));
+  await page.locator("#region-list .region-panel").nth(3).locator(".chapter").last().waitFor({state:"attached"});
+  assert.ok((await page.locator("#region-list .region-panel").nth(3).innerText()).includes("월드 보스 해금"),"Sinnoh League clear should unlock the World Boss");
+  await page.locator("#chapter-search").fill("게치스");
+  assert.ok((await page.locator("#region-list").innerText()).includes("포록 보스 해금"),"Unova League clear should unlock Pokéblock Boss");
   await page.locator("#chapter-search").fill("웅");
   assert.ok(await page.locator("#region-list .chapter:visible").count()>0,"chapter search should filter the in-page roadmap");
   await page.locator("#chapter-search").fill("성도");
