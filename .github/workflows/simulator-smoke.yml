@@ -55,6 +55,7 @@ jobs:
           done
           node --check --input-type=module < engine/utils/teamOptimizer.mjs
           node --check --input-type=module < team-optimizer.worker.mjs
+          find engine/utils -name '*.mjs' -print0 | while IFS= read -r -d '' file; do node --check --input-type=module < "$file"; done
           for file in guides/*.js reference/*.js tools/*.js; do
             node --check --input-type=module < "$file"
           done
