@@ -121,6 +121,10 @@ try {
   await page.locator("#rm-mega-raid-boss").selectOption("71501");
   await page.locator("#rm-mega-raid-tier").selectOption("capture");
   assert.equal(await page.locator("#rm-mega-raid-result .party .mon-card").count(),18,"legendary mega raid should render capture teams");
+  await page.locator("#rm-mega-raid-tier").selectOption("3");
+  assert.ok((await page.locator("#rm-mega-raid-result").innerText()).includes("테두리"),"Legendary Mega Elite III should award a border");
+  await page.locator("#rm-mega-raid-tier").selectOption("5");
+  assert.ok((await page.locator("#rm-mega-raid-result").innerText()).includes("이로치 포획 단계"),"Legendary Mega Elite V should unlock shiny capture");
   await ensureOpen(endgameStages.nth(1));
   await page.waitForFunction(()=>document.querySelectorAll("#rm-legend-wave option").length>=10,{},{timeout:30000});
   assert.ok(await page.locator("#rm-legend-wave-result .rm-tile").count()>0,"legendary route should render wave steps");

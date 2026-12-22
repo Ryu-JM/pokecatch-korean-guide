@@ -23,7 +23,7 @@ function renderLegendaryMegaRaidChallenges(data){
  const render=()=>{
   const b=data.bosses.find(x=>x.foeId===Number($("#rm-mega-raid-boss").value)),tier=$("#rm-mega-raid-tier").value,block=tier==="capture"?b?.capture:b?.elites?.[tier];
   if(!b||!block){$("#rm-mega-raid-result").innerHTML='<div class="rm-note">선택한 난이도의 추천 파티 자료가 없습니다.</div>';return}
-  const types=(b.types||[]).map(x=>challengeTypeKo[x]||x).join(" · "),reward=b.eliteReward?.type?((challengeTypeKo[b.eliteReward.type]||b.eliteReward.type)+" 타입 최상급 보석"):"자료 없음";
+  const types=(b.types||[]).map(x=>challengeTypeKo[x]||x).join(" · "),reward=tier==="capture"?"포획 성공 시 정예 I 해금":tier==="3"?"첫 승리 보상: 테두리":tier==="5"?"첫 승리 보상: 이로치 포획 단계 해금":b.eliteReward?.type?((challengeTypeKo[b.eliteReward.type]||b.eliteReward.type)+" 타입 최상급 보석"):"자료 없음";
   $("#rm-mega-raid-result").innerHTML='<div class="rm-grid"><div class="rm-tile"><div class="row" style="align-items:center;gap:8px">'+image(b.foeId,48)+'<b>'+esc(monName(b.foeId))+'</b></div><span class="muted">'+esc(regionKo[b.region]||b.region)+' · '+esc(challengeZone(b.zoneEn))+' · '+esc(challengeWeather(b.weather))+' · '+esc(types)+'</span></div><div class="rm-tile"><b>최소 추천 육성</b><span class="muted">'+esc(costKo(block.minCostSummary||block.minTierLabel))+'</span></div><div class="rm-tile"><b>첫 승리 보상</b><span class="muted">'+esc(reward)+'</span></div></div>'+challengePartyCards(block.top3,"추천 파티");
  };
  $("#rm-mega-raid-boss").addEventListener("change",render);$("#rm-mega-raid-tier").addEventListener("change",render);render();
