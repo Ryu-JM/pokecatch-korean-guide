@@ -6,7 +6,7 @@ function mean(x){return x?.mean??0}
 function fmt(x){return Math.round(x||0).toLocaleString("ko-KR")}
 function mainMetric(x,s,kind){if(kind==="exp")return mean(x[s].partyXp);if(kind==="gold")return mean(x[s].direct);if(kind==="berry")return mean(x[s].berryExpected);return mean(x[s].souls)}
 function metricLabel(kind){return kind==="exp"?"파티 경험치":kind==="gold"?"시간당 골드 수익":kind==="berry"?"시간당 벨루열매":"시간당 영혼 획득"}
-function sortValue(x,s,sort){if(sort==="money")return mean(x[s].total);if(sort==="win")return x[s].winRate||0;return mainMetric(x,s)}
+function sortValue(x,s,sort,kind){if(sort==="money")return mean(x[s].total);if(sort==="win")return x[s].winRate||0;return mainMetric(x,s,kind)}
 function render(){
  const region=$("#region").value,speed=$("#speed").value,kind=$("#kind").value,sort=$("#sort").value;
  const list=rows.filter(x=>(kind==="berry"?(mean(x[speed].berryExpected)>0):x.kind===kind)&&(!region||x.region===region)).sort((a,b)=>sortValue(b,speed,sort,kind)-sortValue(a,speed,sort,kind));
