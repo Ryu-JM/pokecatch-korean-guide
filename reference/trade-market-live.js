@@ -13,7 +13,7 @@
       <div>최종 보장 조건<strong id="tm-guarantee">-</strong></div>
     </div>
     <p id="tm-message" class="muted" role="status"></p>
-    <div style="overflow-x:auto"><table class="data-table" id="tm-stages"><thead><tr><th>경과 시간</th><th>판정 시점(UTC)</th><th>시장</th><th>단일 판정 임계값</th></tr></thead><tbody></tbody></table></div>
+    <div style="overflow-x:auto"><table class="data-table" id="tm-stages" style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th>경과 시간</th><th>판정 시점(UTC)</th><th>시장</th><th>단일 판정 임계값</th></tr></thead><tbody></tbody></table></div>
   `;
   const before = root.querySelector('#details')?.parentElement;
   if (before) before.after(detail); else root.append(detail);
@@ -101,10 +101,11 @@
       if(!Number.isInteger(giveId)||!Number.isInteger(wantId)) throw new Error('포켓몬을 선택하세요.');
       if(ivs && ivs.some(x=>!Number.isInteger(x)||x<0||x>31)) throw new Error('개체값은 0~31 정수여야 합니다.');
       const d=demand(giveId,wantId,ivs), now=Date.now(), s=schedule(d.rank,d.delay,now,.5);
+      const quest = (data.quest || []).includes(giveId) || (data.quest || []).includes(wantId);
       $('tm-first').textContent=s.first?fmtElapsed((s.first[0]+s.first[1])/2-now):'판정 기회 없음';
       $('tm-expire').textContent=fmtUtc(s.expires);
       $('tm-guarantee').textContent=s.guarantee?'최대 '+fmtElapsed(s.guarantee-now):'보장 없음';
-      $('tm-message').textContent=d.rank===0?'요구 가치가 너무 높아 60분 기준 수요 등급을 얻지 못했습니다.':d.rank===3?'최고 수요 등급입니다. 다만 등록 조건과 일일 한도를 확인하세요.':'각 판정은 독립적인 최종 확률이 아닙니다. 아래 임계값을 누적 승률로 곱하지 마세요.';
+      $('tm-message').textContent=(quest?'주의: 해당 포켓몬은 퀘스트 해금 조건을 먼저 확인하세요. ':'')+(d.rank===0?'요구 가치가 너무 높아 60분 기준 수요 등급을 얻지 못했습니다.':d.rank===3?'최고 수요 등급입니다. 다만 등록 조건과 일일 한도를 확인하세요.':'각 판정은 독립적인 최종 확률이 아닙니다. 아래 임계값을 누적 승률로 곱하지 마세요.');
       for(const stage of s.stages){
         const tr=document.createElement('tr');
         const vals=[fmtElapsed(stage.at-now),fmtUtc(stage.at),stage.guaranteed?'보장':keys[stage.market.index]+' ×'+stage.market.speed,stage.guaranteed?'보장':fmtPct(stage.threshold)];
