@@ -15,6 +15,9 @@ function getTeam(){return [...document.querySelectorAll(".member")].map(el=>{con
 $("#mode").addEventListener("change",opts);
 $("#team").addEventListener("change",e=>{const t=e.target;if(t.matches('input[data-k="id"]')){const m=mons.find(x=>x.name+' · #'+x.id===t.value);if(m){t.dataset.selectedId=m.id;$("#member-image-"+t.dataset.i).innerHTML=window.pkImage(m.id,m.name,80);t.setCustomValidity("")}else{t.setCustomValidity("목록에서 포켓몬을 선택해 주세요.");t.reportValidity()}}});
 $("#team").addEventListener("input",e=>{const t=e.target;if(t.matches('input[data-k="id"]')){const m=mons.find(x=>x.name+' · #'+x.id===t.value);if(m){t.dataset.selectedId=m.id;$("#member-image-"+t.dataset.i).innerHTML=window.pkImage(m.id,m.name,80);t.setCustomValidity("")}}});
+$("#enemy-team").addEventListener("change",e=>{const t=e.target;if(t.matches('input[data-enemy-k="id"]')){const m=mons.find(x=>x.name+' · #'+x.id===t.value);if(m){t.dataset.selectedId=m.id;$("#enemy-image-"+t.dataset.i).innerHTML=window.pkImage(m.id,m.name,80);t.setCustomValidity("")}else{t.setCustomValidity("목록에서 포켓몬을 선택해 주세요.");t.reportValidity()}}});
+$("#enemy-team").addEventListener("input",e=>{const t=e.target;if(t.matches('input[data-enemy-k="id"]')){const m=mons.find(x=>x.name+' · #'+x.id===t.value);if(m){t.dataset.selectedId=m.id;$("#enemy-image-"+t.dataset.i).innerHTML=window.pkImage(m.id,m.name,80);t.setCustomValidity("")}}});
+
 let activeWorker,activeOptimizer;
 function setBusy(busy){document.querySelectorAll("#mode,#target,#tier,#night,#runs,#seed,#special-fields input,#special-fields select,#team input,#team select,#enemy-team input,#enemy-team select").forEach(el=>el.disabled=busy);$("#start").disabled=busy;$("#optimize").disabled=busy}
 function stop(){if(activeWorker){activeWorker.terminate();activeWorker=undefined}if(activeOptimizer){activeOptimizer.terminate();activeOptimizer=undefined}setBusy(false)}
@@ -22,6 +25,8 @@ const fmt=(v,d=2)=>Number.isFinite(Number(v))?Number(v).toFixed(d):'—';
 function collectInput(){
  const invalid=[...document.querySelectorAll('.member input[data-k="id"]')].find(t=>!mons.some(m=>m.id===+t.dataset.selectedId&&t.value===m.name+" · #"+m.id));
  if(invalid){invalid.setCustomValidity("목록에서 포켓몬을 선택해 주세요.");invalid.reportValidity();invalid.focus();return null}
+ const invalidEnemy=[...document.querySelectorAll('#enemy-team input[data-enemy-k="id"]')].find(t=>!mons.some(m=>m.id===+t.dataset.selectedId&&t.value===m.name+" · #"+m.id));
+ if(invalidEnemy){invalidEnemy.setCustomValidity("목록에서 포켓몬을 선택해 주세요.");invalidEnemy.reportValidity();invalidEnemy.focus();return null}
  const mode=$("#mode").value,tier=+$("#tier").value,rawTarget=$("#target").value,target=['candy','underground'].includes(mode)?rawTarget:Number(rawTarget);
  const input={mode:mode==="elite"&&tier===0?"zone":mode,target,tier,team:getTeam(),night:$("#night").value==="true",runs:+$("#runs").value,seed:+$("#seed").value};
  if(['tower','candy','underground'].includes(mode)){input.fromFloor=+$("#from-floor").value;const to=$("#to-floor").value;if(to)input.toFloor=+to;const date=$("#date").value;if(date)input.date=date}
