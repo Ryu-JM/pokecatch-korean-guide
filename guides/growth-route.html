@@ -1,1 +1,26 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>성장 루트 | PokeCatch 한국어 가이드</title><link rel="stylesheet" href="../style.css"><style>.page{max-width:1000px;margin:auto;padding:28px 22px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:13px}.field select{padding:10px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px}.metric,.card{padding:12px;background:var(--bg);border-radius:9px}.metric strong,.card h3{display:block;font-size:20px;margin:5px 0}.muted{font-size:12px;color:var(--muted)}.wrap{overflow:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}</style></head><body><header class="topbar"><a class="brand" href="../">PokeCatch <span>한국어 가이드</span></a><a class="source" href="https://eeeeeeeedison.github.io/pokecatch-online-guide/en/" target="_blank" rel="noreferrer">원본 출처 ↗</a></header><main class="page"><p class="eyebrow">GROWTH · PROGRESSION</p><h1>성장 루트</h1><p class="lead">전투력 상승 효율이 큰 성장 요소부터 투자하는 기본 순서입니다.</p><section class="panel"><h2>추천 성장 순서</h2><div id="steps"></div></section><section class="panel"><h2>랭크별 투자 비용과 성장</h2><div class="wrap"><table><thead><tr><th>랭크</th><th>누적 보석</th><th>능력치 증가</th><th>경험치 배율</th></tr></thead><tbody id="rank"></tbody></table></div></section><p class="muted">참고 데이터 v0.6.01. 실제 우선순위는 보유 포켓몬과 진행 상황에 따라 달라집니다.</p><p class="muted">성장 효율 데이터 스냅샷: 추천 모델 v0.6.01. 현재 게임 버전과 산출 시점이 다를 수 있습니다.</p></main><script src="growth-route.js"></script></body></html>
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>성장 루트 | PokeCatch 한국어 가이드</title><link rel="stylesheet" href="../style.css">
+<style>
+.page{max-width:1160px;margin:auto;padding:28px 22px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.metric,.card{padding:12px;background:var(--bg);border-radius:9px;min-width:0}
+.metric span,.muted{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:22px;margin-top:5px}
+.stage-list{display:grid;gap:12px}.stage{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}.stage-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.stage h3{margin:0 0 6px}.week{white-space:nowrap;border-radius:7px;padding:5px 8px;background:var(--panel);font-size:12px;color:var(--muted)}
+.stage-stats{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.pill{font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:20px}
+.mons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mon{display:flex;align-items:center;gap:5px;font-size:12px}.mon img{width:38px;height:38px;object-fit:contain}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.step{font-size:11px;padding:5px 7px;border-radius:6px;background:var(--panel);color:var(--muted)}
+.wrap{overflow:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}
+.rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}.rank-card{padding:12px;background:var(--bg);border-radius:8px}
+.notice{padding:11px 13px;border-radius:8px;background:var(--bg);font-size:12px;color:var(--muted)}
+@media(max-width:650px){.page{padding:18px 12px}.stage-head{display:block}.week{display:inline-block;margin-top:6px}}
+</style></head>
+<body><header class="topbar"><a class="brand" href="../">PokeCatch <span>한국어 가이드</span></a><a class="source" href="https://eeeeeeeedison.github.io/pokecatch-online-guide/en/" target="_blank" rel="noreferrer">원본 출처 ↗</a></header>
+<main class="page"><p class="eyebrow">GROWTH · PROGRESSION</p><h1>성장 루트</h1>
+<p class="lead">초반 기본 파티에서 전설 해금, 지하 통로 확장, R5 육성까지 이어지는 단계별 성장 예시입니다.</p>
+<section class="panel"><h2>루트 전체 요약</h2><div id="overview" class="grid"><p class="muted">불러오는 중…</p></div></section>
+<section class="panel"><h2>단계별 진행 경로</h2><p class="muted">각 단계의 전투·훈련·보상·해금 목표를 원본 시뮬레이션 순서대로 정리했습니다.</p><div id="stages" class="stage-list"></div></section>
+<section class="panel"><h2>전설 해금 관문</h2><p class="muted">아래 승률은 원본 데이터의 200회 시뮬레이션 결과입니다. 현재 보유 상태나 팀 구성에 따라 달라질 수 있습니다.</p><div class="wrap"><table><thead><tr><th>해금 폼</th><th>도전 대상</th><th>필요 난이도</th><th>추천 팀 승률</th><th>준비 인원</th></tr></thead><tbody id="gates"></tbody></table></div></section>
+<section class="panel"><h2>성장 우선순위</h2><div id="growth" class="rank-grid"></div></section>
+<section class="panel"><h2>랭크별 투자 비용과 성장</h2><div class="wrap"><table><thead><tr><th>랭크</th><th>누적 보석</th><th>능력치 증가</th><th>경험치 배율</th></tr></thead><tbody id="rank"></tbody></table></div></section>
+<p class="notice">주의: 단계별 성장 루트는 원본 게임 v0.5.22 / 2026-12-07 생성 스냅샷입니다. 성장 우선순위와 랭크 표는 별도 추천 모델 v0.6.01 / 2026-12-08 데이터입니다. 서로 다른 시점의 자료이므로 현재 게임에 그대로 적용하기 전에 실제 해금 조건과 보상을 확인하세요.</p>
+</main><script src="../pokemon-images.js"></script><script src="growth-route.js"></script></body></html>
