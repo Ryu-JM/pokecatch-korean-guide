@@ -35,6 +35,6 @@ assert.equal(team.condition.autoSwitch, true, "dispatch condition forces auto-sw
 const partial = validateDay(scope, [{ order, theme: target.themes[0], fromFloor: 1, wave: 0, slot: 0 }]);
 assert.equal(partial.status, "partial", "one dispatch is not misreported as a complete day");
 assert.equal(partial.missingTrips, 7, "daily plan reports remaining dispatches");
-assert.equal(requestContext({ ...input, context: { simulation: true, night: "false" } }).status, "invalid",
+assert.equal(requestContext({ ...input, night: undefined, context: { simulation: true, night: "false" } }).status, "invalid",
   "invalid night context is rejected");
 console.log("Box request smoke passed: inventory, context gates, availability, legal teams and daily dispatch validation.");
