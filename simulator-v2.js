@@ -51,6 +51,25 @@ $("#start").addEventListener("click",()=>{const input=collectInput();if(!input)r
 $("#optimize").addEventListener("click",()=>{const input=collectInput();if(!input)return;stop();$("#output").hidden=true;$("#optimizer-rank").hidden=true;setBusy(true);$("#status").textContent="후보 포켓몬과 파티 조합을 탐색 중…";$("#bar").style.width="0%";
  try{const worker=new Worker(new URL("./team-optimizer.worker.mjs",import.meta.url),{type:"module"});activeOptimizer=worker;worker.onmessage=({data})=>{if(activeOptimizer!==worker)return;if(data.progress){const p=data.progress;if(p.phase==="verify"){$("#bar").style.width=(80+20*p.done/p.total)+"%";$("#status").textContent="최종 검증 "+p.done.toLocaleString()+" / "+p.total.toLocaleString()+"회"}else{$("#bar").style.width=(80*p.done/p.total)+"%";$("#status").textContent="슬롯 "+p.slot+" · 후보 "+p.done.toLocaleString()+" / "+p.total.toLocaleString()+" 평가 중"}}else if(data.optimized){const result=data.optimized;result.team.forEach((member,i)=>{const mon=mons.find(x=>x.id===member.id),field=document.querySelector('.member input[data-k="id"][data-i="'+i+'"]');if(mon&&field){field.value=mon.name+" · #"+mon.id;field.dataset.selectedId=mon.id;$("#member-image-"+i).innerHTML=window.pkImage(mon.id,mon.name,80)}});showResult(result.result,input,"후보 "+result.candidateCount+"종 · 평가 "+result.evaluations+"회 · 최종 검증 ");$("#optimizer-candidates").innerHTML=result.rankedCandidates.map((x,i)=>{const mon=mons.find(m=>m.id===x.id),name=mon?.name||("No."+x.id);return '<div class="optimizer-candidate">'+window.pkImage(x.id,name,42)+'<div><b>'+(i+1)+'. '+name+'</b><small>탐색 성과 '+Math.round(x.score).toLocaleString()+'</small></div></div>'}).join('');$("#optimizer-rank").hidden=false;stop()}else{$("#status").textContent="자동 탐색 오류: "+(data.error||"알 수 없는 오류");$("#bar").style.width="0%";stop()}};worker.onerror=e=>{$("#status").textContent="탐색 Worker 오류: "+(e.message||"계산 실패");$("#bar").style.width="0%";stop()};worker.postMessage(input)}catch(e){$("#status").textContent="탐색 시작 오류: "+e.message;$("#bar").style.width="0%";stop()}});
 teamUI();opts();
+// A local Box party is passed explicitly from tools/box.html; no Box data is uploaded.
+if(new URLSearchParams(window.location.search).get("fromBox")==="1"){
+  try{
+    const saved=JSON.parse(localStorage.getItem("pokecatch-box-simulator-team-v1")||"[]");
+    if(Array.isArray(saved)&&saved.length){
+      saved.slice(0,document.querySelectorAll("#team .member").length).forEach((m,i)=>{
+        const card=document.querySelectorAll("#team .member")[i];if(!card)return;
+        const mon=mons.find(x=>x.id===Number(m.id));if(!mon)return;
+        const id=card.querySelector('[data-k="id"]');id.value=mon.name+" · #"+mon.id;id.dataset.selectedId=mon.id;
+        card.querySelector('[data-k="level"]').value=String(Math.max(1,Math.min(100,Number(m.level)||1)));
+        card.querySelector('[data-k="rank"]').value=String(Math.max(0,Math.min(5,Number(m.rank)||0)));
+        card.querySelector('[data-k="shiny"]').value=m.shiny?"true":"false";
+        card.querySelector('[data-k="taste"]').value=m.taste||"";
+        $("#member-image-"+i).innerHTML=window.pkImage(mon.id,mon.name,80);
+      });
+      $("#status").textContent="내 Box에서 파티를 가져왔습니다. 전투 조건을 확인한 뒤 실행하세요.";
+    }
+  }catch(e){$("#status").textContent="Box 파티를 불러오지 못했습니다: "+e.message}
+}
 const params=new URLSearchParams(window.location.search),requestedMode=params.get('mode');
 if(requestedMode&&Object.hasOwn(available,requestedMode)&&[...$("#mode").options].some(o=>o.value===requestedMode)){
   $("#mode").value=requestedMode;opts();
