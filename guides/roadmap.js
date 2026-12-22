@@ -28,7 +28,7 @@ function renderParty(t,index,base){
  return '<article class="party"><h4>추천 파티 '+(t.displayRank||t.rank||index+1)+(t.isTied?"위 공동":"위")+(t.isEasyObtain?" · 획득 쉬움":"")+'</h4><div class="metrics">승률 '+fmt(t.winRate)+'% · 평균 '+Number(t.avgTurns||0).toFixed(1)+'턴 · 파티 최고 Lv.'+t.level+' · 필요 경험치 '+fmt(t.totalXp)+'</div><div class="team-row">'+mons+'</div><p class="metrics">교체 정보: '+esc(changes)+'</p>'+(restrictions?'<details><summary class="muted">획득 조건 '+(t.restrictedTagsEn||[]).length+'개 확인</summary><p class="muted">'+esc(restrictions)+'</p></details>':'<p class="muted">별도 시간·날씨 제한 없음으로 표기된 후보</p>')+'</article>';
 }
 function availableAt(chapterNo){
- const hits=dex.filter(p=>(p.habitats||[]).some(h=>new RegExp("(^|\\\\b)Ch\\\\.?\\\\s*"+chapterNo+"(\\\\b|\\\\s|$)","i").test(h)));
+ const hits=dex.filter(p=>(p.habitats||[]).some(h=>new RegExp("(^|\\b)Ch\\.?\\s*"+chapterNo+"(\\b|\\s|$)","i").test(h)));
  return hits;
 }
 function renderChapter(ch,regionKey){
