@@ -120,8 +120,18 @@ function renderCandy(data){
 }
 function renderCore(data){
  const m=data.pensionMechanics,root=$("#core-roadmap");
- const translations=[["异色（闪光）","이로치"],["满口味性格（Taste）","맛 보정"],["地下宝石 Rank 1","지하 보석 R1"],["地下宝石 Rank 2","지하 보석 R2"],["地下宝石 Rank 3","지하 보석 R3"],["地下宝石 Rank 4","지하 보석 R4"],["地下宝石 Rank 5（满阶）","지하 보석 R5"]];
- root.innerHTML='<p>성장 우선순위는 이로치·맛 보정으로 기본 능력치를 강화하고, 지하 보석 랭크를 올려 정예와 엔드게임의 요구 전력을 맞추는 순서로 잡습니다.</p><div class="rm-grid">'+data.growthTable.map((x,i)=>'<div class="rm-tile"><b>'+translations[i]?.[1]+'</b><span>'+esc(x.statMult)+'</span><p class="muted">'+esc(x.extra)+'</p></div>').join("")+'</div><div class="rm-grid" style="margin-top:10px"><div class="rm-tile"><b>보육원 해금</b><span class="muted">관동 블루체육관(이슬) 클리어</span></div><div class="rm-tile"><b>알 생성·부화</b><span class="muted">생성 '+m.eggTimeHours+'시간 · 부화 '+m.hatchTimeHours+'시간</span></div><div class="rm-tile"><b>이로치 알 확률</b><span class="muted">기본 '+esc(m.eggBaseShinyRate)+' · 이로치 부모 '+esc(m.eggShinyParentRate)+' · 벨루열매 '+esc(m.eggShinyParentWithBerry)+'</span></div><div class="rm-tile"><b>벨루열매 획득</b><span class="muted">'+esc(m.belueBerrySource)+'</span></div></div><p class="muted">성장 자료 v'+data.gameVersion+' · 이로치 '+esc(data.growthTable[0].statMult)+' · 맛 보정 '+esc(data.growthTable[1].statMult)+'</p>';
+ const labels=["이로치","맛 보정","지하 보석 R1","지하 보석 R2","지하 보석 R3","지하 보석 R4","지하 보석 R5"];
+ const statKo=["전체 능력치 ×1.10(+10%)","주력 공격 또는 스피드 단일 능력치 최대 ×1.20(+20%)","전체 능력치 ×1.15(+15%)","전체 능력치 ×1.32(+32.3%)","전체 능력치 ×1.52(+52.1%)","전체 능력치 ×1.75(+74.9%)","전체 능력치 ×2.01(+101.1%)"];
+ const extraKo=[
+  "보육원 사탕 생산 효율 ×10 · 일반 포켓몬은 알 부화로 획득 가능",
+  "배틀타워 상점에서 20 BP로 맛 사탕 교환 · 효율이 높은 투자",
+  "정예 I 기라티나·제크로무 공략의 핵심 성장 단계",
+  "정예 III·IV 게노세크트 공략의 핵심 조건 · 모든 카세트 해금",
+  "최종 단계 배틀타워 고층 및 지하 대동굴 심층 도전",
+  "고난도 정예 IV·V 반복 공략 및 월드 보스 점수 경쟁",
+  "전체 능력치 2배 · 랭크 단계마다 레벨업 경험치 요구량 ×1.5"
+ ];
+ root.innerHTML='<p>성장 우선순위는 이로치와 맛 보정으로 기본 능력치를 강화하고, 지하 보석 랭크를 올려 정예와 엔드게임의 요구 전력을 맞추는 순서로 잡습니다.</p><div class="rm-grid">'+data.growthTable.map((x,i)=>'<div class="rm-tile"><b>'+labels[i]+'</b><span>'+statKo[i]+'</span><p class="muted">'+extraKo[i]+'</p></div>').join("")+'</div><div class="rm-grid" style="margin-top:10px"><div class="rm-tile"><b>보육원 해금</b><span class="muted">관동 블루체육관(이슬) 클리어</span></div><div class="rm-tile"><b>알 생성·부화</b><span class="muted">생성 '+m.eggTimeHours+'시간 · 부화 '+m.hatchTimeHours+'시간</span></div><div class="rm-tile"><b>이로치 알 확률</b><span class="muted">기본 1/512 · 이로치 부모 1/16 · 이로치 부모 + 벨루열매 1/8</span></div><div class="rm-tile"><b>벨루열매 획득</b><span class="muted">배틀타워 75층 이상 상점에서 250 BP로 교환. 메타몽은 최대 4개까지 보관할 수 있습니다.</span></div></div><p class="muted">성장 자료 v'+esc(data.gameVersion)+' · 야생 이로치 '+esc(m.wildShinyRate)+' · 알 생성·부화 시간은 해당 데이터 스냅샷 기준</p>';
 }
 async function loadGrowth(){
  try{
