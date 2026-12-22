@@ -186,3 +186,15 @@ process.stdout.write(
   `all species references valid. Source versions: ${JSON.stringify(versions)}. ` +
   `Older source snapshots: ${staleFamilies.join(', ') || 'none'}\\n`
 );
+
+// Pokédex legendary acquisition integration.
+const dexScript = read('reference/pokedex.js');
+const dexMarkup = read('reference/pokedex.html');
+const legendaryLocations = JSON.parse(read('data/legendaries.json'));
+const legendaryExtras = JSON.parse(read('data/legendary-extras.json'));
+assert.equal(legendaryLocations.length, 56, 'legendary location records');
+assert.ok(legendaryExtras.roaming.length >= 7 && legendaryExtras.events.length >= 11, 'legendary extra records');
+assert.match(dexScript, /data\\/legendaries\\.json/);
+assert.match(dexScript, /data\\/legendary-extras\\.json/);
+assert.match(dexScript, /전설·환상 획득 정보/);
+assert.match(dexMarkup, /dex-acquisition/);
