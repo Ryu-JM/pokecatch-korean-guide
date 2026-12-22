@@ -1,0 +1,45 @@
+name: Underground conquest party simulation
+
+on:
+  push:
+    paths:
+      - 'tools/sim/underground-conquest-parties.mjs'
+      - 'engine/utils/**'
+      - 'engine/data/win-targets.json'
+      - 'engine/data/win-rules.json'
+      - 'data/underground-full.json'
+      - '.github/workflows/underground-conquest-sim.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  simulate-conquest-parties:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run same-day disjoint party simulations
+        run: node tools/sim/underground-conquest-parties.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: underground-conquest-parties
+          path: data/underground-conquest-parties.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Commit conquest simulation data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add data/underground-conquest-parties.json
+          if git diff --cached --quiet; then
+            echo "Conquest simulation data is unchanged."
+          else
+            git commit -m "Update same-day disjoint underground conquest parties"
+            git push
+          fi
