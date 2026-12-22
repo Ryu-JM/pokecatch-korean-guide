@@ -22,7 +22,7 @@ const m=p.pensionMechanics;
 document.querySelector("#unlock").innerHTML='<b>해금 조건:</b> '+ko(m.unlock);
 const items=[["야생 이로치 확률",m.wildShinyRate],["기본 알 이로치 확률",m.eggBaseShinyRate],["이로치 부모 포함 알",m.eggShinyParentRate],["이로치 부모 + 벨루열매",m.eggShinyParentWithBerry],["알 생성 시간",m.eggTimeHours+"시간"],["알 부화 시간",m.hatchTimeHours+"시간"],["보육원 사탕 생산 주기",m.candyIntervalMin+"분"]];
 document.querySelector("#breeding").innerHTML=items.map(([a,b])=>'<article class="card"><span>'+a+'</span><div class="rate"'+ko(b)+'</div></article>').join("");
-document.querySelector("#berry").innerHTML='<b>벨루열매 획득 및 사용</b><p>'+ko(m.belueBerrySource)+'</p><p class="muted">열매 효과는 메타몽에게 급여해 저장하며, 다음 알에 적용되는 방식입니다. 보유 개수 제한을 확인하고 알을 만들기 전에 급여하세요.</p>';
+document.querySelector("#berry").innerHTML='<b>벨루열매 획득 및 사용</b><p>'+ko(m.belueBerrySource)+'</p>';
 document.querySelector("#noEgg").innerHTML=m.noEggNames.map(n=>'<span class="pill">'+ko(n)+'</span>').join(" ");
 const names={common:"일반",uncommon:"고급",rare:"희귀",legendary:"전설"};
 document.querySelector("#gemCosts").innerHTML=Object.entries(m.gemShardCostByRarity).map(([k,v])=>'<tr><td>'+names[k]+'</td><td><b>'+v.toLocaleString("ko-KR")+'</b></td></tr>').join("");
