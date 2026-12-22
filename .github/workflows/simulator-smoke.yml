@@ -25,6 +25,7 @@ on:
       - 'scripts/daily-raids.smoke.mjs'
       - 'scripts/update-daily-raids.mjs'
       - 'index.html'
+      - '404.html'
       - 'team-optimizer.worker.mjs'
       - '.github/workflows/simulator-smoke.yml'
   pull_request:
