@@ -18,6 +18,8 @@ const [dex, priority, bosses, candy, bloc, underground, chapterRaids, worldBoss,
 assert.equal(dex.list.length, 909, 'Pokedex record count');
 assert.equal(new Set(dex.list.map(p => p.id)).size, dex.list.length, 'Pokedex IDs unique');
 assert.ok(dex.list.every(p => p.nameKo && p.stats && p.types?.length), 'Pokedex core fields');
+assert.equal(dex.list.filter(p => p.legendInfo).length, 85, 'Legendary acquisition detail coverage');
+assert.equal(dex.list.filter(p => p.formNoteEn).length, 152, 'Special form note coverage');
 assert.equal(dex.sourceVersion, '0.6.292', 'Pokedex source version');
 assert.equal(priority.systems.shiny.items.length, 314, 'Shiny ranking pool');
 assert.equal(bosses.bosses.length, 67, 'Legendary boss dataset');
