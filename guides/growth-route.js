@@ -50,11 +50,19 @@ function renderPriority(data){
  render(data.legendPriority,'#legend-priority');
 }
 function renderTrainingTargets(data){
- const typeLabel={rank:"랭크 강화",level:"레벨 육성",taste:"맛 보정", "level-rank":"레벨·랭크 육성","rank-taste":"랭크·맛 보정"};
+ const labels={rank:"랭크 강화",level:"레벨 육성",taste:"맛 보정"};
+ const groupOrder=["level","rank","taste"];
  $("#training-targets").innerHTML=data.stages.map(s=>{
-  const targets=s.targets.map(x=>'<div class="training-item">'+sprite(x.id,42)+'<div><b>'+esc(x.name)+'</b><small>'+esc(x.goal)+' · '+esc(typeLabel[x.kind]||"육성")+'</small></div></div>').join("");
-  const bosses=s.bosses.length?'<div class="boss-targets"><b>포록보스 R5:</b>'+s.bosses.map(x=>'<span class="pill">'+esc(x.name)+' · '+esc(x.goal)+' (누적 '+x.count+'종)</span>').join("")+'</div>':"";
-  return '<article class="training-stage"><h3>'+s.number+'단계 · 육성 대상 '+s.targets.length+'종</h3><div class="training-list">'+targets+'</div>'+bosses+'</article>';
+  const cards=s.investments.map(x=>{
+   const cost=[];
+   if(x.expM!=null)cost.push("경험치 "+Number(x.expM).toFixed(1)+"M");
+   if(x.rareCandies!=null)cost.push("이상한사탕 "+x.rareCandies+"개");
+   const purpose=x.purpose?.length?x.purpose.join(" · "):"원본 경로의 다음 성장 단계에 필요한 능력치 투자";
+   return '<article class="training-item training-detail">'+sprite(x.id,46)+'<div class="training-copy"><div class="training-item-head"><b>'+esc(x.sequence)+'. '+esc(x.name)+'</b><span class="training-kind">'+esc(labels[x.kind]||"육성")+'</span></div><strong>'+esc(x.goal)+'</strong><small>'+esc(purpose)+'</small>'+(cost.length?'<small class="training-cost">예상 재육성 비용: '+esc(cost.join(" · "))+'</small>':"")+'</div></article>';
+  }).join("");
+  const bosses=s.bosses.length?'<div class="boss-targets"><b>이 단계의 포록보스 R5 목표:</b>'+s.bosses.map(x=>'<span class="pill">'+esc(x.name)+' · R5 (누적 '+x.cumulative+'종)</span>').join("")+'</div>':"";
+  const stats='<div class="stage-stats"><span class="pill">투자 '+s.investments.length+'건</span><span class="pill">전투 '+s.summary.battles+'회</span><span class="pill">리그 '+s.summary.leagueClears+'회</span><span class="pill">보석 +'+s.summary.gemsEarned+'개</span></div>';
+  return '<article class="training-stage"><div class="training-stage-head"><h3>'+s.number+'단계 · '+esc(s.title)+'</h3>'+stats+'</div><p class="training-instruction">아래 순서는 원본 성장 루트에서 실제 투자한 순서야. 같은 포켓몬이 여러 번 나오면 앞 단계에서 이미 강화한 랭크를 이어서 올리는 거야.</p><div class="training-list">'+cards+'</div>'+bosses+'</article>';
  }).join("");
 }
 function renderStages(plan){
