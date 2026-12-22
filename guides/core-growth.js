@@ -1,6 +1,5 @@
 const ko=s=>{let t=String(s??"");const rules=[
 [/主攻或速度单项最高 ×1.20（\\+20%）/g,"주력 공격 또는 스피드 단일 능력치 최대 ×1.20(+20%)"],
-[/75 层以上/g,"75층 이상"],[/最多存 /g,"최대 저장 "],[/每颗作用于下 1 颗蛋/g,"각 열매 효과는 다음 알 1개에 적용"],
 [/培育屋产糖果效率 ×10/g,"보육원 사탕 생산 효율 ×10"],
 [/野生 4 倍/g,"야생보다 4배"],
 [/亲代含异色/g,"부모 중 이로치 포함"],
@@ -21,7 +20,7 @@ document.querySelector("#cards").innerHTML=p.growthTable.map(x=>'<article class=
 const m=p.pensionMechanics;
 document.querySelector("#unlock").innerHTML='<b>해금 조건:</b> '+ko(m.unlock);
 const items=[["야생 이로치 확률",m.wildShinyRate],["기본 알 이로치 확률",m.eggBaseShinyRate],["이로치 부모 포함 알",m.eggShinyParentRate],["이로치 부모 + 벨루열매",m.eggShinyParentWithBerry],["알 생성 시간",m.eggTimeHours+"시간"],["알 부화 시간",m.hatchTimeHours+"시간"],["보육원 사탕 생산 주기",m.candyIntervalMin+"분"]];
-document.querySelector("#breeding").innerHTML=items.map(([a,b])=>'<article class="card"><span>'+a+'</span><div class="rate">'+b+'</div></article>').join("");
+document.querySelector("#breeding").innerHTML=items.map(([a,b])=>'<article class="card"><span>'+a+'</span><div class="rate"'+ko(b)+'</div></article>').join("");
 document.querySelector("#berry").innerHTML='<b>벨루열매 획득 및 사용</b><p>'+ko(m.belueBerrySource)+'</p><p class="muted">열매 효과는 메타몽에게 급여해 저장하며, 다음 알에 적용되는 방식입니다. 보유 개수 제한을 확인하고 알을 만들기 전에 급여하세요.</p>';
 document.querySelector("#noEgg").innerHTML=m.noEggNames.map(n=>'<span class="pill">'+ko(n)+'</span>').join(" ");
 const names={common:"일반",uncommon:"고급",rare:"희귀",legendary:"전설"};
