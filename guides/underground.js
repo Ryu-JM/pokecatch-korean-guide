@@ -8,8 +8,26 @@ const themeNames={flooded:"침수 동굴",ancient:"고대 동굴",crystal:"수�
 const types={water:"물",grass:"풀",electric:"전기",fire:"불꽃",dragon:"드래곤",rock:"바위",dark:"악",ghost:"고스트",bug:"벌레",steel:"강철",psychic:"에스퍼",ice:"얼음",ground:"땅",flying:"비행",normal:"노말",poison:"독",fighting:"격투",fairy:"페어리"};
 const safe=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function renderFloorLadder(){
- const t=data.themes.find(x=>x.key===$("#progress-theme").value)||data.themes[0];
- const stage=$("#progress-stage").value;
+ const t=data.themes.find(x=>x.key=$("#progress-theme").value)||data.themes[0];
+ const rank=Number($("#progress-stage").value.slice(1));
+ const current=growthSim?.themes?.find(x=>x.key===t.key);
+ const simulated=current?.stages?.find(x=>x.rank===rank);
+ if(simulated){
+  const cards=simulated.floors.map(row=>{
+   return '<article class="tile"><b>출발 '+row.fromFloor+'F → 평균 '+fmt(row.meanFloor)+'F</b><p class="muted">중앙값 '+fmt(row.medianFloor)+'F · 10–90% 범위 '+fmt(row.lowFloor)+'–'+fmt(row.highFloor)+'F</p><div class="pk-inline">'+simulated.teamIds.map(id=>window.pkImage(id,name(id),52)).join("")+'</div><p>'+simulated.teamIds.map(id=>safe(name(id))).join(" · ")+'</p><p class="muted">'+row.samples+'회 · 최고 '+fmt(row.bestFloor)+'F · 표준편차 '+row.stdDev+'</p></article>';
+  }).join("");
+  $("#floor-ladder").innerHTML='<div class="tile" style="grid-column:1/-1"><b>'+themeNames[t.key]+' · R'+rank+' 성장 시뮬레이션</b><p class="muted">현재 전투 엔진 '+growthSim.gameVersion+' / '+growthSim.build+' · 파티 3마리 Lv.100, 동일 R'+rank+', 이로치·맛 보정 없음, 주간 상태 아님. 동굴별 기준 파티를 고정하고 출발 층수만 바꾼 통제 실험입니다.</p></div>'+cards;
+  return;
+ }
+ if(growthSim&&current?.status==="no-candidate"){
+  $("#floor-ladder").innerHTML='<div class="tile">이 동굴의 비교 가능한 기준 파티를 찾지 못했습니다.</div>';
+  return;
+ }
+ if(rank!==0&&rank!==5){
+  $("#floor-ladder").innerHTML='<div class="tile"><b>R'+rank+' 시뮬레이션 준비 중</b><p class="muted">현재 엔진 기준 R0~R5 비교 결과가 생성되면 이 단계가 표시됩니다. 임의 보간값은 표시하지 않습니다.</p></div>';
+  return;
+ }
+ const stage=rank===5?"r5":"r0";
  const pool=stage==="r5"?(t.maxPushNonLegendTeams||[]):(t.pushNonLegendTeams||[]);
  const starts=stage==="r5"?[1,25,50,75,100,150]:[1,25,50,75];
  const label=stage==="r5"?"R5 고층 준비":"R0 초기 성장";
@@ -23,11 +41,12 @@ function renderFloorLadder(){
   const {team,row}=best;
   return '<article class="tile"><b>출발 '+floor+'F → 평균 '+fmt(row.avgFloor)+'F</b><p class="muted">최고 표본 도달 '+fmt(row.maxFloor)+'F · '+row.runs+'회 시뮬레이션</p><div class="pk-inline">'+team.ids.map(id=>window.pkImage(id,name(id),52)).join("")+'</div><p>'+team.ids.map(id=>safe(name(id))).join(" · ")+'</p><p class="muted">샤드 등가 '+fmt(row.shardEq)+' · 시간당 '+fmt(row.shardEqPerHour)+' · 예상 '+mins(row.durationMin)+'</p></article>';
  }).join("");
- $("#floor-ladder").innerHTML='<div class="tile" style="grid-column:1/-1"><b>'+themeNames[t.key]+' · '+label+'</b><p class="muted">아래 파티는 해당 출발 층에서 평균 도달 층이 가장 높았던 비전설 후보입니다. 각 층의 최고 팀은 서로 다를 수 있습니다. 표본 수와 버전 기준을 함께 확인하세요.</p></div>'+cards;
+ $("#floor-ladder").innerHTML='<div class="tile" style="grid-column:1/-1"><b>'+themeNames[t.key]+' · '+label+'</b><p class="muted">최신 엔진 시뮬레이션 데이터가 준비되기 전까지 기존 v0.6.21 표본을 임시 표시합니다. 각 층의 최고 팀은 서로 다를 수 있습니다.</p></div>'+cards;
 }
 function renderPools(){const t=data.themes.find(x=>x.key===$("#theme").value)||data.themes[0],rows=t[$("#pool").value]||[];$("#theme-info").innerHTML='<div class="tile">추천 타입<b>'+t.types.map(x=>types[x]||x).join(" · ")+'</b></div><div class="tile">추천 포켓몬<b>'+rows.length+'마리</b></div><div class="tile">테마<b>'+themeNames[t.key]+'</b></div>';$("#mons").innerHTML=rows.slice(0,18).map((p,i)=>'<div class="tile">'+window.pkImage(p.id,name(p.id),64)+'<b>'+(i+1)+'. '+name(p.id)+'</b><span class="muted">#'+p.id+' · '+(p.isLegend?"전설":"비전설")+(p.isMega?" · 메가":"")+'</span><p>R0 점수 '+p.soloR0+' · R5 점수 '+(p.soloR5??"-")+'</p><p class="muted">추천 맛: '+(p.flavorKo||({辣:"매운맛",涩:"떫은맛",苦:"쓴맛",甜:"단맛",酸:"신맛"}[p.flavorZh]||"확인 필요"))+'</p></div>').join("");}
 function renderStamina(){const s=data.stamina;$("#stamina").innerHTML=[["파티 인원",s.teamSize+"마리"],["기본 슬롯",s.baseSlots+"개"],["최대 슬롯",s.maxSlots+"개"],["기본 일일 원정",s.baseDailyTrips+"회"],["최대 일일 원정",s.maxDailyTrips+"회"],["최대 층수",fmt(s.maxFloors)+"층"],["추가 슬롯 비용",s.slotCosts.map(fmt).join(" / ")],["최대 고유 포켓몬",s.maxUniqueMons+"마리"]].map(x=>'<div class="tile">'+x[0]+'<b>'+x[1]+'</b></div>').join("");$("#schedules").innerHTML=Object.entries(data.pushSchedules).map(([key,v])=>'<div class="tile" style="margin:8px 0"><h3>'+({nonLegendNoFarmMega:"비전설 · 메가 파밍 제외",nonLegend:"비전설",noLegOrFarmMega:"전설 제외 · 메가 파밍 제외",noFarmRegMega:"일반 메가 파밍 제외",noLegMega:"전설 메가 제외",withLegend:"전설 포함"}[key]||key)+'</h3><p>원정 '+v.tripCount+'회 · 샤드 환산 '+fmt(v.totalShardEq)+' · 총 소요 '+mins(v.totalDurationMin)+'</p><p class="muted">최장 단일 원정 '+mins(v.maxSingleMin)+' · 슬롯 최장 '+mins(v.maxSlotMin)+'</p></div>').join("");}
 const daily=await fetch("../data/underground-daily-batches-0.6.232.json").then(r=>{if(!r.ok)throw Error("daily data HTTP "+r.status);return r.json()});
+const growthSim=await fetch("../data/underground-growth-sim.json").then(r=>r.ok?r.json():null).catch(()=>null);
 const storageKey="pc-kr-underground-daily:"+daily.schema+":"+daily.build;
 const state={picked:[],profile:daily.defaultProfile,confirmed:false,wave:0};
 function readState(){try{const s=JSON.parse(localStorage.getItem(storageKey)||"null");if(s){state.picked=[...new Set((s.picked||[]).filter(k=>daily.themeKeys.includes(k)))].slice(0,daily.limits.slots);state.profile=["allRobust","fourWaves"].includes(s.profile)?s.profile:daily.defaultProfile;state.confirmed=!!s.confirmed&&state.picked.length===daily.limits.slots;state.wave=Math.max(0,Math.min(Number(s.wave)||0,10));}}catch{}}
