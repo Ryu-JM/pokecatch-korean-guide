@@ -7,6 +7,24 @@ const mins=n=>{const m=Math.ceil(n);return m>=60?Math.floor(m/60)+"시간 "+Stri
 const themeNames={flooded:"침수 동굴",ancient:"고대 동굴",crystal:"수정 동굴",dark:"어둠 동굴",volcanic:"화산 동굴",galleries:"갤러리 통로"};
 const types={water:"물",grass:"풀",electric:"전기",fire:"불꽃",dragon:"드래곤",rock:"바위",dark:"악",ghost:"고스트",bug:"벌레",steel:"강철",psychic:"에스퍼",ice:"얼음",ground:"땅",flying:"비행",normal:"노말",poison:"독",fighting:"격투",fairy:"페어리"};
 const safe=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function renderFloorLadder(){
+ const t=data.themes.find(x=>x.key===$("#progress-theme").value)||data.themes[0];
+ const stage=$("#progress-stage").value;
+ const pool=stage==="r5"?(t.maxPushNonLegendTeams||[]):(t.pushNonLegendTeams||[]);
+ const starts=stage==="r5"?[1,25,50,75,100,150]:[1,25,50,75];
+ const label=stage==="r5"?"R5 고층 준비":"R0 초기 성장";
+ const cards=starts.map(floor=>{
+  const candidates=pool.map(team=>{
+   const row=(stage==="r5"?team.r5:team.r0)?.byFromFloor?.find(x=>x.fromFloor===floor);
+   return row?{team,row}:null;
+  }).filter(Boolean).sort((a,b)=>b.row.avgFloor-a.row.avgFloor||b.row.shardEqPerHour-a.row.shardEqPerHour);
+  const best=candidates[0];
+  if(!best)return '<article class="tile"><b>출발 '+floor+'F</b><p class="muted">이 구간의 검증된 팀 데이터가 없습니다.</p></article>';
+  const {team,row}=best;
+  return '<article class="tile"><b>출발 '+floor+'F → 평균 '+fmt(row.avgFloor)+'F</b><p class="muted">최고 표본 도달 '+fmt(row.maxFloor)+'F · '+row.runs+'회 시뮬레이션</p><div class="pk-inline">'+team.ids.map(id=>window.pkImage(id,name(id),52)).join("")+'</div><p>'+team.ids.map(id=>safe(name(id))).join(" · ")+'</p><p class="muted">샤드 등가 '+fmt(row.shardEq)+' · 시간당 '+fmt(row.shardEqPerHour)+' · 예상 '+mins(row.durationMin)+'</p></article>';
+ }).join("");
+ $("#floor-ladder").innerHTML='<div class="tile" style="grid-column:1/-1"><b>'+themeNames[t.key]+' · '+label+'</b><p class="muted">아래 파티는 해당 출발 층에서 평균 도달 층이 가장 높았던 비전설 후보입니다. 각 층의 최고 팀은 서로 다를 수 있습니다. 표본 수와 버전 기준을 함께 확인하세요.</p></div>'+cards;
+}
 function renderPools(){const t=data.themes.find(x=>x.key===$("#theme").value)||data.themes[0],rows=t[$("#pool").value]||[];$("#theme-info").innerHTML='<div class="tile">추천 타입<b>'+t.types.map(x=>types[x]||x).join(" · ")+'</b></div><div class="tile">추천 포켓몬<b>'+rows.length+'마리</b></div><div class="tile">테마<b>'+themeNames[t.key]+'</b></div>';$("#mons").innerHTML=rows.slice(0,18).map((p,i)=>'<div class="tile">'+window.pkImage(p.id,name(p.id),64)+'<b>'+(i+1)+'. '+name(p.id)+'</b><span class="muted">#'+p.id+' · '+(p.isLegend?"전설":"비전설")+(p.isMega?" · 메가":"")+'</span><p>R0 점수 '+p.soloR0+' · R5 점수 '+(p.soloR5??"-")+'</p><p class="muted">추천 맛: '+(p.flavorKo||({辣:"매운맛",涩:"떫은맛",苦:"쓴맛",甜:"단맛",酸:"신맛"}[p.flavorZh]||"확인 필요"))+'</p></div>').join("");}
 function renderStamina(){const s=data.stamina;$("#stamina").innerHTML=[["파티 인원",s.teamSize+"마리"],["기본 슬롯",s.baseSlots+"개"],["최대 슬롯",s.maxSlots+"개"],["기본 일일 원정",s.baseDailyTrips+"회"],["최대 일일 원정",s.maxDailyTrips+"회"],["최대 층수",fmt(s.maxFloors)+"층"],["추가 슬롯 비용",s.slotCosts.map(fmt).join(" / ")],["최대 고유 포켓몬",s.maxUniqueMons+"마리"]].map(x=>'<div class="tile">'+x[0]+'<b>'+x[1]+'</b></div>').join("");$("#schedules").innerHTML=Object.entries(data.pushSchedules).map(([key,v])=>'<div class="tile" style="margin:8px 0"><h3>'+({nonLegendNoFarmMega:"비전설 · 메가 파밍 제외",nonLegend:"비전설",noLegOrFarmMega:"전설 제외 · 메가 파밍 제외",noFarmRegMega:"일반 메가 파밍 제외",noLegMega:"전설 메가 제외",withLegend:"전설 포함"}[key]||key)+'</h3><p>원정 '+v.tripCount+'회 · 샤드 환산 '+fmt(v.totalShardEq)+' · 총 소요 '+mins(v.totalDurationMin)+'</p><p class="muted">최장 단일 원정 '+mins(v.maxSingleMin)+' · 슬롯 최장 '+mins(v.maxSlotMin)+'</p></div>').join("");}
 const daily=await fetch("../data/underground-daily-batches-0.6.232.json").then(r=>{if(!r.ok)throw Error("daily data HTTP "+r.status);return r.json()});
@@ -40,6 +58,9 @@ $("#start-plan").addEventListener("click",()=>{if(state.picked.length!==4||!rout
 $("#complete-wave").addEventListener("click",()=>{const r=routeFor();if(r&&state.wave<r.waves.length){state.wave++;saveState();renderDaily();}});
 $("#undo-wave").addEventListener("click",()=>{state.wave=Math.max(0,state.wave-1);saveState();renderDaily();});
 $("#reset-plan").addEventListener("click",()=>{state.picked=[];state.confirmed=false;state.wave=0;saveState();renderDaily();});
+$("#progress-theme").innerHTML=data.themes.map(t=>'<option value="'+t.key+'">'+(themeNames[t.key]||t.key)+'</option>').join("");
+$("#progress-theme").addEventListener("change",renderFloorLadder);
+$("#progress-stage").addEventListener("change",renderFloorLadder);
 $("#theme").innerHTML=data.themes.map(t=>'<option value="'+t.key+'">'+(themeNames[t.key]||t.key)+'</option>').join("");
 ["theme","pool"].forEach(id=>$("#"+id).addEventListener("change",renderPools));
-readState();renderPools();renderStamina();renderDaily();
+readState();renderPools();renderStamina();renderDaily();renderFloorLadder();
