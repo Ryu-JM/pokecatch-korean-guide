@@ -102,6 +102,11 @@ try {
   assert.equal(await endgameStages.count(),6,"endgame should contain six data-driven sections");
   await ensureOpen(endgameStages.nth(0));
   await page.waitForFunction(()=>document.querySelectorAll("#rm-elite-boss option").length>=60,{},{timeout:30000});
+  const eliteData=await page.evaluate(()=>fetch("../data/legend-challenges-v2-lite.json").then(r=>r.json()));
+  assert.equal(eliteData.totalBosses,67,"legendary boss list should retain all 67 bosses");
+  assert.equal(eliteData.updatedEliteBossCount,63,"elite-v1 data should update 63 bosses");
+  assert.equal(eliteData.legacyEliteBossCount,4,"four Genesect forms should remain explicitly on legacy fallback data");
+  assert.ok((await page.locator("#elite-roadmap").innerText()).includes("최신 63종 · 구버전 보완 4종"),"elite panel should disclose mixed source versions");
   await page.locator("#rm-elite-tier").selectOption("1");
   assert.ok(await page.locator("#rm-elite-result .party .mon-card").count()>=6,"elite challenge should render recommended teams");
   await page.waitForFunction(()=>document.querySelectorAll("#rm-league-region option").length===6 && document.querySelectorAll("#rm-mega-raid-boss option").length===8,{},{timeout:30000});
