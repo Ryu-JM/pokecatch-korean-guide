@@ -128,7 +128,7 @@ try {
   await page.waitForFunction(()=>document.querySelectorAll("#rm-world-pool option").length===3,{},{timeout:30000});
   assert.equal(await page.locator("#rm-world-result .mon-card").count(),18,"world boss should render three six-Pokémon teams");
   await ensureOpen(endgameStages.nth(4));
-  assert.ok((await page.locator("#tower-roadmap").innerText()).includes("초보자 계정용 진행표가 아닙니다"),"tower sample plan should disclose its advanced starting profile");
+  assert.ok((await page.locator("#tower-roadmap").innerText()).includes("초보자 계정이 아닙니다"),"tower sample plan should disclose its advanced starting profile");
   assert.ok((await page.locator("#tower-roadmap").innerText()).includes("40층 상점"),"tower should show the verified Deoxys ticket gate");
   await ensureOpen(endgameStages.nth(5));
   await page.waitForFunction(()=>document.querySelectorAll("#shiny-endgame-roadmap .rm-tile").length===12,{},{timeout:30000});
