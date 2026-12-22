@@ -10,6 +10,20 @@ import db from '../data/win-rules.json' with {type:'json'};
 import targets from '../data/win-targets.json' with {type:'json'};
 import { battlePlan, modeLimit, validMember, sameBuild } from './winModes.mjs';
 
+export function partyTotals(size){
+  return {damage:Array(size).fill(0),alive:Array(size).fill(0),min:Infinity,max:0,stage:0,cleared:0};
+}
+
+export function averageFainted(alive,n){
+  return alive.reduce((sum,count)=>sum+(n-count),0)/n;
+}
+
+export function captureRates(rate,catchRate){
+  const chance=rate*catchRate;
+  return {catchRate,catchChance:chance,catchIn100:-Math.expm1(100*Math.log1p(-chance)),
+    attempts:chance?1/chance:null};
+}
+
 export function interval(wins, n) {
   const p = wins / n, z = 1.96, k = z*z/n;
   const d = z * Math.sqrt((p*(1-p) + k/4) / n);
@@ -93,6 +107,7 @@ export function simulateBatch(input){
   const climb=model.floors?climbGroups(model):null;
   prepareGroups(model);
   const batch={seed,n:runs,wins:0,exits:0,damage:0,turns:0,counts:{}};
+  if(mode==='elite'&&!input.tieRule)batch.party=partyTotals(input.team.length);
   if(mode==='elite'&&model.catchRate)batch.catchRate=model.catchRate;
   // Bloc is timed and Underground always fields one per side. Neither
   // can encounter a three-way speed tie. Only paired replays need traces.
@@ -113,7 +128,20 @@ export function simulateBatch(input){
     batch.exits+=result.exits??0;
     batch.turns+=result.turns;
     recordSteps(batch,result);
-    for(const d of result.damage)batch.damage+=d;
+    if(batch.party){
+      batch.party.stage+=result.stage;
+      batch.party.cleared+=result.cleared;
+      let total=0;
+      for(let k=0;k<batch.party.damage.length;k++){
+        const damage=result.damage[k];
+        batch.party.damage[k]+=damage;
+        total+=damage;
+        if(result.alive[k]&&(!result.ready||result.ready[k]))batch.party.alive[k]++;
+      }
+      batch.party.min=Math.min(batch.party.min,total);
+      batch.party.max=Math.max(batch.party.max,total);
+      batch.damage+=total;
+    }else for(const d of result.damage)batch.damage+=d;
   }
   return batch;
 }
