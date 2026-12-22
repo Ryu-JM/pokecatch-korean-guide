@@ -55,7 +55,7 @@ async function loadEndgameRoadmap(){
    fetch("../data/priority.json").then(r=>r.json()),
    fetch("../data/shiny-priority.json").then(r=>r.json())
   ]);
-  renderEliteEndgame(elite);renderLegendaryRouteEndgame(route,legendaries);renderLegendaryCollectionEndgame(legendaries,extras);renderWorldBossEndgame(world);renderTowerEndgame(plan,training,priority);renderShinyEndgame(shiny);
+  renderEliteEndgame(elite);renderLegendaryRouteEndgame(route,legendaries);renderLegendaryCollectionEndgame(legendaries,extras);renderWorldBossEndgame(world);renderTowerEndgame(plan,training,priority);renderShinyEndgame(shiny);window.__roadmapEndgameReady=true;window.dispatchEvent(new Event("roadmap:endgame-ready"));
  }catch(e){["#elite-roadmap","#legendary-route-roadmap","#legendary-collection-roadmap","#world-boss-roadmap","#tower-roadmap","#shiny-endgame-roadmap"].forEach(s=>$(s).innerHTML='<p class="rm-note">엔드게임 자료 오류: '+esc(e.message)+'</p>')}
 }
 window.addEventListener("roadmap:dex-ready",loadEndgameRoadmap,{once:true});if(window.__roadmapDexReady)loadEndgameRoadmap();
