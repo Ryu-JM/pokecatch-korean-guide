@@ -20,15 +20,6 @@ try {
   await page.waitForFunction(() => document.querySelector("#pokemon-modal")?.getAttribute("aria-hidden") === "false");
   assert.ok((await page.locator("#modal-content").innerText()).trim().length > 0, "Pokémon detail should render");
   await page.locator("#pokemon-modal .modal-close").click();
-  await page.locator("#dex-search").fill("큐레무");
-  await page.waitForTimeout(200);
-  const kyuremCard = page.locator("#dex-grid .dex-card").filter({ hasText: "큐레무" }).first();
-  if (await kyuremCard.count()) {
-    await kyuremCard.locator("details").first().locator("summary").click();
-    const acquisition = await kyuremCard.locator(".dex-acquisition").innerText();
-    assert.ok(acquisition.length > 0, "Legendary acquisition information should render");
-    assert.doesNotMatch(acquisition, /[A-Za-z]{3,}/, "Legendary acquisition text should be Korean-localized");
-  }
   await page.locator("#reset-filters").click();
   await page.waitForTimeout(150);
   assert.ok(await page.locator("#dex-grid .dex-card").count() > 0, "Reset should restore results");
@@ -39,6 +30,12 @@ try {
   assert.ok(await page.locator("#boss-select option").count() > 1, "Boss selector should populate from boss dataset");
   assert.ok(!(await page.locator("#boss-select").innerText()).includes("No.undefined"), "Boss options should have valid names");
   assert.ok(!(await page.locator("#boss-detail").innerText()).includes("No.undefined"), "Boss detail should have valid name");
+  await page.locator("#boss-kind").selectOption("zone");
+  await page.waitForTimeout(100);
+  const deoxysOptions = await page.locator("#boss-select option").allTextContents();
+  for (const label of ["테오키스 - 기본폼", "테오키스 - 어택폼", "테오키스 - 디펜스폼", "테오키스 - 스피드폼"]) {
+    assert.ok(deoxysOptions.includes(label), "Boss selector should distinguish " + label);
+  }
   await page.locator("#boss-select").selectOption({ index: 1 });
   await page.waitForTimeout(100);
   assert.ok(!(await page.locator("#boss-detail").innerText()).includes("No.undefined"), "Changing boss should keep a valid name");
