@@ -5,7 +5,7 @@ import legacy from '../../data/underground-full.json' with { type: 'json' };
 import targets from '../../engine/data/win-targets.json' with { type: 'json' };
 
 const runs = 1000;
-const screeningRuns = 300;
+const screeningRuns = 100;
 const starts = targets.underground.starts;
 const ranks = [0, 1, 2, 3, 4, 5];
 const themes = [];
@@ -69,7 +69,7 @@ for (const target of targets.underground.themes) {
       });
     }
     stages.push({
-      rank, teamIds: selected.ids, candidateSources: selected.sources,
+      rank, teamIds: selected.ids, candidateSources: selected.sources, candidatesScreened: candidates.size,
       screeningRuns, screening: selected.screening, floors
     });
   }
@@ -104,6 +104,6 @@ process.stdout.write(JSON.stringify({
   build: output.build,
   caves: themes.length,
   scenarios: themes.reduce((n, theme) => n + theme.stages.length * starts.length, 0),
-  candidateScreeningScenarios: themes.reduce((n, theme) => n + theme.stages.reduce((m, stage) => m + stage.screeningRuns * (stage.candidatesScreened ?? 0), 0), 0),
+  candidateScreeningScenarios: themes.reduce((n, theme) => n + theme.stages.reduce((m, stage) => m + stage.screeningRuns * stage.candidatesScreened, 0), 0),
   runsPerScenario: runs
 }) + '\n');
