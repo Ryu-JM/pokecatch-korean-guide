@@ -26,6 +26,29 @@ try {
   await page.waitForFunction(()=>document.querySelectorAll("#region-list .region-panel").length===6 && document.querySelectorAll("#region-list .region-panel:first-child .chapter").length===14,{},{timeout:30000});
   assert.equal(await page.locator("#region-list .region-panel").count(),6,"roadmap should contain six in-page region accordions");
   assert.equal(await page.locator("#region-list .region-panel:first-child .chapter").count(),14,"Kanto should render all 14 chapters");
+  const progressionAudit=await page.evaluate(async()=>{
+    const setup=await fetch("../data/progression-setup.json").then(r=>r.json());
+    const files={kanto:["progression-kanto.json"],johto:["progression-johto.json"],hoenn:["progression-hoenn.json"],sinnoh:["progression-sinnoh.json"],unova:["progression-unova.json"],kalos:["progression-kalos-a.json","progression-kalos-b.json"]};
+    let chapters=0;const missing=[];
+    for(const [region,parts] of Object.entries(files)){
+      const docs=await Promise.all(parts.map(file=>fetch("../data/"+file).then(r=>r.json())));
+      const list=docs.flatMap(x=>x.chapters),meta=setup.regionMeta[region];
+      chapters+=list.length;
+      for(const ch of list){
+        const refs=setup.branchRef[String(ch.chapterNo)]||{};
+        for(const [key,index] of Object.entries(refs)){
+          if(!Number.isInteger(index)||!ch.branches?.[index])missing.push({chapter:ch.chapterNo,key,index});
+        }
+        const defaultKey="easy:"+meta.starters[0].id+":"+(meta.fossil?.choices?.[0]?.item||"none")+(meta.secondStarter?":"+meta.secondStarter.choices[0].id:"");
+        const defaultIndex=refs[defaultKey];
+        if(!Number.isInteger(defaultIndex)||!ch.branches?.[defaultIndex])missing.push({chapter:ch.chapterNo,key:defaultKey,index:defaultIndex});
+      }
+    }
+    return {schema:setup.schema,gameVersion:setup.gameVersion,chapters,missing};
+  });
+  assert.equal(progressionAudit.schema,"pokecatch-progression-setup-v1");
+  assert.equal(progressionAudit.chapters,102,"all 102 regional chapters should have current official setup mappings");
+  assert.deepEqual(progressionAudit.missing,[],"every official starter/fossil branch mapping should resolve to a local branch");
   const firstRegion=page.locator("#region-list .region-panel").first();
   await ensureOpen(firstRegion);
   const firstChapter=firstRegion.locator(".chapter").first();
