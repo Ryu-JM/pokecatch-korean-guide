@@ -9,7 +9,7 @@ const costKo={'全员裸面板 R0':'전원 기본 능력치 R0','全员裸面板
 
 let dex=[],byId=new Map(),bossData,candyData,blocData,ugData,worldData,chapterData,legendaryExtras;
 function name(id){return byId.get(Number(id))?.nameKo||byId.get(Number(id))?.name||('No.'+id)}
-const formNameKo={"Origin Forme":"오리진폼","Sky Forme":"스카이폼","Attack Forme":"어택폼","Defense Forme":"디펜스폼","Speed Forme":"스피드폼","Black Kyurem":"블랙큐레무","White Kyurem":"화이트큐레무","Therian Forme":"영물폼","Pirouette Forme":"스텝폼","Douse Drive":"아쿠아카세트","Shock Drive":"번개카세트","Burn Drive":"블레이즈카세트","Chill Drive":"프리즈카세트","Hoopa Unbound":"굴레를 벗어난 후파"};
+const formNameKo={"Black Kyurem":"블랙큐레무","White Kyurem":"화이트큐레무","Origin Forme":"오리진폼","Sky Forme":"스카이폼","Attack Forme":"어택폼","Defense Forme":"디펜스폼","Speed Forme":"스피드폼","Black Kyurem":"블랙큐레무","White Kyurem":"화이트큐레무","Therian Forme":"영물폼","Pirouette Forme":"스텝폼","Douse Drive":"아쿠아카세트","Shock Drive":"번개카세트","Burn Drive":"블레이즈카세트","Chill Drive":"프리즈카세트","Hoopa Unbound":"굴레를 벗어난 후파"};
 function bossForms(id){const base=byId.get(Number(id));if(!base)return[];return dex.filter(p=>Number(p.num)===Number(base.num)&&Number(p.id)!==Number(id)).map(p=>{const raw=String(p.name||"").replace(/^.*?\((.*)\)$/,"$1");return {id:p.id,label:formNameKo[raw]||raw||"특수 폼",name:p.nameKo||base.nameKo||base.name};});}
 function bossFormMarkup(id){const forms=bossForms(id);if(!forms.length)return"";return '<div class="boss-forms"><b>다른 폼 '+forms.length+'종</b><div>'+forms.map(f=>'<span class="boss-form-pill">'+esc(f.name)+' · '+esc(f.label)+' <small>#'+f.id+'</small></span>').join('')+'</div></div>'}
 
