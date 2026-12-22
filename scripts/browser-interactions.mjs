@@ -45,11 +45,11 @@ try {
   await page.locator("#boss-kind").selectOption("zone");
   const kyuremOption = page.locator('#boss-select option[value="646"]');
   if (await kyuremOption.count()) {
-    const labels = (await page.locator("#boss-select option").allTextContents()).join(" | ");
-    assert.match(labels, /블랙큐레무/, "Black Kyurem should appear as a separate boss form");
-    assert.match(labels, /화이트큐레무/, "White Kyurem should appear as a separate boss form");
-    await page.locator("#boss-select").selectOption("64601");
-    await page.waitForFunction(() => document.querySelector("#boss-detail h3")?.textContent.includes("블랙큐레무"));
+    await page.locator("#boss-select").selectOption("646");
+    await page.waitForTimeout(100);
+    const forms = await page.locator("#boss-detail .boss-forms").innerText();
+    assert.match(forms, /다른 폼 2종/, "Kyurem alternate forms should be listed");
+    assert.match(forms, /블랙큐레무|블랙큐레무/, "Black Kyurem should be localized");
   }
 
   // Simulator: verify dynamic party and duel-specific enemy controls.

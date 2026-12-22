@@ -8,6 +8,7 @@ on:
       - 'engine/data/win-targets.json'
       - 'engine/data/win-rules.json'
       - 'data/underground-full.json'
+      - '.github/workflows/underground-growth-sim.yml'
   workflow_dispatch:
 
 permissions:
@@ -39,6 +40,5 @@ jobs:
             echo "Simulation data is unchanged."
           else
             git commit -m "Update underground growth simulation data"
-            git pull --rebase origin main
             git push
           fi
