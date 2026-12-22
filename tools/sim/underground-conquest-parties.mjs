@@ -58,7 +58,7 @@ for (const target of targets.underground.themes) {
     const screened = [];
     for (const candidate of candidates) {
       const team = candidate.ids.map(id => ({ ...defaultMember(id, 100), rank }));
-      const seed = 20261223 + hash(target.key) * 100000 + rank * 10000 + hash(candidate.ids.join(','));
+      const seed = (20261223 + hash(target.key) * 100000 + rank * 10000 + hash(candidate.ids.join(','))) % 2147483647;
       const result = simulate({
         mode: 'underground',
         target: target.key,
@@ -92,7 +92,7 @@ for (const target of targets.underground.themes) {
       const team = candidate.ids.map(id => ({ ...defaultMember(id, 100), rank }));
       const floors = [];
       for (const fromFloor of starts) {
-        const seed = 20261223 + hash(target.key) * 100000 + rank * 1000 + fromFloor * 17 + index * 7919;
+        const seed = (20261223 + hash(target.key) * 100000 + rank * 1000 + fromFloor * 17 + index * 7919) % 2147483647;
         const result = simulate({
           mode: 'underground',
           target: target.key,
