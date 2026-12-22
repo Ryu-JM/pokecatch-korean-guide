@@ -38,19 +38,24 @@ function renderChapter(ch,regionKey){
  const route=ch.route||"";
  const branchOptions=(ch.branches||[]).map((b,i)=>'<option value="'+i+'">'+esc(leaderName(b.leader))+' · 조건 세트 '+(i+1)+' · '+(typeKo[b.type]||b.type||"전투")+'</option>').join("");
  const obtainable=availableAt(ch.chapterNo);
- const unlockNote={2:"이슬의 블루체육관 클리어 · 보육원 해금",48:"호연 리그 챔피언 클리어 · 사탕 공장 해금",83:"하나 리그 챔피언 클리어 · 포록 보스 해금"}[ch.chapterNo];
+ const unlockNote={2:"이슬의 블루체육관 클리어 · 보육원 해금",48:"호연 리그 챔피언 클리어 · 사탕 공장 1회/일 해금",66:"신오 리그 챔피언 클리어 · 월드 보스 해금",83:"하나 리그 챔피언 클리어 · 포록 보스 해금",102:"칼로스 리그 챔피언 클리어 · 사탕 공장 2회/일 이용 및 챕터 메가 레이드 해금"}[ch.chapterNo];
  const entryRequirement=ch.chapterNo===1?"스타터 선택 후 첫 챕터 진입":"Ch."+(ch.chapterNo-1)+" 클리어";
  const nextMilestone=ch.chapterNo===102?"메인 스토리 6개 지방 완료":([14,31,48,66,84].includes(ch.chapterNo)?"다음 지방 Ch."+(ch.chapterNo+1)+" 진입":"다음 챕터 Ch."+(ch.chapterNo+1)+" 진행");
- const stageGate='<div class="rm-grid stage-gate"><div class="rm-tile"><b>진입 조건</b><span class="muted">'+entryRequirement+'</span></div><div class="rm-tile"><b>이번 단계 클리어</b><span class="muted">표시된 챕터 보스 파티 격파 · 권장 레벨은 필수 제한이 아닌 시뮬레이션 기준</span></div><div class="rm-tile"><b>다음 진행 기준</b><span class="muted">'+nextMilestone+'</span></div></div>';
+ const clearRequirement=ch.isLeague?"해당 지역 리그 챔피언 격파":ch.isPostLeague?"표시된 리그 이후 스토리 전투 격파":"표시된 챕터 보스 파티 전원 격파";
+ const stageGate='<div class="rm-grid stage-gate"><div class="rm-tile"><b>진입 조건</b><span class="muted">'+entryRequirement+'</span></div><div class="rm-tile"><b>이번 단계 클리어</b><span class="muted">'+clearRequirement+' · 권장 레벨은 필수 제한이 아닌 시뮬레이션 기준</span></div><div class="rm-tile"><b>다음 진행 기준</b><span class="muted">'+nextMilestone+'</span></div></div>';
  return '<details class="chapter" data-search="'+esc((ch.chapterNo+" "+label+" "+route+" "+(ch.branches||[]).map(b=>leaderName(b.leader)).join(" ")+" "+regionLabel).toLowerCase())+'"><summary><span class="chapter-no">CH.'+ch.chapterNo+'</span><span class="chapter-title">'+esc(label)+(ch.isLeague?" · 리그":ch.isPostLeague?" · 리그 이후":"")+'</span><span class="chapter-route">'+esc(route)+'</span></summary><div class="chapter-body">'+stageGate+'<div class="branch-tools"><label>추천 파티 조건<select class="branch-select">'+branchOptions+'</select></label><label class="rm-check"><input class="easy-filter" type="checkbox"> 쉽게 획득 가능한 파티만</label><span class="muted">'+(ch.branches?.length||0)+'개 조건 세트 · 세트별 추천 파티</span></div><div class="branch-content">'+renderBranch(branch)+'</div>'+(unlockNote?'<div class="rm-note" style="margin-top:10px"><b>다음 성장 콘텐츠 해금:</b> '+unlockNote+'</div>':'')+'<div class="rm-tile" style="margin-top:10px"><b>이 챕터에서 획득 가능한 포켓몬 · '+obtainable.length+'종</b><div class="pokemon-list">'+(obtainable.length?obtainable.slice(0,40).map(p=>'<span class="pokemon-pill">'+image(p.id,28)+'<span>'+esc(p.nameKo||p.name)+'</span></span>').join(""):'<span class="muted">도감 habitat 데이터에서 해당 챕터 번호를 찾지 못했습니다. 획득 가능 대상이 없다는 뜻은 아닙니다.</span>')+'</div>'+(obtainable.length>40?'<p class="muted">상위 40종 표시 · 전체 '+obtainable.length+'종</p>':'')+'</div></div></details>';
 }
 function renderBranch(b){
- const weak=(b.weaknesses||[]).map(w=>(typeKo[w.type]||w.type)+(w.quad?" · 4배 약점":"")).join(" / ");
+ const weaknessRows=b.weaknesses||[];
+ const weak=weaknessRows.map(w=>(typeKo[w.type]||w.type)+(w.quad?" · 4배 약점":"")).join(" / ");
+ const strategy=weaknessRows.length
+  ? "공략 순서: "+(weaknessRows.some(w=>w.quad)?"4배 약점 타입을 우선 편성하고, ":"")+"표시된 약점("+weak+")에 맞는 공격기를 준비하세요. 추천 파티는 해당 분기의 시뮬레이션 순위이며, 획득 조건이 맞는 상위 파티부터 선택하면 됩니다."
+  : "공략 순서: 원본 데이터에 별도 약점이 기록되지 않았습니다. 추천 파티의 승률과 평균 턴을 비교하고, 상대 파티의 타입이 겹치지 않도록 공격 범위를 확보하세요.";
  const enemies=(b.enemy||[]).map(x=>'<div class="mon-card">'+image(x.id,54)+'<b>'+esc(monName(x.id))+'</b><small>Lv.'+x.level+'</small></div>').join("");
  const teams=(b.teams||[]).slice(0,10);
  const chosen=teams.slice(0,3);
  const parties=chosen.map((t,i)=>renderParty(t,i,chosen[0])).join("");
- return '<div class="rm-grid"><div class="rm-tile"><b>상대 정보</b><span class="muted">타입 '+esc(typeKo[b.type]||b.type||"자료 없음")+' · 최대 레벨 '+(b.enemyMaxLv||"?")+' · 추천 레벨 '+(b.recommendedLevel||"?")+'</span></div><div class="rm-tile"><b>육성 기준</b><span class="muted">최소 총 경험치 '+fmt(b.minTotalXp)+' · 합법 후보 '+(b.legalPoolSize||"?")+'종 · 추천 파티 '+teams.length+'개</span></div><div class="rm-tile"><b>상대 약점</b><span class="muted">'+esc(weak||"원본 약점 자료 없음")+'</span></div></div><h4>상대 파티</h4><div class="enemy-row">'+(enemies||'<span class="muted">상대 파티 자료 없음</span>')+'</div><h4>추천 파티와 교체 후보</h4><div class="party-grid">'+(parties||'<span class="muted">추천 파티 자료 없음</span>')+'</div><p class="muted">추천 파티는 원본 v0.6.21의 승률·턴·경험치 순위입니다. 교체 후보는 같은 분기에서 다음 순위로 제공된 파티이며, 각 파티의 획득 조건을 펼쳐 확인할 수 있습니다.</p>';
+ return '<div class="rm-tile"><b>공략 요점</b><span class="muted">'+esc(strategy)+'</span></div><div class="rm-grid"><div class="rm-tile"><b>상대 정보</b><span class="muted">타입 '+esc(typeKo[b.type]||b.type||"자료 없음")+' · 최대 레벨 '+(b.enemyMaxLv||"?")+' · 추천 레벨 '+(b.recommendedLevel||"?")+'</span></div><div class="rm-tile"><b>육성 기준</b><span class="muted">최소 총 경험치 '+fmt(b.minTotalXp)+' · 합법 후보 '+(b.legalPoolSize||"?")+'종 · 추천 파티 '+teams.length+'개</span></div><div class="rm-tile"><b>상대 약점</b><span class="muted">'+esc(weak||"원본 약점 자료 없음")+'</span></div></div><h4>상대 파티</h4><div class="enemy-row">'+(enemies||'<span class="muted">상대 파티 자료 없음</span>')+'</div><h4>추천 파티와 교체 후보</h4><div class="party-grid">'+(parties||'<span class="muted">추천 파티 자료 없음</span>')+'</div><p class="muted">추천 파티는 원본 v0.6.21의 승률·턴·경험치 순위입니다. 교체 후보는 같은 분기에서 다음 순위로 제공된 파티이며, 각 파티의 획득 조건을 펼쳐 확인할 수 있습니다.</p>';
 }
 function bindChapter(details,ch){
  const sel=details.querySelector(".branch-select"),easy=details.querySelector(".easy-filter"),content=details.querySelector(".branch-content");
