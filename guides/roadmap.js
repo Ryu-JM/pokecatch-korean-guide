@@ -16,6 +16,9 @@ const monName=id=>byId.get(Number(id))?.nameKo||byId.get(Number(id))?.name||("�
 const image=(id,size=52)=>window.pkImage?window.pkImage(Number(id),monName(id),size):"";
 const fmt=n=>Math.round(Number(n)||0).toLocaleString("ko-KR");
 function leaderName(s){return leaders[s]||s||"스토리 전투"}
+const badgeKo={Boulder:"바위",Cascade:"물방울",Thunder:"주황",Rainbow:"무지개",Soul:"핑크",Marsh:"골드",Volcano:"크림슨",Earth:"그린",Zephyr:"폭풍",Hive:"인섹트",Plain:"플레인",Fog:"팬텀",Storm:"쇼크",Mineral:"스틸",Rising:"라이징",Stone:"스톤",Knuckle:"너클",Dynamo:"다이나모",Heat:"히트",Balance:"밸런스",Feather:"페더",Mind:"마인드",Rain:"레인",Coal:"콜",Forest:"포레스트",Relic:"레릭",Cobble:"코블",Fen:"펜",Mine:"마인",Glacier:"글레이셔",Beacon:"비콘",Trio:"트리오","The basics":"베이직",Insect:"인섹트",Bolt:"볼트",Quake:"퀘이크",Jet:"제트",Freeze:"프리즈",Legend:"레전드",Bug:"버그",Cliff:"클리프",Rumble:"럼블",Plant:"플랜트",Voltage:"볼티지",Fairy:"페어리",Psychic:"사이킥",Iceberg:"아이스버그"};
+const chapterNames={"Victory Road":"챔피언로드","League Champion":"리그 챔피언","After the League":"리그 이후","The Crisis":"위기 사건","The Lakes":"호수의 사건","Lake of Rage":"분노의 호수","Radio Tower":"라디오타워","Mt. Silver":"은빛산","Mt. Chimney":"굴뚝산","Mt. Pyre":"피나무산","Relic Castle":"고대의 성","Galactic HQ":"갤럭시단 본부","Distortion":"깨어진 세계","Dragonspiral Tower":"용나선탑","N's Castle":"N의 성","Giant Chasm":"자이언트홀","Lumiose City":"미르시티","Parfum Palace":"파르팽 궁전","Team Flare":"플레어단"}; 
+function chapterLabel(ch){if(ch.name?.startsWith("Elite Four: "))return "사천왕 · "+leaderName(ch.name.split(": ")[1]);if(ch.badge&&badgeKo[ch.badge])return badgeKo[ch.badge]+" 배지";return chapterNames[ch.name]||ch.name||"스토리 챕터"}
 function restriction(s){const ix=s.lastIndexOf(" (");if(ix<0)return s;const mon=s.slice(0,ix),raw=s.slice(ix+2,-1);return mon+" · "+raw.split(" / ").map(x=>condKo[x]||x).join(" · ")}
 function teamChanges(base,alt){if(!base)return"";const changed=[];alt.ids.forEach((id,i)=>{if(base.ids[i]!==id)changed.push((i+1)+"번 "+monName(base.ids[i])+" → "+monName(id))});return changed.length?changed.join(" / "):"기준 파티와 동일"}
 function renderParty(t,index,base){
@@ -30,7 +33,7 @@ function availableAt(chapterNo){
 }
 function renderChapter(ch,regionKey){
  const branch=ch.branches?.[0]||{};
- const label=ch.name||ch.badge||("챕터 "+ch.chapterNo);
+ const label=chapterLabel(ch);
  const route=ch.route||"";
  const branchOptions=(ch.branches||[]).map((b,i)=>'<option value="'+i+'">'+esc(leaderName(b.leader))+' · 분기 '+(i+1)+' · '+(typeKo[b.type]||b.type||"전투")+'</option>').join("");
  const obtainable=availableAt(ch.chapterNo);
@@ -145,7 +148,7 @@ async function loadGrowth(){
   renderUnderground(und,dex,sim);renderBloc(bloc);renderCandy(candy);renderCore(priority);
  }catch(e){["#underground-roadmap","#bloc-roadmap","#candy-roadmap","#core-roadmap"].forEach(s=>$(s).innerHTML='<p class="rm-note">성장 데이터 오류: '+esc(e.message)+'</p>')}
 }
-$("#chapter-search").addEventListener("input",e=>{searchText=e.target.value;applySearch()});
+$("#chapter-search").addEventListener("input",async e=>{searchText=e.target.value;if(searchText.trim()){const panels=[...document.querySelectorAll(".region-panel")];await Promise.all(panels.map((panel,i)=>openRegion(regions[i],panel)));}applySearch()});
 async function init(){
  try{
   const p=await fetch("../data/pokedex.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()});dex=p.list||[];byId=new Map(dex.map(x=>[Number(x.id),x]));
