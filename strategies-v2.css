@@ -6,3 +6,5 @@
 .raid-detail{display:flex;justify-content:space-between;align-items:start;gap:14px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#101a2a}.raid-detail b{display:block;font-size:12px}.raid-detail small{display:block;color:var(--muted);font-size:10px}.raid-detail p{margin:6px 0 0;color:#c4d1e1;font-size:10px;line-height:1.55}.raid-detail .simulator-link{flex:none}@media(max-width:600px){.raid-detail{display:block}.raid-detail .simulator-link{margin-top:8px}}
 
 .boss-selectors{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.boss-selectors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.team-member>a,.pokemon-rank-item>a{display:block;color:inherit;text-decoration:none}.team-member>a:hover,.pokemon-rank-item>a:hover{filter:brightness(1.18)}
