@@ -19,7 +19,7 @@ try {
   await page.locator("#dex-grid .dex-card").first().click();
   await page.waitForFunction(() => document.querySelector("#pokemon-modal")?.getAttribute("aria-hidden") === "false");
   assert.ok((await page.locator("#modal-content").innerText()).trim().length > 0, "Pokémon detail should render");
-  await page.locator("#pokemon-modal [data-close]").first().click();
+  await page.locator("#pokemon-modal .modal-close").click();
   await page.locator("#reset-filters").click();
   await page.waitForTimeout(150);
   assert.ok(await page.locator("#dex-grid .dex-card").count() > 0, "Reset should restore results");
