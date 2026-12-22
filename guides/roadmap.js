@@ -1,0 +1,139 @@
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const regions=[
+ {key:"kanto",name:"관동",file:"progression-kanto.json",chapters:14,first:1,last:14},
+ {key:"johto",name:"성도",file:"progression-johto.json",chapters:17,first:15,last:31},
+ {key:"hoenn",name:"호연",file:"progression-hoenn.json",chapters:17,first:32,last:48},
+ {key:"sinnoh",name:"신오",file:"progression-sinnoh.json",chapters:18,first:49,last:66},
+ {key:"unova",name:"하나",file:"progression-unova.json",chapters:18,first:67,last:84},
+ {key:"kalos",name:"칼로스",file:null,chapters:18,first:85,last:102}
+];
+const leaders={"Angry Gyarados":"분노의 갸라도스","Team Aqua Admin":"아쿠아단 간부","Rocket Executive":"로켓단 간부","Mawile (Mega)":"메가입치트","Tyranitar (Mega)":"메가마기라스","Prof. Sycamore":"플라타느박사",AZ:"AZ",Aaron:"충호",Agatha:"국화",Alder:"노간주",Archie:"아강",Barry:"용식",Bianca:"벨",Blue:"그린",Bruno:"시바",Caitlin:"카틀레야",Charon:"플루토",Chili:"팟",Cilan:"덴트",Cress:"콘",Cynthia:"난천",Cyrus:"태홍",Diantha:"카르네",Drake:"권수",Drasna:"드라세나",Flint:"대엽",Ghetsis:"게치스",Glacia:"미혜",Grimsley:"블래리",Karen:"카렌",Lance:"목호",Lenora:"알로에",Lorelei:"칸나",Lucian:"오엽",Lysandre:"플라드리",Malva:"파키라",Mars:"마스",Marshal:"렌부",Maxie:"마적",N:"N",Phoebe:"회연",Red:"레드",Saturn:"새턴",Shauntal:"시키미",Sidney:"혁진",Siebold:"즈미",Silver:"실버",Steven:"성호",Wally:"민진",Wikstrom:"간피",Will:"일목",Brock:"웅",Misty:"이슬","Lt. Surge":"마티스",Erika:"민화",Koga:"독수",Sabrina:"초련",Blaine:"강연",Giovanni:"비주기",Falkner:"비상",Bugsy:"호일",Whitney:"꼭두",Morty:"유빈",Chuck:"사도",Jasmine:"규리",Pryce:"류옹",Clair:"이향",Roxanne:"원규",Brawly:"철구",Wattson:"암페어",Flannery:"민지",Norman:"종길",Winona:"은송","Tate & Liza":"풍과 란",Juan:"윤진",Roark:"강석",Gardenia:"유채",Maylene:"자두","Crasher Wake":"맥실러",Fantina:"멜리사",Byron:"동관",Candice:"무청",Volkner:"전진",Cheren:"체렌",Roxie:"보미",Burgh:"아티",Elesa:"카밀레",Clay:"야콘",Skyla:"풍란",Brycen:"담죽",Drayden:"사간",Marlon:"시즈",Viola:"비올라",Grant:"자크로",Korrina:"코르니",Ramos:"후쿠지",Clemont:"시트론",Valerie:"마슈",Olympia:"고지카",Wulfric:"우르프"};
+const typeKo={normal:"노말",fire:"불꽃",water:"물",electric:"전기",grass:"풀",ice:"얼음",fighting:"격투",poison:"독",ground:"땅",flying:"비행",psychic:"에스퍼",bug:"벌레",rock:"바위",ghost:"고스트",dragon:"드래곤",dark:"악",steel:"강철",fairy:"페어리"};
+const condKo={"Day only":"낮에만","Night only":"밤에만","Rain":"비","Storm":"폭풍","Snow":"눈","Sandstorm":"모래바람","Sunny":"맑은 날","Game Corner":"게임 코너","Spring only":"봄에만","Summer only":"여름에만","Autumn only":"가을에만","Winter only":"겨울에만","暴风雨":"폭풍","浓雾进化":"안개 속 진화"};
+let dex=[],byId=new Map(),storyCache=new Map(),searchText="";
+const monName=id=>byId.get(Number(id))?.nameKo||byId.get(Number(id))?.name||("포켓몬 #"+id);
+const image=(id,size=52)=>window.pkImage?window.pkImage(Number(id),monName(id),size):"";
+const fmt=n=>Math.round(Number(n)||0).toLocaleString("ko-KR");
+function leaderName(s){return leaders[s]||s||"스토리 전투"}
+function restriction(s){const ix=s.lastIndexOf(" (");if(ix<0)return s;const mon=s.slice(0,ix),raw=s.slice(ix+2,-1);return mon+" · "+raw.split(" / ").map(x=>condKo[x]||x).join(" · ")}
+function teamChanges(base,alt){if(!base)return"";const changed=[];alt.ids.forEach((id,i)=>{if(base.ids[i]!==id)changed.push((i+1)+"번 "+monName(base.ids[i])+" → "+monName(id))});return changed.length?changed.join(" / "):"기준 파티와 동일"}
+function renderParty(t,index,base){
+ const changes=index===0?"기준 추천 파티":teamChanges(base,t);
+ const mons=t.ids.map((id,i)=>'<div class="mon-card">'+image(id,44)+'<b>'+esc(monName(id))+'</b><small>Lv.'+(t.levels?.[i]??t.level??"?")+'</small></div>').join("");
+ const restrictions=(t.restrictedTagsEn||[]).map(restriction).join(" · ");
+ return '<article class="party"><h4>추천 파티 '+(t.displayRank||t.rank||index+1)+(t.isTied?"위 공동":"위")+(t.isEasyObtain?" · 획득 쉬움":"")+'</h4><div class="metrics">승률 '+fmt(t.winRate)+'% · 평균 '+Number(t.avgTurns||0).toFixed(1)+'턴 · 파티 최고 Lv.'+t.level+' · 필요 경험치 '+fmt(t.totalXp)+'</div><div class="team-row">'+mons+'</div><p class="metrics">교체 정보: '+esc(changes)+'</p>'+(restrictions?'<details><summary class="muted">획득 조건 '+(t.restrictedTagsEn||[]).length+'개 확인</summary><p class="muted">'+esc(restrictions)+'</p></details>':'<p class="muted">별도 시간·날씨 제한 없음으로 표기된 후보</p>')+'</article>';
+}
+function availableAt(chapterNo){
+ const hits=dex.filter(p=>(p.habitats||[]).some(h=>new RegExp("(^|\\\\b)Ch\\\\.?\\\\s*"+chapterNo+"(\\\\b|\\\\s|$)","i").test(h)));
+ return hits;
+}
+function renderChapter(ch,regionKey){
+ const branch=ch.branches?.[0]||{};
+ const label=ch.name||ch.badge||("챕터 "+ch.chapterNo);
+ const route=ch.route||"";
+ const branchOptions=(ch.branches||[]).map((b,i)=>'<option value="'+i+'">'+esc(leaderName(b.leader))+' · 분기 '+(i+1)+' · '+(typeKo[b.type]||b.type||"전투")+'</option>').join("");
+ const obtainable=availableAt(ch.chapterNo);
+ return '<details class="chapter" data-search="'+esc((ch.chapterNo+" "+label+" "+route+" "+(ch.branches||[]).map(b=>leaderName(b.leader)).join(" ")).toLowerCase())+'"><summary><span class="chapter-no">CH.'+ch.chapterNo+'</span><span class="chapter-title">'+esc(label)+(ch.isLeague?" · 리그":ch.isPostLeague?" · 리그 이후":"")+'</span><span class="chapter-route">'+esc(route)+'</span></summary><div class="chapter-body"><div class="branch-tools"><label>전투 분기<select class="branch-select">'+branchOptions+'</select></label><label class="rm-check"><input class="easy-filter" type="checkbox"> 쉽게 획득 가능한 파티만</label><span class="muted">'+(ch.branches?.length||0)+'개 분기 · 분기별 추천 파티</span></div><div class="branch-content">'+renderBranch(branch)+'</div><div class="rm-tile" style="margin-top:10px"><b>이 챕터에서 획득 가능한 포켓몬 · '+obtainable.length+'종</b><div class="pokemon-list">'+(obtainable.length?obtainable.slice(0,40).map(p=>'<span class="pokemon-pill">'+image(p.id,28)+'<span>'+esc(p.nameKo||p.name)+'</span></span>').join(""):'<span class="muted">도감 habitat 데이터에서 해당 챕터 번호를 찾지 못했습니다. 획득 가능 대상이 없다는 뜻은 아닙니다.</span>')+'</div>'+(obtainable.length>40?'<p class="muted">상위 40종 표시 · 전체 '+obtainable.length+'종</p>':'')+'</div></div></details>';
+}
+function renderBranch(b){
+ const weak=(b.weaknesses||[]).map(w=>(typeKo[w.type]||w.type)+(w.quad?" · 4배 약점":"")).join(" / ");
+ const enemies=(b.enemy||[]).map(x=>'<div class="mon-card">'+image(x.id,54)+'<b>'+esc(monName(x.id))+'</b><small>Lv.'+x.level+'</small></div>').join("");
+ const teams=(b.teams||[]).slice(0,10);
+ const chosen=teams.slice(0,3);
+ const parties=chosen.map((t,i)=>renderParty(t,i,chosen[0])).join("");
+ return '<div class="rm-grid"><div class="rm-tile"><b>상대 정보</b><span class="muted">타입 '+esc(typeKo[b.type]||b.type||"자료 없음")+' · 최대 레벨 '+(b.enemyMaxLv||"?")+' · 추천 레벨 '+(b.recommendedLevel||"?")+'</span></div><div class="rm-tile"><b>육성 기준</b><span class="muted">최소 총 경험치 '+fmt(b.minTotalXp)+' · 합법 후보 '+(b.legalPoolSize||"?")+'종 · 추천 파티 '+teams.length+'개</span></div><div class="rm-tile"><b>상대 약점</b><span class="muted">'+esc(weak||"원본 약점 자료 없음")+'</span></div></div><h4>상대 파티</h4><div class="enemy-row">'+(enemies||'<span class="muted">상대 파티 자료 없음</span>')+'</div><h4>추천 파티와 교체 후보</h4><div class="party-grid">'+(parties||'<span class="muted">추천 파티 자료 없음</span>')+'</div><p class="muted">추천 파티는 원본 v0.6.21의 승률·턴·경험치 순위입니다. 교체 후보는 같은 분기에서 다음 순위로 제공된 파티이며, 각 파티의 획득 조건을 펼쳐 확인할 수 있습니다.</p>';
+}
+function bindChapter(details,ch){
+ const sel=details.querySelector(".branch-select"),easy=details.querySelector(".easy-filter"),content=details.querySelector(".branch-content");
+ const update=()=>{const b=ch.branches?.[Number(sel.value)];if(!b)return;let html=renderBranch(b);if(easy.checked){const filtered=(b.teams||[]).filter(t=>t.isEasyObtain);const base=filtered[0];html=renderBranch({...b,teams:filtered});if(!filtered.length)html=html.replace(/<div class="party-grid">[\\s\\S]*?<\\/div><p class="muted">/,'<div class="party-grid"><span class="muted">쉽게 획득 가능한 파티가 이 분기에는 없습니다.</span></div><p class="muted">')}content.innerHTML=html;};
+ sel.addEventListener("change",update);easy.addEventListener("change",update);
+}
+async function loadRegion(region){
+ if(storyCache.has(region.key))return storyCache.get(region.key);
+ let d;
+ if(region.key==="kalos"){
+  const [a,b]=await Promise.all(["progression-kalos-a.json","progression-kalos-b.json"].map(f=>fetch("../data/"+f).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
+  d={...a,chapters:[...a.chapters,...b.chapters]};
+ }else d=await fetch("../data/"+region.file).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+ storyCache.set(region.key,d);return d;
+}
+async function openRegion(region,details){
+ const box=details.querySelector(".region-content");
+ if(details.dataset.loaded==="1")return;
+ box.innerHTML='<p class="muted">챕터 데이터를 구성하는 중입니다.</p>';
+ try{
+  const d=await loadRegion(region);
+  box.innerHTML='<div class="rm-note" style="margin:8px 0 12px">원본 데이터 v'+esc(d.gameVersion)+' · '+(d.chapters.length)+'개 챕터 · 챕터별 분기와 추천 파티는 원본 시뮬레이션 기준</div><div class="chapter-list">'+d.chapters.map(ch=>renderChapter(ch,region.key)).join("")+'</div>';
+  box.querySelectorAll(".chapter").forEach((el,i)=>{const ch=d.chapters[i];bindChapter(el,ch)});
+  details.dataset.loaded="1";
+  applySearch();
+ }catch(e){box.innerHTML='<div class="rm-note">지역 데이터를 불러오지 못했습니다: '+esc(e.message)+'</div>'}
+}
+function applySearch(){
+ const q=searchText.trim().toLowerCase();let visible=0;
+ document.querySelectorAll(".region-panel").forEach(panel=>{
+  let regionMatches=0;
+  panel.querySelectorAll(".chapter").forEach(ch=>{const match=!q||ch.dataset.search.includes(q);ch.hidden=!match;if(match){visible++;regionMatches++}});
+  panel.hidden=!!q&&panel.dataset.regionSearch&&!panel.dataset.regionSearch.includes(q)&&regionMatches===0;
+ });
+ $("#story-status").textContent=q?("검색 결과 "+visible+"개 챕터"):("전체 102개 챕터 · 지역을 펼쳐 확인");
+}
+function mountRegions(){
+ $("#region-list").innerHTML=regions.map((r,i)=>'<details class="rm-panel region-panel" data-region-search="'+esc(r.name.toLowerCase())+'" '+(i===0?"open":"")+'><summary><span class="chapter-no">0'+(i+1)+'</span><span>'+r.name+' 지방</span><span class="rm-count">Ch.'+r.first+'–'+r.last+' · '+r.chapters+'개 챕터</span></summary><div class="rm-body region-content"><p class="muted">지역을 펼치면 챕터 데이터가 표시됩니다.</p></div></details>').join("");
+ document.querySelectorAll(".region-panel").forEach((el,i)=>{const r=regions[i];el.addEventListener("toggle",()=>{if(el.open)openRegion(r,el)})});
+ const first=document.querySelector(".region-panel");if(first?.open)openRegion(regions[0],first);
+}
+function renderUnderground(data,dexData,sim){
+ const root=$("#underground-roadmap"),names={flooded:"침수 동굴",ancient:"고대 동굴",crystal:"수정 동굴",dark:"어둠 동굴",volcanic:"화산 동굴",galleries:"갤러리 통로"};
+ root.innerHTML='<p>스토리 진행 중에는 먼저 R0 파티로 100F 도달을 목표로 하고, 파티 성장 후 150F·200F 구간으로 확장합니다. 동굴별 추천은 각 동굴의 타입에 맞춰 별도로 선택합니다.</p><div class="branch-tools"><label>동굴<select id="rm-cave">'+data.themes.map(t=>'<option value="'+t.key+'">'+names[t.key]+'</option>').join("")+'</select></label><label>랭크<select id="rm-rank"><option value="r0">R0 · 초기 정복</option><option value="r5">R5 · 고층 도전</option></select></label></div><div id="rm-cave-teams"></div><div class="rm-grid"><div class="rm-tile"><b>일일 출발 시스템</b><span class="muted">기본 슬롯 '+data.stamina.baseSlots+'개 · 최대 '+data.stamina.maxSlots+'개 · 기본 일일 '+data.stamina.baseDailyTrips+'회 · 최대 '+data.stamina.maxDailyTrips+'회 · 슬롯 확장 비용 '+data.stamina.slotCosts.join(" / ")+'</span></div><div class="rm-tile"><b>층수 목표</b><span class="muted">100F는 초기 목표, 150F는 고층 출발 해금 목표, 200F 이상은 R5 전력과 동굴별 파티를 갖춘 뒤 확장하는 장기 목표입니다.</span></div></div><p class="muted">기본 파티 후보 데이터: v'+data.gameVersion+' 스냅샷. 현행 엔진 v0.6.292 재검증 결과가 별도로 존재할 경우 그 결과를 우선 표시합니다.</p>';
+ const render=()=>{
+  const t=data.themes.find(x=>x.key===$("#rm-cave").value),rank=$("#rm-rank").value;
+  const pool=rank==="r0"?(t.pushNonLegendTeams||[]):(t.maxPushNonLegendTeams||[]);
+  let cards=[];
+  if(sim?.schema==="pokecatch-underground-growth-v3"){
+   const s=sim.themes.find(x=>x.key===t.key)?.stages?.find(x=>x.rank===(rank==="r0"?0:5));
+   if(s?.parties?.length)cards=s.parties.map(p=>({ids:p.teamIds,mean:p.floors.find(f=>f.fromFloor===1)?.medianFloor,low:p.floors.find(f=>f.fromFloor===1)?.lowFloor,high:p.floors.find(f=>f.fromFloor===1)?.highFloor,label:p.slot===1?"1회차 · 최고 도달":"2회차 · 다른 조합 우선",source:"현행 엔진 v"+sim.gameVersion+" · 층별 1,000회 검증"}));
+  }
+  if(!cards.length)cards=pool.slice(0,2).map((p,i)=>({ids:p.ids,mean:rank==="r0"?p.r0?.avgFloor:p.r5?.avgFloor,low:null,high:null,label:i===0?"1회차 추천 후보":"2회차 대체 후보",source:"v0.6.21 후보 · 현행 엔진 재검증 전"}));
+  $("#rm-cave-teams").innerHTML='<div class="party-grid">'+cards.map((p,i)=>'<article class="party"><h4>'+p.label+'</h4><div class="team-row">'+p.ids.map(id=>'<div class="mon-card">'+image(id,44)+'<b>'+esc(monName(id))+'</b></div>').join("")+'</div><div class="metrics">'+(p.mean!=null?"평균/중앙 도달 약 "+fmt(p.mean)+"F":"층수 시뮬레이션 자료 없음")+(p.low!=null?" · 10~90% "+fmt(p.low)+"–"+fmt(p.high)+"F":"")+'</div><p class="muted">'+p.source+'</p></article>').join("")+'</div>';
+ };
+ $("#rm-cave").addEventListener("change",render);$("#rm-rank").addEventListener("change",render);render();
+}
+function renderBloc(data){
+ const root=$("#bloc-roadmap"),boss=data.bosses[0];
+ root.innerHTML='<p>하나 리그 클리어 후 해금되는 10마리 출전 콘텐츠입니다. 보스의 약점과 기술을 확인하고 R0 기본 파티에서 R5 파티로 교체합니다.</p><div class="branch-tools"><label>보스<select id="rm-bloc-boss">'+data.bosses.map(b=>'<option value="'+b.bossId+'">'+esc(monName(b.bossId))+'</option>').join("")+'</select></label><label>파티 랭크<select id="rm-bloc-rank"><option value="r0">R0</option><option value="r5">R5</option></select></label></div><div id="rm-bloc-result"></div><div class="rm-grid"><div class="rm-tile"><b>해금 조건</b><span class="muted">하나 리그 클리어</span></div><div class="rm-tile"><b>전투 규칙</b><span class="muted">'+data.mechanics.teamSize+'마리 · '+data.mechanics.durationSec+'초 · 메가진화 최대 '+data.mechanics.megaLimit+'마리</span></div><div class="rm-tile"><b>보상 상한</b><span class="muted">평일 '+data.mechanics.weekdaySteps+'단계 / 주말 '+data.mechanics.weekendSteps+'단계 · 무지개 블록 평일 '+data.mechanics.weekdayMaxRainbow+'개 / 주말 '+data.mechanics.weekendMaxRainbow+'개</span></div></div><p class="muted">데이터 v'+data.gameVersion+' · 보스별 10마리 추천 파티와 평일·주말 보상 추정치</p>';
+ const render=()=>{const b=data.bosses.find(x=>x.bossId===+$("#rm-bloc-boss").value)||boss,p=b.plans[$("#rm-bloc-rank").value];const mons=p.ids.map(id=>'<div class="mon-card">'+image(id,44)+'<b>'+esc(monName(id))+'</b></div>').join("");$("#rm-bloc-result").innerHTML='<div class="rm-tile"><b>'+esc(monName(b.bossId))+' · 약점 '+esc([...(b.weak4x||[]).map(x=>typeKo[x]+" 4배"),...(b.weak2x||[]).map(x=>typeKo[x]+" 2배")].join(" / ")||"없음")+'</b><span class="muted">보스 기술: '+esc((b.moves||[]).map(m=>m.nameKo||m.key).join(" · "))+'</span><div class="team-row" style="margin-top:10px">'+mons+'</div></div><div class="rm-grid" style="margin-top:8px"><div class="rm-tile"><b>평일 평균</b><span class="muted">'+p.weekday.step+'단계 · 블록 '+p.weekday.got+' · 무지개 '+p.weekday.rb+' · 피해 '+fmt(p.weekday.dmg)+'</span></div><div class="rm-tile"><b>주말 평균</b><span class="muted">'+p.weekend.step+'단계 · 블록 '+p.weekend.got+' · 무지개 '+p.weekend.rb+' · 피해 '+fmt(p.weekend.dmg)+'</span></div></div>'};
+ $("#rm-bloc-boss").addEventListener("change",render);$("#rm-bloc-rank").addEventListener("change",render);render();
+}
+function renderCandy(data){
+ const root=$("#candy-roadmap"),types=data.types,ko=typeKo;
+ root.innerHTML='<p>호연 리그 챔피언 클리어 후 해금됩니다. 경험치 사탕 수급을 통해 핵심 포켓몬을 먼저 레벨업하고, 타입별로 부족한 파티를 보완합니다.</p><div class="branch-tools"><label>상대 타입<select id="rm-candy-type">'+types.map(t=>'<option value="'+t.type+'">'+(ko[t.type]||t.type)+'</option>').join("")+'</select></label><label>파티 유형<select id="rm-candy-team"><option value="nonLegendTeam">비전설 파티</option><option value="legendTeam">전설 포함 파티</option></select></label><label>성장 단계<select id="rm-candy-tier"><option value="r0">R0</option><option value="t20">단일 맛 +20%</option><option value="r2">이로치 + 맛 + R2</option><option value="r5">이로치 + 맛 + R5</option></select></label></div><div id="rm-candy-result"></div><div class="rm-grid"><div class="rm-tile"><b>해금 조건</b><span class="muted">호연 리그 챔피언 클리어</span></div><div class="rm-tile"><b>콘텐츠 규칙</b><span class="muted">6마리 · 5층마다 캠프 · 10층마다 레어 캔디 · 레어 캔디 일일 최대 '+data.mechanics.rareCandyDailyCap+'개</span></div><div class="rm-tile"><b>사탕 보상</b><span class="muted">30층부터 특대 경험치 사탕 · 60층부터 랭크 보상 · 최대 R5</span></div></div><p class="muted">데이터 v'+data.gameVersion+' 스냅샷 · 타입별 파티의 평균 층수와 경험치 보상</p>';
+ const render=()=>{const row=types.find(t=>t.type===$("#rm-candy-type").value),key=$("#rm-candy-team").value,tier=$("#rm-candy-tier").value,base=row[key]||row.nonLegendTeam,line=base.byTier?.[tier]||base,stat=line.tiers?.[tier]||base.tiers?.[tier];const mons=(line.ids||[]).map((id,i)=>'<div class="mon-card">'+image(id,44)+'<b>'+esc(monName(id))+'</b><small>'+esc(({"辣":"매운맛","涩":"떫은맛","甜":"단맛","酸":"신맛","苦":"쓴맛"})[line.flavors?.[i]]||line.flavors?.[i]||"")+'</small></div>').join("");$("#rm-candy-result").innerHTML='<div class="rm-tile"><b>'+(ko[row.type]||row.type)+' 타입 대응 파티</b><div class="team-row" style="margin-top:8px">'+mons+'</div><div class="rm-grid" style="margin-top:10px"><div class="rm-tile"><b>평균 도달</b><span class="muted">'+stat.avg+'층 · 범위 '+stat.min+'–'+stat.max+'층</span></div><div class="rm-tile"><b>50층 통과율</b><span class="muted">'+stat.pass50Rate+'%</span></div><div class="rm-tile"><b>경험치 보상</b><span class="muted">'+fmt(stat.totalXp)+' XP · XL '+fmt(stat.xl)+'개 · 특대 '+fmt(stat.big)+'개</span></div></div></div>'};
+ ["#rm-candy-type","#rm-candy-team","#rm-candy-tier"].forEach(s=>$(s).addEventListener("change",render));render();
+}
+function renderCore(data){
+ const m=data.pensionMechanics,root=$("#core-roadmap");
+ const translations=[["异色（闪光）","이로치"],["满口味性格（Taste）","맛 보정"],["地下宝石 Rank 1","지하 보석 R1"],["地下宝石 Rank 2","지하 보석 R2"],["地下宝石 Rank 3","지하 보석 R3"],["地下宝石 Rank 4","지하 보석 R4"],["地下宝石 Rank 5（满阶）","지하 보석 R5"]];
+ root.innerHTML='<p>성장 우선순위는 이로치·맛 보정으로 기본 능력치를 강화하고, 지하 보석 랭크를 올려 정예와 엔드게임의 요구 전력을 맞추는 순서로 잡습니다.</p><div class="rm-grid">'+data.growthTable.map((x,i)=>'<div class="rm-tile"><b>'+translations[i]?.[1]+'</b><span>'+esc(x.statMult)+'</span><p class="muted">'+esc(x.extra)+'</p></div>').join("")+'</div><div class="rm-grid" style="margin-top:10px"><div class="rm-tile"><b>보육원 해금</b><span class="muted">관동 블루체육관(이슬) 클리어</span></div><div class="rm-tile"><b>알 생성·부화</b><span class="muted">생성 '+m.eggTimeHours+'시간 · 부화 '+m.hatchTimeHours+'시간</span></div><div class="rm-tile"><b>이로치 알 확률</b><span class="muted">기본 '+esc(m.eggBaseShinyRate)+' · 이로치 부모 '+esc(m.eggShinyParentRate)+' · 벨루열매 '+esc(m.eggShinyParentWithBerry)+'</span></div><div class="rm-tile"><b>벨루열매 획득</b><span class="muted">'+esc(m.belueBerrySource)+'</span></div></div><p class="muted">성장 자료 v'+data.gameVersion+' · 이로치 '+esc(data.growthTable[0].statMult)+' · 맛 보정 '+esc(data.growthTable[1].statMult)+'</p>';
+}
+async function loadGrowth(){
+ try{
+  const [und,bloc,candy,priority,sim]=await Promise.all([
+   fetch("../data/underground-full.json").then(r=>r.json()),
+   fetch("../data/bloc-boss.json").then(r=>r.json()),
+   fetch("../data/candy-factory.json").then(r=>r.json()),
+   fetch("../data/priority.json").then(r=>r.json()),
+   fetch("../data/underground-growth-sim.json").then(r=>r.ok?r.json():null).catch(()=>null)
+  ]);
+  renderUnderground(und,dex,sim);renderBloc(bloc);renderCandy(candy);renderCore(priority);
+ }catch(e){["#underground-roadmap","#bloc-roadmap","#candy-roadmap","#core-roadmap"].forEach(s=>$(s).innerHTML='<p class="rm-note">성장 데이터 오류: '+esc(e.message)+'</p>')}
+}
+$("#chapter-search").addEventListener("input",e=>{searchText=e.target.value;applySearch()});
+async function init(){
+ try{
+  const p=await fetch("../data/pokedex.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()});dex=p.list||[];byId=new Map(dex.map(x=>[Number(x.id),x]));
+  mountRegions();loadGrowth();
+ }catch(e){$("#region-list").innerHTML='<div class="rm-note">도감 데이터를 불러오지 못했습니다: '+esc(e.message)+'</div>'}
+}
+init();
