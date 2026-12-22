@@ -1,3 +1,4 @@
+// Keep the optimizer candidate search small enough for a deterministic CI smoke test.
 import assert from 'node:assert/strict';
 import { optimizeTeam, buildCandidatePool } from '../engine/utils/teamOptimizer.mjs';
 import { available, defaultMember, modeLimit } from '../engine/utils/winModes.mjs';
