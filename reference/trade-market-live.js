@@ -98,6 +98,7 @@
     const body=$('tm-stages').querySelector('tbody');
     body.replaceChildren();
     try {
+      if ($('shiny')?.value === 'false') throw new Error('상세 판정 일정은 이로치 교환에만 적용됩니다. 일반 교환은 기존 안내를 참고하세요.');
       if(!Number.isInteger(giveId)||!Number.isInteger(wantId)) throw new Error('포켓몬을 선택하세요.');
       if(ivs && ivs.some(x=>!Number.isInteger(x)||x<0||x>31)) throw new Error('개체값은 0~31 정수여야 합니다.');
       const d=demand(giveId,wantId,ivs), now=Date.now(), s=schedule(d.rank,d.delay,now,.5);
