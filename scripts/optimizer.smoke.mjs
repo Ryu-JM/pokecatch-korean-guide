@@ -24,7 +24,7 @@ assert.ok(result.evaluations > 0, 'candidate evaluations');
 assert.ok(progress.length > 0, 'optimizer progress events');
 assert.ok(progress.some(p => p.phase === 'verify'), 'final verification progress events');
 assert.ok(result.rankedCandidates.length > 0, 'candidate ranking output');
-const league = simulate({
+console.log('league target debug', JSON.stringify(available.league.slice(0,2)));\nconst league = simulate({
   mode: 'league',
   target: available.league[0].id,
   tier: 1,
