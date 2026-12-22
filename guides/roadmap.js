@@ -11,7 +11,7 @@ const regions=[
 const leaders={"Angry Gyarados":"분노의 갸라도스","Team Aqua Admin":"아쿠아단 간부","Rocket Executive":"로켓단 간부","Mawile (Mega)":"메가입치트","Tyranitar (Mega)":"메가마기라스","Prof. Sycamore":"플라타느박사",AZ:"AZ",Aaron:"충호",Agatha:"국화",Alder:"노간주",Archie:"아강",Barry:"용식",Bianca:"벨",Blue:"그린",Bruno:"시바",Caitlin:"카틀레야",Charon:"플루토",Chili:"팟",Cilan:"덴트",Cress:"콘",Cynthia:"난천",Cyrus:"태홍",Diantha:"카르네",Drake:"권수",Drasna:"드라세나",Flint:"대엽",Ghetsis:"게치스",Glacia:"미혜",Grimsley:"블래리",Karen:"카렌",Lance:"목호",Lenora:"알로에",Lorelei:"칸나",Lucian:"오엽",Lysandre:"플라드리",Malva:"파키라",Mars:"마스",Marshal:"렌부",Maxie:"마적",N:"N",Phoebe:"회연",Red:"레드",Saturn:"새턴",Shauntal:"시키미",Sidney:"혁진",Siebold:"즈미",Silver:"실버",Steven:"성호",Wally:"민진",Wikstrom:"간피",Will:"일목",Brock:"웅",Misty:"이슬","Lt. Surge":"마티스",Erika:"민화",Koga:"독수",Sabrina:"초련",Blaine:"강연",Giovanni:"비주기",Falkner:"비상",Bugsy:"호일",Whitney:"꼭두",Morty:"유빈",Chuck:"사도",Jasmine:"규리",Pryce:"류옹",Clair:"이향",Roxanne:"원규",Brawly:"철구",Wattson:"암페어",Flannery:"민지",Norman:"종길",Winona:"은송","Tate & Liza":"풍과 란",Juan:"윤진",Roark:"강석",Gardenia:"유채",Maylene:"자두","Crasher Wake":"맥실러",Fantina:"멜리사",Byron:"동관",Candice:"무청",Volkner:"전진",Cheren:"체렌",Roxie:"보미",Burgh:"아티",Elesa:"카밀레",Clay:"야콘",Skyla:"풍란",Brycen:"담죽",Drayden:"사간",Marlon:"시즈",Viola:"비올라",Grant:"자크로",Korrina:"코르니",Ramos:"후쿠지",Clemont:"시트론",Valerie:"마슈",Olympia:"고지카",Wulfric:"우르프","Tate":"풍","Liza":"란","Crasher":"맥실러","Mawile":"입치트","Tyranitar":"마기라스"};
 const typeKo={normal:"노말",fire:"불꽃",water:"물",electric:"전기",grass:"풀",ice:"얼음",fighting:"격투",poison:"독",ground:"땅",flying:"비행",psychic:"에스퍼",bug:"벌레",rock:"바위",ghost:"고스트",dragon:"드래곤",dark:"악",steel:"강철",fairy:"페어리"};
 const condKo={"Day only":"낮에만","Night only":"밤에만","Rain":"비","Storm":"폭풍","Snow":"눈","Sandstorm":"모래바람","Sunny":"맑은 날","Game Corner":"게임 코너","Spring only":"봄에만","Summer only":"여름에만","Autumn only":"가을에만","Winter only":"겨울에만","暴风雨":"폭풍","浓雾进化":"안개 속 진화"};
-let dex=[],byId=new Map(),storyCache=new Map(),searchText="";
+let dex=[],byId=new Map(),storyCache=new Map(),searchText="",progressionSetup=null;
 const monName=id=>byId.get(Number(id))?.nameKo||byId.get(Number(id))?.name||("포켓몬 #"+id);
 const image=(id,size=52)=>window.pkImage?window.pkImage(Number(id),monName(id),size):"";
 const fmt=n=>Math.round(Number(n)||0).toLocaleString("ko-KR");
@@ -31,19 +31,63 @@ function availableAt(chapterNo){
  const pattern=new RegExp("(^|\\b)Ch\\.?\\s*"+chapterNo+"(\\b|\\s|$)","i");
  return dex.filter(p=>(p.habitats||[]).some(h=>pattern.test(h)));
 }
-function renderChapter(ch,regionKey){
- const branch=ch.branches?.[0]||{};
+function setupKeyFor(regionKey,meta,panel=null){
+ const starter=panel?.querySelector(".setup-starter")?.value||meta?.starters?.[0]?.id;
+ const fossil=panel?.querySelector(".setup-fossil")?.value||(meta?.fossil?.choices?.[0]?.item)||"none";
+ const second=panel?.querySelector(".setup-second-starter")?.value||(meta?.secondStarter?.choices?.[0]?.id);
+ const mode=panel?.querySelector(".setup-hard-pool")?.checked?"full":"easy";
+ return mode+":"+starter+":"+fossil+(meta?.secondStarter?":"+second:"");
+}
+function renderRegionSetup(regionKey,meta){
+ const starters=(meta?.starters||[]).map(x=>'<option value="'+x.id+'">'+esc(monName(x.id))+'</option>').join("");
+ const fossil=meta?.fossil?'<label>화석 선택<select class="setup-fossil">'+meta.fossil.choices.map(x=>'<option value="'+esc(x.item)+'">'+esc(monName(x.finalId))+'</option>').join("")+'</select></label>':"";
+ const second=meta?.secondStarter?'<label>두 번째 스타터<select class="setup-second-starter">'+meta.secondStarter.choices.map(x=>'<option value="'+x.id+'">'+esc(monName(x.id))+'</option>').join("")+'</select></label>':"";
+ return '<div class="rm-tile progression-setup"><b>추천 파티 기준 설정</b><div class="branch-tools"><label>스타터<select class="setup-starter">'+starters+'</select></label>'+fossil+second+'<label class="rm-check"><input class="setup-hard-pool" type="checkbox"> 희귀·고난도 획득 후보 포함</label></div><p class="muted">선택한 스타터·화석·획득 범위에 맞는 원본 추천 파티로 모든 챕터를 갱신합니다. 칼로스는 두 번째 스타터도 반영합니다.</p></div>';
+}
+function branchFor(ch,regionKey,panel){
+ const meta=progressionSetup?.regionMeta?.[regionKey];
+ const key=setupKeyFor(regionKey,meta,panel);
+ const index=progressionSetup?.branchRef?.[String(ch.chapterNo)]?.[key];
+ if(Number.isInteger(index)&&ch.branches?.[index])return {branch:ch.branches[index],index,key};
+ if(meta?.secondStarter)return {branch:null,index:null,key};
+ return ch.branches?.[0]?{branch:ch.branches[0],index:0,key}:{branch:null,index:null,key};
+}
+function renderChapter(ch,regionKey,meta,panel){
+ const selected=branchFor(ch,regionKey,panel);
+ const branch=selected.branch||{};
  const regionLabel=regions.find(r=>r.key===regionKey)?.name||"";
  const label=chapterLabel(ch);
  const route=ch.route||"";
- const branchOptions=(ch.branches||[]).map((b,i)=>'<option value="'+i+'">'+esc(leaderName(b.leader))+' · 조건 세트 '+(i+1)+' · '+(typeKo[b.type]||b.type||"전투")+'</option>').join("");
  const obtainable=availableAt(ch.chapterNo);
  const unlockNote={2:"이슬의 블루체육관 클리어 · 보육원 해금",48:"호연 리그 챔피언 클리어 · 사탕 공장 1회/일 해금",65:"신오 리그 챔피언 클리어 · 월드 보스 해금",83:"하나 리그 챔피언 클리어 · 포록 보스 해금",101:"칼로스 리그 챔피언 클리어 · 사탕 공장 2회/일 이용 및 챕터 메가 레이드 해금"}[ch.chapterNo];
  const entryRequirement=ch.chapterNo===1?"스타터 선택 후 첫 챕터 진입":"Ch."+(ch.chapterNo-1)+" 클리어";
  const nextMilestone=ch.chapterNo===102?"메인 스토리 6개 지방 완료":([14,31,48,66,84].includes(ch.chapterNo)?"다음 지방 Ch."+(ch.chapterNo+1)+" 진입":"다음 챕터 Ch."+(ch.chapterNo+1)+" 진행");
  const clearRequirement=ch.isLeague?"해당 지역 리그 챔피언 격파":ch.isPostLeague?"표시된 리그 이후 스토리 전투 격파":"표시된 챕터 보스 파티 전원 격파";
  const stageGate='<div class="rm-grid stage-gate"><div class="rm-tile"><b>진입 조건</b><span class="muted">'+entryRequirement+'</span></div><div class="rm-tile"><b>이번 단계 클리어</b><span class="muted">'+clearRequirement+' · 권장 레벨은 필수 제한이 아닌 시뮬레이션 기준</span></div><div class="rm-tile"><b>다음 진행 기준</b><span class="muted">'+nextMilestone+'</span></div></div>';
- return '<details class="chapter" data-search="'+esc((ch.chapterNo+" "+label+" "+route+" "+(ch.branches||[]).map(b=>leaderName(b.leader)).join(" ")+" "+regionLabel).toLowerCase())+'"><summary><span class="chapter-no">CH.'+ch.chapterNo+'</span><span class="chapter-title">'+esc(label)+(ch.isLeague?" · 리그":ch.isPostLeague?" · 리그 이후":"")+'</span><span class="chapter-route">'+esc(route)+'</span></summary><div class="chapter-body">'+stageGate+'<div class="branch-tools"><label>추천 파티 조건<select class="branch-select">'+branchOptions+'</select></label><label class="rm-check"><input class="easy-filter" type="checkbox"> 쉽게 획득 가능한 파티만</label><span class="muted">'+(ch.branches?.length||0)+'개 조건 세트 · 세트별 추천 파티</span></div><div class="branch-content">'+renderBranch(branch)+'</div>'+(unlockNote?'<div class="rm-note" style="margin-top:10px"><b>클리어 후 해금 콘텐츠:</b> '+unlockNote+'</div>':'')+'<div class="rm-tile" style="margin-top:10px"><b>이 챕터에서 획득 가능한 포켓몬 · '+obtainable.length+'종</b><div class="pokemon-list">'+(obtainable.length?obtainable.slice(0,40).map(p=>'<span class="pokemon-pill">'+image(p.id,28)+'<span>'+esc(p.nameKo||p.name)+'</span></span>').join(""):'<span class="muted">도감 habitat 데이터에서 해당 챕터 번호를 찾지 못했습니다. 획득 가능 대상이 없다는 뜻은 아닙니다.</span>')+'</div>'+(obtainable.length>40?'<p class="muted">상위 40종 표시 · 전체 '+obtainable.length+'종</p>':'')+'</div></div></details>';
+ const content=selected.branch?renderBranch(branch):'<div class="rm-note">선택한 스타터·화석 조합에 해당하는 원본 추천 파티 데이터가 없습니다. 설정을 바꾸거나 원본 공략을 확인하세요.</div>';
+ return '<details class="chapter" data-chapter-no="'+ch.chapterNo+'" data-search="'+esc((ch.chapterNo+" "+label+" "+route+" "+(ch.branches||[]).map(b=>leaderName(b.leader)).join(" ")+" "+regionLabel).toLowerCase())+'"><summary><span class="chapter-no">CH.'+ch.chapterNo+'</span><span class="chapter-title">'+esc(label)+(ch.isLeague?" · 리그":ch.isPostLeague?" · 리그 이후":"")+'</span><span class="chapter-route">'+esc(route)+'</span></summary><div class="chapter-body">'+stageGate+'<div class="branch-tools"><label class="rm-check"><input class="easy-filter" type="checkbox"> 시간·날씨 제한 없는 파티만</label><span class="muted">선택한 스타터 설정에 맞춘 추천 파티</span></div><div class="branch-content" data-branch-index="'+(selected.index??"")+'" data-branch-key="'+esc(selected.key)+'">'+content+'</div>'+(unlockNote?'<div class="rm-note" style="margin-top:10px"><b>클리어 후 해금 콘텐츠:</b> '+unlockNote+'</div>':'')+'<div class="rm-tile" style="margin-top:10px"><b>이 챕터에서 획득 가능한 포켓몬 · '+obtainable.length+'종</b><div class="pokemon-list">'+(obtainable.length?obtainable.slice(0,40).map(p=>'<span class="pokemon-pill">'+image(p.id,28)+'<span>'+esc(p.nameKo||p.name)+'</span></span>').join(""):'<span class="muted">도감 habitat 데이터에서 해당 챕터 번호를 찾지 못했습니다. 획득 가능 대상이 없다는 뜻은 아닙니다.</span>')+'</div>'+(obtainable.length>40?'<p class="muted">상위 40종 표시 · 전체 '+obtainable.length+'종</p>':'')+'</div></div></details>';
+}
+function refreshChapter(details,ch,regionKey,panel){
+ const selected=branchFor(ch,regionKey,panel),content=details.querySelector(".branch-content");
+ if(!content)return;
+ content.dataset.branchIndex=selected.index??"";
+ content.dataset.branchKey=selected.key;
+ if(!selected.branch){content.innerHTML='<div class="rm-note">선택한 스타터·화석 조합에 해당하는 원본 추천 파티 데이터가 없습니다. 설정을 바꾸거나 원본 공략을 확인하세요.</div>';return;}
+ const easy=details.querySelector(".easy-filter")?.checked;
+ const teams=easy?(selected.branch.teams||[]).filter(t=>!t.hasSeasonOrWeather):(selected.branch.teams||[]);
+ content.innerHTML=renderBranch({...selected.branch,teams});
+}
+function bindChapter(details,ch,regionKey,panel){
+ const easy=details.querySelector(".easy-filter");
+ easy?.addEventListener("change",()=>refreshChapter(details,ch,regionKey,panel));
+}
+function bindRegionSetup(panel,region,d){
+ const controls=panel.querySelectorAll(".setup-starter,.setup-fossil,.setup-second-starter,.setup-hard-pool");
+ const refresh=()=>panel.querySelectorAll(".chapter").forEach(el=>{
+  const ch=d.chapters.find(x=>x.chapterNo===Number(el.dataset.chapterNo));
+  if(ch)refreshChapter(el,ch,region.key,panel);
+ });
+ controls.forEach(el=>el.addEventListener("change",refresh));
 }
 function renderBranch(b){
  const weaknessRows=b.weaknesses||[];
@@ -70,11 +114,14 @@ function bindChapter(details,ch){
 }
 async function loadRegion(region){
  if(storyCache.has(region.key))return storyCache.get(region.key);
+ if(!progressionSetup)progressionSetup=await fetch("../data/progression-setup.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
  let d;
  if(region.key==="kalos"){
   const [a,b]=await Promise.all(["progression-kalos-a.json","progression-kalos-b.json"].map(f=>fetch("../data/"+f).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
   d={...a,chapters:[...a.chapters,...b.chapters]};
  }else d=await fetch("../data/"+region.file).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+ d.regionMeta=progressionSetup.regionMeta[region.key];
+ d.chapters.forEach(ch=>{ch.branchRef=progressionSetup.branchRef[String(ch.chapterNo)]||{};});
  storyCache.set(region.key,d);return d;
 }
 async function openRegion(region,details){
@@ -82,9 +129,10 @@ async function openRegion(region,details){
  if(details.dataset.loaded==="1")return;
  box.innerHTML='<p class="muted">챕터 데이터를 구성하는 중입니다.</p>';
  try{
-  const d=await loadRegion(region);
-  box.innerHTML='<div class="rm-note" style="margin:8px 0 12px">파티 데이터 v'+esc(d.gameVersion)+' · 게임 v0.6.292 · 원본 공략 갱신 2026-12-21 · '+(d.chapters.length)+'개 챕터 · 챕터별 분기와 추천 파티는 해당 데이터 스냅샷의 시뮬레이션 기준</div><div class="chapter-list">'+d.chapters.map(ch=>renderChapter(ch,region.key)).join("")+'</div>';
-  box.querySelectorAll(".chapter").forEach((el,i)=>{const ch=d.chapters[i];bindChapter(el,ch)});
+  const d=await loadRegion(region),meta=d.regionMeta;
+  box.innerHTML='<div class="rm-note" style="margin:8px 0 12px">파티 데이터 v'+esc(d.gameVersion)+' · 게임 v0.6.292 · 원본 공략 갱신 '+esc(progressionSetup.sourceUpdatedAt)+' · '+(d.chapters.length)+'개 챕터. 스타터·화석 설정에 따라 원본의 서로 다른 추천 파티가 표시됩니다.</div>'+renderRegionSetup(region.key,meta)+'<div class="chapter-list">'+d.chapters.map(ch=>renderChapter(ch,region.key,meta,details)).join("")+'</div>';
+  box.querySelectorAll(".chapter").forEach(el=>{const ch=d.chapters.find(x=>x.chapterNo===Number(el.dataset.chapterNo));if(ch)bindChapter(el,ch,region.key,details)});
+  bindRegionSetup(details,region,d);
   details.dataset.loaded="1";
   applySearch();
  }catch(e){box.innerHTML='<div class="rm-note">지역 데이터를 불러오지 못했습니다: '+esc(e.message)+'</div>'}
