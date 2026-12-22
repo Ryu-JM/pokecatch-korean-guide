@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   simulate-growth:
@@ -31,3 +31,14 @@ jobs:
           path: data/underground-growth-sim.json
           if-no-files-found: error
           retention-days: 14
+      - name: Commit current-engine simulation data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/underground-growth-sim.json
+          if git diff --cached --quiet; then
+            echo "Simulation data is unchanged."
+          else
+            git commit -m "Update underground growth simulation data"
+            git push
+          fi
