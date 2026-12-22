@@ -10,7 +10,7 @@ const costKo={'全员裸面板 R0':'전원 기본 능력치 R0','全员裸面板
 let dex=[],byId=new Map(),bossData,candyData,blocData,ugData,worldData,chapterData,legendaryExtras;
 function name(id){return byId.get(Number(id))?.nameKo||byId.get(Number(id))?.name||('No.'+id)}
 const formNameKo={"Attack Forme":"어택폼","Defense Forme":"디펜스폼","Speed Forme":"스피드폼","Origin Forme":"오리진폼","Sky Forme":"스카이폼","Therian Forme":"영물폼","Pirouette Forme":"스텝폼","Douse Drive":"아쿠아카세트","Shock Drive":"번개카세트","Burn Drive":"블레이즈카세트","Chill Drive":"프리즈카세트","Black Kyurem":"블랙큐레무","White Kyurem":"화이트큐레무","Hoopa Unbound":"굴레를 벗어난 후파","Mega Mewtwo X":"메가진화 X","Mega Mewtwo Y":"메가진화 Y","Mega Latias":"메가진화","Mega Latios":"메가진화","Primal Kyogre":"원시회귀","Primal Groudon":"원시회귀","Mega Rayquaza":"메가진화","Mega Diancie":"메가진화"};
-function bossFormLabel(id){const p=byId.get(Number(id));if(!p)return"";const same=dex.filter(x=>Number(x.num)===Number(p.num));if(same.length<2)return"";if(Number(p.id)===Number(p.num))return"기본폼";const raw=String(p.name||"").replace(/^.*?\\((.*)\\)$/,"$1");return formNameKo[p.name]||formNameKo[raw]||raw||"특수 폼"}
+function bossFormLabel(id){const p=byId.get(Number(id));if(!p)return"";const same=dex.filter(x=>Number(x.num)===Number(p.num));if(same.length<2)return"";if(Number(p.id)===Number(p.num))return"기본폼";const raw=String(p.name||"").replace(/^.*\((.*)\)$/,"$1");return formNameKo[p.name]||formNameKo[raw]||raw||"특수 폼"}
 function bossDisplayName(id){const p=byId.get(Number(id));const base=p?.nameKo||p?.name||name(id),form=bossFormLabel(id);return form?base+" - "+form:base}
 
 
