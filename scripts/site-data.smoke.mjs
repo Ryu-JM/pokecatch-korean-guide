@@ -48,6 +48,11 @@ for (const [systemName, system] of Object.entries(priority.systems)) {
 }
 const priorityScript = await readFile(new URL('../guides/priority-guides.js', import.meta.url), 'utf8');
 const legendaryGuideScript = await readFile(new URL('../guides/legendary-challenges.js', import.meta.url), 'utf8');
+const shinyPage = await readFile(new URL('../shiny.html', import.meta.url), 'utf8');
+const idleFarmingScript = await readFile(new URL('../guides/idle-farming.js', import.meta.url), 'utf8');
+assert.ok(shinyPage.includes('비전설 추천 후보') && shinyPage.includes('<b>5개</b><span>희귀도 구분</span>'), 'Shiny summary labels match the non-legendary pool and five rarity groups');
+assert.ok(idleFarmingScript.includes('kind==="gold"&&sort==="money"?fmt(mean(s.total))'), 'Idle farming top cards display total gold value when sorted by total value');
+assert.ok(idleFarmingScript.includes('판매 가치 포함'), 'Idle farming gold cards distinguish wallet gold from item sale value');
 assert.ok(legendaryGuideScript.includes('replace(/裸面板 R0/g,"기본 능력치 R0")'), 'legendary challenge rank label is localized');
 const pokemonIndex = await read('../data/pokemon-index.json');
 const koByEnglish = new Map(dex.list.map(p => [p.name, p.nameKo || p.name]));
