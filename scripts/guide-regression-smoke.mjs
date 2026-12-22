@@ -79,8 +79,10 @@ try {
   const sinnohPost=sinnoh.locator('.chapter[data-search*="66"]');
   await ensureOpen(sinnohPost);
   assert.ok(!(await sinnohPost.innerText()).includes("월드 보스 해금"),"Stark Mountain chapter 66 must not be labeled as the World Boss unlock");
-  await page.locator("#chapter-search").fill("게치스");
-  const unovaGhetsis=page.locator('#region-list .region-panel:nth-child(5) .chapter[data-search*="83"]');
+  await page.locator("#chapter-search").fill("하나");
+  const unovaPanel=page.locator("#region-list .region-panel").nth(4);
+  await ensureOpen(unovaPanel);
+  const unovaGhetsis=unovaPanel.locator('.chapter[data-search*="83"]');
   await unovaGhetsis.waitFor({state:"attached"});
   await ensureOpen(unovaGhetsis);
   assert.ok((await unovaGhetsis.innerText()).includes("포록 보스 해금"),"Unova League clear should unlock Pokéblock Boss");
