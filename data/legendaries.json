@@ -9,7 +9,7 @@
     "num": 145,
     "weather": "폭풍",
     "weatherEn": "Storm",
-    "unlock": "Kanto 도감의 전기 타입 포켓몬을 모두 등록하세요.",
+    "unlock": "관동 도감의 전기 타입 포켓몬을 모두 등록하세요.",
     "unlockEn": "Collect all Electric-type Pokémon in Kanto Dex",
     "elite": "-",
     "locationKo": "발전소"
@@ -24,7 +24,7 @@
     "num": 144,
     "weather": "눈",
     "weatherEn": "Snow",
-    "unlock": "Kanto 도감의 얼음 타입 포켓몬을 모두 등록하세요.",
+    "unlock": "관동 도감의 얼음 타입 포켓몬을 모두 등록하세요.",
     "unlockEn": "Collect all Ice-type Pokémon in Kanto Dex",
     "elite": "-",
     "locationKo": "쌍둥이섬"
@@ -39,7 +39,7 @@
     "num": 146,
     "weather": "화산재",
     "weatherEn": "Volcanic Ash",
-    "unlock": "Kanto 도감의 불꽃 타입 포켓몬을 모두 등록하세요.",
+    "unlock": "관동 도감의 불꽃 타입 포켓몬을 모두 등록하세요.",
     "unlockEn": "Collect all Fire-type Pokémon in Kanto Dex",
     "elite": "-",
     "locationKo": "불타는 동굴"
@@ -69,7 +69,7 @@
     "num": 151,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "Complete Kanto Pokédex",
+    "unlock": "관동 도감을 완성하세요.",
     "unlockEn": "Complete Kanto Pokédex",
     "elite": "-",
     "locationKo": "외딴섬"
@@ -114,7 +114,7 @@
     "num": 251,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "Complete Johto Pokédex",
+    "unlock": "성도 도감을 완성하세요.",
     "unlockEn": "Complete Johto Pokédex",
     "elite": "-",
     "locationKo": "너도밤나무숲"
@@ -204,7 +204,7 @@
     "num": 385,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "Complete Hoenn Pokédex",
+    "unlock": "호연 도감을 완성하세요.",
     "unlockEn": "Complete Hoenn Pokédex",
     "elite": "-",
     "locationKo": "소원의 정상"
@@ -324,7 +324,7 @@
     "num": 48701,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "보유: 기라티나 · 엘리트 I 기라티나를 격파해 백금옥을 확정 획득하세요.",
+    "unlock": "보유: 기라티나 · 엘리트 I 기라티나를 격파하면 백금옥을 확정 획득합니다.",
     "unlockEn": "Own Giratina; Defeat Elite I Giratina for Griseous Orb (guaranteed)",
     "elite": "-",
     "locationKo": "디스토션월드"
@@ -399,7 +399,7 @@
     "num": 492,
     "weather": "밤",
     "weatherEn": "Night",
-    "unlock": "Complete Sinnoh Pokédex",
+    "unlock": "신오 도감을 완성하세요.",
     "unlockEn": "Complete Sinnoh Pokédex",
     "elite": "-",
     "locationKo": "꽃의 낙원"
@@ -564,7 +564,7 @@
     "num": 64901,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "보유: 게노세크트 · 엘리트 II 게노세크트를 격파해 아쿠아카세트을 확정 획득하세요.",
+    "unlock": "보유: 게노세크트 · 엘리트 II 게노세크트를 격파하면 아쿠아카세트를 확정 획득합니다.",
     "unlockEn": "Own Genesect; Defeat Elite II Genesect for Douse Drive (guaranteed)",
     "elite": "No Elite",
     "locationKo": "P2 랩"
@@ -579,7 +579,7 @@
     "num": 64902,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "보유: 게노세크트 · 엘리트 III 게노세크트를 격파해 번개카세트을 확정 획득하세요.",
+    "unlock": "보유: 게노세크트 · 엘리트 III 게노세크트를 격파하면 번개카세트를 확정 획득합니다.",
     "unlockEn": "Own Genesect; Defeat Elite III Genesect for Shock Drive (guaranteed)",
     "elite": "No Elite",
     "locationKo": "P2 랩"
@@ -594,7 +594,7 @@
     "num": 64903,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "보유: 게노세크트 · 엘리트 I 게노세크트를 격파해 블레이즈카세트을 확정 획득하세요.",
+    "unlock": "보유: 게노세크트 · 엘리트 I 게노세크트를 격파하면 블레이즈카세트를 확정 획득합니다.",
     "unlockEn": "Own Genesect; Defeat Elite I Genesect for Burn Drive (guaranteed)",
     "elite": "No Elite",
     "locationKo": "P2 랩"
@@ -609,7 +609,7 @@
     "num": 64904,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "보유: 게노세크트 · 엘리트 IV 게노세크트를 격파해 프리즈카세트을 확정 획득하세요.",
+    "unlock": "보유: 게노세크트 · 엘리트 IV 게노세크트를 격파하면 프리즈카세트를 확정 획득합니다.",
     "unlockEn": "Own Genesect; Defeat Elite IV Genesect for Chill Drive (guaranteed)",
     "elite": "No Elite",
     "locationKo": "P2 랩"
@@ -624,7 +624,7 @@
     "num": 494,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "Complete Unova Pokédex",
+    "unlock": "하나 도감을 완성하세요.",
     "unlockEn": "Complete Unova Pokédex",
     "elite": "-",
     "locationKo": "리버티가든"
@@ -804,7 +804,7 @@
     "num": 720,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "Complete Kalos Pokédex",
+    "unlock": "칼로스 도감을 완성하세요.",
     "unlockEn": "Complete Kalos Pokédex",
     "elite": "-",
     "locationKo": "기남시티"
@@ -819,7 +819,7 @@
     "num": 72001,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "보유: 후파 · 엘리트 I 후파를 격파해 굴레의 항아리을 확정 획득하세요.",
+    "unlock": "보유: 후파 · 엘리트 I 후파를 격파하면 굴레의 항아리를 확정 획득합니다.",
     "unlockEn": "Own Hoopa; Defeat Elite I Hoopa for the Prison Bottle (guaranteed)",
     "elite": "-",
     "locationKo": "기남시티"
