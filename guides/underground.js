@@ -13,10 +13,15 @@ function renderFloorLadder(){
  const current=growthSim?.themes?.find(x=>x.key===t.key);
  const simulated=current?.stages?.find(x=>x.rank===rank);
  if(simulated){
-  const cards=simulated.floors.map(row=>{
-   return '<article class="tile"><b>출발 '+row.fromFloor+'F → 평균 '+fmt(row.meanFloor)+'F</b><p class="muted">중앙값 '+fmt(row.medianFloor)+'F · 10–90% 범위 '+fmt(row.lowFloor)+'–'+fmt(row.highFloor)+'F</p><div class="pk-inline">'+simulated.teamIds.map(id=>window.pkImage(id,name(id),52)).join("")+'</div><p>'+simulated.teamIds.map(id=>safe(name(id))).join(" · ")+'</p><p class="muted">'+row.samples+'회 · 최고 '+fmt(row.bestFloor)+'F · 표준편차 '+row.stdDev+'</p></article>';
+  const parties=simulated.parties?.length?simulated.parties:[{slot:1,teamIds:simulated.teamIds,candidateSources:simulated.candidateSources,floors:simulated.floors}];
+  const partySections=parties.map(p=>{
+   const teamIds=p.teamIds||[];
+   const floors=(p.floors||[]).map(row=>{
+    return '<article class="tile"><b>출발 '+row.fromFloor+'F → 평균 '+fmt(row.meanFloor)+'F</b><p class="muted">중앙값 '+fmt(row.medianFloor)+'F · 10–90% 범위 '+fmt(row.lowFloor)+'–'+fmt(row.highFloor)+'F</p><div class="pk-inline">'+teamIds.map(id=>window.pkImage(id,name(id),52)).join("")+'</div><p>'+teamIds.map(id=>safe(name(id))).join(" · ")+'</p><p class="muted">'+row.samples+'회 · 최고 '+fmt(row.bestFloor)+'F · 표준편차 '+row.stdDev+'</p></article>';
+   }).join("");
+   return '<section class="tile" style="grid-column:1/-1"><h3>'+(p.slot===1?"1회차 원정 추천":"2회차 원정 추천")+'</h3><p class="muted">후보 '+simulated.candidatesScreened+'팀 중 '+(p.slot===1?"1순위":"2순위")+' · 사전 검증 중앙값 '+fmt(p.screening?.median??0)+'F</p><div class="grid">'+floors+'</div><p class="muted">후보 출처: '+(p.candidateSources||[]).join(" / ")+' · 사전 검증 '+simulated.screeningRuns+'회 · 출발 층별 '+(p.floors?.[0]?.samples||0)+'회 재검증</p></section>';
   }).join("");
-  $("#floor-ladder").innerHTML='<div class="tile" style="grid-column:1/-1"><b>'+themeNames[t.key]+' · R'+rank+' 성장 시뮬레이션</b><p class="muted">현재 전투 엔진 '+growthSim.gameVersion+' / '+growthSim.build+' · 파티 3마리 Lv.100, 동일 R'+rank+', 이로치·맛 보정 없음, 주간 상태 아님. 동굴별·랭크별 후보 파티를 100회 예비검증해 중앙값이 가장 높은 팀을 고른 뒤 각 출발 층을 1,000회 재검증했습니다. 후보 출처: '+(simulated.candidateSources||[]).join(" / ")+'.</p></div>'+cards;
+  $("#floor-ladder").innerHTML='<div class="tile" style="grid-column:1/-1"><b>'+themeNames[t.key]+' · R'+rank+' 성장 시뮬레이션</b><p class="muted">현재 전투 엔진 '+growthSim.gameVersion+' / '+growthSim.build+' · 파티 3마리 Lv.100, 동일 R'+rank+', 이로치·맛 보정 없음, 낮 시간 기준. 하루 2회 원정을 고려해 서로 다른 추천 파티 2개를 제시합니다. 후보 파티를 100회 예비검증하고 상위 2개 팀을 각각 출발 층별 1,000회 재검증했습니다.</p></div>'+partySections;
   return;
  }
  if(growthSim&&current?.status==="no-candidate"){
