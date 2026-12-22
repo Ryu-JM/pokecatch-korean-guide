@@ -16,7 +16,9 @@
       "weatherKo": "강풍",
       "dropRate": 0.03,
       "shinyOnly": false,
-      "trainerKo": null
+      "trainerKo": null,
+      "shinyRate": 0.1,
+      "dropPolicy": "perColor"
     },
     {
       "key": "slowbronite",
@@ -29,7 +31,9 @@
       "weatherKo": "비",
       "dropRate": 0.03,
       "shinyOnly": false,
-      "trainerKo": null
+      "trainerKo": null,
+      "shinyRate": 0.1,
+      "dropPolicy": "perColor"
     },
     {
       "key": "gyaradosite",
@@ -42,7 +46,9 @@
       "weatherKo": "폭풍",
       "dropRate": 0.03,
       "shinyOnly": false,
-      "trainerKo": null
+      "trainerKo": null,
+      "shinyRate": 0.1,
+      "dropPolicy": "perColor"
     },
     {
       "key": "manectite",
@@ -55,7 +61,9 @@
       "weatherKo": "폭풍",
       "dropRate": 0.03,
       "shinyOnly": false,
-      "trainerKo": null
+      "trainerKo": null,
+      "shinyRate": 0.1,
+      "dropPolicy": "perColor"
     },
     {
       "key": "altarianite",
@@ -68,7 +76,9 @@
       "weatherKo": "강풍",
       "dropRate": 0.03,
       "shinyOnly": false,
-      "trainerKo": null
+      "trainerKo": null,
+      "shinyRate": 0.1,
+      "dropPolicy": "perColor"
     },
     {
       "key": "absolite",
@@ -81,7 +91,9 @@
       "weatherKo": "폭풍",
       "dropRate": 0.03,
       "shinyOnly": false,
-      "trainerKo": null
+      "trainerKo": null,
+      "shinyRate": 0.1,
+      "dropPolicy": "perColor"
     },
     {
       "key": "glalitite",
@@ -94,7 +106,9 @@
       "weatherKo": "눈",
       "dropRate": 0.03,
       "shinyOnly": false,
-      "trainerKo": null
+      "trainerKo": null,
+      "shinyRate": 0.1,
+      "dropPolicy": "perColor"
     },
     {
       "key": "sharpedonite",
@@ -107,7 +121,9 @@
       "weatherKo": "비",
       "dropRate": 0.03,
       "shinyOnly": false,
-      "trainerKo": null
+      "trainerKo": null,
+      "shinyRate": 0.1,
+      "dropPolicy": "perColor"
     },
     {
       "key": "abomasite",
@@ -120,7 +136,9 @@
       "weatherKo": "눈보라",
       "dropRate": 0.03,
       "shinyOnly": false,
-      "trainerKo": null
+      "trainerKo": null,
+      "shinyRate": 0.1,
+      "dropPolicy": "perColor"
     },
     {
       "key": "lucarionite",
@@ -133,7 +151,9 @@
       "weatherKo": "날씨 무관",
       "dropRate": 1,
       "shinyOnly": true,
-      "trainerKo": "코르니"
+      "trainerKo": "코르니",
+      "shinyRate": 1,
+      "dropPolicy": "fixed"
     }
   ]
 }
