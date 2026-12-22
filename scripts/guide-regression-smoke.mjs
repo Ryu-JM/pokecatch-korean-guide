@@ -31,6 +31,7 @@ try {
   assert.ok(await firstChapter.locator(".enemy-row .mon-card").count()>0,"chapter opponent party should render");
   assert.ok(await firstChapter.locator(".party .mon-card").count()>=6,"recommended party should render six Pokémon");
   assert.ok(await firstChapter.locator(".pokemon-list .pokemon-pill").count()>0,"chapter obtainable Pokémon should render when habitat data exists");
+  assert.ok((await firstChapter.innerText()).includes("진입 조건") && (await firstChapter.innerText()).includes("다음 진행 기준"),"each chapter should show entry and next-stage gates");
   await page.locator("#chapter-search").fill("웅");
   assert.ok(await page.locator("#region-list .chapter:visible").count()>0,"chapter search should filter the in-page roadmap");
   await page.locator("#chapter-search").fill("성도");
@@ -43,9 +44,20 @@ try {
   await growthStages.nth(0).locator(":scope > summary").click();
   await page.waitForFunction(()=>document.querySelectorAll("#rm-cave option").length===6 && document.querySelectorAll("#rm-rank option").length===6,{},{timeout:30000});
   assert.equal(await page.locator("#rm-cave-teams .party").count(),2,"underground should show a primary and alternate party");
+  const caveKeys=await page.locator("#rm-cave option").evaluateAll(options=>options.map(x=>x.value));
+  for(const cave of caveKeys){
+    await page.locator("#rm-cave").selectOption(cave);
+    for(const rank of ["r0","r1","r2","r3","r4","r5"]){
+      await page.locator("#rm-rank").selectOption(rank);
+      assert.equal(await page.locator("#rm-cave-teams .party").count(),2, cave+" "+rank+" should have two parties");
+      assert.equal(await page.locator("#rm-cave-teams .party .mon-card").count(),6, cave+" "+rank+" should render two distinct three-Pokémon parties");
+      assert.ok((await page.locator("#rm-cave-teams").innerText()).includes("1000회 재검증"), cave+" "+rank+" should use the 1,000-run re-simulation");
+    }
+  }
   await page.locator("#rm-rank").selectOption("r5");
   await page.locator("#rm-start-floor").selectOption("100");
   assert.ok((await page.locator("#rm-cave-teams").innerText()).includes("100F"),"underground result should update for selected starting floor");
+  assert.ok((await page.locator("#underground-roadmap").innerText()).includes("페어리"),"current Ancient Cavern Fairy type update should be disclosed");
   await growthStages.nth(1).locator(":scope > summary").click();
   await page.waitForFunction(()=>document.querySelectorAll("#rm-bloc-boss option").length===16,{},{timeout:30000});
   await page.locator("#rm-bloc-rank").selectOption("r5");
@@ -84,5 +96,5 @@ try {
   assert.equal(await page.locator("#shiny-list .unscored").count(),0,"unscored Pokémon should not appear");
   assert.ok((await page.locator("#shiny-total").innerText()).trim().length>0);
   assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
-  console.log("Guide regression smoke passed: story, growth, elite, legendary, world boss, tower, and shiny roadmaps.");
+  console.log("Guide regression smoke passed: story gates, six-cave two-party simulations, elite, legendary, world boss, tower, and shiny roadmaps.");
 } finally { await browser.close(); }
