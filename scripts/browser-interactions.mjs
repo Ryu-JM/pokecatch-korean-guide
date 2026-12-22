@@ -20,6 +20,16 @@ try {
   await page.waitForFunction(() => document.querySelector("#pokemon-modal")?.getAttribute("aria-hidden") === "false");
   assert.ok((await page.locator("#modal-content").innerText()).trim().length > 0, "Pokémon detail should render");
   await page.locator("#pokemon-modal .modal-close").click();
+  await page.locator("#dex-search").fill("큐레무");
+  await page.waitForTimeout(200);
+  const kyuremCard = page.locator("#dex-grid .dex-card").filter({ hasText: "큐레무" }).first();
+  if (await kyuremCard.count()) {
+    await kyuremCard.locator("details").first().locator("summary").click();
+    const acquisition = await kyuremCard.locator(".dex-acquisition").innerText();
+    assert.ok(acquisition.length > 0, "Legendary acquisition information should render");
+    assert.doesNotMatch(acquisition, /[A-Za-z]{3,}/, "Legendary acquisition text should be Korean-localized");
+  }
+  await page.locator("#pokemon-modal .modal-close").click();
   await page.locator("#reset-filters").click();
   await page.waitForTimeout(150);
   assert.ok(await page.locator("#dex-grid .dex-card").count() > 0, "Reset should restore results");
@@ -36,6 +46,15 @@ try {
   await page.locator("#boss-tier").selectOption({ index: 1 });
   await page.waitForTimeout(100);
   assert.ok(!(await page.locator("#boss-detail").innerText()).includes("No.undefined"), "Changing boss tier should keep a valid name");
+  await page.locator("#boss-kind").selectOption("zone");
+  const kyuremOption = page.locator('#boss-select option[value="646"]');
+  if (await kyuremOption.count()) {
+    await page.locator("#boss-select").selectOption("646");
+    await page.waitForTimeout(100);
+    const forms = await page.locator("#boss-detail .boss-forms").innerText();
+    assert.match(forms, /다른 폼 2종/, "Kyurem alternate forms should be listed");
+    assert.match(forms, /블랙큐레무|블랙큐레무/, "Black Kyurem should be localized");
+  }
 
   // Simulator: verify dynamic party and duel-specific enemy controls.
   await page.goto(base + "simulator.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
