@@ -109,8 +109,8 @@ try {
   assert.ok((await page.locator("#elite-roadmap").innerText()).includes("최신 63종 · 구버전 보완 4종"),"elite panel should disclose mixed source versions");
   await page.locator("#rm-elite-tier").selectOption("1");
   assert.ok(await page.locator("#rm-elite-result .party .mon-card").count()>=6,"elite challenge should render recommended teams");
-  assert.ok((await page.locator("#elite-roadmap").innerText()).includes("정예 I~IV 첫 승리"),"elite rewards should follow the current four-gem and V-frame rules");
-  assert.ok((await page.locator("#elite-roadmap").innerText()).includes("모든 전설 구역의 정예 V"),"shiny legendary challenge should require Elite V across all legendary areas");
+  assert.ok((await page.locator("#elite-roadmap").innerText()).includes("정예 I·II·IV·V 첫 승리"),"elite rewards should follow the current four-gem and V-frame rules");
+  assert.ok((await page.locator("#elite-roadmap").innerText()).includes("정예 V 첫 승리"),"shiny legendary challenge should require Elite V across all legendary areas");
   await page.waitForFunction(()=>document.querySelectorAll("#rm-league-region option").length===6 && document.querySelectorAll("#rm-mega-raid-boss option").length===8,{},{timeout:30000});
   await ensureOpen(page.locator("#rm-league-elite-panel"));
   await page.locator("#rm-league-region").selectOption("kanto");
@@ -140,7 +140,7 @@ try {
   assert.ok((await page.locator("#tower-roadmap").innerText()).includes("40층 상점"),"tower should show the verified Deoxys ticket gate");
   await ensureOpen(endgameStages.nth(5));
   await page.waitForFunction(()=>document.querySelectorAll("#shiny-endgame-roadmap .rm-tile").length===12,{},{timeout:30000});
-  assert.ok((await page.locator("#shiny-endgame-roadmap").innerText()).includes("모든 전설 메가 레이드의 최종 단계"),"shiny capture should require the final stage of every Legendary Mega Raid");
+  assert.ok((await page.locator("#shiny-endgame-roadmap").innerText()).includes("각 보스의 정예 V"),"shiny capture should require the final stage of every Legendary Mega Raid");
   assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
 
   await page.goto(base+"shiny.html?regression=1",{waitUntil:"domcontentloaded"});
