@@ -16,7 +16,7 @@ $("#mode").addEventListener("change",opts);
 $("#team").addEventListener("change",e=>{const t=e.target;if(t.matches('input[data-k="id"]')){const m=mons.find(x=>x.name+' · #'+x.id===t.value);if(m){t.dataset.selectedId=m.id;$("#member-image-"+t.dataset.i).innerHTML=window.pkImage(m.id,m.name,80);t.setCustomValidity("")}else{t.setCustomValidity("목록에서 포켓몬을 선택해 주세요.");t.reportValidity()}}});
 $("#team").addEventListener("input",e=>{const t=e.target;if(t.matches('input[data-k="id"]')){const m=mons.find(x=>x.name+' · #'+x.id===t.value);if(m){t.dataset.selectedId=m.id;$("#member-image-"+t.dataset.i).innerHTML=window.pkImage(m.id,m.name,80);t.setCustomValidity("")}}});
 let activeWorker,activeOptimizer;
-function setBusy(busy){document.querySelectorAll("#mode,#target,#tier,#night,#runs,#seed,#special-fields input,#special-fields select,#team input,#team select").forEach(el=>el.disabled=busy);$("#start").disabled=busy;$("#optimize").disabled=busy}
+function setBusy(busy){document.querySelectorAll("#mode,#target,#tier,#night,#runs,#seed,#special-fields input,#special-fields select,#team input,#team select,#enemy-team input,#enemy-team select").forEach(el=>el.disabled=busy);$("#start").disabled=busy;$("#optimize").disabled=busy}
 function stop(){if(activeWorker){activeWorker.terminate();activeWorker=undefined}if(activeOptimizer){activeOptimizer.terminate();activeOptimizer=undefined}setBusy(false)}
 const fmt=(v,d=2)=>Number.isFinite(Number(v))?Number(v).toFixed(d):'—';
 function collectInput(){
@@ -29,6 +29,7 @@ function collectInput(){
  if(mode==='worldboss'){input.targetDmg=+$("#target-dmg").value;input.boost=+$("#boost").value}
  if(mode==='chapterRaid')input.shinyFoe=$("#shiny-foe").value==="true";
  if(mode==='roam')input.masterBall=$("#master-ball").value==="true";
+ if(mode==='duel')input.enemies=getEnemies();
  if(new Set(input.team.map(m=>m.id)).size!==input.team.length){$("#status").textContent="같은 포켓몬을 중복 선택할 수 없습니다.";return null}
  if(!Number.isInteger(input.seed)||input.seed<0||input.seed>2147483647){$("#status").textContent="난수 시드는 0~2147483647 정수여야 합니다.";return null}
  if(['tower','candy','underground'].includes(mode)&&(!Number.isInteger(input.fromFloor)||input.fromFloor<1)){$("#status").textContent="시작 층은 1 이상의 정수여야 합니다.";return null}
