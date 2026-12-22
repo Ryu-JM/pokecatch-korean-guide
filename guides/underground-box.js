@@ -11,7 +11,7 @@ let box=null,solver=null,memberNames=new Map();
 const fileInput=$("#box-file"),themeBox=$("#themes"),run=$("#run"),cancel=$("#cancel");
 function log(s){$("#status").textContent=s;}
 function renderThemes(){
- themeBox.innerHTML=themeRows.map(t=>'<label class="theme"><input type="checkbox" value="'+t.id+'"> '+(labels[t.id]||t.id)+'</label>').join("");
+ themeBox.innerHTML=themeRows.map(t=>'<label class="theme"><input type="checkbox" value="'+t.key+'"> '+(labels[t.key]||t.key)+'</label>').join("");
  themeBox.addEventListener("change",()=>{
   const selected=[...themeBox.querySelectorAll("input:checked")];
   const limit=box?.underground?.slots??3;if(selected.length>limit){selected.at(-1).checked=false;log("동굴 슬롯은 "+limit+"개이므로 테마를 정확히 "+limit+"개 선택하세요.");}
