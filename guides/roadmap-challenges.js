@@ -6,6 +6,11 @@ function challengeZone(s){const known={"Cerulean Cave":"블루시티 동굴","Se
 function challengePartyCards(teams,label){
  return '<div class="party-grid">'+teams.map((t,i)=>'<article class="party"><h4>'+(label||"추천 파티")+' '+(i+1)+'위 · 승률 '+t.winRate+'%</h4><div class="metrics">평균 '+Number(t.avgTurns||0).toFixed(1)+'턴 · 평균 기절 '+Number(t.avgKo||0).toFixed(2)+'마리</div><div class="team-row">'+t.ids.map(id=>'<div class="mon-card">'+image(id,42)+'<b>'+esc(monName(id))+'</b></div>').join("")+'</div><p class="metrics">'+esc(costKo(t.costSummary))+'</p></article>').join("")+'</div>';
 }
+
+function renderBossAuraReference(){
+ const root=$("#elite-roadmap");
+ root.insertAdjacentHTML("beforeend",'<details class="rm-panel" id="rm-boss-aura-panel"><summary>보스 오라 · 적용 전투와 계산 규칙</summary><div class="rm-body"><div class="rm-grid"><div class="rm-tile"><b>오라 적용</b><span class="muted">일반 전설 구역 보스(정예 제외) · 챕터 메가 레이드(일반/이로치) · 월드 보스 아르세우스 포획 단계</span></div><div class="rm-tile"><b>오라 미적용</b><span class="muted">표준 전설 정예 I~V · 화요일 전설 메가 레이드(일반 포획전/정예) · 월드 보스 실드 단계 · 정예 V 이후 이로치 도전</span></div><div class="rm-tile"><b>계산 기준</b><span class="muted">일반 포켓몬 기여도 C = max(1, 레벨/100 × 1.15^랭크). 이로치 기여도 C = 1. 팀 오라 A는 전투 참가 포켓몬 C의 평균입니다.</span></div><div class="rm-tile"><b>보스 보정</b><span class="muted">보스 HP 배율 A · 보스 피해 배율 A². 보유함 전체가 아니라 실제 전투 참가 파티만 계산합니다.</span></div></div><div class="rm-note">전략: 오라가 적용되는 전투의 추천 파티는 오라 미적용 정예 파티와 그대로 비교하면 안 됩니다. 이로치는 랭크와 무관하게 기여도 1로 계산되며, 일반 포켓몬의 랭크 상승은 보스 HP와 피해도 함께 키우므로 승률·클리어 시간을 기준으로 판단하세요. (Boss Aura 가이드 v1.0.1 · 게임 v0.6.292)</div></div></details>');
+}
 function renderLeagueEliteChallenges(data){
  const root=$("#elite-roadmap");
  root.insertAdjacentHTML("beforeend",'<details class="rm-panel" id="rm-league-elite-panel"><summary>지역 리그 엘리트 · 6개 지방</summary><div class="rm-body"><p>각 지방의 엘리트 리그는 해당 지역의 5~6명 상대를 순서대로 상대하는 도전입니다. 이 자료는 리그 전체를 통과하는 6마리 파티를 100회 시뮬레이션해 최소 2회 이상 승리한 조합을 후보로 선정했습니다.</p><div class="branch-tools"><label>지역<select id="rm-league-region">'+data.leagues.map(l=>'<option value="'+l.region+'">'+esc(regionKo[l.region]||l.regionEn)+'</option>').join("")+'</select></label><label>난이도<select id="rm-league-tier"><option value="1">정예 I</option><option value="2">정예 II</option><option value="3">정예 III</option><option value="4">정예 IV</option><option value="5">정예 V</option></select></label></div><div id="rm-league-result"></div><p class="muted">추천 파티 자료 v'+esc(data.gameVersion)+' · '+esc(data.build)+' · 지역 '+data.totalRegions+'개 · 팀별 100회 검증. 최초 해금 챕터는 원본 데이터에 명시되지 않아 임의로 단정하지 않았습니다.</p></div></details>');
@@ -19,7 +24,7 @@ function renderLeagueEliteChallenges(data){
 }
 function renderLegendaryMegaRaidChallenges(data){
  const root=$("#elite-roadmap");
- root.insertAdjacentHTML("beforeend",'<details class="rm-panel" id="rm-mega-raid-panel"><summary>전설 메가 레이드 · '+data.bosses.length+'종</summary><div class="rm-body"><p>전설 메가 레이드는 칼로스 리그 클리어 후 매주 화요일(파리 시간) 열립니다. 일반 포획전에서 승리할 때마다 기본 1% 포획 시도가 발생하고, 포획 성공 후 정예 I가 해금됩니다. 정예 I~V 첫 클리어 보상은 정예 도전 규칙을 따르며, 정예 V를 완료하면 해당 전설 메가의 이로치 포획 단계가 열립니다.</p><div class="branch-tools"><label>보스<select id="rm-mega-raid-boss">'+data.bosses.map(b=>'<option value="'+b.foeId+'">'+esc(monName(b.foeId))+'</option>').join("")+'</select></label><label>난이도<select id="rm-mega-raid-tier"><option value="capture">일반 포획전</option><option value="1">정예 I</option><option value="2">정예 II</option><option value="3">정예 III</option><option value="4">정예 IV</option><option value="5">정예 V</option></select></label></div><div id="rm-mega-raid-result"></div><p class="muted">전설 메가 레이드 파티 자료 v'+esc(data.gameVersion)+' · '+esc(data.build)+' · 보스 '+data.totalBosses+'종. 게임 버전 스냅샷이므로 현재 게임 내 등장 일정과 대조하세요.</p></div></details>');
+ root.insertAdjacentHTML("beforeend",'<details class="rm-panel" id="rm-mega-raid-panel"><summary>전설 메가 레이드 · '+data.bosses.length+'종</summary><div class="rm-body"><p>전설 메가 레이드는 칼로스 리그 클리어 후 매주 화요일(파리 시간) 열립니다. 이 콘텐츠에는 보스 오라가 적용되지 않습니다. 일반 포획전에서 승리할 때마다 기본 1% 포획 시도가 발생하고, 포획 성공 후 정예 I가 해금됩니다. 정예 V를 완료하면 해당 전설 메가의 이로치 포획 단계가 열립니다.</p><div class="branch-tools"><label>보스<select id="rm-mega-raid-boss">'+data.bosses.map(b=>'<option value="'+b.foeId+'">'+esc(monName(b.foeId))+'</option>').join("")+'</select></label><label>난이도<select id="rm-mega-raid-tier"><option value="capture">일반 포획전</option><option value="1">정예 I</option><option value="2">정예 II</option><option value="3">정예 III</option><option value="4">정예 IV</option><option value="5">정예 V</option></select></label></div><div id="rm-mega-raid-result"></div><p class="muted">전설 메가 레이드 파티 자료 v'+esc(data.gameVersion)+' · '+esc(data.build)+' · 보스 '+data.totalBosses+'종. 게임 버전 스냅샷이므로 현재 게임 내 등장 일정과 대조하세요.</p></div></details>');
  const render=()=>{
   const b=data.bosses.find(x=>x.foeId===Number($("#rm-mega-raid-boss").value)),tier=$("#rm-mega-raid-tier").value,block=tier==="capture"?b?.capture:b?.elites?.[tier];
   if(!b||!block){$("#rm-mega-raid-result").innerHTML='<div class="rm-note">선택한 난이도의 추천 파티 자료가 없습니다.</div>';return}
@@ -30,7 +35,7 @@ function renderLegendaryMegaRaidChallenges(data){
 }
 function renderChapterMegaRaidChallenges(data){
  const root=$("#rm-legend-extra");
- root.insertAdjacentHTML("beforeend",'<details class="rm-panel" id="rm-chapter-mega-panel"><summary>챕터 메가 레이드 · '+data.bosses.length+'종</summary><div class="rm-body"><p>칼로스 리그 클리어 후, 해당 스토리 챕터의 지정 날씨에서 메가 레이드 보스가 출현합니다. 보스를 쓰러뜨리면 메가스톤 획득을 시도할 수 있습니다. 이 데이터는 일반·이로치 조우별 추천 파티를 구분합니다.</p><div class="branch-tools"><label>레이드<select id="rm-chapter-mega-boss">'+data.bosses.map(b=>'<option value="'+b.foeId+'">Ch.'+b.chapterNum+' · '+esc(monName(b.foeId))+'</option>').join("")+'</select></label><label>조우 유형<select id="rm-chapter-mega-mode"><option value="normal">일반 조우</option><option value="shiny">이로치 조우</option></select></label></div><div id="rm-chapter-mega-result"></div><p class="muted">챕터 레이드 파티 자료 v'+esc(data.gameVersion)+' · '+esc(data.build)+' · '+data.totalBosses+'종. 일부 레이드는 이로치 조우만 가능합니다.</p></div></details>');
+ root.insertAdjacentHTML("beforeend",'<details class="rm-panel" id="rm-chapter-mega-panel"><summary>챕터 메가 레이드 · '+data.bosses.length+'종</summary><div class="rm-body"><p>칼로스 리그 클리어 후, 해당 스토리 챕터의 지정 날씨에서 메가 레이드 보스가 출현합니다. 이 챕터 메가 레이드에는 보스 오라가 적용됩니다. 보스를 쓰러뜨리면 메가스톤 획득을 시도할 수 있습니다. 이 데이터는 일반·이로치 조우별 추천 파티를 구분합니다.</p><div class="branch-tools"><label>레이드<select id="rm-chapter-mega-boss">'+data.bosses.map(b=>'<option value="'+b.foeId+'">Ch.'+b.chapterNum+' · '+esc(monName(b.foeId))+'</option>').join("")+'</select></label><label>조우 유형<select id="rm-chapter-mega-mode"><option value="normal">일반 조우</option><option value="shiny">이로치 조우</option></select></label></div><div id="rm-chapter-mega-result"></div><p class="muted">챕터 레이드 파티 자료 v'+esc(data.gameVersion)+' · '+esc(data.build)+' · '+data.totalBosses+'종. 일부 레이드는 이로치 조우만 가능합니다.</p></div></details>');
  const render=()=>{
   const b=data.bosses.find(x=>x.foeId===Number($("#rm-chapter-mega-boss").value));
   if(!b)return;
@@ -50,7 +55,7 @@ async function loadRoadmapChallenges(){
    fetch("../data/mega-raid-challenges-lite.json").then(r=>r.json()),
    fetch("../data/chapter-mega-raids-lite.json").then(r=>r.json())
   ]);
-  renderLeagueEliteChallenges(league);renderLegendaryMegaRaidChallenges(mega);renderChapterMegaRaidChallenges(chapter);
+  renderLeagueEliteChallenges(league);renderLegendaryMegaRaidChallenges(mega);renderChapterMegaRaidChallenges(chapter);renderBossAuraReference();
  }catch(e){
   $("#elite-roadmap").insertAdjacentHTML("beforeend",'<div class="rm-note">지역 리그·메가 레이드 자료 오류: '+esc(e.message)+'</div>');
  }
