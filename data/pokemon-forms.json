@@ -12,7 +12,7 @@
       "types": [
         "electric"
       ],
-      "conditionKo": "폼별 획득·변경 조건은 해당 포켓몬의 출현 정보 및 원본 가이드를 확인하세요.",
+      "conditionKo": "피카츄 또는 라이츄가 맡긴 알에서 1% 확률로 부화합니다. 세이브당 1마리만 획득할 수 있고 온라인 교환과 교배가 불가능합니다.",
       "conditionEn": "Pichu eggs laid by Pikachu or Raichu at Day Care have a 1% chance to hatch Spiky-eared Pichu, which cannot breed. Limited to 1 per save and untradeable online; duplicate Spiky-eared Pichu eggs convert into family XP."
     },
     {
@@ -157,7 +157,7 @@
       "types": [
         "grass"
       ],
-      "conditionKo": "폼별 획득·변경 조건은 해당 포켓몬의 출현 정보 및 원본 가이드를 확인하세요.",
+      "conditionKo": "챕터 84의 12번도로에서 맑은 날 야생으로 등장합니다. 맑은 날에 교배해도 이 폼으로 부화합니다.",
       "conditionEn": "Wild at Ch.84 Route 12 in sunny weather. Cherrim eggs also hatch in this form in sunny weather at Day Care."
     },
     {
@@ -295,7 +295,7 @@
       "types": [
         "fire"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 불꽃플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Flame Plate consumes it and permanently changes Arceus’s form. Judgment becomes Fire-type."
     },
     {
@@ -308,7 +308,7 @@
       "types": [
         "water"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 물방울플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Splash Plate consumes it and permanently changes Arceus’s form. Judgment becomes Water-type."
     },
     {
@@ -321,7 +321,7 @@
       "types": [
         "grass"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 초록플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Meadow Plate consumes it and permanently changes Arceus’s form. Judgment becomes Grass-type."
     },
     {
@@ -334,7 +334,7 @@
       "types": [
         "electric"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 우뢰플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Zap Plate consumes it and permanently changes Arceus’s form. Judgment becomes Electric-type."
     },
     {
@@ -347,7 +347,7 @@
       "types": [
         "ice"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 고드름플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Icicle Plate consumes it and permanently changes Arceus’s form. Judgment becomes Ice-type."
     },
     {
@@ -360,7 +360,7 @@
       "types": [
         "fighting"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 주먹플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Fist Plate consumes it and permanently changes Arceus’s form. Judgment becomes Fighting-type."
     },
     {
@@ -373,7 +373,7 @@
       "types": [
         "poison"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 맹독플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Toxic Plate consumes it and permanently changes Arceus’s form. Judgment becomes Poison-type."
     },
     {
@@ -386,7 +386,7 @@
       "types": [
         "ground"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 대지플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Earth Plate consumes it and permanently changes Arceus’s form. Judgment becomes Ground-type."
     },
     {
@@ -399,7 +399,7 @@
       "types": [
         "flying"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 푸른하늘플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Sky Plate consumes it and permanently changes Arceus’s form. Judgment becomes Flying-type."
     },
     {
@@ -412,7 +412,7 @@
       "types": [
         "psychic"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 이상한플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Mind Plate consumes it and permanently changes Arceus’s form. Judgment becomes Psychic-type."
     },
     {
@@ -425,7 +425,7 @@
       "types": [
         "bug"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 비단벌레플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Insect Plate consumes it and permanently changes Arceus’s form. Judgment becomes Bug-type."
     },
     {
@@ -438,7 +438,7 @@
       "types": [
         "rock"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 암석플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Stone Plate consumes it and permanently changes Arceus’s form. Judgment becomes Rock-type."
     },
     {
@@ -451,7 +451,7 @@
       "types": [
         "ghost"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 공포플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Spooky Plate consumes it and permanently changes Arceus’s form. Judgment becomes Ghost-type."
     },
     {
@@ -464,7 +464,7 @@
       "types": [
         "dragon"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 용의플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Draco Plate consumes it and permanently changes Arceus’s form. Judgment becomes Dragon-type."
     },
     {
@@ -477,7 +477,7 @@
       "types": [
         "dark"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 공포플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Dread Plate consumes it and permanently changes Arceus’s form. Judgment becomes Dark-type."
     },
     {
@@ -490,7 +490,7 @@
       "types": [
         "steel"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 강철플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Iron Plate consumes it and permanently changes Arceus’s form. Judgment becomes Steel-type."
     },
     {
@@ -503,7 +503,7 @@
       "types": [
         "fairy"
       ],
-      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionKo": "아르세우스에게 정령플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
       "conditionEn": "Using the Pixie Plate consumes it and permanently changes Arceus’s form. Judgment becomes Fairy-type."
     },
     {
@@ -530,7 +530,7 @@
       "types": [
         "water"
       ],
-      "conditionKo": "폼별 획득·변경 조건은 해당 포켓몬의 출현 정보 및 원본 가이드를 확인하세요.",
+      "conditionKo": "아침·낮에는 파란 줄무늬, 밤에는 빨간 줄무늬가 됩니다. 동굴에서도 시간대에 따라 바뀝니다.",
       "conditionEn": "Blue stripes appear in the morning and daytime, red stripes at night. This also applies in caves."
     },
     {
@@ -544,7 +544,7 @@
         "fire",
         "psychic"
       ],
-      "conditionKo": "폼별 획득·변경 조건은 해당 포켓몬의 출현 정보 및 원본 가이드를 확인하세요.",
+      "conditionKo": "모래바람이 부는 챕터 70의 사막 리조트에서 야생으로 등장합니다.",
       "conditionEn": "Wild at Ch.70 Desert Resort during sandstorms."
     },
     {
@@ -809,7 +809,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "동남아시아·오세아니아·대만 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 60% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Southeast Asia, Oceania and Taiwan world region, wild Vivillon and Spewpa evolving at Lv.12 have a 60% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66601 on the wish list to request this pattern."
     },
     {
@@ -823,7 +823,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "기타 시간대 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 30% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Other time zones world region, wild Vivillon and Spewpa evolving at Lv.12 have a 30% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66602 on the wish list to request this pattern."
     },
     {
@@ -837,7 +837,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "중국 본토 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 30% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Mainland China world region, wild Vivillon and Spewpa evolving at Lv.12 have a 30% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66603 on the wish list to request this pattern."
     },
     {
@@ -865,7 +865,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "중국 본토 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 15% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Mainland China world region, wild Vivillon and Spewpa evolving at Lv.12 have a 15% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66605 on the wish list to request this pattern."
     },
     {
@@ -879,7 +879,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "아메리카 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 60% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Americas world region, wild Vivillon and Spewpa evolving at Lv.12 have a 60% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66606 on the wish list to request this pattern."
     },
     {
@@ -893,7 +893,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "아메리카 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 10% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Americas world region, wild Vivillon and Spewpa evolving at Lv.12 have a 10% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66607 on the wish list to request this pattern."
     },
     {
@@ -907,7 +907,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "중국 본토 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 5% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Mainland China world region, wild Vivillon and Spewpa evolving at Lv.12 have a 5% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66608 on the wish list to request this pattern."
     },
     {
@@ -921,7 +921,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "기타 시간대 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 10% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Other time zones world region, wild Vivillon and Spewpa evolving at Lv.12 have a 10% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66609 on the wish list to request this pattern."
     },
     {
@@ -935,7 +935,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "홍콩·마카오를 포함한 동아시아 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 60% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the East Asia (including Hong Kong and Macau) world region, wild Vivillon and Spewpa evolving at Lv.12 have a 60% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66610 on the wish list to request this pattern."
     },
     {
@@ -949,7 +949,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "동남아시아·오세아니아·대만 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 30% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Southeast Asia, Oceania and Taiwan world region, wild Vivillon and Spewpa evolving at Lv.12 have a 30% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66611 on the wish list to request this pattern."
     },
     {
@@ -963,7 +963,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "홍콩·마카오를 포함한 동아시아 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 30% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the East Asia (including Hong Kong and Macau) world region, wild Vivillon and Spewpa evolving at Lv.12 have a 30% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66612 on the wish list to request this pattern."
     },
     {
@@ -991,7 +991,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "홍콩·마카오를 포함한 동아시아 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 10% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the East Asia (including Hong Kong and Macau) world region, wild Vivillon and Spewpa evolving at Lv.12 have a 10% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66614 on the wish list to request this pattern."
     },
     {
@@ -1005,7 +1005,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "중국 본토 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 5% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Mainland China world region, wild Vivillon and Spewpa evolving at Lv.12 have a 5% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66615 on the wish list to request this pattern."
     },
     {
@@ -1019,7 +1019,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "중국 본토 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 30% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Mainland China world region, wild Vivillon and Spewpa evolving at Lv.12 have a 30% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66616 on the wish list to request this pattern."
     },
     {
@@ -1033,7 +1033,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "동남아시아·오세아니아·대만 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 10% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Southeast Asia, Oceania and Taiwan world region, wild Vivillon and Spewpa evolving at Lv.12 have a 10% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66617 on the wish list to request this pattern."
     },
     {
@@ -1047,7 +1047,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "아메리카 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 30% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Americas world region, wild Vivillon and Spewpa evolving at Lv.12 have a 30% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66618 on the wish list to request this pattern."
     },
     {
@@ -1061,7 +1061,7 @@
         "bug",
         "flying"
       ],
-      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionKo": "중국 본토 시간대에서 비비용 또는 분떠도리가 레벨 12에 진화하면 15% 확률로 이 무늬가 됩니다. 친구 사파리 로테이션과 무관하며, 첫 조우 때 기기 시간대가 지역을 결정합니다. 지역은 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 얻으세요.",
       "conditionEn": "In the Mainland China world region, wild Vivillon and Spewpa evolving at Lv.12 have a 15% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66619 on the wish list to request this pattern."
     },
     {
@@ -1244,7 +1244,7 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 단맛 / 매운맛 또는 단맛 / 쓴맛로 맞추면 해당 컷으로 바뀝니다.",
       "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is sweet / spicy or sweet / bitter to change to this trim."
     },
     {
@@ -1257,7 +1257,7 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 신맛 / 단맛 또는 신맛 / 떫은맛로 맞추면 해당 컷으로 바뀝니다.",
       "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is sour / sweet or sour / dry to change to this trim."
     },
     {
@@ -1270,7 +1270,7 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 떫은맛 / 매운맛 또는 떫은맛 / 쓴맛 또는 신맛 / 매운맛 또는 신맛 / 쓴맛로 맞추면 해당 컷으로 바뀝니다.",
       "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is dry / spicy or dry / bitter or sour / spicy or sour / bitter to change to this trim."
     },
     {
@@ -1283,7 +1283,7 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 단맛 / 신맛 또는 단맛 / 떫은맛로 맞추면 해당 컷으로 바뀝니다.",
       "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is sweet / sour or sweet / dry to change to this trim."
     },
     {
@@ -1296,7 +1296,7 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 쓴맛 / 단맛 또는 쓴맛 / 매운맛로 맞추면 해당 컷으로 바뀝니다.",
       "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is bitter / sweet or bitter / spicy to change to this trim."
     },
     {
@@ -1309,7 +1309,7 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 매운맛 / 신맛 또는 매운맛 / 떫은맛로 맞추면 해당 컷으로 바뀝니다.",
       "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is spicy / sour or spicy / dry to change to this trim."
     },
     {
@@ -1322,7 +1322,7 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 쓴맛 / 신맛 또는 쓴맛 / 떫은맛로 맞추면 해당 컷으로 바뀝니다.",
       "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is bitter / sour or bitter / dry to change to this trim."
     },
     {
@@ -1335,7 +1335,7 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 매운맛 / 단맛 또는 매운맛 / 쓴맛로 맞추면 해당 컷으로 바뀝니다.",
       "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is spicy / sweet or spicy / bitter to change to this trim."
     },
     {
@@ -1348,7 +1348,7 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 떫은맛 / 단맛 또는 떫은맛 / 신맛로 맞추면 해당 컷으로 바뀝니다.",
       "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is dry / sweet or dry / sour to change to this trim."
     },
     {
@@ -1375,7 +1375,7 @@
         "steel",
         "ghost"
       ],
-      "conditionKo": "폼별 획득·변경 조건은 해당 포켓몬의 출현 정보 및 원본 가이드를 확인하세요.",
+      "conditionKo": "도롱검에 각성의돌을 사용하면 블레이드폼, 어둠의돌을 사용하면 실드폼이 됩니다.",
       "conditionEn": "Use a Dawn Stone on Doublade for Blade Forme, or a Dusk Stone for Shield Forme."
     },
     {
