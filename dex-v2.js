@@ -36,7 +36,7 @@ for(const p of all.slice().sort((a,b)=>(b.name||'').length-(a.name||'').length))
 if(!p.name||!p.nameKo||p.name===p.nameKo)continue;
 s=s.split(p.name).join(p.nameKo);
 }
-s=s.replace(/\\s{2,}/g,' ').trim();
+s=s.replace(/\s{2,}/g,' ').trim();
 return s
 }
 function card(p){return '<button class="dex-card" type="button" data-id="'+p.id+'">'+image(p)+'<span class="dex-num">No. '+String(p.num).padStart(3,'0')+' · '+esc(categoryKo[p.category]||p.category)+'</span><strong>'+esc(p.nameKo||p.name)+'</strong><div class="subname">'+esc(p.name)+'</div><div class="type-pills">'+typeTags(p.types)+'</div><div class="rarity">'+esc(rarityKo[p.rarity]||p.rarity)+' · 종족값 '+(p.bst??'—')+'</div></button>'}
