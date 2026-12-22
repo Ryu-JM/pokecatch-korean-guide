@@ -6,6 +6,14 @@ const ids = [248, 94, 212, 47, 442, 130, 409, 483, 486, 64601];
 const party = mode => ids.slice(0, modeLimit(mode)).map(id => defaultMember(id, 100));
 const cases = [
   { mode: 'zone', target: available.zone[0].id, tier: 0 },
+  { mode: 'chroma', target: available.chroma[0].id, tier: 0 },
+  { mode: 'league', target: available.league[0].id, tier: 1 },
+  { mode: 'gym', target: available.gym[0].id, tier: 0 },
+  { mode: 'chapter', target: available.chapter[0].id, tier: 0 },
+  { mode: 'tower', target: 'normal', tier: 0, fromFloor: 1 },
+  { mode: 'worldCatch', target: available.worldCatch[0].id, tier: 0 },
+  { mode: 'event', target: available.event[0].id, tier: 0 },
+  { mode: 'duel', target: available.duel[0].id, tier: 0, enemies: party('duel') },
   { mode: 'elite', target: available.elite[0].id, tier: 1 },
   { mode: 'mega', target: available.mega[0].id, tier: 1 },
   { mode: 'chapterRaid', target: available.chapterRaid[0].id, tier: 0 },
@@ -30,4 +38,4 @@ for (const encounter of cases) {
   assert.ok(progress.length > 0, encounter.mode + ': progress callback');
   assert.equal(progress.at(-1), 100, encounter.mode + ': final progress');
 }
-process.stdout.write('win-rate smoke tests passed: 10 modes; deterministic seed, mode party limits, and progress verified.\\n');
+process.stdout.write('win-rate smoke tests passed: 18 modes; deterministic seed, mode party limits, and progress verified.\\n');
