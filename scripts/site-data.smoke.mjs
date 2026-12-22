@@ -1,3 +1,4 @@
+// Validate source snapshots before publishing the strategy pages.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
