@@ -54,6 +54,22 @@ try {
   const growthStages=page.locator("#growth .rm-stage");
   await ensureOpen(growthStages.nth(0));
   await page.waitForFunction(()=>document.querySelectorAll("#rm-cave option").length===6 && document.querySelectorAll("#rm-rank option").length===6,{},{timeout:30000});
+  const undergroundSim=await page.evaluate(()=>fetch("../data/underground-conquest-parties.json").then(r=>r.json()));
+  assert.equal(undergroundSim.schema,"pokecatch-underground-conquest-v4","underground should use the current zero-overlap simulation schema");
+  assert.equal(undergroundSim.themes.length,6,"all six caves should have simulated parties");
+  for(const theme of undergroundSim.themes){
+    assert.equal(theme.stages.length,6,theme.key+" should have R0-R5 data");
+    for(const stage of theme.stages){
+      assert.equal(stage.parties.length,2,theme.key+" R"+stage.rank+" should have two parties");
+      const [first,second]=stage.parties;
+      assert.equal(first.teamIds.length,3,theme.key+" R"+stage.rank+" primary party should have three Pokémon");
+      assert.equal(new Set(first.teamIds).size,3,theme.key+" R"+stage.rank+" primary party should contain distinct Pokémon");
+      assert.equal(second.teamIds.length,3,theme.key+" R"+stage.rank+" alternate party should have three Pokémon");
+      assert.equal(new Set(second.teamIds).size,3,theme.key+" R"+stage.rank+" alternate party should contain distinct Pokémon");
+      assert.equal(second.teamIds.filter(id=>first.teamIds.includes(id)).length,0,theme.key+" R"+stage.rank+" same-day parties must be disjoint");
+      assert.ok([...first.floors,...second.floors].every(x=>x.samples===1000),theme.key+" R"+stage.rank+" should have 1,000-run floor re-simulations");
+    }
+  }
   assert.equal(await page.locator("#rm-cave-teams .party").count(),2,"underground should show a primary and alternate party");
   const caveKeys=await page.locator("#rm-cave option").evaluateAll(options=>options.map(x=>x.value));
   for(const cave of caveKeys){
