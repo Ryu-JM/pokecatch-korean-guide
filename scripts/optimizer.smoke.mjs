@@ -27,6 +27,7 @@ assert.ok(result.rankedCandidates.length > 0, 'candidate ranking output');
 const league = simulate({
   mode: 'league',
   target: available.league[0].id,
+  tier: 1,
   team: [248, 94, 212, 47, 442, 130].map(id => defaultMember(id, 100)),
   night: false,
   runs: 100,
