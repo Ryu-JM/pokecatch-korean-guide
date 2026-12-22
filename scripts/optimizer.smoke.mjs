@@ -16,7 +16,7 @@ assert.equal(input.team.length, modeLimit(input.mode), 'optimizer party size');
 const pool = buildCandidatePool(input, 2);
 assert.ok(pool.length >= input.team.length, 'candidate pool includes current party');
 const progress = [];
-const result = optimizeTeam(input, p => progress.push(p.done), { candidateLimit: 2 });
+const result = optimizeTeam(input, p => progress.push(p), { candidateLimit: 2 });
 assert.equal(result.team.length, input.team.length, 'optimized party size');
 assert.equal(result.result.n, 100, 'final verification sample count');
 assert.ok(result.evaluations > 0, 'candidate evaluations');
