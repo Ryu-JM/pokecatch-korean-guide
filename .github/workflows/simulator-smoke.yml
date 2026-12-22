@@ -5,6 +5,21 @@ on:
     paths:
       - 'engine/**'
       - 'tools/win-rate.js'
+      - 'simulator-v2.js'
+      - 'dex-v2.js'
+      - 'shiny-v2.js'
+      - 'strategies-v2.js'
+      - 'simulator.html'
+      - 'dex.html'
+      - 'shiny.html'
+      - 'strategies.html'
+      - '*-v2.css'
+      - 'data-v2/**'
+      - 'scripts/site-data.smoke.mjs'
+      - 'scripts/optimizer.smoke.mjs'
+      - 'scripts/site-links.smoke.mjs'
+      - 'index.html'
+      - 'team-optimizer.worker.mjs'
       - '.github/workflows/simulator-smoke.yml'
   pull_request:
     paths:
@@ -20,5 +35,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check browser module syntax
+        run: |
+          for file in dex-v2.js shiny-v2.js strategies-v2.js simulator-v2.js; do
+            node --check --input-type=module < "$file"
+          node --check --input-type=module < engine/utils/teamOptimizer.mjs
+          node --check --input-type=module < team-optimizer.worker.mjs
+          done
+      - name: Check source data integrity
+        run: node scripts/site-data.smoke.mjs
+      - name: Check site links and simulator modes
+        run: node scripts/site-links.smoke.mjs
+      - name: Run team optimizer smoke tests
+        run: node scripts/optimizer.smoke.mjs
       - name: Run win-rate engine smoke tests
         run: node engine/utils/winRate.smoke.mjs
