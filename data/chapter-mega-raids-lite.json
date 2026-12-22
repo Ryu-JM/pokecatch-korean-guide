@@ -1,0 +1,740 @@
+{
+  "gameVersion": "0.6.21",
+  "build": "f4cf2d402b",
+  "generatedAt": "2026-12-10T00:51:56.553Z",
+  "totalBosses": 10,
+  "rules": "칼로스 리그 클리어 후 챕터의 지정 날씨에서 출현하는 메가 레이드. 일반/이로치 조우별 추천 파티는 원본 스냅샷.",
+  "bosses": [
+    {
+      "order": 1,
+      "key": "pidgeotite",
+      "foeId": 70181,
+      "baseId": 18,
+      "nameEn": "Mega Pidgeot",
+      "nameZh": "超级大比鸟",
+      "stoneEn": "Pidgeotite",
+      "stoneZh": "大比鸟进化石",
+      "region": "kanto",
+      "regionEn": "Kanto",
+      "regionZh": "关都",
+      "chapterNum": 1,
+      "chapterNameEn": "Boulder Badge",
+      "zoneEn": "Route 1",
+      "zoneZh": "1号道路",
+      "weather": "gale",
+      "trainerEn": null,
+      "trainerZh": null,
+      "shinyOnly": false,
+      "dropRate": 0.03,
+      "shinyEncounterRate": 0.1,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "encounters": {
+        "shiny": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                64602,
+                644,
+                72481,
+                476,
+                462,
+                409
+              ],
+              "winRate": 32,
+              "avgTurns": 21.8,
+              "avgKo": 1.36,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                64602,
+                644,
+                719,
+                72481,
+                476,
+                462
+              ],
+              "winRate": 65,
+              "avgTurns": 19.2,
+              "avgKo": 2.43,
+              "costSummary": "1 Mega · 0 宝石 · 0 闪 · 3 口味(共24颗) · 3 裸R0",
+              "tierLabel": "口味·R0"
+            },
+            {
+              "ids": [
+                64602,
+                644,
+                72481,
+                476,
+                462,
+                409
+              ],
+              "winRate": 71,
+              "avgTurns": 18.4,
+              "avgKo": 2.6,
+              "costSummary": "1 Mega · 0 宝石 · 0 闪 · 5 口味(共32颗) · 1 裸R0",
+              "tierLabel": "口味·R0"
+            }
+          ]
+        },
+        "normal": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                64602,
+                644,
+                72481,
+                476,
+                462,
+                409
+              ],
+              "winRate": 100,
+              "avgTurns": 12.7,
+              "avgKo": 2.77,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "order": 2,
+      "key": "slowbronite",
+      "foeId": 70801,
+      "baseId": 80,
+      "nameEn": "Mega Slowbro",
+      "nameZh": "超级呆壳兽",
+      "stoneEn": "Slowbronite",
+      "stoneZh": "呆壳兽进化石",
+      "region": "kanto",
+      "regionEn": "Kanto",
+      "regionZh": "关都",
+      "chapterNum": 5,
+      "chapterNameEn": "Soul Badge",
+      "zoneEn": "Route 12–13",
+      "zoneZh": "12-13号道路",
+      "weather": "rain",
+      "trainerEn": null,
+      "trainerZh": null,
+      "shinyOnly": false,
+      "dropRate": 0.03,
+      "shinyEncounterRate": 0.1,
+      "types": [
+        "water",
+        "psychic"
+      ],
+      "encounters": {
+        "shiny": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                70031,
+                251,
+                483,
+                103,
+                635,
+                332
+              ],
+              "winRate": 100,
+              "avgTurns": 16.8,
+              "avgKo": 1.48,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        },
+        "normal": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                70031,
+                103,
+                635,
+                332,
+                181,
+                673
+              ],
+              "winRate": 100,
+              "avgTurns": 14.8,
+              "avgKo": 1.81,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "order": 3,
+      "key": "gyaradosite",
+      "foeId": 71301,
+      "baseId": 130,
+      "nameEn": "Mega Gyarados",
+      "nameZh": "超级暴鲤龙",
+      "stoneEn": "Gyaradosite",
+      "stoneZh": "暴鲤龙进化石",
+      "region": "johto",
+      "regionEn": "Johto",
+      "regionZh": "城都",
+      "chapterNum": 21,
+      "chapterNameEn": "Lake of Rage",
+      "zoneEn": "Lake of Rage",
+      "zoneZh": "愤怒之湖",
+      "weather": "storm",
+      "trainerEn": null,
+      "trainerZh": null,
+      "shinyOnly": false,
+      "dropRate": 0.03,
+      "shinyEncounterRate": 0.1,
+      "types": [
+        "water",
+        "dark"
+      ],
+      "encounters": {
+        "shiny": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                589,
+                462,
+                534,
+                598,
+                470,
+                465
+              ],
+              "winRate": 100,
+              "avgTurns": 15.7,
+              "avgKo": 1.38,
+              "costSummary": "全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        },
+        "normal": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                589,
+                462,
+                534,
+                598,
+                470,
+                465
+              ],
+              "winRate": 100,
+              "avgTurns": 12.5,
+              "avgKo": 0.07,
+              "costSummary": "全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "order": 4,
+      "key": "manectite",
+      "foeId": 73101,
+      "baseId": 310,
+      "nameEn": "Mega Manectric",
+      "nameZh": "超级雷电兽",
+      "stoneEn": "Manectite",
+      "stoneZh": "雷电兽进化石",
+      "region": "hoenn",
+      "regionEn": "Hoenn",
+      "regionZh": "丰缘",
+      "chapterNum": 34,
+      "chapterNameEn": "Dynamo Badge",
+      "zoneEn": "Route 110",
+      "zoneZh": "110号道路",
+      "weather": "storm",
+      "trainerEn": null,
+      "trainerZh": null,
+      "shinyOnly": false,
+      "dropRate": 0.03,
+      "shinyEncounterRate": 0.1,
+      "types": [
+        "electric"
+      ],
+      "encounters": {
+        "shiny": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                383,
+                464,
+                76,
+                450,
+                232,
+                445
+              ],
+              "winRate": 100,
+              "avgTurns": 14.1,
+              "avgKo": 2.83,
+              "costSummary": "全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        },
+        "normal": {
+          "minTierLabel": "口味·R0",
+          "minCostSummary": "0 宝石 · 0 闪 · 1 天然味(0颗) · 5 裸R0",
+          "top3": [
+            {
+              "ids": [
+                464,
+                76,
+                450,
+                232,
+                445,
+                553
+              ],
+              "winRate": 100,
+              "avgTurns": 11.7,
+              "avgKo": 0.48,
+              "costSummary": "0 宝石 · 0 闪 · 1 天然味(0颗) · 5 裸R0",
+              "tierLabel": "口味·R0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "order": 5,
+      "key": "altarianite",
+      "foeId": 73341,
+      "baseId": 334,
+      "nameEn": "Mega Altaria",
+      "nameZh": "超级七夕青鸟",
+      "stoneEn": "Altarianite",
+      "stoneZh": "七夕青鸟进化石",
+      "region": "hoenn",
+      "regionEn": "Hoenn",
+      "regionZh": "丰缘",
+      "chapterNum": 36,
+      "chapterNameEn": "Mt. Chimney",
+      "zoneEn": "Route 114",
+      "zoneZh": "114号道路",
+      "weather": "gale",
+      "trainerEn": null,
+      "trainerZh": null,
+      "shinyOnly": false,
+      "dropRate": 0.03,
+      "shinyEncounterRate": 0.1,
+      "types": [
+        "dragon",
+        "fairy"
+      ],
+      "encounters": {
+        "shiny": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                385,
+                485,
+                716,
+                378,
+                64602,
+                376
+              ],
+              "winRate": 99,
+              "avgTurns": 14.5,
+              "avgKo": 2.02,
+              "costSummary": "全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                385,
+                485,
+                64602,
+                376,
+                671,
+                700
+              ],
+              "winRate": 100,
+              "avgTurns": 12.5,
+              "avgKo": 2.55,
+              "costSummary": "0 宝石 · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "口味·R0"
+            }
+          ]
+        },
+        "normal": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                385,
+                485,
+                376,
+                671,
+                700,
+                530
+              ],
+              "winRate": 100,
+              "avgTurns": 15.4,
+              "avgKo": 2.75,
+              "costSummary": "全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "order": 6,
+      "key": "absolite",
+      "foeId": 73591,
+      "baseId": 359,
+      "nameEn": "Mega Absol",
+      "nameZh": "超级阿勃梭鲁",
+      "stoneEn": "Absolite",
+      "stoneZh": "阿勃梭鲁进化石",
+      "region": "hoenn",
+      "regionEn": "Hoenn",
+      "regionZh": "丰缘",
+      "chapterNum": 38,
+      "chapterNameEn": "Feather Badge",
+      "zoneEn": "Route 120",
+      "zoneZh": "120号道路",
+      "weather": "storm",
+      "trainerEn": null,
+      "trainerZh": null,
+      "shinyOnly": false,
+      "dropRate": 0.03,
+      "shinyEncounterRate": 0.1,
+      "types": [
+        "dark"
+      ],
+      "encounters": {
+        "shiny": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                716,
+                675,
+                671,
+                72481,
+                700,
+                560
+              ],
+              "winRate": 100,
+              "avgTurns": 20.1,
+              "avgKo": 3.84,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        },
+        "normal": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                675,
+                671,
+                700,
+                560,
+                468,
+                464
+              ],
+              "winRate": 100,
+              "avgTurns": 13.8,
+              "avgKo": 1.17,
+              "costSummary": "全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "order": 7,
+      "key": "glalitite",
+      "foeId": 73621,
+      "baseId": 362,
+      "nameEn": "Mega Glalie",
+      "nameZh": "超级冰鬼护",
+      "stoneEn": "Glalitite",
+      "stoneZh": "冰鬼护进化石",
+      "region": "hoenn",
+      "regionEn": "Hoenn",
+      "regionZh": "丰缘",
+      "chapterNum": 39,
+      "chapterNameEn": "Mt. Pyre",
+      "zoneEn": "Mt. Pyre Summit",
+      "zoneZh": "送神山山顶",
+      "weather": "snow",
+      "trainerEn": null,
+      "trainerZh": null,
+      "shinyOnly": false,
+      "dropRate": 0.03,
+      "shinyEncounterRate": 0.1,
+      "types": [
+        "ice"
+      ],
+      "encounters": {
+        "shiny": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                244,
+                485,
+                369,
+                306,
+                324,
+                637
+              ],
+              "winRate": 100,
+              "avgTurns": 16.9,
+              "avgKo": 2.71,
+              "costSummary": "全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        },
+        "normal": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                244,
+                369,
+                306,
+                324,
+                637,
+                157
+              ],
+              "winRate": 100,
+              "avgTurns": 14,
+              "avgKo": 1.31,
+              "costSummary": "全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "order": 8,
+      "key": "sharpedonite",
+      "foeId": 73191,
+      "baseId": 319,
+      "nameEn": "Mega Sharpedo",
+      "nameZh": "超级巨牙鲨",
+      "stoneEn": "Sharpedonite",
+      "stoneZh": "巨牙鲨进化石",
+      "region": "hoenn",
+      "regionEn": "Hoenn",
+      "regionZh": "丰缘",
+      "chapterNum": 40,
+      "chapterNameEn": "Mind Badge",
+      "zoneEn": "Route 124",
+      "zoneZh": "124号道路",
+      "weather": "rain",
+      "trainerEn": null,
+      "trainerZh": null,
+      "shinyOnly": false,
+      "dropRate": 0.03,
+      "shinyEncounterRate": 0.1,
+      "types": [
+        "water",
+        "dark"
+      ],
+      "encounters": {
+        "shiny": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                644,
+                465,
+                70031,
+                534,
+                462,
+                652
+              ],
+              "winRate": 100,
+              "avgTurns": 17.8,
+              "avgKo": 1.02,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        },
+        "normal": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                465,
+                70031,
+                534,
+                462,
+                652,
+                470
+              ],
+              "winRate": 100,
+              "avgTurns": 15.4,
+              "avgKo": 0.41,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "order": 9,
+      "key": "abomasite",
+      "foeId": 74601,
+      "baseId": 460,
+      "nameEn": "Mega Abomasnow",
+      "nameZh": "超级暴雪王",
+      "stoneEn": "Abomasite",
+      "stoneZh": "暴雪王进化石",
+      "region": "sinnoh",
+      "regionEn": "Sinnoh",
+      "regionZh": "神奥",
+      "chapterNum": 56,
+      "chapterNameEn": "Glacier Badge",
+      "zoneEn": "Route 216",
+      "zoneZh": "216号道路",
+      "weather": "blizzard",
+      "trainerEn": null,
+      "trainerZh": null,
+      "shinyOnly": false,
+      "dropRate": 0.03,
+      "shinyEncounterRate": 0.1,
+      "types": [
+        "grass",
+        "ice"
+      ],
+      "encounters": {
+        "shiny": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                55501,
+                637,
+                136,
+                609,
+                467,
+                655
+              ],
+              "winRate": 100,
+              "avgTurns": 16.6,
+              "avgKo": 1.42,
+              "costSummary": "全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        },
+        "normal": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                55501,
+                637,
+                136,
+                609,
+                467,
+                655
+              ],
+              "winRate": 100,
+              "avgTurns": 13.9,
+              "avgKo": 0.14,
+              "costSummary": "全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "order": 10,
+      "key": "lucarionite",
+      "foeId": 74481,
+      "baseId": 448,
+      "nameEn": "Mega Lucario",
+      "nameZh": "超级路卡利欧",
+      "stoneEn": "Lucarionite",
+      "stoneZh": "路卡利欧进化石",
+      "region": "kalos",
+      "regionEn": "Kalos",
+      "regionZh": "卡洛斯",
+      "chapterNum": 90,
+      "chapterNameEn": "Plant Badge",
+      "zoneEn": "Tower of Mastery",
+      "zoneZh": "精练之塔",
+      "weather": null,
+      "trainerEn": "Korrina",
+      "trainerZh": "可尔妮",
+      "shinyOnly": true,
+      "dropRate": 1,
+      "shinyEncounterRate": 1,
+      "types": [
+        "fighting",
+        "steel"
+      ],
+      "encounters": {
+        "shiny": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                637,
+                55501,
+                6,
+                609,
+                534,
+                324
+              ],
+              "winRate": 100,
+              "avgTurns": 14.3,
+              "avgKo": 1.83,
+              "costSummary": "全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
