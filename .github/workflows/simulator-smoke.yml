@@ -17,6 +17,8 @@ on:
       - 'data-v2/**'
       - 'scripts/site-data.smoke.mjs'
       - 'scripts/optimizer.smoke.mjs'
+      - 'scripts/site-links.smoke.mjs'
+      - 'index.html'
       - 'team-optimizer.worker.mjs'
       - '.github/workflows/simulator-smoke.yml'
   pull_request:
@@ -42,6 +44,8 @@ jobs:
           done
       - name: Check source data integrity
         run: node scripts/site-data.smoke.mjs
+      - name: Check site links and simulator modes
+        run: node scripts/site-links.smoke.mjs
       - name: Run team optimizer smoke tests
         run: node scripts/optimizer.smoke.mjs
       - name: Run win-rate engine smoke tests
