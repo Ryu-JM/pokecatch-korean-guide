@@ -22,6 +22,8 @@ assert.equal(dex.list.filter(p => p.legendInfo).length, 85, 'Legendary acquisiti
 assert.equal(dex.list.filter(p => p.formNoteEn).length, 152, 'Special form note coverage');
 assert.equal(dex.sourceVersion, '0.6.292', 'Pokedex source version');
 assert.equal(priority.systems.shiny.items.length, 314, 'Shiny ranking pool');
+assert.equal(priority.systems.taste.items.length, 376, 'Taste priority pool');
+assert.equal(priority.systems.rank.items.length, 376, 'Rank-up priority pool');
 assert.equal(bosses.bosses.length, 67, 'Legendary boss dataset');
 assert.equal(candy.types.length, 18, 'Candy Factory type count');
 assert.equal(bloc.bosses.length, 16, 'Bloc boss count');
@@ -35,7 +37,23 @@ const dexIds = new Set(dex.list.map(p => Number(p.id)));
 const assertDexRef = (id, label) => {
   assert.ok(Number.isInteger(Number(id)) && dexIds.has(Number(id)), `${label}: unknown Pokedex ID ${id}`);
 };
-for (const item of priority.systems.shiny.items) assertDexRef(item.id, 'Shiny ranking');
+for (const [systemName, system] of Object.entries(priority.systems)) {
+  const items = system.items || [];
+  assert.ok(items.length > 0, `${systemName} priority data must not be empty`);
+  assert.equal(new Set(items.map(p => Number(p.id))).size, items.length, `${systemName} priority IDs unique`);
+  assert.ok(items.every(p => Number.isFinite(p.combo) && p.combo >= 0 && p.combo <= 100), `${systemName} combo scores valid`);
+  assert.ok(items.every(p => Number.isFinite(p.end) && p.end >= 0 && p.end <= 100), `${systemName} end scores valid`);
+  assert.ok(items.every(p => Number.isFinite(p.res) && p.res >= 0 && p.res <= 100), `${systemName} resource scores valid`);
+  for (const item of items) assertDexRef(item.id, `${systemName} priority`);
+}
+const priorityScript = await readFile(new URL('../guides/priority-guides.js', import.meta.url), 'utf8');
+for (const path of ['../data/priority-2d.json', '../data/pokedex.json', '../data/pokemon-index.json']) {
+  assert.ok(priorityScript.includes(`fetch("${path}")`), `priority guide data dependency exists: ${path}`);
+}
+for (const [page, kind] of [['rank-up-priority.html', 'rank'], ['shiny-priority.html', 'shiny'], ['taste-priority.html', 'taste']]) {
+  const html = await readFile(new URL(`../guides/${page}`, import.meta.url), 'utf8');
+  assert.ok(html.includes(`data-kind="${kind}"`) && html.includes('priority-guides.js'), `${page} is wired to priority guide engine`);
+}
 for (const boss of bosses.bosses) assertDexRef(boss.foeId, `Legendary boss ${boss.foeId}`);
 for (const raid of chapterRaids.raids) {
   assertDexRef(raid.baseId, `Chapter raid base ${raid.nameKo}`);
@@ -111,7 +129,7 @@ const staleFamilies = Object.entries(versions)
   .map(([family, version]) => `${family}=v${version}`);
 
 process.stdout.write(
-  'site data audit passed: 909 dex records; 314 shiny candidates; 67 legendary bosses; ' +
+  'site data audit passed: 909 dex records; 314 shiny, 376 taste, 376 rank candidates; 67 legendary bosses; ' +
   `${bossEntries} boss recommendations; ${Object.values(partyAudit).reduce((n, x) => n + x.parties, 0)} party arrays checked; ` +
   `all species references valid. Source versions: ${JSON.stringify(versions)}. ` +
   `Older source snapshots: ${staleFamilies.join(', ') || 'none'}\\n`
