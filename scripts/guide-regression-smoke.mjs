@@ -76,7 +76,9 @@ try {
   await sinnohChampion.waitFor({state:"attached"});
   await ensureOpen(sinnohChampion);
   assert.ok((await sinnohChampion.innerText()).includes("월드 보스 해금"),"Sinnoh League clear at chapter 65 should unlock the World Boss");
-  assert.ok(!(await sinnoh.locator('.chapter[data-search*="66"]').innerText()).includes("월드 보스 해금"),"Stark Mountain chapter 66 must not be labeled as the World Boss unlock");
+  const sinnohPost=sinnoh.locator('.chapter[data-search*="66"]');
+  await ensureOpen(sinnohPost);
+  assert.ok(!(await sinnohPost.innerText()).includes("월드 보스 해금"),"Stark Mountain chapter 66 must not be labeled as the World Boss unlock");
   await page.locator("#chapter-search").fill("게치스");
   const unovaGhetsis=page.locator('#region-list .region-panel:nth-child(5) .chapter[data-search*="83"]');
   await unovaGhetsis.waitFor({state:"attached"});
@@ -89,7 +91,9 @@ try {
   await kalosChampion.waitFor({state:"attached"});
   await ensureOpen(kalosChampion);
   assert.ok((await kalosChampion.innerText()).includes("사탕 공장 2회/일") && (await kalosChampion.innerText()).includes("챕터 메가 레이드"),"Kalos League clear at chapter 101 should unlock the second Candy Factory run and Chapter Mega Raids");
-  assert.ok(!(await kalos.locator('.chapter[data-search*="102"]').innerText()).includes("챕터 메가 레이드"),"post-League chapter 102 must not be labeled as the Chapter Mega Raid unlock");
+  const kalosPost=kalos.locator('.chapter[data-search*="102"]');
+  await ensureOpen(kalosPost);
+  assert.ok(!(await kalosPost.innerText()).includes("챕터 메가 레이드"),"post-League chapter 102 must not be labeled as the Chapter Mega Raid unlock");
   await page.locator("#chapter-search").fill("웅");
   assert.ok(await page.locator("#region-list .chapter:visible").count()>0,"chapter search should filter the in-page roadmap");
   await page.locator("#chapter-search").fill("성도");
