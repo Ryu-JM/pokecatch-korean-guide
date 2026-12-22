@@ -33,7 +33,7 @@ try {
   await page.locator("#boss-select").selectOption({ index: 1 });
   await page.waitForTimeout(100);
   assert.ok(!(await page.locator("#boss-detail").innerText()).includes("No.undefined"), "Changing boss should keep a valid name");
-  await page.locator("#boss-tier").selectOption("1");
+  await page.locator("#boss-tier").selectOption({ index: 1 });
   await page.waitForTimeout(100);
   assert.ok(!(await page.locator("#boss-detail").innerText()).includes("No.undefined"), "Changing boss tier should keep a valid name");
 
