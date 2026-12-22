@@ -44,7 +44,7 @@ function render(){
  const teams=teamSort(block.top5);
  const best=teams.reduce((x,y)=>!x||y.winRate>x.winRate?y:x,null);
  $("#metrics").innerHTML=[["보스 HP",Number(block.bossHp||0).toLocaleString()],["최소 추천 조건",ko(block.minCostSummary||block.minTierLabel||"자료 없음")],["추천 팀",teams.length+"개"],["최고 승률",best?best.winRate+"%":"—"]].map(([k,v])=>'<div class="metric"><span class="muted">'+esc(k)+'</span><strong>'+esc(v)+'</strong></div>').join("");
- $("#teams").innerHTML=teams.map(x=>'<article class="card"><div class="card-head"><b>추천 팀 '+x.rank+'</b><button class="copy" type="button" data-copy="'+esc(x.ids.join(", "))+'">ID 복사</button></div><h3>'+x.winRate+'% 승률</h3><div class="pk-team">'+x.ids.map(id=>'<div>'+window.pkImage(id,esc(nm(id)),58)+'<small>'+esc(nm(id))+'</small><small class="muted">#'+id+'</small></div>').join("")+'</div><p class="muted">'+esc(ko(x.costSummary))+'</p><p class="muted">평균 기절 '+x.avgKo+' · 평균 턴 '+x.avgTurns+'</p></article>').join("")||'<p class="empty">추천 팀 데이터가 없습니다.</p>';
+ $("#teams").innerHTML=teams.map(x=>'<article class="card"><div class="card-head"><b>추천 팀 '+x.rank+'</b><button class="copy" type="button" data-copy="'+esc(x.ids.join(", "))+'">ID 복사</button></div><h3>'+x.winRate+'% 승률</h3><div class="pk-team">'+x.ids.map(id=>'<div>'+window.pkImage(id,nm(id),58)+'<small>'+esc(nm(id))+'</small><small class="muted">#'+id+'</small></div>').join("")+'</div><p class="muted">'+esc(ko(x.costSummary))+'</p><p class="muted">평균 기절 '+x.avgKo+' · 평균 턴 '+x.avgTurns+'</p></article>').join("")||'<p class="empty">추천 팀 데이터가 없습니다.</p>';
 }
 function selectBoss(id){selectedId=Number(id);renderList();render();}
 $("#boss-list").addEventListener("click",e=>{const btn=e.target.closest("[data-id]");if(btn)selectBoss(btn.dataset.id);});
