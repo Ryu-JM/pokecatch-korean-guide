@@ -31,6 +31,16 @@ try {
   const firstChapter=firstRegion.locator(".chapter").first();
   await ensureOpen(firstChapter);
   await firstChapter.locator(".branch-content .party").first().waitFor({state:"attached",timeout:15000});
+  assert.equal(await firstRegion.locator(".setup-starter").inputValue(),"1","Kanto default setup should select Bulbasaur");
+  assert.equal(await firstRegion.locator(".setup-fossil").inputValue(),"dome-fossil","Kanto default setup should select Dome Fossil");
+  assert.equal(await firstChapter.locator(".branch-content").getAttribute("data-branch-index"),"6","default Bulbasaur + Dome Fossil + easy pool must map to official branch 6");
+  await firstRegion.locator(".setup-starter").selectOption("4");
+  assert.equal(await firstChapter.locator(".branch-content").getAttribute("data-branch-index"),"8","switching to Charmander must update the official branch mapping");
+  await firstRegion.locator(".setup-starter").selectOption("1");
+  await firstRegion.locator(".setup-hard-pool").check();
+  assert.equal(await firstChapter.locator(".branch-content").getAttribute("data-branch-index"),"3","enabling high-barrier pool must select the full-pool official branch");
+  await firstRegion.locator(".setup-hard-pool").uncheck();
+  assert.ok(await firstChapter.locator(".branch-select").count()===0,"setup variants must not be exposed as arbitrary per-chapter branch choices");
   assert.ok(await firstChapter.locator(".enemy-row .mon-card").count()>0,"chapter opponent party should render");
   assert.ok(await firstChapter.locator(".party .mon-card").count()>=6,"recommended party should render six Pokémon");
   assert.ok(await firstChapter.locator(".pokemon-list .pokemon-pill").count()>0,"chapter obtainable Pokémon should render when habitat data exists");
