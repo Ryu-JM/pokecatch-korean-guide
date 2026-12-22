@@ -1,18 +1,29 @@
-// Ensure local pages, nested guide links, and all simulator modes exist.
+// Ensure every shipped page resolves its local HTML, CSS, JS, and data references.
 import assert from 'node:assert/strict';
-import { readFile, access } from 'node:fs/promises';
+import { readFile, access, readdir } from 'node:fs/promises';
 import { constants } from 'node:fs';
 
-const pages = ['index.html', 'dex.html', 'shiny.html', 'strategies.html', 'simulator.html', 'guides/index.html'];
+const rootPages = ['index.html', 'dex.html', 'shiny.html', 'strategies.html', 'simulator.html'];
+const [guideFiles, referenceFiles] = await Promise.all([
+  readdir(new URL('../guides/', import.meta.url)),
+  readdir(new URL('../reference/', import.meta.url))
+]);
+const nestedPages = [
+  ...guideFiles.filter(file => file.endsWith('.html')).map(file => 'guides/' + file),
+  ...referenceFiles.filter(file => file.endsWith('.html')).map(file => 'reference/' + file)
+];
+const pages = [...rootPages, ...nestedPages];
+
 for (const page of pages) {
   const pageUrl = new URL('../' + page, import.meta.url);
   const html = await readFile(pageUrl, 'utf8');
-  const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m => m[1]);
+  const refs = [...html.matchAll(/(?:href|src)=["']([^"']+)["']/g)].map(m => m[1]);
   for (const ref of refs) {
-    if (!ref.startsWith('./') && !ref.startsWith('../')) continue;
+    if (!ref || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(ref)) continue;
     const localPath = ref.split(/[?#]/)[0];
     if (!localPath) continue;
     const target = new URL(localPath, pageUrl);
+    if (target.protocol !== 'file:') continue;
     try {
       await access(target, constants.R_OK);
     } catch {
@@ -26,4 +37,4 @@ const modes = ['zone','elite','chroma','mega','chapterRaid','roam','league','gym
 for (const mode of modes) {
   assert.ok(simulator.includes('value="' + mode + '"'), 'simulator mode exists: ' + mode);
 }
-process.stdout.write('site link smoke tests passed: 6 pages, nested guide resources, and all 18 simulator modes.\\n');
+process.stdout.write('site link smoke tests passed: ' + pages.length + ' pages, all local references, and all 18 simulator modes.\\n');
