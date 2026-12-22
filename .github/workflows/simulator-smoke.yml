@@ -62,6 +62,8 @@ jobs:
         run: node scripts/i18n-smoke.mjs
       - name: Check source data integrity
         run: node scripts/site-data.smoke.mjs
+      - name: Check Box team and move rules
+        run: node scripts/box-tools.smoke.mjs
       - name: Check daily raid archive
         run: node scripts/daily-raids.smoke.mjs
       - name: Check site links and simulator modes
