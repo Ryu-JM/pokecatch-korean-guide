@@ -1,0 +1,4948 @@
+{
+  "zoneKo": "친구 사파리",
+  "cycle": [
+    "grass",
+    "fire",
+    "water",
+    "bug",
+    "electric",
+    "rock",
+    "fairy",
+    "ground",
+    "ghost",
+    "flying",
+    "ice",
+    "fighting",
+    "psychic",
+    "poison",
+    "dragon",
+    "normal",
+    "steel",
+    "dark"
+  ],
+  "typeKo": {
+    "grass": "풀",
+    "fire": "불꽃",
+    "water": "물",
+    "bug": "벌레",
+    "electric": "전기",
+    "rock": "바위",
+    "fairy": "페어리",
+    "ground": "땅",
+    "ghost": "고스트",
+    "flying": "비행",
+    "ice": "얼음",
+    "fighting": "격투",
+    "psychic": "에스퍼",
+    "poison": "독",
+    "dragon": "드래곤",
+    "normal": "노말",
+    "steel": "강철",
+    "dark": "악"
+  },
+  "conditionKo": {
+    "day": "낮",
+    "night": "밤",
+    "sun": "맑음",
+    "rain": "비",
+    "storm": "폭풍"
+  },
+  "pools": {
+    "grass": [
+      {
+        "id": 274,
+        "nameKo": "잎새코",
+        "nameEn": "Nuzleaf",
+        "regionKo": "호연",
+        "conditions": [],
+        "types": [
+          "grass",
+          "dark"
+        ]
+      },
+      {
+        "id": 44,
+        "nameKo": "냄새꼬",
+        "nameEn": "Gloom",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "grass",
+          "poison"
+        ]
+      },
+      {
+        "id": 286,
+        "nameKo": "버섯모",
+        "nameEn": "Breloom",
+        "regionKo": "호연",
+        "conditions": [],
+        "types": [
+          "grass",
+          "fighting"
+        ]
+      },
+      {
+        "id": 673,
+        "nameKo": "고고트",
+        "nameEn": "Gogoat",
+        "regionKo": "칼로스",
+        "conditions": [],
+        "types": [
+          "grass"
+        ]
+      },
+      {
+        "id": 46,
+        "nameKo": "파라스",
+        "nameEn": "Paras",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "bug",
+          "grass"
+        ]
+      },
+      {
+        "id": 114,
+        "nameKo": "덩쿠리",
+        "nameEn": "Tangela",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "grass"
+        ]
+      },
+      {
+        "id": 556,
+        "nameKo": "마라카치",
+        "nameEn": "Maractus",
+        "regionKo": "하나",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "grass"
+        ]
+      },
+      {
+        "id": 273,
+        "nameKo": "도토링",
+        "nameEn": "Seedot",
+        "regionKo": "호연",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "grass"
+        ]
+      },
+      {
+        "id": 331,
+        "nameKo": "선인왕",
+        "nameEn": "Cacnea",
+        "regionKo": "호연",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "grass"
+        ]
+      },
+      {
+        "id": 191,
+        "nameKo": "해너츠",
+        "nameEn": "Sunkern",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "grass"
+        ]
+      },
+      {
+        "id": 357,
+        "nameKo": "트로피우스",
+        "nameEn": "Tropius",
+        "regionKo": "호연",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "grass",
+          "flying"
+        ]
+      },
+      {
+        "id": 459,
+        "nameKo": "눈쓰개",
+        "nameEn": "Snover",
+        "regionKo": "신오",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "grass",
+          "ice"
+        ]
+      },
+      {
+        "id": 285,
+        "nameKo": "버섯꼬",
+        "nameEn": "Shroomish",
+        "regionKo": "호연",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "grass"
+        ]
+      },
+      {
+        "id": 585,
+        "nameKo": "사철록",
+        "nameEn": "Deerling",
+        "regionKo": "하나",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "normal",
+          "grass"
+        ]
+      },
+      {
+        "id": 43,
+        "nameKo": "뚜벅쵸",
+        "nameEn": "Oddish",
+        "regionKo": "관동",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "grass",
+          "poison"
+        ]
+      },
+      {
+        "id": 332,
+        "nameKo": "밤선인",
+        "nameEn": "Cacturne",
+        "regionKo": "호연",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "grass",
+          "dark"
+        ]
+      },
+      {
+        "id": 708,
+        "nameKo": "나목령",
+        "nameEn": "Phantump",
+        "regionKo": "칼로스",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "ghost",
+          "grass"
+        ]
+      },
+      {
+        "id": 710,
+        "nameKo": "호바귀",
+        "nameEn": "Pumpkaboo",
+        "regionKo": "칼로스",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "ghost",
+          "grass"
+        ]
+      },
+      {
+        "id": 511,
+        "nameKo": "야나프",
+        "nameEn": "Pansage",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "grass"
+        ]
+      },
+      {
+        "id": 548,
+        "nameKo": "치릴리",
+        "nameEn": "Petilil",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "grass"
+        ]
+      },
+      {
+        "id": 597,
+        "nameKo": "철시드",
+        "nameEn": "Ferroseed",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "grass",
+          "steel"
+        ]
+      },
+      {
+        "id": 1,
+        "nameKo": "이상해씨",
+        "nameEn": "Bulbasaur",
+        "regionKo": "관동",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "grass",
+          "poison"
+        ]
+      },
+      {
+        "id": 2,
+        "nameKo": "이상해풀",
+        "nameEn": "Ivysaur",
+        "regionKo": "관동",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "grass",
+          "poison"
+        ]
+      },
+      {
+        "id": 540,
+        "nameKo": "두르보",
+        "nameEn": "Sewaddle",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "bug",
+          "grass"
+        ]
+      },
+      {
+        "id": 541,
+        "nameKo": "두르쿤",
+        "nameEn": "Swadloon",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "bug",
+          "grass"
+        ]
+      },
+      {
+        "id": 586,
+        "nameKo": "바라철록",
+        "nameEn": "Sawsbuck",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "normal",
+          "grass"
+        ]
+      },
+      {
+        "id": 650,
+        "nameKo": "도치마론",
+        "nameEn": "Chespin",
+        "regionKo": "칼로스",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "grass"
+        ]
+      },
+      {
+        "id": 651,
+        "nameKo": "도치보구",
+        "nameEn": "Quilladin",
+        "regionKo": "칼로스",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "grass"
+        ]
+      },
+      {
+        "id": 672,
+        "nameKo": "메이클",
+        "nameEn": "Skiddo",
+        "regionKo": "칼로스",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "grass"
+        ]
+      }
+    ],
+    "fire": [
+      {
+        "id": 58,
+        "nameKo": "가디",
+        "nameEn": "Growlithe",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "fire"
+        ]
+      },
+      {
+        "id": 5,
+        "nameKo": "리자드",
+        "nameEn": "Charmeleon",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "fire"
+        ]
+      },
+      {
+        "id": 38,
+        "nameKo": "나인테일",
+        "nameEn": "Ninetales",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "fire"
+        ]
+      },
+      {
+        "id": 668,
+        "nameKo": "화염레오",
+        "nameEn": "Pyroar",
+        "regionKo": "칼로스",
+        "conditions": [],
+        "types": [
+          "fire",
+          "normal"
+        ]
+      },
+      {
+        "id": 228,
+        "nameKo": "델빌",
+        "nameEn": "Houndour",
+        "regionKo": "성도",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "dark",
+          "fire"
+        ]
+      },
+      {
+        "id": 126,
+        "nameKo": "마그마",
+        "nameEn": "Magmar",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "fire"
+        ]
+      },
+      {
+        "id": 636,
+        "nameKo": "활화르바",
+        "nameEn": "Larvesta",
+        "regionKo": "하나",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "bug",
+          "fire"
+        ]
+      },
+      {
+        "id": 37,
+        "nameKo": "식스테일",
+        "nameEn": "Vulpix",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "fire"
+        ]
+      },
+      {
+        "id": 77,
+        "nameKo": "포니타",
+        "nameEn": "Ponyta",
+        "regionKo": "관동",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "fire"
+        ]
+      },
+      {
+        "id": 218,
+        "nameKo": "마그마그",
+        "nameEn": "Slugma",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "fire"
+        ]
+      },
+      {
+        "id": 4,
+        "nameKo": "파이리",
+        "nameEn": "Charmander",
+        "regionKo": "관동",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "fire"
+        ]
+      },
+      {
+        "id": 653,
+        "nameKo": "푸호꼬",
+        "nameEn": "Fennekin",
+        "regionKo": "칼로스",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "fire"
+        ]
+      },
+      {
+        "id": 607,
+        "nameKo": "불켜미",
+        "nameEn": "Litwick",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "ghost",
+          "fire"
+        ]
+      },
+      {
+        "id": 608,
+        "nameKo": "램프라",
+        "nameEn": "Lampent",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "ghost",
+          "fire"
+        ]
+      },
+      {
+        "id": 662,
+        "nameKo": "불화살빈",
+        "nameEn": "Fletchinder",
+        "regionKo": "칼로스",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "fire",
+          "flying"
+        ]
+      },
+      {
+        "id": 219,
+        "nameKo": "마그카르고",
+        "nameEn": "Magcargo",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "fire",
+          "rock"
+        ]
+      },
+      {
+        "id": 513,
+        "nameKo": "바오프",
+        "nameEn": "Pansear",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "fire"
+        ]
+      },
+      {
+        "id": 322,
+        "nameKo": "둔타",
+        "nameEn": "Numel",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "fire",
+          "ground"
+        ]
+      },
+      {
+        "id": 323,
+        "nameKo": "폭타",
+        "nameEn": "Camerupt",
+        "regionKo": "호연",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "fire",
+          "ground"
+        ]
+      },
+      {
+        "id": 654,
+        "nameKo": "테르나",
+        "nameEn": "Braixen",
+        "regionKo": "칼로스",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "fire"
+        ]
+      },
+      {
+        "id": 667,
+        "nameKo": "레오꼬",
+        "nameEn": "Litleo",
+        "regionKo": "칼로스",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "fire",
+          "normal"
+        ]
+      }
+    ],
+    "water": [
+      {
+        "id": 87,
+        "nameKo": "쥬레곤",
+        "nameEn": "Dewgong",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "water",
+          "ice"
+        ]
+      },
+      {
+        "id": 91,
+        "nameKo": "파르셀",
+        "nameEn": "Cloyster",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "water",
+          "ice"
+        ]
+      },
+      {
+        "id": 131,
+        "nameKo": "라프라스",
+        "nameEn": "Lapras",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "water",
+          "ice"
+        ]
+      },
+      {
+        "id": 656,
+        "nameKo": "개구마르",
+        "nameEn": "Froakie",
+        "regionKo": "칼로스",
+        "conditions": [],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 689,
+        "nameKo": "거북손데스",
+        "nameEn": "Barbaracle",
+        "regionKo": "칼로스",
+        "conditions": [],
+        "types": [
+          "rock",
+          "water"
+        ]
+      },
+      {
+        "id": 7,
+        "nameKo": "꼬부기",
+        "nameEn": "Squirtle",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 8,
+        "nameKo": "어니부기",
+        "nameEn": "Wartortle",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 60,
+        "nameKo": "발챙이",
+        "nameEn": "Poliwag",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 98,
+        "nameKo": "크랩",
+        "nameEn": "Krabby",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 363,
+        "nameKo": "대굴레오",
+        "nameEn": "Spheal",
+        "regionKo": "호연",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "ice",
+          "water"
+        ]
+      },
+      {
+        "id": 418,
+        "nameKo": "브이젤",
+        "nameEn": "Buizel",
+        "regionKo": "신오",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 657,
+        "nameKo": "개굴반장",
+        "nameEn": "Frogadier",
+        "regionKo": "칼로스",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 61,
+        "nameKo": "슈륙챙이",
+        "nameEn": "Poliwhirl",
+        "regionKo": "관동",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 129,
+        "nameKo": "잉어킹",
+        "nameEn": "Magikarp",
+        "regionKo": "관동",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 183,
+        "nameKo": "마릴",
+        "nameEn": "Marill",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "water",
+          "fairy"
+        ]
+      },
+      {
+        "id": 194,
+        "nameKo": "우파",
+        "nameEn": "Wooper",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "water",
+          "ground"
+        ]
+      },
+      {
+        "id": 419,
+        "nameKo": "플로젤",
+        "nameEn": "Floatzel",
+        "regionKo": "신오",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 423,
+        "nameKo": "트리토돈",
+        "nameEn": "Gastrodon",
+        "regionKo": "신오",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "water",
+          "ground"
+        ]
+      },
+      {
+        "id": 86,
+        "nameKo": "쥬쥬",
+        "nameEn": "Seel",
+        "regionKo": "관동",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 90,
+        "nameKo": "셀러",
+        "nameEn": "Shellder",
+        "regionKo": "관동",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 130,
+        "nameKo": "갸라도스",
+        "nameEn": "Gyarados",
+        "regionKo": "관동",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "water",
+          "flying"
+        ]
+      },
+      {
+        "id": 184,
+        "nameKo": "마릴리",
+        "nameEn": "Azumarill",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "water",
+          "fairy"
+        ]
+      },
+      {
+        "id": 195,
+        "nameKo": "누오",
+        "nameEn": "Quagsire",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "water",
+          "ground"
+        ]
+      },
+      {
+        "id": 222,
+        "nameKo": "코산호",
+        "nameEn": "Corsola",
+        "regionKo": "성도",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "water",
+          "rock"
+        ]
+      },
+      {
+        "id": 223,
+        "nameKo": "총어",
+        "nameEn": "Remoraid",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 224,
+        "nameKo": "대포무노",
+        "nameEn": "Octillery",
+        "regionKo": "성도",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 283,
+        "nameKo": "비구술",
+        "nameEn": "Surskit",
+        "regionKo": "호연",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "water"
+        ]
+      },
+      {
+        "id": 341,
+        "nameKo": "가재군",
+        "nameEn": "Corphish",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 342,
+        "nameKo": "가재장군",
+        "nameEn": "Crawdaunt",
+        "regionKo": "호연",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "water",
+          "dark"
+        ]
+      },
+      {
+        "id": 400,
+        "nameKo": "비버통",
+        "nameEn": "Bibarel",
+        "regionKo": "신오",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "normal",
+          "water"
+        ]
+      },
+      {
+        "id": 422,
+        "nameKo": "깝질무",
+        "nameEn": "Shellos",
+        "regionKo": "신오",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 515,
+        "nameKo": "앗차프",
+        "nameEn": "Panpour",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 535,
+        "nameKo": "동챙이",
+        "nameEn": "Tympole",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "water"
+        ]
+      },
+      {
+        "id": 536,
+        "nameKo": "두까비",
+        "nameEn": "Palpitoad",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "water",
+          "ground"
+        ]
+      },
+      {
+        "id": 580,
+        "nameKo": "꼬지보리",
+        "nameEn": "Ducklett",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "water",
+          "flying"
+        ]
+      },
+      {
+        "id": 581,
+        "nameKo": "스완나",
+        "nameEn": "Swanna",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "water",
+          "flying"
+        ]
+      },
+      {
+        "id": 688,
+        "nameKo": "거북손손",
+        "nameEn": "Binacle",
+        "regionKo": "칼로스",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "rock",
+          "water"
+        ]
+      }
+    ],
+    "bug": [
+      {
+        "id": 49,
+        "nameKo": "도나리",
+        "nameEn": "Venomoth",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 127,
+        "nameKo": "쁘사이저",
+        "nameEn": "Pinsir",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "bug"
+        ]
+      },
+      {
+        "id": 213,
+        "nameKo": "단단지",
+        "nameEn": "Shuckle",
+        "regionKo": "성도",
+        "conditions": [],
+        "types": [
+          "bug",
+          "rock"
+        ]
+      },
+      {
+        "id": 205,
+        "nameKo": "쏘콘",
+        "nameEn": "Forretress",
+        "regionKo": "성도",
+        "conditions": [],
+        "types": [
+          "bug",
+          "steel"
+        ]
+      },
+      {
+        "id": 636,
+        "nameKo": "활화르바",
+        "nameEn": "Larvesta",
+        "regionKo": "하나",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "bug",
+          "fire"
+        ]
+      },
+      {
+        "id": 46,
+        "nameKo": "파라스",
+        "nameEn": "Paras",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "bug",
+          "grass"
+        ]
+      },
+      {
+        "id": 48,
+        "nameKo": "콘팡",
+        "nameEn": "Venonat",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 415,
+        "nameKo": "세꿀버리",
+        "nameEn": "Combee",
+        "regionKo": "신오",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "bug",
+          "flying"
+        ]
+      },
+      {
+        "id": 12,
+        "nameKo": "버터플",
+        "nameEn": "Butterfree",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "bug",
+          "flying"
+        ]
+      },
+      {
+        "id": 666,
+        "nameKo": "비비용",
+        "nameEn": "Vivillon",
+        "regionKo": "칼로스",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "bug",
+          "flying"
+        ]
+      },
+      {
+        "id": 214,
+        "nameKo": "헤라크로스",
+        "nameEn": "Heracross",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "bug",
+          "fighting"
+        ]
+      },
+      {
+        "id": 268,
+        "nameKo": "카스쿤",
+        "nameEn": "Cascoon",
+        "regionKo": "호연",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "bug"
+        ]
+      },
+      {
+        "id": 13,
+        "nameKo": "뿔충이",
+        "nameEn": "Weedle",
+        "regionKo": "관동",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 14,
+        "nameKo": "딱충이",
+        "nameEn": "Kakuna",
+        "regionKo": "관동",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 204,
+        "nameKo": "피콘",
+        "nameEn": "Pineco",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "bug"
+        ]
+      },
+      {
+        "id": 451,
+        "nameKo": "스콜피",
+        "nameEn": "Skorupi",
+        "regionKo": "신오",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "poison",
+          "bug"
+        ]
+      },
+      {
+        "id": 283,
+        "nameKo": "비구술",
+        "nameEn": "Surskit",
+        "regionKo": "호연",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "water"
+        ]
+      },
+      {
+        "id": 165,
+        "nameKo": "레디바",
+        "nameEn": "Ledyba",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "flying"
+        ]
+      },
+      {
+        "id": 290,
+        "nameKo": "토중몬",
+        "nameEn": "Nincada",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "bug",
+          "ground"
+        ]
+      },
+      {
+        "id": 313,
+        "nameKo": "볼비트",
+        "nameEn": "Volbeat",
+        "regionKo": "호연",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug"
+        ]
+      },
+      {
+        "id": 314,
+        "nameKo": "네오비트",
+        "nameEn": "Illumise",
+        "regionKo": "호연",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "bug"
+        ]
+      },
+      {
+        "id": 557,
+        "nameKo": "돌살이",
+        "nameEn": "Dwebble",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "rock"
+        ]
+      },
+      {
+        "id": 10,
+        "nameKo": "캐터피",
+        "nameEn": "Caterpie",
+        "regionKo": "관동",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug"
+        ]
+      },
+      {
+        "id": 167,
+        "nameKo": "페이검",
+        "nameEn": "Spinarak",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 168,
+        "nameKo": "아리아도스",
+        "nameEn": "Ariados",
+        "regionKo": "성도",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 265,
+        "nameKo": "개무소",
+        "nameEn": "Wurmple",
+        "regionKo": "호연",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug"
+        ]
+      },
+      {
+        "id": 267,
+        "nameKo": "뷰티플라이",
+        "nameEn": "Beautifly",
+        "regionKo": "호연",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "bug",
+          "flying"
+        ]
+      },
+      {
+        "id": 284,
+        "nameKo": "비나방",
+        "nameEn": "Masquerain",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "bug",
+          "flying"
+        ]
+      },
+      {
+        "id": 540,
+        "nameKo": "두르보",
+        "nameEn": "Sewaddle",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "bug",
+          "grass"
+        ]
+      },
+      {
+        "id": 541,
+        "nameKo": "두르쿤",
+        "nameEn": "Swadloon",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "bug",
+          "grass"
+        ]
+      },
+      {
+        "id": 543,
+        "nameKo": "마디네",
+        "nameEn": "Venipede",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 544,
+        "nameKo": "휠구",
+        "nameEn": "Whirlipede",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 595,
+        "nameKo": "파쪼옥",
+        "nameEn": "Joltik",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "electric"
+        ]
+      },
+      {
+        "id": 596,
+        "nameKo": "전툴라",
+        "nameEn": "Galvantula",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "bug",
+          "electric"
+        ]
+      },
+      {
+        "id": 664,
+        "nameKo": "분이벌레",
+        "nameEn": "Scatterbug",
+        "regionKo": "칼로스",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "bug"
+        ]
+      }
+    ],
+    "electric": [
+      {
+        "id": 25,
+        "nameKo": "피카츄",
+        "nameEn": "Pikachu",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "electric"
+        ]
+      },
+      {
+        "id": 694,
+        "nameKo": "목도리키텔",
+        "nameEn": "Helioptile",
+        "regionKo": "칼로스",
+        "conditions": [],
+        "types": [
+          "electric",
+          "normal"
+        ]
+      },
+      {
+        "id": 82,
+        "nameKo": "레어코일",
+        "nameEn": "Magneton",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "electric",
+          "steel"
+        ]
+      },
+      {
+        "id": 101,
+        "nameKo": "붐볼",
+        "nameEn": "Electrode",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "electric"
+        ]
+      },
+      {
+        "id": 125,
+        "nameKo": "에레브",
+        "nameEn": "Electabuzz",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "electric"
+        ]
+      },
+      {
+        "id": 81,
+        "nameKo": "코일",
+        "nameEn": "Magnemite",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "electric",
+          "steel"
+        ]
+      },
+      {
+        "id": 522,
+        "nameKo": "줄뮤마",
+        "nameEn": "Blitzle",
+        "regionKo": "하나",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "electric"
+        ]
+      },
+      {
+        "id": 310,
+        "nameKo": "썬더볼트",
+        "nameEn": "Manectric",
+        "regionKo": "호연",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "electric"
+        ]
+      },
+      {
+        "id": 100,
+        "nameKo": "찌리리공",
+        "nameEn": "Voltorb",
+        "regionKo": "관동",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "electric"
+        ]
+      },
+      {
+        "id": 523,
+        "nameKo": "제브라이카",
+        "nameEn": "Zebstrika",
+        "regionKo": "하나",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "electric"
+        ]
+      },
+      {
+        "id": 702,
+        "nameKo": "데덴네",
+        "nameEn": "Dedenne",
+        "regionKo": "칼로스",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "electric",
+          "fairy"
+        ]
+      },
+      {
+        "id": 417,
+        "nameKo": "파치리스",
+        "nameEn": "Pachirisu",
+        "regionKo": "신오",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "electric"
+        ]
+      },
+      {
+        "id": 587,
+        "nameKo": "에몽가",
+        "nameEn": "Emolga",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "electric",
+          "flying"
+        ]
+      },
+      {
+        "id": 618,
+        "nameKo": "메더",
+        "nameEn": "Stunfisk",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "ground",
+          "electric"
+        ]
+      },
+      {
+        "id": 309,
+        "nameKo": "썬더라이",
+        "nameEn": "Electrike",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "electric"
+        ]
+      },
+      {
+        "id": 403,
+        "nameKo": "꼬링크",
+        "nameEn": "Shinx",
+        "regionKo": "신오",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "electric"
+        ]
+      },
+      {
+        "id": 404,
+        "nameKo": "럭시오",
+        "nameEn": "Luxio",
+        "regionKo": "신오",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "electric"
+        ]
+      },
+      {
+        "id": 595,
+        "nameKo": "파쪼옥",
+        "nameEn": "Joltik",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "electric"
+        ]
+      },
+      {
+        "id": 596,
+        "nameKo": "전툴라",
+        "nameEn": "Galvantula",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "bug",
+          "electric"
+        ]
+      }
+    ],
+    "rock": [
+      {
+        "id": 689,
+        "nameKo": "거북손데스",
+        "nameEn": "Barbaracle",
+        "regionKo": "칼로스",
+        "conditions": [],
+        "types": [
+          "rock",
+          "water"
+        ]
+      },
+      {
+        "id": 95,
+        "nameKo": "롱스톤",
+        "nameEn": "Onix",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "rock",
+          "ground"
+        ]
+      },
+      {
+        "id": 213,
+        "nameKo": "단단지",
+        "nameEn": "Shuckle",
+        "regionKo": "성도",
+        "conditions": [],
+        "types": [
+          "bug",
+          "rock"
+        ]
+      },
+      {
+        "id": 112,
+        "nameKo": "코뿌리",
+        "nameEn": "Rhydon",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "ground",
+          "rock"
+        ]
+      },
+      {
+        "id": 111,
+        "nameKo": "뿔카노",
+        "nameEn": "Rhyhorn",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "ground",
+          "rock"
+        ]
+      },
+      {
+        "id": 524,
+        "nameKo": "단굴",
+        "nameEn": "Roggenrola",
+        "regionKo": "하나",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "rock"
+        ]
+      },
+      {
+        "id": 246,
+        "nameKo": "애버라스",
+        "nameEn": "Larvitar",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "rock",
+          "ground"
+        ]
+      },
+      {
+        "id": 247,
+        "nameKo": "데기라스",
+        "nameEn": "Pupitar",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "rock",
+          "ground"
+        ]
+      },
+      {
+        "id": 222,
+        "nameKo": "코산호",
+        "nameEn": "Corsola",
+        "regionKo": "성도",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "water",
+          "rock"
+        ]
+      },
+      {
+        "id": 688,
+        "nameKo": "거북손손",
+        "nameEn": "Binacle",
+        "regionKo": "칼로스",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "rock",
+          "water"
+        ]
+      },
+      {
+        "id": 219,
+        "nameKo": "마그카르고",
+        "nameEn": "Magcargo",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "fire",
+          "rock"
+        ]
+      },
+      {
+        "id": 299,
+        "nameKo": "코코파스",
+        "nameEn": "Nosepass",
+        "regionKo": "호연",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "rock"
+        ]
+      },
+      {
+        "id": 557,
+        "nameKo": "돌살이",
+        "nameEn": "Dwebble",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "rock"
+        ]
+      },
+      {
+        "id": 525,
+        "nameKo": "암트르",
+        "nameEn": "Boldore",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "rock"
+        ]
+      }
+    ],
+    "fairy": [
+      {
+        "id": 35,
+        "nameKo": "삐삐",
+        "nameEn": "Clefairy",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "fairy"
+        ]
+      },
+      {
+        "id": 39,
+        "nameKo": "푸린",
+        "nameEn": "Jigglypuff",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "normal",
+          "fairy"
+        ]
+      },
+      {
+        "id": 209,
+        "nameKo": "블루",
+        "nameEn": "Snubbull",
+        "regionKo": "성도",
+        "conditions": [],
+        "types": [
+          "fairy"
+        ]
+      },
+      {
+        "id": 682,
+        "nameKo": "슈쁘",
+        "nameEn": "Spritzee",
+        "regionKo": "칼로스",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "fairy"
+        ]
+      },
+      {
+        "id": 684,
+        "nameKo": "나룸퍼프",
+        "nameEn": "Swirlix",
+        "regionKo": "칼로스",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "fairy"
+        ]
+      },
+      {
+        "id": 183,
+        "nameKo": "마릴",
+        "nameEn": "Marill",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "water",
+          "fairy"
+        ]
+      },
+      {
+        "id": 303,
+        "nameKo": "입치트",
+        "nameEn": "Mawile",
+        "regionKo": "호연",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "steel",
+          "fairy"
+        ]
+      },
+      {
+        "id": 184,
+        "nameKo": "마릴리",
+        "nameEn": "Azumarill",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "water",
+          "fairy"
+        ]
+      },
+      {
+        "id": 702,
+        "nameKo": "데덴네",
+        "nameEn": "Dedenne",
+        "regionKo": "칼로스",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "electric",
+          "fairy"
+        ]
+      },
+      {
+        "id": 280,
+        "nameKo": "랄토스",
+        "nameEn": "Ralts",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "psychic",
+          "fairy"
+        ]
+      },
+      {
+        "id": 281,
+        "nameKo": "킬리아",
+        "nameEn": "Kirlia",
+        "regionKo": "호연",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "psychic",
+          "fairy"
+        ]
+      },
+      {
+        "id": 669,
+        "nameKo": "플라베베",
+        "nameEn": "Flabébé",
+        "regionKo": "칼로스",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "fairy"
+        ]
+      },
+      {
+        "id": 670,
+        "nameKo": "플라엣테",
+        "nameEn": "Floette",
+        "regionKo": "칼로스",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "fairy"
+        ]
+      }
+    ],
+    "ground": [
+      {
+        "id": 27,
+        "nameKo": "모래두지",
+        "nameEn": "Sandshrew",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "ground"
+        ]
+      },
+      {
+        "id": 95,
+        "nameKo": "롱스톤",
+        "nameEn": "Onix",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "rock",
+          "ground"
+        ]
+      },
+      {
+        "id": 112,
+        "nameKo": "코뿌리",
+        "nameEn": "Rhydon",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "ground",
+          "rock"
+        ]
+      },
+      {
+        "id": 444,
+        "nameKo": "한바이트",
+        "nameEn": "Gabite",
+        "regionKo": "신오",
+        "conditions": [],
+        "types": [
+          "dragon",
+          "ground"
+        ]
+      },
+      {
+        "id": 622,
+        "nameKo": "골비람",
+        "nameEn": "Golett",
+        "regionKo": "하나",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "ground",
+          "ghost"
+        ]
+      },
+      {
+        "id": 328,
+        "nameKo": "톱치",
+        "nameEn": "Trapinch",
+        "regionKo": "호연",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "ground"
+        ]
+      },
+      {
+        "id": 105,
+        "nameKo": "텅구리",
+        "nameEn": "Marowak",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "ground"
+        ]
+      },
+      {
+        "id": 111,
+        "nameKo": "뿔카노",
+        "nameEn": "Rhyhorn",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "ground",
+          "rock"
+        ]
+      },
+      {
+        "id": 220,
+        "nameKo": "꾸꾸리",
+        "nameEn": "Swinub",
+        "regionKo": "성도",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "ice",
+          "ground"
+        ]
+      },
+      {
+        "id": 194,
+        "nameKo": "우파",
+        "nameEn": "Wooper",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "water",
+          "ground"
+        ]
+      },
+      {
+        "id": 423,
+        "nameKo": "트리토돈",
+        "nameEn": "Gastrodon",
+        "regionKo": "신오",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "water",
+          "ground"
+        ]
+      },
+      {
+        "id": 50,
+        "nameKo": "디그다",
+        "nameEn": "Diglett",
+        "regionKo": "관동",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "ground"
+        ]
+      },
+      {
+        "id": 246,
+        "nameKo": "애버라스",
+        "nameEn": "Larvitar",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "rock",
+          "ground"
+        ]
+      },
+      {
+        "id": 247,
+        "nameKo": "데기라스",
+        "nameEn": "Pupitar",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "rock",
+          "ground"
+        ]
+      },
+      {
+        "id": 195,
+        "nameKo": "누오",
+        "nameEn": "Quagsire",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "water",
+          "ground"
+        ]
+      },
+      {
+        "id": 536,
+        "nameKo": "두까비",
+        "nameEn": "Palpitoad",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "water",
+          "ground"
+        ]
+      },
+      {
+        "id": 551,
+        "nameKo": "깜눈크",
+        "nameEn": "Sandile",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "ground",
+          "dark"
+        ]
+      },
+      {
+        "id": 623,
+        "nameKo": "골루그",
+        "nameEn": "Golurk",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "ground",
+          "ghost"
+        ]
+      },
+      {
+        "id": 618,
+        "nameKo": "메더",
+        "nameEn": "Stunfisk",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "ground",
+          "electric"
+        ]
+      },
+      {
+        "id": 231,
+        "nameKo": "코코리",
+        "nameEn": "Phanpy",
+        "regionKo": "성도",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "ground"
+        ]
+      },
+      {
+        "id": 290,
+        "nameKo": "토중몬",
+        "nameEn": "Nincada",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "bug",
+          "ground"
+        ]
+      },
+      {
+        "id": 51,
+        "nameKo": "닥트리오",
+        "nameEn": "Dugtrio",
+        "regionKo": "관동",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "ground"
+        ]
+      },
+      {
+        "id": 104,
+        "nameKo": "탕구리",
+        "nameEn": "Cubone",
+        "regionKo": "관동",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "ground"
+        ]
+      },
+      {
+        "id": 221,
+        "nameKo": "메꾸리",
+        "nameEn": "Piloswine",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "ice",
+          "ground"
+        ]
+      },
+      {
+        "id": 322,
+        "nameKo": "둔타",
+        "nameEn": "Numel",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "fire",
+          "ground"
+        ]
+      },
+      {
+        "id": 323,
+        "nameKo": "폭타",
+        "nameEn": "Camerupt",
+        "regionKo": "호연",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "fire",
+          "ground"
+        ]
+      },
+      {
+        "id": 443,
+        "nameKo": "딥상어동",
+        "nameEn": "Gible",
+        "regionKo": "신오",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "dragon",
+          "ground"
+        ]
+      },
+      {
+        "id": 529,
+        "nameKo": "두더류",
+        "nameEn": "Drilbur",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "ground"
+        ]
+      },
+      {
+        "id": 530,
+        "nameKo": "몰드류",
+        "nameEn": "Excadrill",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "ground",
+          "steel"
+        ]
+      },
+      {
+        "id": 660,
+        "nameKo": "파르토",
+        "nameEn": "Diggersby",
+        "regionKo": "칼로스",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "normal",
+          "ground"
+        ]
+      }
+    ],
+    "ghost": [
+      {
+        "id": 356,
+        "nameKo": "미라몽",
+        "nameEn": "Dusclops",
+        "regionKo": "호연",
+        "conditions": [],
+        "types": [
+          "ghost"
+        ]
+      },
+      {
+        "id": 426,
+        "nameKo": "둥실라이드",
+        "nameEn": "Drifblim",
+        "regionKo": "신오",
+        "conditions": [],
+        "types": [
+          "ghost",
+          "flying"
+        ]
+      },
+      {
+        "id": 442,
+        "nameKo": "화강돌",
+        "nameEn": "Spiritomb",
+        "regionKo": "신오",
+        "conditions": [],
+        "types": [
+          "ghost",
+          "dark"
+        ]
+      },
+      {
+        "id": 355,
+        "nameKo": "해골몽",
+        "nameEn": "Duskull",
+        "regionKo": "호연",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "ghost"
+        ]
+      },
+      {
+        "id": 622,
+        "nameKo": "골비람",
+        "nameEn": "Golett",
+        "regionKo": "하나",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "ground",
+          "ghost"
+        ]
+      },
+      {
+        "id": 302,
+        "nameKo": "깜까미",
+        "nameEn": "Sableye",
+        "regionKo": "호연",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "dark",
+          "ghost"
+        ]
+      },
+      {
+        "id": 353,
+        "nameKo": "어둠대신",
+        "nameEn": "Shuppet",
+        "regionKo": "호연",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "ghost"
+        ]
+      },
+      {
+        "id": 425,
+        "nameKo": "흔들풍손",
+        "nameEn": "Drifloon",
+        "regionKo": "신오",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "ghost",
+          "flying"
+        ]
+      },
+      {
+        "id": 607,
+        "nameKo": "불켜미",
+        "nameEn": "Litwick",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "ghost",
+          "fire"
+        ]
+      },
+      {
+        "id": 608,
+        "nameKo": "램프라",
+        "nameEn": "Lampent",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "ghost",
+          "fire"
+        ]
+      },
+      {
+        "id": 623,
+        "nameKo": "골루그",
+        "nameEn": "Golurk",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "ground",
+          "ghost"
+        ]
+      },
+      {
+        "id": 708,
+        "nameKo": "나목령",
+        "nameEn": "Phantump",
+        "regionKo": "칼로스",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "ghost",
+          "grass"
+        ]
+      },
+      {
+        "id": 710,
+        "nameKo": "호바귀",
+        "nameEn": "Pumpkaboo",
+        "regionKo": "칼로스",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "ghost",
+          "grass"
+        ]
+      }
+    ],
+    "flying": [
+      {
+        "id": 426,
+        "nameKo": "둥실라이드",
+        "nameEn": "Drifblim",
+        "regionKo": "신오",
+        "conditions": [],
+        "types": [
+          "ghost",
+          "flying"
+        ]
+      },
+      {
+        "id": 83,
+        "nameKo": "파오리",
+        "nameEn": "Farfetch’d",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 227,
+        "nameKo": "무장조",
+        "nameEn": "Skarmory",
+        "regionKo": "성도",
+        "conditions": [],
+        "types": [
+          "steel",
+          "flying"
+        ]
+      },
+      {
+        "id": 178,
+        "nameKo": "네이티오",
+        "nameEn": "Xatu",
+        "regionKo": "성도",
+        "conditions": [],
+        "types": [
+          "psychic",
+          "flying"
+        ]
+      },
+      {
+        "id": 661,
+        "nameKo": "화살꼬빈",
+        "nameEn": "Fletchling",
+        "regionKo": "칼로스",
+        "conditions": [],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 16,
+        "nameKo": "구구",
+        "nameEn": "Pidgey",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 21,
+        "nameKo": "깨비참",
+        "nameEn": "Spearow",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 415,
+        "nameKo": "세꿀버리",
+        "nameEn": "Combee",
+        "regionKo": "신오",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "bug",
+          "flying"
+        ]
+      },
+      {
+        "id": 561,
+        "nameKo": "심보러",
+        "nameEn": "Sigilyph",
+        "regionKo": "하나",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "psychic",
+          "flying"
+        ]
+      },
+      {
+        "id": 12,
+        "nameKo": "버터플",
+        "nameEn": "Butterfree",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "bug",
+          "flying"
+        ]
+      },
+      {
+        "id": 666,
+        "nameKo": "비비용",
+        "nameEn": "Vivillon",
+        "regionKo": "칼로스",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "bug",
+          "flying"
+        ]
+      },
+      {
+        "id": 163,
+        "nameKo": "부우부",
+        "nameEn": "Hoothoot",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 84,
+        "nameKo": "두두",
+        "nameEn": "Doduo",
+        "regionKo": "관동",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 357,
+        "nameKo": "트로피우스",
+        "nameEn": "Tropius",
+        "regionKo": "호연",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "grass",
+          "flying"
+        ]
+      },
+      {
+        "id": 177,
+        "nameKo": "네이티",
+        "nameEn": "Natu",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "psychic",
+          "flying"
+        ]
+      },
+      {
+        "id": 519,
+        "nameKo": "콩둘기",
+        "nameEn": "Pidove",
+        "regionKo": "하나",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 130,
+        "nameKo": "갸라도스",
+        "nameEn": "Gyarados",
+        "regionKo": "관동",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "water",
+          "flying"
+        ]
+      },
+      {
+        "id": 425,
+        "nameKo": "흔들풍손",
+        "nameEn": "Drifloon",
+        "regionKo": "신오",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "ghost",
+          "flying"
+        ]
+      },
+      {
+        "id": 580,
+        "nameKo": "꼬지보리",
+        "nameEn": "Ducklett",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "water",
+          "flying"
+        ]
+      },
+      {
+        "id": 581,
+        "nameKo": "스완나",
+        "nameEn": "Swanna",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "water",
+          "flying"
+        ]
+      },
+      {
+        "id": 629,
+        "nameKo": "벌차이",
+        "nameEn": "Vullaby",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "dark",
+          "flying"
+        ]
+      },
+      {
+        "id": 662,
+        "nameKo": "불화살빈",
+        "nameEn": "Fletchinder",
+        "regionKo": "칼로스",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "fire",
+          "flying"
+        ]
+      },
+      {
+        "id": 587,
+        "nameKo": "에몽가",
+        "nameEn": "Emolga",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "electric",
+          "flying"
+        ]
+      },
+      {
+        "id": 165,
+        "nameKo": "레디바",
+        "nameEn": "Ledyba",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "flying"
+        ]
+      },
+      {
+        "id": 225,
+        "nameKo": "딜리버드",
+        "nameEn": "Delibird",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "ice",
+          "flying"
+        ]
+      },
+      {
+        "id": 527,
+        "nameKo": "또르박쥐",
+        "nameEn": "Woobat",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "psychic",
+          "flying"
+        ]
+      },
+      {
+        "id": 627,
+        "nameKo": "수리둥보",
+        "nameEn": "Rufflet",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 701,
+        "nameKo": "루차불",
+        "nameEn": "Hawlucha",
+        "regionKo": "칼로스",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "fighting",
+          "flying"
+        ]
+      },
+      {
+        "id": 714,
+        "nameKo": "음뱃",
+        "nameEn": "Noibat",
+        "regionKo": "칼로스",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "flying",
+          "dragon"
+        ]
+      },
+      {
+        "id": 267,
+        "nameKo": "뷰티플라이",
+        "nameEn": "Beautifly",
+        "regionKo": "호연",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "bug",
+          "flying"
+        ]
+      },
+      {
+        "id": 284,
+        "nameKo": "비나방",
+        "nameEn": "Masquerain",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "bug",
+          "flying"
+        ]
+      },
+      {
+        "id": 520,
+        "nameKo": "유토브",
+        "nameEn": "Tranquill",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      }
+    ],
+    "ice": [
+      {
+        "id": 87,
+        "nameKo": "쥬레곤",
+        "nameEn": "Dewgong",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "water",
+          "ice"
+        ]
+      },
+      {
+        "id": 91,
+        "nameKo": "파르셀",
+        "nameEn": "Cloyster",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "water",
+          "ice"
+        ]
+      },
+      {
+        "id": 131,
+        "nameKo": "라프라스",
+        "nameEn": "Lapras",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "water",
+          "ice"
+        ]
+      },
+      {
+        "id": 363,
+        "nameKo": "대굴레오",
+        "nameEn": "Spheal",
+        "regionKo": "호연",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "ice",
+          "water"
+        ]
+      },
+      {
+        "id": 220,
+        "nameKo": "꾸꾸리",
+        "nameEn": "Swinub",
+        "regionKo": "성도",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "ice",
+          "ground"
+        ]
+      },
+      {
+        "id": 215,
+        "nameKo": "포푸니",
+        "nameEn": "Sneasel",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "dark",
+          "ice"
+        ]
+      },
+      {
+        "id": 459,
+        "nameKo": "눈쓰개",
+        "nameEn": "Snover",
+        "regionKo": "신오",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "grass",
+          "ice"
+        ]
+      },
+      {
+        "id": 225,
+        "nameKo": "딜리버드",
+        "nameEn": "Delibird",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "ice",
+          "flying"
+        ]
+      },
+      {
+        "id": 361,
+        "nameKo": "눈꼬마",
+        "nameEn": "Snorunt",
+        "regionKo": "호연",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "ice"
+        ]
+      },
+      {
+        "id": 712,
+        "nameKo": "꽁어름",
+        "nameEn": "Bergmite",
+        "regionKo": "칼로스",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "ice"
+        ]
+      },
+      {
+        "id": 221,
+        "nameKo": "메꾸리",
+        "nameEn": "Piloswine",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "ice",
+          "ground"
+        ]
+      },
+      {
+        "id": 613,
+        "nameKo": "코고미",
+        "nameEn": "Cubchoo",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "ice"
+        ]
+      },
+      {
+        "id": 614,
+        "nameKo": "툰베어",
+        "nameEn": "Beartic",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "ice"
+        ]
+      }
+    ],
+    "fighting": [
+      {
+        "id": 56,
+        "nameKo": "망키",
+        "nameEn": "Mankey",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "fighting"
+        ]
+      },
+      {
+        "id": 67,
+        "nameKo": "근육몬",
+        "nameEn": "Machoke",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "fighting"
+        ]
+      },
+      {
+        "id": 286,
+        "nameKo": "버섯모",
+        "nameEn": "Breloom",
+        "regionKo": "호연",
+        "conditions": [],
+        "types": [
+          "grass",
+          "fighting"
+        ]
+      },
+      {
+        "id": 539,
+        "nameKo": "타격귀",
+        "nameEn": "Sawk",
+        "regionKo": "하나",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "fighting"
+        ]
+      },
+      {
+        "id": 66,
+        "nameKo": "알통몬",
+        "nameEn": "Machop",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "fighting"
+        ]
+      },
+      {
+        "id": 453,
+        "nameKo": "삐딱구리",
+        "nameEn": "Croagunk",
+        "regionKo": "신오",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "poison",
+          "fighting"
+        ]
+      },
+      {
+        "id": 214,
+        "nameKo": "헤라크로스",
+        "nameEn": "Heracross",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "bug",
+          "fighting"
+        ]
+      },
+      {
+        "id": 538,
+        "nameKo": "던지미",
+        "nameEn": "Throh",
+        "regionKo": "하나",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "fighting"
+        ]
+      },
+      {
+        "id": 454,
+        "nameKo": "독개굴",
+        "nameEn": "Toxicroak",
+        "regionKo": "신오",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "poison",
+          "fighting"
+        ]
+      },
+      {
+        "id": 307,
+        "nameKo": "요가랑",
+        "nameEn": "Meditite",
+        "regionKo": "호연",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "fighting",
+          "psychic"
+        ]
+      },
+      {
+        "id": 619,
+        "nameKo": "비조푸",
+        "nameEn": "Mienfoo",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "fighting"
+        ]
+      },
+      {
+        "id": 674,
+        "nameKo": "판짱",
+        "nameEn": "Pancham",
+        "regionKo": "칼로스",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "fighting"
+        ]
+      },
+      {
+        "id": 701,
+        "nameKo": "루차불",
+        "nameEn": "Hawlucha",
+        "regionKo": "칼로스",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "fighting",
+          "flying"
+        ]
+      },
+      {
+        "id": 296,
+        "nameKo": "마크탕",
+        "nameEn": "Makuhita",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "fighting"
+        ]
+      },
+      {
+        "id": 297,
+        "nameKo": "하리뭉",
+        "nameEn": "Hariyama",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "fighting"
+        ]
+      }
+    ],
+    "psychic": [
+      {
+        "id": 96,
+        "nameKo": "슬리프",
+        "nameEn": "Drowzee",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "psychic"
+        ]
+      },
+      {
+        "id": 63,
+        "nameKo": "캐이시",
+        "nameEn": "Abra",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "psychic"
+        ]
+      },
+      {
+        "id": 178,
+        "nameKo": "네이티오",
+        "nameEn": "Xatu",
+        "regionKo": "성도",
+        "conditions": [],
+        "types": [
+          "psychic",
+          "flying"
+        ]
+      },
+      {
+        "id": 202,
+        "nameKo": "마자용",
+        "nameEn": "Wobbuffet",
+        "regionKo": "성도",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "psychic"
+        ]
+      },
+      {
+        "id": 561,
+        "nameKo": "심보러",
+        "nameEn": "Sigilyph",
+        "regionKo": "하나",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "psychic",
+          "flying"
+        ]
+      },
+      {
+        "id": 325,
+        "nameKo": "피그점프",
+        "nameEn": "Spoink",
+        "regionKo": "호연",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "psychic"
+        ]
+      },
+      {
+        "id": 437,
+        "nameKo": "동탁군",
+        "nameEn": "Bronzong",
+        "regionKo": "신오",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "steel",
+          "psychic"
+        ]
+      },
+      {
+        "id": 203,
+        "nameKo": "키링키",
+        "nameEn": "Girafarig",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "normal",
+          "psychic"
+        ]
+      },
+      {
+        "id": 177,
+        "nameKo": "네이티",
+        "nameEn": "Natu",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "psychic",
+          "flying"
+        ]
+      },
+      {
+        "id": 326,
+        "nameKo": "피그킹",
+        "nameEn": "Grumpig",
+        "regionKo": "호연",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "psychic"
+        ]
+      },
+      {
+        "id": 574,
+        "nameKo": "고디탱",
+        "nameEn": "Gothita",
+        "regionKo": "하나",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "psychic"
+        ]
+      },
+      {
+        "id": 686,
+        "nameKo": "오케이징",
+        "nameEn": "Inkay",
+        "regionKo": "칼로스",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "dark",
+          "psychic"
+        ]
+      },
+      {
+        "id": 307,
+        "nameKo": "요가랑",
+        "nameEn": "Meditite",
+        "regionKo": "호연",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "fighting",
+          "psychic"
+        ]
+      },
+      {
+        "id": 517,
+        "nameKo": "몽나",
+        "nameEn": "Munna",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "psychic"
+        ]
+      },
+      {
+        "id": 527,
+        "nameKo": "또르박쥐",
+        "nameEn": "Woobat",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "psychic",
+          "flying"
+        ]
+      },
+      {
+        "id": 677,
+        "nameKo": "냐스퍼",
+        "nameEn": "Espurr",
+        "regionKo": "칼로스",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "psychic"
+        ]
+      },
+      {
+        "id": 280,
+        "nameKo": "랄토스",
+        "nameEn": "Ralts",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "psychic",
+          "fairy"
+        ]
+      },
+      {
+        "id": 281,
+        "nameKo": "킬리아",
+        "nameEn": "Kirlia",
+        "regionKo": "호연",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "psychic",
+          "fairy"
+        ]
+      },
+      {
+        "id": 374,
+        "nameKo": "메탕",
+        "nameEn": "Beldum",
+        "regionKo": "호연",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "steel",
+          "psychic"
+        ]
+      },
+      {
+        "id": 375,
+        "nameKo": "메탕구",
+        "nameEn": "Metang",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "steel",
+          "psychic"
+        ]
+      },
+      {
+        "id": 436,
+        "nameKo": "동미러",
+        "nameEn": "Bronzor",
+        "regionKo": "신오",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "steel",
+          "psychic"
+        ]
+      },
+      {
+        "id": 575,
+        "nameKo": "고디보미",
+        "nameEn": "Gothorita",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "psychic"
+        ]
+      },
+      {
+        "id": 577,
+        "nameKo": "유니란",
+        "nameEn": "Solosis",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "psychic"
+        ]
+      },
+      {
+        "id": 578,
+        "nameKo": "듀란",
+        "nameEn": "Duosion",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "psychic"
+        ]
+      }
+    ],
+    "poison": [
+      {
+        "id": 49,
+        "nameKo": "도나리",
+        "nameEn": "Venomoth",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 44,
+        "nameKo": "냄새꼬",
+        "nameEn": "Gloom",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "grass",
+          "poison"
+        ]
+      },
+      {
+        "id": 89,
+        "nameKo": "질뻐기",
+        "nameEn": "Muk",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "poison"
+        ]
+      },
+      {
+        "id": 452,
+        "nameKo": "드래피온",
+        "nameEn": "Drapion",
+        "regionKo": "신오",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "poison",
+          "dark"
+        ]
+      },
+      {
+        "id": 48,
+        "nameKo": "콘팡",
+        "nameEn": "Venonat",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 317,
+        "nameKo": "꿀꺽몬",
+        "nameEn": "Swalot",
+        "regionKo": "호연",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "poison"
+        ]
+      },
+      {
+        "id": 453,
+        "nameKo": "삐딱구리",
+        "nameEn": "Croagunk",
+        "regionKo": "신오",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "poison",
+          "fighting"
+        ]
+      },
+      {
+        "id": 13,
+        "nameKo": "뿔충이",
+        "nameEn": "Weedle",
+        "regionKo": "관동",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 14,
+        "nameKo": "딱충이",
+        "nameEn": "Kakuna",
+        "regionKo": "관동",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 451,
+        "nameKo": "스콜피",
+        "nameEn": "Skorupi",
+        "regionKo": "신오",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "poison",
+          "bug"
+        ]
+      },
+      {
+        "id": 454,
+        "nameKo": "독개굴",
+        "nameEn": "Toxicroak",
+        "regionKo": "신오",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "poison",
+          "fighting"
+        ]
+      },
+      {
+        "id": 43,
+        "nameKo": "뚜벅쵸",
+        "nameEn": "Oddish",
+        "regionKo": "관동",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "grass",
+          "poison"
+        ]
+      },
+      {
+        "id": 336,
+        "nameKo": "세비퍼",
+        "nameEn": "Seviper",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "poison"
+        ]
+      },
+      {
+        "id": 1,
+        "nameKo": "이상해씨",
+        "nameEn": "Bulbasaur",
+        "regionKo": "관동",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "grass",
+          "poison"
+        ]
+      },
+      {
+        "id": 2,
+        "nameKo": "이상해풀",
+        "nameEn": "Ivysaur",
+        "regionKo": "관동",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "grass",
+          "poison"
+        ]
+      },
+      {
+        "id": 88,
+        "nameKo": "질퍽이",
+        "nameEn": "Grimer",
+        "regionKo": "관동",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "poison"
+        ]
+      },
+      {
+        "id": 167,
+        "nameKo": "페이검",
+        "nameEn": "Spinarak",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 168,
+        "nameKo": "아리아도스",
+        "nameEn": "Ariados",
+        "regionKo": "성도",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 316,
+        "nameKo": "꼴깍몬",
+        "nameEn": "Gulpin",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "poison"
+        ]
+      },
+      {
+        "id": 543,
+        "nameKo": "마디네",
+        "nameEn": "Venipede",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 544,
+        "nameKo": "휠구",
+        "nameEn": "Whirlipede",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "bug",
+          "poison"
+        ]
+      },
+      {
+        "id": 568,
+        "nameKo": "깨봉이",
+        "nameEn": "Trubbish",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "poison"
+        ]
+      },
+      {
+        "id": 569,
+        "nameKo": "더스트나",
+        "nameEn": "Garbodor",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "poison"
+        ]
+      }
+    ],
+    "dragon": [
+      {
+        "id": 148,
+        "nameKo": "신뇽",
+        "nameEn": "Dragonair",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "dragon"
+        ]
+      },
+      {
+        "id": 372,
+        "nameKo": "쉘곤",
+        "nameEn": "Shelgon",
+        "regionKo": "호연",
+        "conditions": [],
+        "types": [
+          "dragon"
+        ]
+      },
+      {
+        "id": 444,
+        "nameKo": "한바이트",
+        "nameEn": "Gabite",
+        "regionKo": "신오",
+        "conditions": [],
+        "types": [
+          "dragon",
+          "ground"
+        ]
+      },
+      {
+        "id": 621,
+        "nameKo": "크리만",
+        "nameEn": "Druddigon",
+        "regionKo": "하나",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "dragon"
+        ]
+      },
+      {
+        "id": 147,
+        "nameKo": "미뇽",
+        "nameEn": "Dratini",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "dragon"
+        ]
+      },
+      {
+        "id": 371,
+        "nameKo": "아공이",
+        "nameEn": "Bagon",
+        "regionKo": "호연",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "dragon"
+        ]
+      },
+      {
+        "id": 704,
+        "nameKo": "미끄메라",
+        "nameEn": "Goomy",
+        "regionKo": "칼로스",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "dragon"
+        ]
+      },
+      {
+        "id": 714,
+        "nameKo": "음뱃",
+        "nameEn": "Noibat",
+        "regionKo": "칼로스",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "flying",
+          "dragon"
+        ]
+      },
+      {
+        "id": 443,
+        "nameKo": "딥상어동",
+        "nameEn": "Gible",
+        "regionKo": "신오",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "dragon",
+          "ground"
+        ]
+      },
+      {
+        "id": 610,
+        "nameKo": "터검니",
+        "nameEn": "Axew",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "dragon"
+        ]
+      },
+      {
+        "id": 611,
+        "nameKo": "액슨도",
+        "nameEn": "Fraxure",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "dragon"
+        ]
+      },
+      {
+        "id": 705,
+        "nameKo": "미끄네일",
+        "nameEn": "Sliggoo",
+        "regionKo": "칼로스",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "dragon"
+        ]
+      }
+    ],
+    "normal": [
+      {
+        "id": 694,
+        "nameKo": "목도리키텔",
+        "nameEn": "Helioptile",
+        "regionKo": "칼로스",
+        "conditions": [],
+        "types": [
+          "electric",
+          "normal"
+        ]
+      },
+      {
+        "id": 39,
+        "nameKo": "푸린",
+        "nameEn": "Jigglypuff",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "normal",
+          "fairy"
+        ]
+      },
+      {
+        "id": 83,
+        "nameKo": "파오리",
+        "nameEn": "Farfetch’d",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 661,
+        "nameKo": "화살꼬빈",
+        "nameEn": "Fletchling",
+        "regionKo": "칼로스",
+        "conditions": [],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 668,
+        "nameKo": "화염레오",
+        "nameEn": "Pyroar",
+        "regionKo": "칼로스",
+        "conditions": [],
+        "types": [
+          "fire",
+          "normal"
+        ]
+      },
+      {
+        "id": 128,
+        "nameKo": "켄타로스",
+        "nameEn": "Tauros",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 16,
+        "nameKo": "구구",
+        "nameEn": "Pidgey",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 21,
+        "nameKo": "깨비참",
+        "nameEn": "Spearow",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 133,
+        "nameKo": "이브이",
+        "nameEn": "Eevee",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 216,
+        "nameKo": "깜지곰",
+        "nameEn": "Teddiursa",
+        "regionKo": "성도",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 352,
+        "nameKo": "켈리몬",
+        "nameEn": "Kecleon",
+        "regionKo": "호연",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 163,
+        "nameKo": "부우부",
+        "nameEn": "Hoothoot",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 203,
+        "nameKo": "키링키",
+        "nameEn": "Girafarig",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "normal",
+          "psychic"
+        ]
+      },
+      {
+        "id": 84,
+        "nameKo": "두두",
+        "nameEn": "Doduo",
+        "regionKo": "관동",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 399,
+        "nameKo": "비버니",
+        "nameEn": "Bidoof",
+        "regionKo": "신오",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 519,
+        "nameKo": "콩둘기",
+        "nameEn": "Pidove",
+        "regionKo": "하나",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 585,
+        "nameKo": "사철록",
+        "nameEn": "Deerling",
+        "regionKo": "하나",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "normal",
+          "grass"
+        ]
+      },
+      {
+        "id": 400,
+        "nameKo": "비버통",
+        "nameEn": "Bibarel",
+        "regionKo": "신오",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "normal",
+          "water"
+        ]
+      },
+      {
+        "id": 113,
+        "nameKo": "럭키",
+        "nameEn": "Chansey",
+        "regionKo": "관동",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 132,
+        "nameKo": "메타몽",
+        "nameEn": "Ditto",
+        "regionKo": "관동",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 190,
+        "nameKo": "에이팜",
+        "nameEn": "Aipom",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 206,
+        "nameKo": "노고치",
+        "nameEn": "Dunsparce",
+        "regionKo": "성도",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 235,
+        "nameKo": "루브도",
+        "nameEn": "Smeargle",
+        "regionKo": "성도",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 506,
+        "nameKo": "요테리",
+        "nameEn": "Lillipup",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 531,
+        "nameKo": "다부니",
+        "nameEn": "Audino",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 572,
+        "nameKo": "치라미",
+        "nameEn": "Minccino",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 627,
+        "nameKo": "수리둥보",
+        "nameEn": "Rufflet",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 293,
+        "nameKo": "소곤룡",
+        "nameEn": "Whismur",
+        "regionKo": "호연",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 294,
+        "nameKo": "노공룡",
+        "nameEn": "Loudred",
+        "regionKo": "호연",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 520,
+        "nameKo": "유토브",
+        "nameEn": "Tranquill",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "normal",
+          "flying"
+        ]
+      },
+      {
+        "id": 586,
+        "nameKo": "바라철록",
+        "nameEn": "Sawsbuck",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "normal",
+          "grass"
+        ]
+      },
+      {
+        "id": 659,
+        "nameKo": "파르빗",
+        "nameEn": "Bunnelby",
+        "regionKo": "칼로스",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "normal"
+        ]
+      },
+      {
+        "id": 660,
+        "nameKo": "파르토",
+        "nameEn": "Diggersby",
+        "regionKo": "칼로스",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "normal",
+          "ground"
+        ]
+      },
+      {
+        "id": 667,
+        "nameKo": "레오꼬",
+        "nameEn": "Litleo",
+        "regionKo": "칼로스",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "fire",
+          "normal"
+        ]
+      }
+    ],
+    "steel": [
+      {
+        "id": 227,
+        "nameKo": "무장조",
+        "nameEn": "Skarmory",
+        "regionKo": "성도",
+        "conditions": [],
+        "types": [
+          "steel",
+          "flying"
+        ]
+      },
+      {
+        "id": 82,
+        "nameKo": "레어코일",
+        "nameEn": "Magneton",
+        "regionKo": "관동",
+        "conditions": [],
+        "types": [
+          "electric",
+          "steel"
+        ]
+      },
+      {
+        "id": 205,
+        "nameKo": "쏘콘",
+        "nameEn": "Forretress",
+        "regionKo": "성도",
+        "conditions": [],
+        "types": [
+          "bug",
+          "steel"
+        ]
+      },
+      {
+        "id": 600,
+        "nameKo": "기기어르",
+        "nameEn": "Klang",
+        "regionKo": "하나",
+        "conditions": [],
+        "types": [
+          "steel"
+        ]
+      },
+      {
+        "id": 81,
+        "nameKo": "코일",
+        "nameEn": "Magnemite",
+        "regionKo": "관동",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "electric",
+          "steel"
+        ]
+      },
+      {
+        "id": 437,
+        "nameKo": "동탁군",
+        "nameEn": "Bronzong",
+        "regionKo": "신오",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "steel",
+          "psychic"
+        ]
+      },
+      {
+        "id": 624,
+        "nameKo": "자망칼",
+        "nameEn": "Pawniard",
+        "regionKo": "하나",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "dark",
+          "steel"
+        ]
+      },
+      {
+        "id": 303,
+        "nameKo": "입치트",
+        "nameEn": "Mawile",
+        "regionKo": "호연",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "steel",
+          "fairy"
+        ]
+      },
+      {
+        "id": 597,
+        "nameKo": "철시드",
+        "nameEn": "Ferroseed",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "grass",
+          "steel"
+        ]
+      },
+      {
+        "id": 374,
+        "nameKo": "메탕",
+        "nameEn": "Beldum",
+        "regionKo": "호연",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "steel",
+          "psychic"
+        ]
+      },
+      {
+        "id": 375,
+        "nameKo": "메탕구",
+        "nameEn": "Metang",
+        "regionKo": "호연",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "steel",
+          "psychic"
+        ]
+      },
+      {
+        "id": 436,
+        "nameKo": "동미러",
+        "nameEn": "Bronzor",
+        "regionKo": "신오",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "steel",
+          "psychic"
+        ]
+      },
+      {
+        "id": 530,
+        "nameKo": "몰드류",
+        "nameEn": "Excadrill",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "ground",
+          "steel"
+        ]
+      },
+      {
+        "id": 599,
+        "nameKo": "기어르",
+        "nameEn": "Klink",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "steel"
+        ]
+      }
+    ],
+    "dark": [
+      {
+        "id": 262,
+        "nameKo": "그라에나",
+        "nameEn": "Mightyena",
+        "regionKo": "호연",
+        "conditions": [],
+        "types": [
+          "dark"
+        ]
+      },
+      {
+        "id": 274,
+        "nameKo": "잎새코",
+        "nameEn": "Nuzleaf",
+        "regionKo": "호연",
+        "conditions": [],
+        "types": [
+          "grass",
+          "dark"
+        ]
+      },
+      {
+        "id": 442,
+        "nameKo": "화강돌",
+        "nameEn": "Spiritomb",
+        "regionKo": "신오",
+        "conditions": [],
+        "types": [
+          "ghost",
+          "dark"
+        ]
+      },
+      {
+        "id": 261,
+        "nameKo": "포챠나",
+        "nameEn": "Poochyena",
+        "regionKo": "호연",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "dark"
+        ]
+      },
+      {
+        "id": 452,
+        "nameKo": "드래피온",
+        "nameEn": "Drapion",
+        "regionKo": "신오",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "poison",
+          "dark"
+        ]
+      },
+      {
+        "id": 228,
+        "nameKo": "델빌",
+        "nameEn": "Houndour",
+        "regionKo": "성도",
+        "conditions": [
+          "day"
+        ],
+        "types": [
+          "dark",
+          "fire"
+        ]
+      },
+      {
+        "id": 215,
+        "nameKo": "포푸니",
+        "nameEn": "Sneasel",
+        "regionKo": "성도",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "dark",
+          "ice"
+        ]
+      },
+      {
+        "id": 302,
+        "nameKo": "깜까미",
+        "nameEn": "Sableye",
+        "regionKo": "호연",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "dark",
+          "ghost"
+        ]
+      },
+      {
+        "id": 624,
+        "nameKo": "자망칼",
+        "nameEn": "Pawniard",
+        "regionKo": "하나",
+        "conditions": [
+          "night"
+        ],
+        "types": [
+          "dark",
+          "steel"
+        ]
+      },
+      {
+        "id": 332,
+        "nameKo": "밤선인",
+        "nameEn": "Cacturne",
+        "regionKo": "호연",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "grass",
+          "dark"
+        ]
+      },
+      {
+        "id": 342,
+        "nameKo": "가재장군",
+        "nameEn": "Crawdaunt",
+        "regionKo": "호연",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "water",
+          "dark"
+        ]
+      },
+      {
+        "id": 359,
+        "nameKo": "앱솔",
+        "nameEn": "Absol",
+        "regionKo": "호연",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "dark"
+        ]
+      },
+      {
+        "id": 509,
+        "nameKo": "쌔비냥",
+        "nameEn": "Purrloin",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "dark"
+        ]
+      },
+      {
+        "id": 510,
+        "nameKo": "레파르다스",
+        "nameEn": "Liepard",
+        "regionKo": "하나",
+        "conditions": [
+          "rain"
+        ],
+        "types": [
+          "dark"
+        ]
+      },
+      {
+        "id": 551,
+        "nameKo": "깜눈크",
+        "nameEn": "Sandile",
+        "regionKo": "하나",
+        "conditions": [
+          "sun"
+        ],
+        "types": [
+          "ground",
+          "dark"
+        ]
+      },
+      {
+        "id": 629,
+        "nameKo": "벌차이",
+        "nameEn": "Vullaby",
+        "regionKo": "하나",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "dark",
+          "flying"
+        ]
+      },
+      {
+        "id": 686,
+        "nameKo": "오케이징",
+        "nameEn": "Inkay",
+        "regionKo": "칼로스",
+        "conditions": [
+          "storm"
+        ],
+        "types": [
+          "dark",
+          "psychic"
+        ]
+      }
+    ]
+  },
+  "source": "EEEEEEEEdison/pokecatch-online-guide · docs/.vitepress/data/friend-safari.json",
+  "note": "원본 친구 사파리 직접 출현 풀을 옮긴 자료입니다. 일일 타입 로테이션 순서의 기준 시각은 원본 데이터에 포함되어 있지 않아 날짜별 타입은 자동 추정하지 않습니다."
+}
