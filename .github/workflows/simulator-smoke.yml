@@ -5,6 +5,8 @@ on:
     paths:
       - 'engine/**'
       - 'tools/win-rate.js'
+      - 'simulator-v2.js'
+      - 'simulator.html'
       - '.github/workflows/simulator-smoke.yml'
   pull_request:
     paths:
