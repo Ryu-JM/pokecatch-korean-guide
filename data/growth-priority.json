@@ -1,0 +1,680 @@
+{
+  "source": "EEEEEEEEdison/pokecatch-online-guide/docs/.vitepress/data/priority.json",
+  "gameVersion": "0.6.01",
+  "generatedAt": "2026-12-08T00:16:11.916Z",
+  "note": "2026-12-08 생성, 게임 v0.6.01 기준. 원본 최신 표기 v0.6.292와 버전 차이가 있어 현행 메타 확정표가 아니라 검증 가능한 참고 우선순위로만 사용.",
+  "growthTable": [
+    {
+      "item": "异色（闪光）",
+      "statMult": "全属性 ×1.10（+10%）",
+      "extra": "培育屋产糖果效率 ×10；普通宠孵蛋易获取"
+    },
+    {
+      "item": "满口味性格（Taste）",
+      "statMult": "主攻或速度单项最高 ×1.20（+20%）",
+      "extra": "对战塔商店 20 BP 换口味糖，性价比极高"
+    },
+    {
+      "item": "地下宝石 Rank 1",
+      "statMult": "全属性 ×1.15（+15%）",
+      "extra": "突破精英 I 骑拉帝纳/捷克罗姆硬门槛关键档"
+    },
+    {
+      "item": "地下宝石 Rank 2",
+      "statMult": "全属性 ×1.32（+32.3%）",
+      "extra": "突破精英 III/IV 盖诺赛克特硬门槛，解锁全卡带"
+    },
+    {
+      "item": "地下宝石 Rank 3",
+      "statMult": "全属性 ×1.52（+52.1%）",
+      "extra": "终局高层对战塔 / 地下大洞窟深层冲榜"
+    },
+    {
+      "item": "地下宝石 Rank 4",
+      "statMult": "全属性 ×1.75（+74.9%）",
+      "extra": "高难精英 IV/V 速刷与世界 Boss 冲分"
+    },
+    {
+      "item": "地下宝石 Rank 5（满阶）",
+      "statMult": "全属性 ×2.01（+101.1%）",
+      "extra": "全属性直接翻倍；每阶升级经验需求 ×1.5"
+    }
+  ],
+  "regularPriority": [
+    {
+      "id": 464,
+      "name": "超甲狂犀",
+      "tier": "T0",
+      "score": 215.9,
+      "target": "闪光 + 满口味 + Rank 1（精英 I 稳过）",
+      "reasons": [
+        "精英前置硬门槛核心（2 场刚需）",
+        "零传说起步 4 宠之一",
+        "地下大洞窟高效刷宝石主力"
+      ],
+      "elitePrereqUses": 2,
+      "snowballUses": 24
+    },
+    {
+      "id": 248,
+      "name": "班基拉斯",
+      "tier": "T0",
+      "score": 204.5,
+      "target": "闪光 + 满口味 + Rank 1（精英 I 稳过）",
+      "reasons": [
+        "精英前置硬门槛核心（2 场刚需）",
+        "零传说起步 4 宠之一",
+        "地下大洞窟高效刷宝石主力"
+      ],
+      "elitePrereqUses": 2,
+      "snowballUses": 26
+    },
+    {
+      "id": 637,
+      "name": "火神蛾",
+      "tier": "T0",
+      "score": 195.5,
+      "target": "闪光 + 满口味 + Rank 2（精英 III/IV 刚需）",
+      "reasons": [
+        "精英前置硬门槛核心（4 场刚需）",
+        "地下大洞窟高效刷宝石主力",
+        "全五区神兽通池 8 项 #1"
+      ],
+      "elitePrereqUses": 4,
+      "snowballUses": 0
+    },
+    {
+      "id": 609,
+      "name": "水晶灯火灵",
+      "tier": "T0",
+      "score": 178.2,
+      "target": "闪光 + 满口味 + Rank 2（精英 III/IV 刚需）",
+      "reasons": [
+        "精英前置硬门槛核心（4 场刚需）",
+        "全五区神兽通池 8 项 #1"
+      ],
+      "elitePrereqUses": 4,
+      "snowballUses": 0
+    },
+    {
+      "id": 136,
+      "name": "火伊布",
+      "tier": "T0",
+      "score": 173,
+      "target": "闪光 + 满口味 + Rank 2（精英 III/IV 刚需）",
+      "reasons": [
+        "精英前置硬门槛核心（4 场刚需）",
+        "全五区神兽通池 3 项 #1"
+      ],
+      "elitePrereqUses": 4,
+      "snowballUses": 0
+    },
+    {
+      "id": 500,
+      "name": "炎武王",
+      "tier": "T0",
+      "score": 168.7,
+      "target": "闪光 + 满口味 + Rank 2（精英 III/IV 刚需）",
+      "reasons": [
+        "精英前置硬门槛核心（4 场刚需）",
+        "全神兽 Top 10 出场 16 次",
+        "地区联盟不切队冠军成员"
+      ],
+      "elitePrereqUses": 4,
+      "snowballUses": 0
+    },
+    {
+      "id": 445,
+      "name": "烈咬陆鲨",
+      "tier": "T1",
+      "score": 164.9,
+      "target": "闪光 + 满口味 + Rank 2（精英 III/IV 刚需）",
+      "reasons": [
+        "精英前置硬门槛核心（3 场刚需）",
+        "地下大洞窟高效刷宝石主力",
+        "全神兽 Top 10 出场 20 次"
+      ],
+      "elitePrereqUses": 3,
+      "snowballUses": 0
+    },
+    {
+      "id": 471,
+      "name": "冰伊布",
+      "tier": "T1",
+      "score": 136.8,
+      "target": "闪光 + 满口味 + Rank 1（精英 I 稳过）",
+      "reasons": [
+        "精英前置硬门槛核心（2 场刚需）",
+        "地下大洞窟高效刷宝石主力",
+        "全五区神兽通池 4 项 #1"
+      ],
+      "elitePrereqUses": 2,
+      "snowballUses": 0
+    },
+    {
+      "id": 555,
+      "name": "达摩狒狒",
+      "tier": "T1",
+      "score": 133.7,
+      "target": "闪光 + 满口味 + Rank 2（精英 III/IV 刚需）",
+      "reasons": [
+        "精英前置硬门槛核心（4 场刚需）"
+      ],
+      "elitePrereqUses": 4,
+      "snowballUses": 0
+    },
+    {
+      "id": 625,
+      "name": "劈斩司令",
+      "tier": "T1",
+      "score": 121,
+      "target": "培育屋刷闪 + 满口味 + Rank 1~2",
+      "reasons": [
+        "零传说起步 4 宠之一",
+        "全神兽路线出场 14 次",
+        "全五区神兽通池 9 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 14
+    },
+    {
+      "id": 589,
+      "name": "骑士蜗牛",
+      "tier": "T1",
+      "score": 120.5,
+      "target": "培育屋刷闪 + 满口味 + Rank 1~2",
+      "reasons": [
+        "零传说起步 4 宠之一",
+        "全神兽路线出场 23 次",
+        "全五区神兽通池 11 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 23
+    },
+    {
+      "id": 635,
+      "name": "三首恶龙",
+      "tier": "T1",
+      "score": 103.6,
+      "target": "闪光 + 满口味 + Rank 1（精英 I 稳过）",
+      "reasons": [
+        "精英前置硬门槛核心（1 场刚需）",
+        "全五区神兽通池 6 项 #1",
+        "地区联盟不切队冠军成员"
+      ],
+      "elitePrereqUses": 1,
+      "snowballUses": 0
+    },
+    {
+      "id": 530,
+      "name": "龙头地鼠",
+      "tier": "T1",
+      "score": 92.3,
+      "target": "闪光 + 满口味 + Rank 1（精英 I 稳过）",
+      "reasons": [
+        "精英前置硬门槛核心（2 场刚需）",
+        "地下大洞窟高效刷宝石主力"
+      ],
+      "elitePrereqUses": 2,
+      "snowballUses": 0
+    },
+    {
+      "id": 376,
+      "name": "巨金怪",
+      "tier": "T1",
+      "score": 85.9,
+      "target": "培育屋刷闪 + 满口味 + Rank 1~2",
+      "reasons": [
+        "地下大洞窟高效刷宝石主力",
+        "全五区神兽通池 3 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    },
+    {
+      "id": 103,
+      "name": "椰蛋树",
+      "tier": "T2",
+      "score": 81.8,
+      "target": "培育屋刷闪 + 满口味 + Rank 1~2",
+      "reasons": [
+        "全五区神兽通池 4 项 #1",
+        "全游走神兽通刷队员"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    },
+    {
+      "id": 461,
+      "name": "玛狃拉",
+      "tier": "T2",
+      "score": 76.6,
+      "target": "培育屋刷闪 + 满口味 + Rank 1~2",
+      "reasons": [
+        "全五区神兽通池 4 项 #1",
+        "地区联盟不切队冠军成员"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    },
+    {
+      "id": 462,
+      "name": "自爆磁怪",
+      "tier": "T2",
+      "score": 76.4,
+      "target": "培育屋刷闪 + 满口味 + Rank 1~2",
+      "reasons": [
+        "地下大洞窟高效刷宝石主力",
+        "全神兽 Top 10 出场 20 次",
+        "地区联盟不切队冠军成员"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    },
+    {
+      "id": 260,
+      "name": "巨沼怪",
+      "tier": "T2",
+      "score": 70.6,
+      "target": "培育屋刷闪 + 满口味 + Rank 1~2",
+      "reasons": [
+        "地下大洞窟高效刷宝石主力",
+        "全游走神兽通刷队员"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    },
+    {
+      "id": 365,
+      "name": "帝牙海狮",
+      "tier": "T2",
+      "score": 66.6,
+      "target": "培育屋刷闪 + 满口味",
+      "reasons": [
+        "全五区神兽通池 4 项 #1",
+        "全游走神兽通刷队员"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    },
+    {
+      "id": 553,
+      "name": "流氓鳄",
+      "tier": "T2",
+      "score": 64.6,
+      "target": "培育屋刷闪 + 满口味",
+      "reasons": [
+        "全神兽 Top 10 出场 41 次"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    },
+    {
+      "id": 76,
+      "name": "隆隆岩",
+      "tier": "T2",
+      "score": 64,
+      "target": "培育屋刷闪 + 满口味",
+      "reasons": [
+        "全神兽 Top 10 出场 27 次",
+        "地区联盟不切队冠军成员"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    },
+    {
+      "id": 289,
+      "name": "请假王",
+      "tier": "T2",
+      "score": 63.9,
+      "target": "培育屋刷闪 + 满口味",
+      "reasons": [
+        "全游走神兽通刷队员",
+        "地区联盟不切队冠军成员"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    },
+    {
+      "id": 212,
+      "name": "巨钳螳螂",
+      "tier": "T2",
+      "score": 63.7,
+      "target": "培育屋刷闪 + 满口味",
+      "reasons": [
+        "全五区神兽通池 5 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    },
+    {
+      "id": 282,
+      "name": "沙奈朵",
+      "tier": "T2",
+      "score": 61.8,
+      "target": "培育屋刷闪 + 满口味",
+      "reasons": [
+        "全五区神兽通池 3 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    }
+  ],
+  "legendPriority": [
+    {
+      "id": 643,
+      "name": "莱希拉姆",
+      "tier": "T0",
+      "score": 252,
+      "target": "闪光 + 满口味 + Rank 2（精英 III/IV 刚需）",
+      "reasons": [
+        "精英前置硬门槛核心（4 场刚需）",
+        "地下大洞窟高效刷宝石主力",
+        "全神兽路线出场 14 次"
+      ],
+      "elitePrereqUses": 4,
+      "snowballUses": 14
+    },
+    {
+      "id": 483,
+      "name": "帝牙卢卡",
+      "tier": "T0",
+      "score": 189.2,
+      "target": "闪光 + 满口味 + Rank 1（精英 I 稳过）",
+      "reasons": [
+        "精英前置硬门槛核心（2 场刚需）",
+        "地下大洞窟高效刷宝石主力",
+        "全神兽路线出场 12 次"
+      ],
+      "elitePrereqUses": 2,
+      "snowballUses": 12
+    },
+    {
+      "id": 484,
+      "name": "帕路奇亚",
+      "tier": "T0",
+      "score": 164.8,
+      "target": "闪光 + 满口味 + Rank 1（精英 I 稳过）",
+      "reasons": [
+        "精英前置硬门槛核心（1 场刚需）",
+        "地下大洞窟高效刷宝石主力",
+        "全神兽路线出场 13 次"
+      ],
+      "elitePrereqUses": 1,
+      "snowballUses": 13
+    },
+    {
+      "id": 382,
+      "name": "盖欧卡",
+      "tier": "T0",
+      "score": 139.9,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "地下大洞窟高效刷宝石主力",
+        "全神兽路线出场 17 次",
+        "全五区神兽通池 6 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 17
+    },
+    {
+      "id": 644,
+      "name": "捷克罗姆",
+      "tier": "T0",
+      "score": 115.1,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "地下大洞窟高效刷宝石主力",
+        "全神兽路线出场 12 次",
+        "全五区神兽通池 10 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 12
+    },
+    {
+      "id": 485,
+      "name": "席多蓝恩",
+      "tier": "T0",
+      "score": 105.8,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "地下大洞窟高效刷宝石主力",
+        "全神兽路线出场 9 次",
+        "全五区神兽通池 10 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 9
+    },
+    {
+      "id": 486,
+      "name": "雷吉奇卡斯",
+      "tier": "T1",
+      "score": 104.9,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "全神兽路线出场 8 次",
+        "全五区神兽通池 5 项 #1",
+        "全游走神兽通刷队员"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 8
+    },
+    {
+      "id": 250,
+      "name": "凤王",
+      "tier": "T1",
+      "score": 103.5,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "全神兽路线出场 14 次",
+        "全五区神兽通池 15 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 14
+    },
+    {
+      "id": 383,
+      "name": "固拉多",
+      "tier": "T1",
+      "score": 99.3,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "地下大洞窟高效刷宝石主力",
+        "全五区神兽通池 5 项 #1",
+        "全游走神兽通刷队员"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 3
+    },
+    {
+      "id": 150,
+      "name": "超梦",
+      "tier": "T1",
+      "score": 93.5,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "地下大洞窟高效刷宝石主力",
+        "全神兽路线出场 15 次"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 15
+    },
+    {
+      "id": 639,
+      "name": "代拉基翁",
+      "tier": "T1",
+      "score": 90.4,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "地下大洞窟高效刷宝石主力",
+        "全五区神兽通池 4 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 2
+    },
+    {
+      "id": 64602,
+      "name": "酋雷姆（焰白酋雷姆）",
+      "tier": "T1",
+      "score": 88.9,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "地下大洞窟高效刷宝石主力",
+        "全五区神兽通池 13 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    },
+    {
+      "id": 649,
+      "name": "盖诺赛克特",
+      "tier": "T1",
+      "score": 88,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "地下大洞窟高效刷宝石主力",
+        "全五区神兽通池 7 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 3
+    },
+    {
+      "id": 244,
+      "name": "炎帝",
+      "tier": "T1",
+      "score": 87.7,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "全神兽路线出场 9 次",
+        "全神兽 Top 10 出场 44 次"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 9
+    },
+    {
+      "id": 249,
+      "name": "洛奇亚",
+      "tier": "T2",
+      "score": 83.6,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "全五区神兽通池 5 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 7
+    },
+    {
+      "id": 243,
+      "name": "雷公",
+      "tier": "T2",
+      "score": 80.3,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "全神兽路线出场 10 次",
+        "全五区神兽通池 3 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 10
+    },
+    {
+      "id": 48701,
+      "name": "骑拉帝纳（起源形态）",
+      "tier": "T2",
+      "score": 79.5,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "全神兽 Top 10 出场 32 次",
+        "全游走神兽通刷队员"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    },
+    {
+      "id": 494,
+      "name": "比克提尼",
+      "tier": "T2",
+      "score": 79.1,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "全五区神兽通池 9 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 5
+    },
+    {
+      "id": 384,
+      "name": "烈空坐",
+      "tier": "T2",
+      "score": 78.4,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "地下大洞窟高效刷宝石主力",
+        "全神兽 Top 10 出场 21 次"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 3
+    },
+    {
+      "id": 378,
+      "name": "雷吉艾斯",
+      "tier": "T2",
+      "score": 77.9,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "全五区神兽通池 5 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 7
+    },
+    {
+      "id": 487,
+      "name": "骑拉帝纳",
+      "tier": "T2",
+      "score": 76.1,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "全神兽路线出场 9 次",
+        "全神兽 Top 10 出场 24 次"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 9
+    },
+    {
+      "id": 640,
+      "name": "毕力吉翁",
+      "tier": "T2",
+      "score": 73.8,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "全五区神兽通池 3 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 6
+    },
+    {
+      "id": 64601,
+      "name": "酋雷姆（暗黑酋雷姆）",
+      "tier": "T2",
+      "score": 72.5,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "全神兽 Top 10 出场 19 次",
+        "全游走神兽通刷队员"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 0
+    },
+    {
+      "id": 647,
+      "name": "凯路迪欧",
+      "tier": "T2",
+      "score": 72.2,
+      "target": "满口味 + Rank 2~3（地下/高难通刷）",
+      "reasons": [
+        "全五区神兽通池 5 项 #1"
+      ],
+      "elitePrereqUses": 0,
+      "snowballUses": 2
+    }
+  ]
+}
