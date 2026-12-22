@@ -39,7 +39,7 @@ try {
   assert.ok(await page.locator("#region-list .chapter:visible").count()>0,"chapter search should filter the in-page roadmap");
   await page.locator("#chapter-search").fill("성도");
   await page.waitForFunction(()=>document.querySelectorAll("#region-list .region-panel:nth-child(2) .chapter").length===17,{},{timeout:30000});
-  await page.locator("#region-list .region-panel:nth-child(2) > summary").click();
+  await ensureOpen(page.locator("#region-list .region-panel:nth-child(2)"));
   assert.equal(await page.locator("#region-list .region-panel:nth-child(2) .chapter:visible").count(),17,"search should load and reveal all Johto chapters");
   await page.locator("#chapter-search").fill("");
   const expectedRegionChapters=[14,17,17,18,18,18];
@@ -90,7 +90,7 @@ try {
   assert.ok(await page.locator("#rm-elite-result .party .mon-card").count()>=6,"elite challenge should render recommended teams");
   await page.waitForFunction(()=>document.querySelectorAll("#rm-league-region option").length===6 && document.querySelectorAll("#rm-mega-raid-boss option").length===8,{},{timeout:30000});
   await ensureOpen(page.locator("#rm-league-elite-panel"));
-  await page.locator("#rm-league-region").selectOption("hoenn");
+  await page.locator("#rm-league-region").selectOption("kanto");
   await page.locator("#rm-league-tier").selectOption("1");
   assert.equal(await page.locator("#rm-league-result .party .mon-card").count(),18,"regional league elite should render three six-Pokémon teams");
   await ensureOpen(page.locator("#rm-mega-raid-panel"));
