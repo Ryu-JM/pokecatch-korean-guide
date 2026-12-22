@@ -188,12 +188,16 @@ process.stdout.write(
 );
 
 // Pokédex legendary acquisition integration.
-const dexScript = read('reference/pokedex.js');
-const dexMarkup = read('reference/pokedex.html');
-const legendaryLocations = JSON.parse(read('data/legendaries.json'));
-const legendaryExtras = JSON.parse(read('data/legendary-extras.json'));
+const dexScript = await readFile(new URL('../reference/pokedex.js', import.meta.url), 'utf8');
+const dexMarkup = await readFile(new URL('../reference/pokedex.html', import.meta.url), 'utf8');
+const pokedexLegacy = await read('../data/pokedex.json');
+const legendaryLocations = await read('../data/legendaries.json');
+const legendaryExtras = await read('../data/legendary-extras.json');
+const pokedexIds = new Set(pokedexLegacy.list.map(p => Number(p.id)));
 assert.equal(legendaryLocations.length, 56, 'legendary location records');
+assert.ok(legendaryLocations.every(x => pokedexIds.has(Number(x.num))), 'legendary location IDs exist in Pokédex');
 assert.ok(legendaryExtras.roaming.length >= 7 && legendaryExtras.events.length >= 11, 'legendary extra records');
+assert.ok(legendaryExtras.mega.every(x => pokedexIds.has(Number(x.id))), 'legendary Mega forms exist in Pokédex');
 assert.match(dexScript, /data\\/legendaries\\.json/);
 assert.match(dexScript, /data\\/legendary-extras\\.json/);
 assert.match(dexScript, /전설·환상 획득 정보/);
