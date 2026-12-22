@@ -1,1 +1,92 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사탕 공장 | PokeCatch 한국어 가이드</title><link rel="stylesheet" href="../style.css"><style>.page{max-width:1100px;margin:auto;padding:28px 22px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:13px}.field select,.field input{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}.metric,.card{padding:12px;background:var(--bg);border-radius:9px}.metric strong{display:block;font-size:21px}.muted{font-size:12px;color:var(--muted)}.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.mon{padding:10px;background:var(--bg);border-radius:8px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}.wrap{overflow:auto}@media(max-width:600px){.page{padding:18px 12px}}</style></head><body><header class="topbar"><a class="brand" href="../">PokeCatch <span>한국어 가이드</span></a><a class="source" href="https://eeeeeeeedison.github.io/pokecatch-online-guide/en/" target="_blank" rel="noreferrer">원본 출처 ↗</a></header><main class="page"><p class="eyebrow">GUIDE · CANDY FACTORY</p><h1>사탕 공장</h1><p class="lead">타입별 추천 팀과 R0·맛 보정·R2·R5 단계의 예상 도달 층수 및 보상을 비교합니다.</p><section class="panel"><div class="grid"><label class="field">상대 타입<select id="type"></select></label><label class="field">팀 성장 단계<select id="tier"><option value="r0">R0</option><option value="t20">맛 +20% R0</option><option value="r2">이로치·맛 R2</option><option value="r5">이로치·맛 R5</option></select></label><label class="field">팀 유형<select id="kind"><option value="legendTeam">전설 팀</option><option value="nonLegendTeam">비전설 팀</option></select></label></div></section><section class="panel"><h2>추천 팀 성과</h2><div class="grid" id="metrics"></div><h3>추천 팀</h3><div class="team" id="team"></div></section><section class="panel"><h2>주요 보상 구간</h2><div class="wrap"><table><thead><tr><th>층수</th><th>상대 레벨</th><th>랭크</th><th>누적 XL 사탕</th><th>누적 특대 사탕</th><th>누적 신비 사탕</th></tr></thead><tbody id="milestones"></tbody></table></div></section><p class="muted">원본 데이터 버전 0.6.2. 사탕 공장은 호연 리그 챔피언 클리어 후 해금됩니다. 각 타입의 추천 팀은 원본 시뮬레이션 구성입니다.</p></main><script src="../pokemon-images.js"></script><script src="candy-factory.js"></script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사탕 공장 | PokeCatch 한국어 가이드</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.page{max-width:1180px;margin:auto;padding:28px 22px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:13px}
+.field select{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);width:100%}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:12px 0}
+.metric{padding:12px;background:var(--bg);border-radius:9px;min-width:0}
+.metric strong{display:block;font-size:21px;margin-top:3px;overflow-wrap:anywhere}
+.muted{font-size:12px;color:var(--muted)}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mon{padding:10px;background:var(--bg);border-radius:8px;min-width:0}
+.mon img{max-width:100%}
+.mon b{display:block;margin-top:4px}
+.mon .muted{line-height:1.5}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.pill{display:inline-flex;padding:4px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+.wrap{overflow:auto}
+.type-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.selected-row{background:var(--bg);font-weight:650}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.enemy-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.enemy{padding:8px;background:var(--bg);border-radius:8px;min-width:0}
+.enemy b{display:block;font-size:13px}
+.copy-btn{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);padding:8px 12px;cursor:pointer}
+details{margin-top:10px}
+details summary{cursor:pointer;font-weight:600;padding:5px 0}
+.note{padding:11px;border-radius:8px;background:var(--bg);color:var(--muted);font-size:12px;line-height:1.65}
+@media(max-width:650px){.page{padding:18px 12px}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.enemy-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../">PokeCatch <span>한국어 가이드</span></a><a class="source" href="https://eeeeeeeedison.github.io/pokecatch-online-guide/en/" target="_blank" rel="noreferrer">원본 출처 ↗</a></header>
+<main class="page">
+<p class="eyebrow">GUIDE · CANDY FACTORY</p>
+<h1>사탕 공장</h1>
+<p class="lead">상대 타입별 추천 파티와 성장 단계별 성과를 비교하고, 대체 포켓몬과 보상 효율까지 확인합니다.</p>
+<section class="panel">
+ <div class="grid">
+  <label class="field">상대 타입<select id="type"></select></label>
+  <label class="field">팀 성장 단계<select id="tier"><option value="r0">R0 · 기본</option><option value="t20">단일 맛 +20% · R0</option><option value="r2">이로치 · 단일 맛 · R2</option><option value="r5">이로치 · 단일 맛 · R5</option></select></label>
+  <label class="field">팀 구성 조건<select id="variant">
+   <option value="legendTeam">전설 포함 추천 팀</option>
+   <option value="legendTeamNoLegMega">전설 메가진화 제외</option>
+   <option value="legendTeamNoFarmedMega">파밍 메가진화 제외</option>
+   <option value="legendTeamNoExtraMega">전설·파밍 메가진화 모두 제외</option>
+   <option value="nonLegendTeam">비전설 팀</option>
+   <option value="nonLegendTeamNoFarmedMega">비전설 · 파밍 메가진화 제외</option>
+  </select></label>
+ </div>
+</section>
+<section class="panel">
+ <div class="section-head"><h2>추천 팀 성과</h2><button id="copyTeam" class="copy-btn" type="button">팀 복사</button></div>
+ <p id="teamDescription" class="muted"></p>
+ <div class="metric-grid" id="metrics"></div>
+ <h3>추천 파티</h3><div class="team" id="team"></div>
+ <details><summary>대체 포켓몬 후보 <span id="subCount" class="muted"></span></summary><div class="team" id="subs"></div></details>
+</section>
+<section class="panel">
+ <div class="section-head"><h2>상대 타입 분석</h2><span id="enemyCount" class="muted"></span></div>
+ <div class="two-col">
+  <div><h3>유리한 공격 타입</h3><div id="weaknesses" class="pills"></div></div>
+  <div><h3>상대가 저항하는 타입</h3><div id="resistances" class="pills"></div></div>
+ </div>
+ <h3>주요 상대 포켓몬</h3><div id="foes" class="enemy-list"></div>
+</section>
+<section class="panel">
+ <div class="section-head"><h2>18개 타입 성과 비교</h2><span class="muted">선택한 팀 조건과 성장 단계 기준</span></div>
+ <div class="wrap"><table><thead><tr><th>상대 타입</th><th>평균 층</th><th>최저–최고</th><th>50층 통과율</th><th>XL 사탕</th><th>특대 사탕</th><th>신비 사탕</th></tr></thead><tbody id="typeRanking"></tbody></table></div>
+</section>
+<section class="panel">
+ <h2>주요 보상 구간</h2>
+ <div class="wrap"><table><thead><tr><th>층수</th><th>상대 레벨</th><th>랭크</th><th>누적 XL</th><th>누적 특대</th><th>누적 신비</th><th>누적 경험치</th><th>판매 가치</th><th>특징</th></tr></thead><tbody id="milestones"></tbody></table></div>
+</section>
+<section class="panel">
+ <h2>사탕 상점 효율</h2>
+ <div class="wrap"><table><thead><tr><th>아이템</th><th>실제 경험치</th><th>구매 가격</th><th>필요 배지</th><th>경험치 / 골드</th><th>판매 가격</th></tr></thead><tbody id="shop"></tbody></table></div>
+</section>
+<p class="note">데이터 스냅샷: 게임 v0.6.2 · 빌드 cf7808a773 · 2026-12-09 생성. 타입별 파티는 원본 시뮬레이션 데이터이며 실제 계정의 보유 포켓몬·맛·랭크·메가진화 해금 상황에 따라 달라질 수 있습니다. 이 페이지는 과거 스냅샷을 조회하며 실시간 게임 상태를 반영하지 않습니다.</p>
+</main>
+<script src="../pokemon-images.js"></script><script src="candy-factory.js"></script>
+</body></html>
