@@ -1,1 +1,28 @@
-const $=s=>document.querySelector(s);let rows=[],dex;const reg={kanto:"관동",johto:"성도",hoenn:"호연",sinnoh:"신오",unova:"하나",kalos:"칼로스"};function nm(id){return dex.find(p=>p.id===id)?.nameKo||"ID "+id}function render(){const r=$("#region").value,s=$("#speed").value,sort=$("#sort").value;const a=rows.filter(x=>!r||x.region===r).sort((x,y)=>sort==="xp"?y[s].partyXp.mean-x[s].partyXp.mean:sort==="money"?y[s].total.mean-x[s].total.mean:y[s].winRate-x[s].winRate);$("#rows").innerHTML=a.slice(0,60).map(x=>'<tr><td>'+reg[x.region]+' Ch.'+x.chapter+'–'+x.end+'</td><td>'+'<div class="pk-inline">'+x.ids.map(id=>window.pkImage(id,nm(id),40)).join("")+'</div>'+x.ids.map(nm).join(", ")+'</td><td>'+'<div class="pk-inline">'+x.trainees.map(id=>window.pkImage(id,nm(id),34)).join("")+'</div>'+x.trainees.map(nm).join(", ")+'</td><td>'+Math.round(x[s].partyXp.mean).toLocaleString()+'</td><td>'+Math.round(x[s].total.mean).toLocaleString()+'</td><td>'+(x[s].winRate*100).toFixed(1)+'%</td></tr>').join("")}Promise.all([fetch("../data/farming-0.6.29.json").then(r=>r.json()),fetch("../data/pokedex.json").then(r=>r.json())]).then(([d,p])=>{dex=p.list;rows=d.routes.filter(x=>x.kind==="exp"&&x.fast?.partyXp?.mean>0);render()});["#region","#speed","#sort"].forEach(s=>$(s).addEventListener("change",render));
+const $=s=>document.querySelector(s);
+let rows=[],dex=[];
+const reg={kanto:"관동",johto:"성도",hoenn:"호연",sinnoh:"신오",unova:"하나",kalos:"칼로스"};
+function nm(id){return dex.find(p=>p.id===id)?.nameKo||"ID "+id}
+function mean(x){return x?.mean??0}
+function fmt(x){return Math.round(x||0).toLocaleString("ko-KR")}
+function mainMetric(x,s){if(x.kind==="exp")return mean(x[s].partyXp);if(x.kind==="gold")return mean(x[s].direct);return mean(x[s].souls)}
+function metricLabel(kind){return kind==="exp"?"파티 경험치":kind==="gold"?"시간당 골드 수익":"시간당 영혼 획득"}
+function sortValue(x,s,sort){if(sort==="money")return mean(x[s].total);if(sort==="win")return x[s].winRate||0;return mainMetric(x,s)}
+function render(){
+ const region=$("#region").value,speed=$("#speed").value,kind=$("#kind").value,sort=$("#sort").value;
+ const list=rows.filter(x=>x.kind===kind&&(!region||x.region===region)).sort((a,b)=>sortValue(b,speed,sort)-sortValue(a,speed,sort));
+ $("#mainYieldHead").textContent=metricLabel(kind);$("#moneyHead").textContent=kind==="gold"?"골드 총가치":"골드 수익";
+ $("#rows").innerHTML=list.slice(0,80).map(x=>{
+  const s=x[speed],day=x.daytime==="night"?"밤":"낮",location=x.label?.[1]||x.label?.[0]||"";
+  const yieldValue=kind==="soul"?fmt(mean(s.souls))+"개 (기대 "+fmt(mean(s.soulExpected))+"개)":fmt(mainMetric(x,s));
+  const gold=kind==="gold"?fmt(mean(s.total)):fmt(mean(s.direct)),win=s.winRate==null?"-":(s.winRate*100).toFixed(1)+"%";
+  return '<tr><td>'+reg[x.region]+' Ch.'+x.chapter+(x.end!==x.chapter?"–"+x.end:"")+'<div class="muted">'+location+' · '+day+'</div></td>'+
+   '<td><div class="pk-inline">'+x.ids.map(id=>window.pkImage(id,nm(id),40)).join("")+'</div><div class="muted">'+x.ids.map(nm).join(", ")+'</div></td>'+
+   '<td><div class="pk-inline">'+x.trainees.map(id=>window.pkImage(id,nm(id),34)).join("")+'</div><div class="muted">'+(x.trainees.length?x.trainees.map(nm).join(", "):"육성 대상 없음")+'</div></td>'+
+   '<td><b>'+yieldValue+'</b></td><td>'+gold+'</td><td>'+win+'</td></tr>';
+ }).join("")||'<tr><td colspan="6">선택한 조건에 맞는 데이터가 없습니다.</td></tr>';
+ $("#resultCount").textContent=list.length+"개 경로 · 상위 "+Math.min(80,list.length)+"개 표시";
+}
+Promise.all([fetch("../data/farming-0.6.29.json").then(r=>r.json()),fetch("../data/pokedex.json").then(r=>r.json())])
+ .then(([d,p])=>{dex=p.list;rows=d.routes;render()})
+ .catch(e=>$("#rows").innerHTML='<tr><td colspan="6">데이터를 불러오지 못했습니다: '+e.message+'</td></tr>');
+["#region","#speed","#sort","#kind"].forEach(s=>$(s).addEventListener("change",render));
