@@ -62,7 +62,7 @@
    $("#items").innerHTML=shown.map(item=>card(item,item.position-1,dex,translate,item.position)).join("")||'<p class="empty">검색 결과가 없습니다.</p>';
   };
   [$("#q"),pool,metric,top,breedFilter].forEach(el=>el.addEventListener(el.tagName==="INPUT"?"input":"change",render));
-  $("#version").textContent="추천 모델 데이터 v"+data.gameVersion+" · 생성 "+new Date(data.generatedAt).toLocaleDateString("ko-KR")+" · 현재 게임 버전과 추천 모델 생성 시점은 다를 수 있습니다.";
+  $("#version").textContent="주의: 추천 모델은 게임 v"+data.gameVersion+" 기준 · "+new Date(data.generatedAt).toLocaleDateString("ko-KR")+" 생성본입니다. 원본 사이트 메타데이터에서 확인한 현재 게임 버전은 v0.6.292(2026-12-21 기준)이며, 추천 점수·육성 조건이 최신 패치와 다를 수 있습니다. 최신 투자 결정 전에는 게임 내 조건을 확인하세요.";
   render();
  }).catch(error=>{$("#count").textContent="데이터 로딩 실패";$("#items").innerHTML='<p class="empty">'+esc(error.message)+'</p>'});
 })();
