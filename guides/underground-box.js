@@ -1,4 +1,5 @@
 import {createUndergroundSolver} from "../engine/utils/undergroundBoxSolver.mjs";
+import {boxMembers} from "../engine/utils/box.mjs";
 import targets from "../engine/data/win-targets.json" with {type:"json"};
 import dex from "../data/pokedex.json" with {type:"json"};
 
@@ -6,15 +7,15 @@ const $=s=>document.querySelector(s);
 const labels={flooded:"침수 동굴",ancient:"고대 동굴",crystal:"수정 동굴",dark:"어둠 동굴",volcanic:"화산 동굴",galleries:"갤러리 통로"};
 const names=new Map(dex.list.map(p=>[Number(p.id),p.nameKo||p.name||("#"+p.id)]));
 const themeRows=targets.underground.themes;
-let box=null,solver=null;
+let box=null,solver=null,memberNames=new Map();
 const fileInput=$("#box-file"),themeBox=$("#themes"),run=$("#run"),cancel=$("#cancel");
 function log(s){$("#status").textContent=s;}
 function renderThemes(){
  themeBox.innerHTML=themeRows.map(t=>'<label class="theme"><input type="checkbox" value="'+t.id+'"> '+(labels[t.id]||t.id)+'</label>').join("");
  themeBox.addEventListener("change",()=>{
   const selected=[...themeBox.querySelectorAll("input:checked")];
-  if(selected.length>3){selected.at(-1).checked=false;log("동굴 슬롯은 3개이므로 테마를 정확히 3개 선택하세요.");}
-  $("#theme-count").textContent=themeBox.querySelectorAll("input:checked").length+"/3";
+  const limit=box?.underground?.slots??3;if(selected.length>limit){selected.at(-1).checked=false;log("동굴 슬롯은 "+limit+"개이므로 테마를 정확히 "+limit+"개 선택하세요.");}
+  $("#theme-count").textContent=themeBox.querySelectorAll("input:checked").length+"/"+(box?.underground?.slots??3);
  });
 }
 fileInput.addEventListener("change",async()=>{
@@ -24,7 +25,7 @@ fileInput.addEventListener("change",async()=>{
   const parsed=JSON.parse(await f.text());
   if(parsed.format!=="pc-box-1"||!Array.isArray(parsed.mons))throw Error("지원하지 않는 Box JSON 형식입니다.");
   if(!parsed.underground)throw Error("지하 통로 정보가 없는 Box JSON입니다.");
-  box=parsed;
+  box=parsed;memberNames=new Map(boxMembers(parsed).map((m,i)=>["0:"+i,names.get(Number(m.id))||("포켓몬 #"+m.id)]));
   $("#file-info").textContent=parsed.mons.length+"마리 불러옴 · 슬롯 "+parsed.underground.slots+"개 · 최고 층 F"+parsed.underground.best;
   log("Box 파일을 읽었습니다. 실제 게임의 현재 동굴 테마 3개와 야간 여부를 선택하세요.");
  }catch(e){log("파일 오류: "+e.message);}
@@ -41,7 +42,7 @@ function showPlan(result){
   ["수령 횟수",plan.visits+"회"],
   ["검증 표본",result.coverage.verifyPerTeam.toLocaleString("ko-KR")+"회 / 팀"]
  ].map(([k,v])=>'<div class="metric"><span>'+k+'</span><b>'+v+'</b></div>').join("");
- $("#trip-list").innerHTML=plan.trips.map((t,i)=>'<article class="trip"><h3>원정 '+(i+1)+' · '+(labels[t.theme]||t.theme)+'</h3><p>시작 F'+t.fromFloor+' · 예상 평균 도달 F'+(t.meanFloor??"-")+' · 예상 시간 '+Math.ceil(t.minutes)+'분</p><p>예상 샤드 등가 '+fmt(t.eq)+' · 평균 탈출 '+(t.exits??"-")+'</p><div class="mons">'+t.order.map(k=>{const id=Number(k.split(":").at(-1));return '<span>'+String(k)+'</span>';}).join("")+'</div><small>팀 ID는 아래에서 Box 순번으로 표시됩니다. 원정 간 포켓몬 중복은 엔진에서 제외합니다.</small></article>').join("");
+ $("#trip-list").innerHTML=plan.trips.map((t,i)=>'<article class="trip"><h3>원정 '+(i+1)+' · '+(labels[t.theme]||t.theme)+'</h3><p>시작 F'+t.fromFloor+' · 예상 평균 도달 F'+(t.meanFloor??"-")+' · 예상 시간 '+Math.ceil(t.minutes)+'분</p><p>예상 샤드 등가 '+fmt(t.eq)+' · 평균 탈출 '+(t.exits??"-")+'</p><div class="mons">'+t.order.map(k=>{return '<span>'+(memberNames.get(k)||("Box "+k))+'</span>';}).join("")+'</div><small>팀 ID는 아래에서 Box 순번으로 표시됩니다. 원정 간 포켓몬 중복은 엔진에서 제외합니다.</small></article>').join("");
  $("#quality-note").textContent="품질: "+result.quality+" · 후보 "+result.coverage.screened+" · 최종 검증 팀 "+result.coverage.finalists+" · 계산 샘플 "+result.computed.toLocaleString("ko-KR")+" · lootVerified="+result.lootVerified+" (전리품 실측 검증 아님)";
 }
 run.addEventListener("click",async()=>{
