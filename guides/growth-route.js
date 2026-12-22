@@ -28,7 +28,7 @@ function updateProgress(){
 function stepCopy(x,s){
  if(x.type==="training_wave"){
   const parts=[];if(x.trainingNodes)parts.push("성장 투자 "+x.trainingNodes+"회");
-  if(x.blocR5?.length)parts.push("블록 보스 목표: "+x.blocR5.map(b=>b.pokemon+" R5").join(", "));
+  if(x.blocR5?.length)parts.push("포록보스 목표: "+x.blocR5.map(b=>b.pokemon+" R5").join(", "));
   return {title:"육성·강화",desc:parts.length?parts.join(" · "):"시뮬레이션에 지정된 강화·훈련 항목을 진행합니다. 구체적인 개체별 강화 순서는 원본 세부 기록에서 확인해야 합니다."};
  }
  if(x.type==="battle_wave"){
@@ -40,6 +40,14 @@ function stepCopy(x,s){
  if(x.type==="ug_action")return {title:"지하 통로 진행",desc:x.undergroundFloor?"지하 "+x.undergroundFloor+"층 목표를 향해 진행합니다.":"지하 통로를 진행하고 다음 층 돌파에 필요한 보상을 확보합니다."};
  if(x.type==="milestone")return {title:"진행 관문",desc:(x.undergroundFloor?"지하 "+x.undergroundFloor+"층":x.blocR5?.length?x.blocR5.map(b=>b.pokemon+" R5").join(", "):"단계 목표")+" 달성 여부를 확인합니다."};
  return {title:"기타 진행",desc:"원본 루트의 해당 행동을 확인합니다."};
+}
+function renderTrainingTargets(data){
+ const typeLabel={rank:"랭크 강화",level:"레벨 육성",taste:"맛 보정", "level-rank":"레벨·랭크 육성","rank-taste":"랭크·맛 보정"};
+ $("#training-targets").innerHTML=data.stages.map(s=>{
+  const targets=s.targets.map(x=>'<div class="training-item">'+sprite(x.id,42)+'<div><b>'+esc(x.name)+'</b><small>'+esc(x.goal)+' · '+esc(typeLabel[x.kind]||"육성")+'</small></div></div>').join("");
+  const bosses=s.bosses.length?'<div class="boss-targets"><b>포록보스 R5:</b>'+s.bosses.map(x=>'<span class="pill">'+esc(x.name)+' · '+esc(x.goal)+' (누적 '+x.count+'종)</span>').join("")+'</div>':"";
+  return '<article class="training-stage"><h3>'+s.number+'단계 · 육성 대상 '+s.targets.length+'종</h3><div class="training-list">'+targets+'</div>'+bosses+'</article>';
+ }).join("");
 }
 function renderStages(plan){
  $("#starting").innerHTML=[
@@ -64,7 +72,7 @@ function renderStages(plan){
   if(m.towerFloors.length)goals.push("배틀타워: "+m.towerFloors.join(", ")+"층");
   if(m.blocR5Gained)goals.push("블록 보스 R5 "+m.blocR5Gained+"종 추가");
   const phaseNote=s.number===1?"첫 관문에서 승률이 낮은 전투가 포함되어 있습니다. 전투 실패를 감안하고, 선행 리그 보상으로 핵심 포켓몬을 강화한 뒤 해금 전투에 도전하는 흐름입니다.":s.number===2?"지하 150층 도달이 핵심입니다. 지하 보상과 전투 보석을 함께 모으면서 기라티나 원시폼·블랙큐레무 해금 관문을 진행합니다.":s.number===3?"지하 슬롯 확장과 지하 200층, 배틀타워 80층을 병행합니다. 슬롯 구매에 필요한 실제 조각 보유량을 먼저 확인하세요.":s.number===4?"화이트큐레무를 최종 핵심 딜러로 육성하는 구간입니다. R5 달성에는 누적 보석뿐 아니라 레벨 재훈련 비용도 고려해야 합니다.":s.number===5?"여러 블록 보스의 R5를 늘려 자원 수급 기반을 안정화하는 구간입니다. 한 포켓몬에만 투자하기보다 보스별 요구 타입과 승률을 확인하세요.":s.number===6?"펄기아 R5와 엘리트 리그 완주가 핵심입니다. 남은 리그와 보석 종류를 확인한 뒤 투자 순서를 조정하세요.":"게노세크트 번개 카세트 해금과 슈바르고 R5를 마무리합니다. 마지막 관문은 현재 버전에서 해금 조건이 바뀌었는지 반드시 확인하세요.";
-  return '<article class="stage"><div class="stage-topline"><div class="stage-head"><div><h3>'+s.number+". "+esc(s.titleKo)+'</h3><p class="muted">전투 '+m.battles+'회 · 훈련 '+m.trainingActions+'회</p></div><span class="week">'+s.weekRange[0]+'주차'+(s.weekRange[1]!==s.weekRange[0]?"–"+s.weekRange[1]+"주차":"")+'</span></div><label class="stage-check"><input type="checkbox" data-stage-check="'+s.number+'"> 이 단계 완료</label></div><div class="stage-stats"><span class="pill">구역 '+m.zoneClears+'</span><span class="pill">리그 '+m.leagueClears+'</span><span class="pill">보석 +'+m.gemsEarned+'</span><span class="pill">블록 R5 +'+m.blocR5Gained+'</span>'+(m.ugFloors.length?m.ugFloors.map(x=>'<span class="pill">지하 '+x+'층</span>').join(""):"")+(m.towerFloors.length?m.towerFloors.map(x=>'<span class="pill">타워 '+x+'층</span>').join(""):"")+'</div>'+(milestones.length?'<div class="mons">'+milestones.map(x=>'<div class="mon">'+sprite(x.id,36)+'<span><b>'+esc(x.label)+'</b><br>'+esc(x.name)+'</span></div>').join("")+'</div>':"")+'<div class="stage-advice"><b>이 단계의 핵심</b><br>'+esc(phaseNote)+'<br><b>완료 기준:</b> '+esc(goals.join(" · ")||"표시된 전투·훈련 행동 완료")+'</div><details><summary class="muted">실행 순서 펼치기 ('+s.steps.length+'개 구간)</summary><div class="route-steps">'+steps+'</div></details></article>';
+  return '<article class="stage"><div class="stage-topline"><div class="stage-head"><div><h3>'+s.number+". "+esc(s.titleKo)+'</h3><p class="muted">전투 '+m.battles+'회 · 훈련 '+m.trainingActions+'회</p></div><span class="week">'+s.weekRange[0]+'주차'+(s.weekRange[1]!==s.weekRange[0]?"–"+s.weekRange[1]+"주차":"")+'</span></div><label class="stage-check"><input type="checkbox" data-stage-check="'+s.number+'"> 이 단계 완료</label></div><div class="stage-stats"><span class="pill">구역 '+m.zoneClears+'</span><span class="pill">리그 '+m.leagueClears+'</span><span class="pill">보석 +'+m.gemsEarned+'</span><span class="pill">포록 R5 +'+m.blocR5Gained+'</span>'+(m.ugFloors.length?m.ugFloors.map(x=>'<span class="pill">지하 '+x+'층</span>').join(""):"")+(m.towerFloors.length?m.towerFloors.map(x=>'<span class="pill">타워 '+x+'층</span>').join(""):"")+'</div>'+(milestones.length?'<div class="mons">'+milestones.map(x=>'<div class="mon">'+sprite(x.id,36)+'<span><b>'+esc(x.label)+'</b><br>'+esc(x.name)+'</span></div>').join("")+'</div>':"")+'<div class="stage-advice"><b>이 단계의 핵심</b><br>'+esc(phaseNote)+'<br><b>완료 기준:</b> '+esc(goals.join(" · ")||"표시된 전투·훈련 행동 완료")+'</div><details><summary class="muted">실행 순서 펼치기 ('+s.steps.length+'개 구간)</summary><div class="route-steps">'+steps+'</div></details></article>';
  }).join("");
  $("#gates").innerHTML=plan.gates.map(g=>'<tr><td><div class="mon">'+sprite(g.formId,44)+'<b>'+esc(g.name)+'</b></div></td><td>'+esc(g.bossKo)+' (#'+g.bossId+')</td><td>엘리트 '+g.tier+'</td><td>'+g.winRate+'% <span class="muted">('+g.wins+'/'+g.trials+')</span></td><td>'+g.readyCount+'/'+g.totalMembers+'</td></tr>').join("");
  updateProgress();
@@ -73,12 +81,14 @@ function renderStages(plan){
 }
 Promise.all([
  fetch("../data/growth-route-plan.json").then(r=>{if(!r.ok)throw Error("growth route plan");return r.json()}),
+ fetch("../data/growth-training.json").then(r=>{if(!r.ok)throw Error("growth training");return r.json()}),
  fetch("../data/priority.json").then(r=>r.json()),
  fetch("../data/rank-priority.json").then(r=>r.json()),
  fetch("../data/pokedex.json").then(r=>r.json())
-]).then(([plan,p,r,dex])=>{
+]).then(([plan,training,p,r,dex])=>{
  (dex.list||[]).forEach(x=>dexById.set(x.id,x));
  renderStages(plan);
+ renderTrainingTargets(training);
  $("#growth").innerHTML=p.growthTable.map((x,i)=>'<article class="rank-card"><span class="muted">우선순위 '+(i+1)+'</span><b>'+ko(x.item)+'</b><h3>'+ko(x.statMult)+'</h3><p class="muted">'+ko(x.extra)+'</p></article>').join("");
  $("#rank").innerHTML=r.rankTable.map(x=>'<tr><td>R'+x.rank+'</td><td>'+x.totalGems+'</td><td>'+x.statPct+'</td><td>'+x.xpMult+'</td></tr>').join("");
 }).catch(err=>{console.error(err);$("#overview").innerHTML='<p class="muted">성장 루트 데이터를 불러오지 못했습니다.</p>';$("#stages").innerHTML='<p class="muted">새로고침 후 다시 시도해 주세요.</p>';});
