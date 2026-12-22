@@ -47,6 +47,8 @@ for (const [systemName, system] of Object.entries(priority.systems)) {
   for (const item of items) assertDexRef(item.id, `${systemName} priority`);
 }
 const priorityScript = await readFile(new URL('../guides/priority-guides.js', import.meta.url), 'utf8');
+const legendaryGuideScript = await readFile(new URL('../guides/legendary-challenges.js', import.meta.url), 'utf8');
+assert.ok(legendaryGuideScript.includes('replace(/裸面板 R0/g,"기본 능력치 R0")'), 'legendary challenge rank label is localized');
 const pokemonIndex = await read('../data/pokemon-index.json');
 const koByEnglish = new Map(dex.list.map(p => [p.name, p.nameKo || p.name]));
 const nameTranslations = Object.values(pokemonIndex)
