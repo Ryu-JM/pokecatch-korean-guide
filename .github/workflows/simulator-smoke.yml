@@ -6,7 +6,15 @@ on:
       - 'engine/**'
       - 'tools/win-rate.js'
       - 'simulator-v2.js'
+      - 'dex-v2.js'
+      - 'shiny-v2.js'
+      - 'strategies-v2.js'
       - 'simulator.html'
+      - 'dex.html'
+      - 'shiny.html'
+      - 'strategies.html'
+      - '*-v2.css'
+      - 'data-v2/**'
       - '.github/workflows/simulator-smoke.yml'
   pull_request:
     paths:
