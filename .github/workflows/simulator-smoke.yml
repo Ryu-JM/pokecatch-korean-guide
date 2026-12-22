@@ -6,7 +6,7 @@ on:
       - 'engine/**'
       - 'guides/**'
       - 'reference/**'
-      - 'tools/win-rate.js'
+      - 'tools/**'
       - 'simulator-v2.js'
       - 'dex-v2.js'
       - 'shiny-v2.js'
@@ -34,7 +34,7 @@ on:
       - 'scripts/**'
       - '*.html'
       - '*-v2.css'
-      - 'tools/win-rate.js'
+      - 'tools/**'
       - '.github/workflows/simulator-smoke.yml'
 
 jobs:
@@ -52,7 +52,7 @@ jobs:
           done
           node --check --input-type=module < engine/utils/teamOptimizer.mjs
           node --check --input-type=module < team-optimizer.worker.mjs
-          for file in guides/*.js reference/*.js; do
+          for file in guides/*.js reference/*.js tools/*.js; do
             node --check --input-type=module < "$file"
           done
       - name: Check source data integrity
