@@ -39,9 +39,9 @@ jobs:
         run: |
           for file in dex-v2.js shiny-v2.js strategies-v2.js simulator-v2.js; do
             node --check --input-type=module < "$file"
+          done
           node --check --input-type=module < engine/utils/teamOptimizer.mjs
           node --check --input-type=module < team-optimizer.worker.mjs
-          done
       - name: Check source data integrity
         run: node scripts/site-data.smoke.mjs
       - name: Check site links and simulator modes
