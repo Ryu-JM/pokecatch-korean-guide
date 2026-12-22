@@ -57,6 +57,25 @@ try {
   await growthStages.nth(3).locator("summary").click();
   await page.waitForFunction(()=>document.querySelectorAll("#core-roadmap .rm-tile").length>=11,{},{timeout:30000});
   assert.ok((await page.locator("#core-roadmap").innerText()).includes("1/8"),"core growth should show the correct shiny egg rate");
+  const endgameStages=page.locator("#endgame .rm-stage");
+  assert.equal(await endgameStages.count(),6,"endgame should contain six data-driven sections");
+  await endgameStages.nth(0).locator("summary").click();
+  await page.waitForFunction(()=>document.querySelectorAll("#rm-elite-boss option").length>=60,{},{timeout:30000});
+  await page.locator("#rm-elite-tier").selectOption("1");
+  assert.ok(await page.locator("#rm-elite-result .party .mon-card").count()>=6,"elite challenge should render recommended teams");
+  await endgameStages.nth(1).locator("summary").click();
+  await page.waitForFunction(()=>document.querySelectorAll("#rm-legend-wave option").length>=10,{},{timeout:30000});
+  assert.ok(await page.locator("#rm-legend-wave-result .rm-tile").count()>0,"legendary route should render wave steps");
+  await endgameStages.nth(2).locator("summary").click();
+  await page.waitForFunction(()=>document.querySelectorAll("#rm-legend-list .rm-tile").length===56,{},{timeout:30000});
+  await endgameStages.nth(3).locator("summary").click();
+  await page.waitForFunction(()=>document.querySelectorAll("#rm-world-pool option").length===3,{},{timeout:30000});
+  assert.equal(await page.locator("#rm-world-result .mon-card").count(),18,"world boss should render three six-Pokémon teams");
+  await endgameStages.nth(4).locator("summary").click();
+  assert.ok((await page.locator("#tower-roadmap").innerText()).includes("초보자 계정용 진행표가 아닙니다"),"tower sample plan should disclose its advanced starting profile");
+  await endgameStages.nth(5).locator("summary").click();
+  await page.waitForFunction(()=>document.querySelectorAll("#shiny-endgame-roadmap .rm-tile").length===12,{},{timeout:30000});
+  assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
   assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
 
   await page.goto(base+"shiny.html?regression=1",{waitUntil:"domcontentloaded"});
@@ -65,5 +84,5 @@ try {
   assert.equal(await page.locator("#shiny-list .unscored").count(),0,"unscored Pokémon should not appear");
   assert.ok((await page.locator("#shiny-total").innerText()).trim().length>0);
   assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
-  console.log("Guide regression smoke passed: story regions, chapter parties, underground, bloc boss, candy factory, growth systems, and shiny guide.");
+  console.log("Guide regression smoke passed: story, growth, elite, legendary, world boss, tower, and shiny roadmaps.");
 } finally { await browser.close(); }
