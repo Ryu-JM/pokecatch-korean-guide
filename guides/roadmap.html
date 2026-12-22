@@ -11,16 +11,6 @@
 @media(max-width:800px){.region-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.progression{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.roadmap{padding:16px 12px 48px}.hero{padding:23px 18px}.region-grid,.flow,.progression{grid-template-columns:1fr}.region{min-height:140px}}
 
-.ug-cave-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ug-cave{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
-.ug-cave h3{margin:0 0 5px}.ug-cave .types{font-size:11px;color:var(--muted);margin-bottom:12px}
-.ug-target{padding:12px 0;border-top:1px solid var(--line)}.ug-target:first-of-type{border-top:0}
-.ug-target-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;font-weight:800}
-.ug-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
-.ug-mon{text-align:center;padding:7px 3px;border-radius:9px;background:rgba(255,255,255,.035);min-width:0}
-.ug-mon img{width:58px;height:58px;object-fit:contain;max-width:100%}.ug-mon b{display:block;font-size:11px;line-height:1.4}
-.ug-meta{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.55}
-@media(max-width:700px){.ug-cave-grid{grid-template-columns:1fr}}
 </style></head><body>
 <header class="topbar"><a class="brand" href="../"><span class="brand-mark">P</span><span>POKECATCH <b>전략 연구소</b></span></a><nav><a href="../dex.html">도감</a><a href="../strategies.html">파티 공략</a><a href="./index.html">전체 가이드</a></nav><a class="source-link" href="../">메인으로 ↗</a></header>
 <main class="roadmap">
@@ -35,10 +25,7 @@
 <a class="region" href="./regional-progression.html?region=kalos"><span class="num">06 / KALOS</span><span class="arrow">↗</span><h3>칼로스 지방</h3><p>스토리 후반부를 마무리하고 사탕 공장 추가 일일 도전 등 다음 성장 목표를 준비합니다.</p><span class="meta">18개 챕터 · 후반 성장 기반</span></a>
 </div></section>
 
-<section class="road-section" id="underground-milestones"><div class="section-title"><div><p class="eyebrow">UNDERGROUND · FLOOR MILESTONES</p><h2>지하 통로 층수별 파티 예시</h2><p>각 동굴 테마에서 100층 목표와 150층 이후 고층 도전을 위한 비전설 중심 파티를 비교합니다.</p></div><a class="action ghost" href="./underground.html">전체 탐험 데이터 ↗</a></div>
-<div class="note" style="margin-bottom:14px"><b>읽는 법</b><br>아래 100층 파티는 v0.6.21 스냅샷의 비전설 팀 시뮬레이션 중 대표 조합이며, 150층 파티는 R5·비전설·메가 파밍 제외 조건의 고층 푸시 팀입니다. 150층 파티는 초반에 바로 사용할 수 있는 파티가 아니며, 랭크·맛·이로치·메가 등 데이터 전제조건을 갖춘 후반 목표입니다. 평균 도달층은 시뮬레이션 결과이지 보장 층수가 아닙니다.</div>
-<div id="ug-cave-examples" class="ug-cave-grid"><div class="ug-cave">지하 통로 파티 데이터를 불러오는 중…</div></div>
-</section>\n<section class="road-section" id="growth"><div class="section-title"><div><p class="eyebrow">PART 02 · BUILD YOUR ENGINE</p><h2>성장 기반 마련</h2><p>스토리 진행으로 해금되는 콘텐츠를 성장 루프로 연결합니다.</p></div></div>
+<section class="road-section" id="growth"><div class="section-title"><div><p class="eyebrow">PART 02 · BUILD YOUR ENGINE</p><h2>성장 기반 마련</h2><p>스토리 진행으로 해금되는 콘텐츠를 성장 루프로 연결합니다.</p></div></div>
 <div class="flow">
 <a class="flow-card" href="./underground.html"><div class="icon">⛏️</div><h3>지하 통로</h3><p>3마리 파티와 동굴별 타입을 고려해 탐험합니다. 시작 층수와 슬롯을 확장하고 100F·150F 이후의 목표를 단계적으로 올립니다.</p><span class="go">층수별 파티·탐험 도구 보기 ↗</span></a>
 <a class="flow-card" href="./bloc-boss.html"><div class="icon">🧊</div><h3>포록 보스</h3><p>하나 리그 클리어 후 해금. 보스별 약점과 R0·R5 추천 파티를 비교해 포록 수급 루틴을 만듭니다.</p><span class="go">보스별 파티 보기 ↗</span></a>
@@ -63,20 +50,4 @@
 <div class="note"><b>데이터와 검증 상태</b><br>지역별 파티 선택기는 2026-12-09 생성된 v0.6.21 스냅샷이며, 지하 통로 자료도 v0.6.21 검증본입니다. 포록 보스는 v0.6.232 자료, 사탕 공장은 v0.6.232 팀 및 v0.6.245 보상 규칙을 포함합니다. 원본 사이트의 현행 표시는 v0.6.292이므로, 각 페이지의 시뮬레이션 수치와 추천 파티는 해당 버전 기준 참고값으로 표시하며 최신 게임에서 검증된 사실처럼 단정하지 않습니다. 이 로드맵은 먼저 전체 진행 구조를 연결한 1차 시안이며, 층수별·챕터별 상세 파티와 획득 경로는 다음 보강 대상입니다.</div>
 </main>
 <script src="../pokemon-images.js"></script>
-<script type="module">
-import underground from "../data/underground-full.json" with { type: "json" };
-import dexData from "../data/pokedex.json" with { type: "json" };
-const caveNames={flooded:"침수 동굴",volcanic:"화산 동굴",crystal:"수정 동굴",dark:"어둠 동굴",ancient:"고대 동굴",galleries:"갤러리 통로"};
-const typeNames={water:"물",grass:"풀",electric:"전기",fire:"불꽃",rock:"바위",ground:"땅",ice:"얼음",psychic:"에스퍼",steel:"강철",ghost:"고스트",dark:"악",poison:"독",dragon:"드래곤",fighting:"격투",normal:"노말",bug:"벌레",flying:"비행"};
-const dex=new Map(dexData.list.map(p=>[Number(p.id),p]));
-const name=id=>dex.get(Number(id))?.nameKo||dex.get(Number(id))?.name||("도감 #"+id);
-const cave=document.getElementById("ug-cave-examples");
-const img=id=>window.pkImage?window.pkImage(id,name(id),58):'<img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+Math.floor(Number(id)/100)+'.png" alt="'+name(id)+'">';
-cave.innerHTML=underground.themes.map(t=>{
- const base=t.nonLegendTeams?.[0],push=t.maxPushNonLegendNoFarmMegaTeams?.[0];
- const team=(x)=>x?'<div class="ug-team">'+x.ids.map(id=>'<div class="ug-mon">'+img(id)+'<b>'+name(id)+'</b></div>').join("")+'</div>':'<p class="ug-meta">해당 조합 데이터 없음</p>';
- const floor100=base?'<div class="ug-target"><div class="ug-target-head"><span>100층 도전 예시</span><span>평균 '+Math.round(base.r0Avg||0)+'F</span></div>'+team(base)+'<p class="ug-meta">비전설 대표 파티 · R0 기준 · 시작 F'+(base.bestFromFloor||1)+'</p></div>':'';
- const floor150=push?'<div class="ug-target"><div class="ug-target-head"><span>150층 이후 고층 파티</span><span>평균 '+Math.round(push.avgFloor||0)+'F</span></div>'+team(push)+'<p class="ug-meta">비전설 · R5 · 메가 파밍 제외 · 시작 F'+(push.bestPushFromFloor||150)+' · 최대 기록 '+(push.maxFloor||"-")+'F</p></div>':'';
- return '<article class="ug-cave"><h3>'+caveNames[t.key]+'</h3><div class="types">추천 타입 · '+(t.types||[]).map(x=>typeNames[x]||x).join(" · ")+'</div>'+floor100+floor150+'</article>';
-}).join("");
-</script></body></html>
+</body></html>
