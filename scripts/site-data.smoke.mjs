@@ -44,7 +44,7 @@ for (const [profileKey, profile] of Object.entries(undergroundDaily.profiles)) {
 }
 assert.equal(chapterRaids.raids.length, 10, 'Chapter Mega Raid count');
 assert.equal(legendaryExtras.mega.length, 8, 'Legendary Mega Raid count');
-assert.ok(legendaryExtras.mega.every(x => x.nameKo && x.conditionKo), 'Legendary Mega Raid Korean conditions');
+assert.ok(legendaryExtrasData.mega.every(x => x.nameKo && x.conditionKo), 'Legendary Mega Raid Korean conditions');
 assert.ok(worldBoss.shield?.pools?.legend?.r5?.teams?.length, 'World boss R5 team data');
 
 const dexIds = new Set(dex.list.map(p => Number(p.id)));
@@ -192,11 +192,11 @@ const dexScript = await readFile(new URL('../reference/pokedex.js', import.meta.
 const dexMarkup = await readFile(new URL('../reference/pokedex.html', import.meta.url), 'utf8');
 const pokedexLegacy = await read('../data/pokedex.json');
 const legendaryLocations = await read('../data/legendaries.json');
-const legendaryExtras = await read('../data/legendary-extras.json');
+const legendaryExtrasData = await read('../data/legendary-extras.json');
 const pokedexIds = new Set(pokedexLegacy.list.map(p => Number(p.id)));
 assert.equal(legendaryLocations.length, 56, 'legendary location records');
 assert.ok(legendaryLocations.every(x => pokedexIds.has(Number(x.num))), 'legendary location IDs exist in Pokédex');
-assert.ok(legendaryExtras.roaming.length >= 7 && legendaryExtras.events.length >= 11, 'legendary extra records');
+assert.ok(legendaryExtrasData.roaming.length >= 7 && legendaryExtrasData.events.length >= 11, 'legendary extra records');
 assert.ok(legendaryExtras.mega.every(x => pokedexIds.has(Number(x.id))), 'legendary Mega forms exist in Pokédex');
 assert.match(dexScript, /data\\/legendaries\\.json/);
 assert.match(dexScript, /data\\/legendary-extras\\.json/);
