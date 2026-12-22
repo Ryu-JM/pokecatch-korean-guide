@@ -213,6 +213,12 @@
 - [ ] `docs/.vitepress/theme/utils/winStats.mjs` — 의존성·데이터·테스트 확인 후 이식 또는 재구현
 - [ ] `docs/.vitepress/theme/utils/winTimed.mjs` — 의존성·데이터·테스트 확인 후 이식 또는 재구현
 
+## 최근 작업 기록
+
+- [x] 교환 시장 페이지에 이로치 등록 단계별 판정 일정 계산을 추가함 (`reference/trade-market-live.js`). 브라우저 검증은 남아 있음.
+- [x] 승률 시뮬레이터용 Web Worker를 추가하고 화면에서 사용하도록 연결함 (`engine/utils/winRate.worker.mjs`, `tools/win-rate.js`). 브라우저 검증 및 엔진 결과 대조는 남아 있음.
+- [ ] 승률 시뮬레이터의 원본 모드 전체(18개)와 화면 입력/결과 보고서 기능을 대조하고 누락 기능 구현.
+
 ## 검증 기준
 
 - [ ] 각 원본 라우트의 실제 화면 기능과 한국어판 동작 대조
