@@ -39,6 +39,25 @@ try {
   assert.equal(await page.locator("#region-list .region-panel:nth-child(2) .chapter:visible").count(),17,"search should load and reveal all Johto chapters");
   assert.equal(await page.locator('main a[href*="regional-progression"],main a[href*="underground.html"],main a[href*="bloc-boss.html"],main a[href*="candy-factory.html"]').count(),0,"roadmap content should not navigate to separate guide pages");
   assert.equal(await page.locator("#growth .rm-stage").count(),4,"growth content should be contained in collapsible roadmap panels");
+  const growthStages=page.locator("#growth .rm-stage");
+  await growthStages.nth(0).locator("summary").click();
+  await page.waitForFunction(()=>document.querySelectorAll("#rm-cave option").length===6 && document.querySelectorAll("#rm-rank option").length===6,{},{timeout:30000});
+  assert.equal(await page.locator("#rm-cave-teams .party").count(),2,"underground should show a primary and alternate party");
+  await page.locator("#rm-rank").selectOption("r5");
+  await page.locator("#rm-start-floor").selectOption("100");
+  assert.ok((await page.locator("#rm-cave-teams").innerText()).includes("100F"),"underground result should update for selected starting floor");
+  await growthStages.nth(1).locator("summary").click();
+  await page.waitForFunction(()=>document.querySelectorAll("#rm-bloc-boss option").length===16,{},{timeout:30000});
+  await page.locator("#rm-bloc-rank").selectOption("r5");
+  assert.equal(await page.locator("#rm-bloc-result .mon-card").count(),10,"bloc boss should render ten recommended Pokémon");
+  await growthStages.nth(2).locator("summary").click();
+  await page.waitForFunction(()=>document.querySelectorAll("#rm-candy-type option").length===18,{},{timeout:30000});
+  await page.locator("#rm-candy-tier").selectOption("r5");
+  assert.equal(await page.locator("#rm-candy-result .mon-card").count(),6,"candy factory should render six Pokémon for the selected tier");
+  await growthStages.nth(3).locator("summary").click();
+  await page.waitForFunction(()=>document.querySelectorAll("#core-roadmap .rm-tile").length>=11,{},{timeout:30000});
+  assert.ok((await page.locator("#core-roadmap").innerText()).includes("1/8"),"core growth should show the correct shiny egg rate");
+  assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
 
   await page.goto(base+"shiny.html?regression=1",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelectorAll("#shiny-list .shiny-row").length>0,{},{timeout:30000});
@@ -46,5 +65,5 @@ try {
   assert.equal(await page.locator("#shiny-list .unscored").count(),0,"unscored Pokémon should not appear");
   assert.ok((await page.locator("#shiny-total").innerText()).trim().length>0);
   assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
-  console.log("Guide regression smoke passed: boss data, party replacements, scored shiny-only list.");
+  console.log("Guide regression smoke passed: story regions, chapter parties, underground, bloc boss, candy factory, growth systems, and shiny guide.");
 } finally { await browser.close(); }
