@@ -326,7 +326,8 @@
       "region": "호연",
       "location": "Desert Ruins",
       "solutionKo": "파티에 격투 타입 포켓몬을 한 마리 이상 넣으세요.",
-      "solutionEn": "Bring any Fighting-type Pokémon in your party"
+      "solutionEn": "Bring any Fighting-type Pokémon in your party",
+      "locationKo": "사막 유적"
     },
     {
       "id": 379,
@@ -335,7 +336,8 @@
       "region": "호연",
       "location": "Ancient Tomb",
       "solutionKo": "파티에 비행 타입 포켓몬을 한 마리 이상 넣으세요.",
-      "solutionEn": "Bring any Flying-type Pokémon in your party"
+      "solutionEn": "Bring any Flying-type Pokémon in your party",
+      "locationKo": "고대 무덤"
     },
     {
       "id": 378,
@@ -344,7 +346,8 @@
       "region": "호연",
       "location": "Island Cave",
       "solutionKo": "방 안으로 들어가 움직이지 않고 기다리면 해금됩니다.",
-      "solutionEn": "Enter the chamber and wait still to unlock"
+      "solutionEn": "Enter the chamber and wait still to unlock",
+      "locationKo": "작은 섬 동굴"
     },
     {
       "id": 486,
@@ -353,7 +356,8 @@
       "region": "신오",
       "location": "Snowpoint Temple",
       "solutionKo": "레지락·레지아이스·레지스틸을 함께 파티에 넣으세요.",
-      "solutionEn": "Bring Regirock, Regice, and Registeel together"
+      "solutionEn": "Bring Regirock, Regice, and Registeel together",
+      "locationKo": "선단신전"
     },
     {
       "id": 647,
@@ -362,7 +366,8 @@
       "region": "하나",
       "location": "Moor of Icirrus",
       "solutionKo": "코바르온·테라키온·비리디온을 함께 파티에 넣으세요.",
-      "solutionEn": "Bring Cobalion, Terrakion, and Virizion together"
+      "solutionEn": "Bring Cobalion, Terrakion, and Virizion together",
+      "locationKo": "설화의 습지"
     },
     {
       "id": 645,
@@ -371,7 +376,8 @@
       "region": "하나",
       "location": "Abundant Shrine",
       "solutionKo": "토네로스와 볼트로스를 함께 파티에 넣으세요.",
-      "solutionEn": "Bring Tornadus and Thundurus together"
+      "solutionEn": "Bring Tornadus and Thundurus together",
+      "locationKo": "풍요의 사당"
     }
   ]
 }
