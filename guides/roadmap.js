@@ -153,7 +153,7 @@ $("#chapter-search").addEventListener("input",async e=>{searchText=e.target.valu
 async function init(){
  try{
   const p=await fetch("../data/pokedex.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()});dex=p.list||[];byId=new Map(dex.map(x=>[Number(x.id),x]));
-  mountRegions();loadGrowth();window.dispatchEvent(new Event("roadmap:dex-ready"));
+  mountRegions();loadGrowth();window.__roadmapDexReady=true;window.dispatchEvent(new Event("roadmap:dex-ready"));
  }catch(e){$("#region-list").innerHTML='<div class="rm-note">도감 데이터를 불러오지 못했습니다: '+esc(e.message)+'</div>'}
 }
 init();
