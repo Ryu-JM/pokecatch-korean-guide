@@ -28,7 +28,7 @@ function collectInput(){
  if(invalid){invalid.setCustomValidity("목록에서 포켓몬을 선택해 주세요.");invalid.reportValidity();invalid.focus();return null}
  const invalidEnemy=[...document.querySelectorAll('#enemy-team input[data-enemy-k="id"]')].find(t=>!mons.some(m=>m.id===+t.dataset.selectedId&&t.value===m.name+" · #"+m.id));
  if(invalidEnemy){invalidEnemy.setCustomValidity("목록에서 포켓몬을 선택해 주세요.");invalidEnemy.reportValidity();invalidEnemy.focus();return null}
- const mode=$("#mode").value,tier=+$("#tier").value,rawTarget=$("#target").value,target=['candy','underground'].includes(mode)?rawTarget:Number(rawTarget);
+ const mode=$("#mode").value,tier=+$("#tier").value,rawTarget=$("#target").value,target=['candy','underground','league','tower'].includes(mode)?rawTarget:Number(rawTarget);
  const input={mode:mode==="elite"&&tier===0?"zone":mode,target,tier,team:getTeam(),night:$("#night").value==="true",runs:+$("#runs").value,seed:+$("#seed").value};
  if(['tower','candy','underground'].includes(mode)){input.fromFloor=+$("#from-floor").value;const to=$("#to-floor").value;if(to)input.toFloor=+to;const date=$("#date").value;if(date)input.date=date}
  if(mode==='bloc')input.flavor=$("#flavor").value;
