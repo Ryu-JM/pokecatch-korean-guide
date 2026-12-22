@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
-const [dex, priority, bosses, candy, bloc, underground, chapterRaids, worldBoss, legendaryExtras] = await Promise.all([
+const [dex, priority, bosses, candy, bloc, underground, chapterRaids, worldBoss, legendaryExtras, undergroundDaily] = await Promise.all([
   read('../data-v2/pokedex.json'),
   read('../data-v2/priority-2d.json'),
   read('../data/legend-challenges-lite.json'),
@@ -12,7 +12,8 @@ const [dex, priority, bosses, candy, bloc, underground, chapterRaids, worldBoss,
   read('../data/underground-full.json'),
   read('../data/chapter-raids.json'),
   read('../data/world-boss.json'),
-  read('../data/legendary-extras.json')
+  read('../data/legendary-extras.json'),
+  read('../data/underground-daily-batches-0.6.232.json')
 ]);
 
 assert.equal(dex.list.length, 909, 'Pokedex record count');
@@ -28,6 +29,19 @@ assert.equal(bosses.bosses.length, 67, 'Legendary boss dataset');
 assert.equal(candy.types.length, 18, 'Candy Factory type count');
 assert.equal(bloc.bosses.length, 16, 'Bloc boss count');
 assert.equal(underground.themes.length, 6, 'Underground theme count');
+assert.equal(undergroundDaily.schema, 4, 'Underground daily schedule schema');
+assert.equal(undergroundDaily.limits.slots, 4, 'Underground opening cave count');
+assert.equal(undergroundDaily.limits.maxTrips, 10, 'Underground daily trip count');
+assert.equal(undergroundDaily.themeKeys.length, 6, 'Underground cave theme count');
+for (const [profileKey, profile] of Object.entries(undergroundDaily.profiles)) {
+  assert.equal(profile.teams.length, 10, `${profileKey} daily teams`);
+  assert.ok(profile.routes.length > 0, `${profileKey} opening routes`);
+  for (const route of profile.routes) {
+    assert.equal(route.missing.length, 2, `${profileKey} route opening complement`);
+    assert.equal(route.waves.flat().length, 10, `${profileKey} route has ten trips`);
+    assert.ok(route.waves.every(wave => wave.length > 0), `${profileKey} route has no empty waves`);
+  }
+}
 assert.equal(chapterRaids.raids.length, 10, 'Chapter Mega Raid count');
 assert.equal(legendaryExtras.mega.length, 8, 'Legendary Mega Raid count');
 assert.ok(legendaryExtras.mega.every(x => x.nameKo && x.conditionKo), 'Legendary Mega Raid Korean conditions');
@@ -53,6 +67,11 @@ const idleFarmingScript = await readFile(new URL('../guides/idle-farming.js', im
 assert.ok(shinyPage.includes('비전설 추천 후보') && shinyPage.includes('<b>5개</b><span>희귀도 구분</span>'), 'Shiny summary labels match the non-legendary pool and five rarity groups');
 assert.ok(idleFarmingScript.includes('kind==="gold"&&sort==="money"?fmt(mean(s.total))'), 'Idle farming top cards display total gold value when sorted by total value');
 assert.ok(idleFarmingScript.includes('판매 가치 포함'), 'Idle farming gold cards distinguish wallet gold from item sale value');
+const undergroundPage = await readFile(new URL('../guides/underground.html', import.meta.url), 'utf8');
+const undergroundScript = await readFile(new URL('../guides/underground.js', import.meta.url), 'utf8');
+assert.ok(undergroundPage.includes('id="cave-picker"') && undergroundPage.includes('id="current-wave"'), 'Underground page exposes cave and wave planner');
+assert.ok(undergroundScript.includes('localStorage.setItem(storageKey') && undergroundScript.includes('routeFor()'), 'Underground daily planner persists progress and selects opening-specific routes');
+assert.ok(undergroundPage.includes('v0.6.232') && undergroundPage.includes('재검증되지 않은 과거 스냅샷'), 'Underground stale data versions are disclosed');
 assert.ok(legendaryGuideScript.includes('replace(/裸面板 R0/g,"기본 능력치 R0")'), 'legendary challenge rank label is localized');
 const pokemonIndex = await read('../data/pokemon-index.json');
 const koByEnglish = new Map(dex.list.map(p => [p.name, p.nameKo || p.name]));
