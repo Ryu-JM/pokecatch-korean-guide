@@ -47,8 +47,28 @@ for (const [systemName, system] of Object.entries(priority.systems)) {
   for (const item of items) assertDexRef(item.id, `${systemName} priority`);
 }
 const priorityScript = await readFile(new URL('../guides/priority-guides.js', import.meta.url), 'utf8');
-for (const phrase of ['/不可生蛋/g', '/野生闪/g', '/任务后可孵蛋/g', '/普通/g']) {
-  assert.ok(priorityScript.includes(phrase), `priority guide translation exists: ${phrase}`);
+const pokemonIndex = await read('../data/pokemon-index.json');
+const koByEnglish = new Map(dex.list.map(p => [p.name, p.nameKo || p.name]));
+const nameTranslations = Object.values(pokemonIndex)
+  .map(p => [p.nameZh, koByEnglish.get(p.nameEn)])
+  .filter(([source, target]) => source && target)
+  .sort((a, b) => b[0].length - a[0].length);
+const termSource = priorityScript.match(/const terms=\\[([\\s\\S]*?)\\n \\];/);
+assert.ok(termSource, 'priority guide translation table exists');
+const translationRules = [...termSource[1].matchAll(/\\[\\/((?:\\\\.|[^/])*)\\/g,"((?:\\\\.|[^"])*)"\\]/g)]
+  .map(match => [new RegExp(match[1], 'g'), JSON.parse('"' + match[2] + '"')]);
+const translatePriority = value => {
+  let result = String(value ?? '');
+  for (const [source, target] of nameTranslations) result = result.split(source).join(target);
+  for (const [pattern, target] of translationRules) result = result.replace(pattern, target);
+  return result;
+};
+for (const [systemName, system] of Object.entries(priority.systems)) {
+  for (const item of system.items) {
+    for (const field of ['nameZh', 'tasteMain', 'breedLabel', 'gemTierZh']) {
+      if (item[field]) assert.ok(!/[\\u3400-\\u9fff]/.test(translatePriority(item[field])), `${systemName} ${item.id} ${field} has untranslated CJK text`);
+    }
+  }
 }
 for (const path of ['../data/priority-2d.json', '../data/pokedex.json', '../data/pokemon-index.json']) {
   assert.ok(priorityScript.includes(`fetch("${path}")`), `priority guide data dependency exists: ${path}`);
