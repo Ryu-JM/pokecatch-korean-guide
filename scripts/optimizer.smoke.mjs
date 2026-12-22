@@ -29,9 +29,9 @@ const duel = simulate({
   target: available.duel[0].id,
   team: [248, 94, 212, 47, 442, 130].map(id => defaultMember(id, 100)),
   enemies: [6, 149, 248, 130, 373, 445].map(id => defaultMember(id, 100)),
-  runs: 20,
+  runs: 100,
   seed: 20261222
 });
-assert.equal(duel.n, 20, 'custom duel simulation sample count');
+assert.equal(duel.n, 100, 'custom duel simulation sample count');
 assert.ok(Number.isFinite(duel.rate), 'custom duel win rate');
 process.stdout.write('team optimizer smoke test passed: candidate search, party constraints, progress, and final verification.\\n');
