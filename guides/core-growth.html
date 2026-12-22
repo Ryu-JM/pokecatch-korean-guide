@@ -3,19 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0;url=./core-pokemon-pools.html">
-<link rel="canonical" href="./core-pokemon-pools.html">
+<meta name="description" content="PokeCatch 핵심 성장 시스템: 이로치, 맛 보정, 랭크, 보육원과 벨루열매">
 <title>핵심 성장 | PokeCatch 한국어 가이드</title>
 <link rel="stylesheet" href="../style.css">
+<style>
+.growth-page{max-width:1120px;margin:auto;padding:30px 22px}
+.growth-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.growth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.growth-card{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:15px}
+.growth-card h3{margin:5px 0;font-size:17px}.growth-card p{color:var(--muted);font-size:13px;margin:6px 0 0}
+.growth-card .rate{font-size:20px;font-weight:800;margin:7px 0}
+.growth-links{display:flex;flex-wrap:wrap;gap:9px}.growth-links a{display:inline-block;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.growth-table{width:100%;border-collapse:collapse}.growth-table th,.growth-table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.growth-table th{color:var(--muted);font-size:12px}
+.growth-note{border-left:3px solid #d69b36;padding:11px 14px;background:var(--bg);color:var(--muted);font-size:13px}
+.pill{display:inline-block;padding:5px 9px;margin:3px;border:1px solid var(--line);border-radius:20px;font-size:12px}
+@media(max-width:600px){.growth-page{padding:18px 12px}.growth-table{font-size:12px}.growth-table th,.growth-table td{padding:7px}}
+</style>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="../">PokeCatch <span>한국어 가이드</span></a></header>
-<main class="article">
+<header class="topbar"><a class="brand" href="../">PokeCatch <span>한국어 가이드</span></a><a class="source" href="https://eeeeeeeedison.github.io/pokecatch-online-guide/en/" target="_blank" rel="noreferrer">원본 영문 가이드 ↗</a></header>
+<main class="growth-page">
 <p class="eyebrow">GROWTH · CORE TRAINING</p>
-<h1>핵심 성장 가이드가 업데이트되었습니다.</h1>
-<p class="lead">최신 원본 가이드의 핵심 성장 구성에 맞춰 종반 전투 포켓몬 72종, 해금 전투 12종, 보유·파티 조건 12종을 한 페이지로 통합했습니다.</p>
-<p><a class="primary" href="./core-pokemon-pools.html">종반 핵심 포켓몬 풀 열기</a></p>
+<h1>핵심 성장</h1>
+<p class="lead">이로치, 맛 보정, 지하 보석 랭크와 보육원 시스템을 한눈에 확인합니다. 실제 투자 순위는 각 상세 페이지에서 확인하세요.</p>
+<section class="growth-panel">
+<h2>성장 요소별 효과</h2>
+<div id="cards" class="growth-grid"><p>성장 데이터를 불러오는 중입니다.</p></div>
+</section>
+<section class="growth-panel">
+<h2>보육원·이로치 알 부화</h2>
+<p id="unlock" class="growth-note">보육원 해금 조건을 불러오는 중입니다.</p>
+<div id="breeding" class="growth-grid"></div>
+<div id="berry" class="growth-note" style="margin-top:14px"></div>
+<h3>알 부화가 불가능한 포켓몬</h3>
+<div id="noEgg"></div>
+</section>
+<section class="growth-panel">
+<h2>보석 조각 교환 비용</h2>
+<p class="muted">보석 등급별 교환에 필요한 조각 수입니다.</p>
+<div style="overflow:auto"><table class="growth-table"><thead><tr><th>보석 등급</th><th>필요 조각</th></tr></thead><tbody id="gemCosts"></tbody></table></div>
+</section>
+<section class="growth-panel">
+<h2>상세 추천 페이지</h2>
+<div class="growth-links">
+<a href="./shiny-priority.html">이로치 투자 우선순위 ↗</a>
+<a href="./taste-priority.html">맛 투자 우선순위 ↗</a>
+<a href="./rank-up-priority.html">랭크 투자 우선순위 ↗</a>
+<a href="./core-pokemon-pools.html">종반 핵심 포켓몬 풀 ↗</a>
+</div>
+</section>
+<p class="growth-note">데이터 주의: 이 페이지의 성장 수치 데이터는 2026-12-08 생성본(v0.6.01)을 사용합니다. 원본 사이트의 게임 데이터는 2026-12-21 기준 v0.6.292로 확인되어, 일부 수치와 조건이 현재 게임과 다를 수 있습니다. 최신 진행 전에는 원본 게임 내 설명을 우선 확인하세요.</p>
 </main>
-<script>location.replace("./core-pokemon-pools.html");</script>
+<script src="core-growth.js"></script>
 </body>
 </html>
