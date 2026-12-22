@@ -21,14 +21,20 @@ try {
   await page.waitForFunction(()=>document.querySelectorAll("#boss option").length>0,{},{timeout:30000});
   assert.ok((await page.locator("#detail").innerText()).includes("추천 파티"),"Block boss detail should render");
 
-  await page.goto(base+"guides/growth-route.html?regression=1",{waitUntil:"domcontentloaded"});
-  await page.waitForFunction(()=>document.querySelectorAll("#growth-cave option").length===6 && document.querySelectorAll("#growth-ladder-summary .rank-card").length===6,{},{timeout:30000});
-  assert.ok((await page.locator("#growth-ladder-summary").innerText()).includes("안정 목표"),"cave-specific rank milestones should render");
-  assert.equal(await page.locator("#growth-ladder-summary .party-card").count(),12,"each of six ranks should show two underground parties");
-  assert.equal(await page.locator("#stages details.stage").count(),7,"each growth phase should be collapsible");
-  assert.ok(await page.locator("#stages details.stage[open]").count()>=1,"first growth phase should be expanded by default");
-  assert.ok(await page.locator("details.roadmap-panel").count()>=8,"roadmap sections should be collapsible");
-  assert.equal(await page.locator('a[href="underground.html#floor-progression"]').count(),0,"roadmap should not send users to a separate underground guide");
+  await page.goto(base+"guides/roadmap.html?regression=1",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.querySelectorAll("#region-list .region-panel").length===6 && document.querySelectorAll("#region-list .region-panel:first-child .chapter").length===14,{},{timeout:30000});
+  assert.equal(await page.locator("#region-list .region-panel").count(),6,"roadmap should contain six in-page region accordions");
+  assert.equal(await page.locator("#region-list .region-panel:first-child .chapter").count(),14,"Kanto should render all 14 chapters");
+  const firstChapter=page.locator("#region-list .region-panel:first-child .chapter").first();
+  await firstChapter.locator("summary").click();
+  await firstChapter.locator(".branch-content .party").first().waitFor({state:"attached",timeout:15000});
+  assert.ok(await firstChapter.locator(".enemy-row .mon-card").count()>0,"chapter opponent party should render");
+  assert.ok(await firstChapter.locator(".party .mon-card").count()>=6,"recommended party should render six Pokémon");
+  assert.ok(await firstChapter.locator(".pokemon-list .pokemon-pill").count()>0,"chapter obtainable Pokémon should render when habitat data exists");
+  await page.locator("#chapter-search").fill("웅");
+  assert.ok(await page.locator("#region-list .chapter:visible").count()>0,"chapter search should filter the in-page roadmap");
+  assert.equal(await page.locator('main a[href*="regional-progression"],main a[href*="underground.html"],main a[href*="bloc-boss.html"],main a[href*="candy-factory.html"]').count(),0,"roadmap content should not navigate to separate guide pages");
+  assert.equal(await page.locator("#growth .rm-stage").count(),4,"growth content should be contained in collapsible roadmap panels");
 
   await page.goto(base+"shiny.html?regression=1",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelectorAll("#shiny-list .shiny-row").length>0,{},{timeout:30000});
