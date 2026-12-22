@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import { simulate } from './winRate.mjs';
+import { statsOf } from './winStats.mjs';
+import rules from '../data/win-rules.json' with { type: 'json' };
+import targets from '../data/win-targets.json' with { type: 'json' };
 import { available, defaultMember, modeLimit } from './winModes.mjs';
 
 const ids = [248, 94, 212, 47, 442, 130, 409, 483, 486, 64601];
@@ -39,3 +42,18 @@ for (const encounter of cases) {
   assert.equal(progress.at(-1), 100, encounter.mode + ': final progress');
 }
 process.stdout.write('win-rate smoke tests passed: 18 modes; deterministic seed, mode party limits, and progress verified.\\n');
+
+// Independent stat-formula cross-checks against the captured game rules.
+assert.equal(rules.version, targets.version, 'rules/targets version');
+assert.equal(rules.build, targets.build, 'rules/targets build');
+for (const member of [defaultMember(248, 100), { ...defaultMember(94, 87), rank: 3, shiny: true, shinyBonus: 10, taste: 'atk', tastePct: 17, penalty: 'spa', penaltyPct: 12 }]) {
+  const actual = statsOf(member);
+  const expected = {};
+  const mult = (1 + (member.shiny ? (member.shinyBonus ?? 0) / 100 : 0)) * rules.rank ** member.rank;
+  for (const [key, base] of Object.entries(rules.stats[member.id].base)) {
+    const raw = Math.floor(2 * base * member.level / 100) + (key === 'hp' ? member.level + 10 : 5);
+    const nature = key === member.taste ? 1 + (member.tastePct ?? 20) / 100 : member.taste && key === (member.penalty ?? 'spa') ? 1 - (member.penaltyPct ?? 20) / 100 : 1;
+    expected[key] = Math.floor(raw * mult * nature);
+  }
+  assert.deepEqual(actual, expected, 'independent stat formula: ' + member.id);
+}
