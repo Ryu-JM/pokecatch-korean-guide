@@ -24,6 +24,27 @@ assert.ok(result.evaluations > 0, 'candidate evaluations');
 assert.ok(progress.length > 0, 'optimizer progress events');
 assert.ok(progress.some(p => p.phase === 'verify'), 'final verification progress events');
 assert.ok(result.rankedCandidates.length > 0, 'candidate ranking output');
+const league = simulate({
+  mode: 'league',
+  target: available.league[0].id,
+  team: [248, 94, 212, 47, 442, 130].map(id => defaultMember(id, 100)),
+  night: false,
+  runs: 100,
+  seed: 20261222
+});
+assert.equal(league.n, 100, 'regional league simulation sample count');
+
+const tower = simulate({
+  mode: 'tower',
+  target: 'normal',
+  team: [248, 94, 212, 47, 442, 130].map(id => defaultMember(id, 100)),
+  night: false,
+  fromFloor: 1,
+  runs: 100,
+  seed: 20261222
+});
+assert.equal(tower.n, 100, 'battle tower simulation sample count');
+
 const duel = simulate({
   mode: 'duel',
   target: available.duel[0].id,
