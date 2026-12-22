@@ -4,16 +4,16 @@ const reg={kanto:"관동",johto:"성도",hoenn:"호연",sinnoh:"신오",unova:"�
 function nm(id){return dex.find(p=>p.id===id)?.nameKo||"ID "+id}
 function mean(x){return x?.mean??0}
 function fmt(x){return Math.round(x||0).toLocaleString("ko-KR")}
-function mainMetric(x,s){if(x.kind==="exp")return mean(x[s].partyXp);if(x.kind==="gold")return mean(x[s].direct);return mean(x[s].souls)}
-function metricLabel(kind){return kind==="exp"?"파티 경험치":kind==="gold"?"시간당 골드 수익":"시간당 영혼 획득"}
+function mainMetric(x,s,kind){if(kind==="exp")return mean(x[s].partyXp);if(kind==="gold")return mean(x[s].direct);if(kind==="berry")return mean(x[s].berryExpected);return mean(x[s].souls)}
+function metricLabel(kind){return kind==="exp"?"파티 경험치":kind==="gold"?"시간당 골드 수익":kind==="berry"?"시간당 벨루열매":"시간당 영혼 획득"}
 function sortValue(x,s,sort){if(sort==="money")return mean(x[s].total);if(sort==="win")return x[s].winRate||0;return mainMetric(x,s)}
 function render(){
  const region=$("#region").value,speed=$("#speed").value,kind=$("#kind").value,sort=$("#sort").value;
- const list=rows.filter(x=>x.kind===kind&&(!region||x.region===region)).sort((a,b)=>sortValue(b,speed,sort)-sortValue(a,speed,sort));
+ const list=rows.filter(x=>(kind==="berry"?(mean(x[speed].berryExpected)>0):x.kind===kind)&&(!region||x.region===region)).sort((a,b)=>sortValue(b,speed,sort)-sortValue(a,speed,sort));
  $("#mainYieldHead").textContent=metricLabel(kind);$("#moneyHead").textContent=kind==="gold"?"골드 총가치":"골드 수익";
  $("#rows").innerHTML=list.slice(0,80).map(x=>{
   const s=x[speed],day=x.daytime==="night"?"밤":"낮",location=x.label?.[1]||x.label?.[0]||"";
-  const yieldValue=kind==="soul"?fmt(mean(s.souls))+"개 (기대 "+fmt(mean(s.soulExpected))+"개)":fmt(mainMetric(x,s));
+  const yieldValue=kind==="soul"?fmt(mean(s.souls))+"개 (기대 "+fmt(mean(s.soulExpected))+"개)":kind==="berry"?fmt(mean(s.berry))+"개 (기대 "+fmt(mean(s.berryExpected))+"개)":fmt(mainMetric(x,s,kind));
   const gold=kind==="gold"?fmt(mean(s.total)):fmt(mean(s.direct)),win=s.winRate==null?"-":(s.winRate*100).toFixed(1)+"%";
   return '<tr><td>'+reg[x.region]+' Ch.'+x.chapter+(x.end!==x.chapter?"–"+x.end:"")+'<div class="muted">'+location+' · '+day+'</div></td>'+
    '<td><div class="pk-inline">'+x.ids.map(id=>window.pkImage(id,nm(id),40)).join("")+'</div><div class="muted">'+x.ids.map(nm).join(", ")+'</div></td>'+
