@@ -108,7 +108,7 @@ const output = {
     night: false,
     runsPerScenario: runs,
     candidateScreeningRuns: screeningRuns,
-    candidateSelection: 'per cave and rank, screen archived non-legendary push and max-push parties at floor 1; keep the highest-median party plus the best party sharing at most one member and retaining at least 80% of its median where available; re-simulate all listed starts at 1000 runs for each party',
+    candidateSelection: 'per cave and rank, screen archived non-legendary general, push, and no-farm-mega candidates at floor 1; keep the highest-median party plus the best party sharing at most one member and retaining at least 80% of its median where available; re-simulate all listed starts at 1000 runs for each party',
     caveDataSource: 'archived v0.6.21 team candidates, all results re-simulated with current engine'
   },
   starts,
