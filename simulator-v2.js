@@ -1,3 +1,4 @@
+// UI adapter for all 18 native battle-engine modes.
 import {available,defaultMember,tastePenalty,modeLimit} from "./engine/utils/winModes.mjs";
 import index from "./engine/data/pokemon-index.json" with {type:"json"};
 import dex from "./data/pokedex.json" with {type:"json"};
