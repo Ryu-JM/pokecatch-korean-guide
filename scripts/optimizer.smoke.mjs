@@ -27,6 +27,7 @@ assert.ok(result.rankedCandidates.length > 0, 'candidate ranking output');
 const duel = simulate({
   mode: 'duel',
   target: available.duel[0].id,
+  night: false,
   team: [248, 94, 212, 47, 442, 130].map(id => defaultMember(id, 100)),
   enemies: [6, 149, 248, 130, 373, 445].map(id => defaultMember(id, 100)),
   runs: 100,
