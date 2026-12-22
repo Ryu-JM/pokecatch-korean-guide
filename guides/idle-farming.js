@@ -13,7 +13,7 @@ function render(){
  $("#mainYieldHead").textContent=metricLabel(kind);$("#moneyHead").textContent=kind==="gold"?"골드 총가치":"골드 수익";
  $("#rows").innerHTML=list.slice(0,80).map(x=>{
   const s=x[speed],day=x.daytime==="night"?"밤":"낮",location=x.label?.[1]||x.label?.[0]||"";
-  const yieldValue=kind==="soul"?fmt(mean(s.souls))+"개 (기대 "+fmt(mean(s.soulExpected))+"개)":kind==="berry"?fmt(mean(s.berry))+"개 (기대 "+fmt(mean(s.berryExpected))+"개)":fmt(mainMetric(x,s,kind));
+  const yieldValue=kind==="soul"?fmt(mean(s.souls))+"개 (기대 "+fmt(mean(s.soulExpected))+"개)":kind==="berry"?fmt(mean(s.berry))+"개 (기대 "+fmt(mean(s.berryExpected))+"개)":fmt(mainMetric(x,speed,kind));
   const gold=kind==="gold"?fmt(mean(s.total)):fmt(mean(s.direct)),win=s.winRate==null?"-":(s.winRate*100).toFixed(1)+"%";
   return '<tr><td>'+reg[x.region]+' Ch.'+x.chapter+(x.end!==x.chapter?"–"+x.end:"")+'<div class="muted">'+location+' · '+day+'</div></td>'+
    '<td><div class="pk-inline">'+x.ids.map(id=>window.pkImage(id,nm(id),40)).join("")+'</div><div class="muted">'+x.ids.map(nm).join(", ")+'</div></td>'+
