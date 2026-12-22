@@ -24,15 +24,18 @@ try {
   await page.waitForTimeout(150);
   assert.ok(await page.locator("#dex-grid .dex-card").count() > 0, "Reset should restore results");
 
-  // Legacy reference Pokédex: legendary acquisition locations must appear in the card detail.
-  await page.goto(base + "reference/pokedex.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => document.querySelectorAll("#grid .dex-card").length > 0, null, { timeout: 20000 });
-  await page.locator("#q").fill("썬더");
-  await page.waitForFunction(() => document.querySelector("#grid")?.innerText.includes("썬더"));
-  const zapdosCard = page.locator("#grid .dex-card").first();
-  await zapdosCard.locator("details summary").click();
-  assert.ok((await zapdosCard.innerText()).includes("발전소"), "Zapdos acquisition location should be shown in the Pokédex");
-  assert.ok((await zapdosCard.innerText()).includes("전기 타입"), "Zapdos unlock condition should be shown in the Pokédex");
+  // Strategies: boss records use foeId (not id); verify selectors and detail never render No.undefined.
+  await page.goto(base + "strategies.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelectorAll("#boss-select option").length > 0 && document.querySelector("#boss-detail h3"), null, { timeout: 20000 });
+  assert.ok(await page.locator("#boss-select option").count() > 1, "Boss selector should populate from boss dataset");
+  assert.ok(!(await page.locator("#boss-select").innerText()).includes("No.undefined"), "Boss options should have valid names");
+  assert.ok(!(await page.locator("#boss-detail").innerText()).includes("No.undefined"), "Boss detail should have valid name");
+  await page.locator("#boss-select").selectOption({ index: 1 });
+  await page.waitForTimeout(100);
+  assert.ok(!(await page.locator("#boss-detail").innerText()).includes("No.undefined"), "Changing boss should keep a valid name");
+  await page.locator("#boss-tier").selectOption("1");
+  await page.waitForTimeout(100);
+  assert.ok(!(await page.locator("#boss-detail").innerText()).includes("No.undefined"), "Changing boss tier should keep a valid name");
 
   // Simulator: verify dynamic party and duel-specific enemy controls.
   await page.goto(base + "simulator.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
