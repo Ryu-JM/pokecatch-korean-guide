@@ -4,24 +4,51 @@ import { defaultMember } from '../../engine/utils/winModes.mjs';
 import legacy from '../../data/underground-full.json' with { type: 'json' };
 import targets from '../../engine/data/win-targets.json' with { type: 'json' };
 
-// Controlled growth experiment: same three-Pokemon party, level 100, no shiny,
-// no taste bonus, with only the party's gem rank changing from R0 through R5.
 const runs = 1000;
+const screeningRuns = 300;
 const starts = targets.underground.starts;
 const ranks = [0, 1, 2, 3, 4, 5];
 const themes = [];
+const score = result => ({ median: result.depth.median, mean: result.depth.mean, low: result.depth.low });
+const better = (a, b) => a.median > b.median || (a.median === b.median && a.mean > b.mean);
 
 for (const target of targets.underground.themes) {
   const old = legacy.themes.find(row => row.key === target.key);
-  const candidate = old?.maxPushNonLegendTeams?.[0] ?? old?.pushNonLegendTeams?.[0];
-  if (!candidate?.ids || candidate.ids.length !== targets.underground.size) {
+  const sourceRows = [
+    ...(old?.pushNonLegendTeams ?? []).map(team => ({ team, source: 'pushNonLegendTeams' })),
+    ...(old?.maxPushNonLegendTeams ?? []).map(team => ({ team, source: 'maxPushNonLegendTeams' }))
+  ];
+  const candidates = new Map();
+  for (const row of sourceRows) {
+    if (!row.team?.ids || row.team.ids.length !== targets.underground.size) continue;
+    const key = row.team.ids.join(',');
+    const existing = candidates.get(key);
+    if (existing) existing.sources.push(row.source);
+    else candidates.set(key, { ids: row.team.ids.map(Number), sources: [row.source] });
+  }
+  if (!candidates.size) {
     themes.push({ key: target.key, status: 'no-candidate', stages: [] });
     continue;
   }
 
   const stages = [];
   for (const rank of ranks) {
-    const team = candidate.ids.map(id => ({ ...defaultMember(Number(id), 100), rank }));
+    let selected = null;
+    for (const candidate of candidates.values()) {
+      const team = candidate.ids.map(id => ({ ...defaultMember(id, 100), rank }));
+      const seed = 20261223 + target.key.split('').reduce((n, c) => n + c.charCodeAt(0), 0) * 100000
+        + rank * 10000 + candidate.ids.reduce((n, id) => n + id, 0);
+      const result = simulate({
+        mode: 'underground', target: target.key, tier: 0, fromFloor: 1,
+        team, night: false, runs: screeningRuns, seed
+      });
+      const measured = score(result);
+      if (!selected || better(measured, selected.screening)) {
+        selected = { ids: candidate.ids, sources: candidate.sources, screening: measured };
+      }
+    }
+
+    const team = selected.ids.map(id => ({ ...defaultMember(id, 100), rank }));
     const floors = [];
     for (const fromFloor of starts) {
       const seed = 20261223 + target.key.split('').reduce((n, c) => n + c.charCodeAt(0), 0) * 100000
@@ -41,13 +68,16 @@ for (const target of targets.underground.themes) {
         samples: result.n
       });
     }
-    stages.push({ rank, teamIds: candidate.ids, floors });
+    stages.push({
+      rank, teamIds: selected.ids, candidateSources: selected.sources,
+      screeningRuns, screening: selected.screening, floors
+    });
   }
-  themes.push({ key: target.key, status: 'complete', partySource: 'legacy-best-push-candidate', stages });
+  themes.push({ key: target.key, status: 'complete', candidatesScreened: candidates.size, stages });
 }
 
 const output = {
-  schema: 'pokecatch-underground-growth-v1',
+  schema: 'pokecatch-underground-growth-v2',
   generatedAt: new Date().toISOString(),
   gameVersion: targets.version,
   build: targets.build,
@@ -59,7 +89,9 @@ const output = {
     taste: 'none',
     night: false,
     runsPerScenario: runs,
-    candidateSelection: 'top non-legendary R5 push party from archived v0.6.21 data, re-simulated with current combat engine'
+    candidateScreeningRuns: screeningRuns,
+    candidateSelection: 'per cave and rank, screen the archived non-legendary push and max-push parties at floor 1; choose highest median depth, then highest mean; re-simulate all listed starts at 1000 runs',
+    caveDataSource: 'archived v0.6.21 team candidates, all results re-simulated with current engine'
   },
   starts,
   ranks,
@@ -70,6 +102,8 @@ process.stdout.write(JSON.stringify({
   output: 'data/underground-growth-sim.json',
   version: output.gameVersion,
   build: output.build,
-  scenarios: themes.reduce((n, theme) => n + theme.stages.reduce((m, stage) => m + stage.floors.length, 0), 0),
+  caves: themes.length,
+  scenarios: themes.reduce((n, theme) => n + theme.stages.length * starts.length, 0),
+  candidateScreeningScenarios: themes.reduce((n, theme) => n + theme.stages.reduce((m, stage) => m + stage.screeningRuns * (stage.candidatesScreened ?? 0), 0), 0),
   runsPerScenario: runs
 }) + '\n');
