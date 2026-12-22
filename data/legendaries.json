@@ -9,7 +9,7 @@
     "num": 145,
     "weather": "폭풍",
     "weatherEn": "Storm",
-    "unlock": "관동 도감의 전기 타입 포켓몬을 모두 등록하세요.",
+    "unlock": "Kanto 도감의 전기 타입 포켓몬을 모두 등록하세요.",
     "unlockEn": "Collect all Electric-type Pokémon in Kanto Dex",
     "elite": "-",
     "locationKo": "발전소"
@@ -24,7 +24,7 @@
     "num": 144,
     "weather": "눈",
     "weatherEn": "Snow",
-    "unlock": "관동 도감의 얼음 타입 포켓몬을 모두 등록하세요.",
+    "unlock": "Kanto 도감의 얼음 타입 포켓몬을 모두 등록하세요.",
     "unlockEn": "Collect all Ice-type Pokémon in Kanto Dex",
     "elite": "-",
     "locationKo": "쌍둥이섬"
@@ -39,7 +39,7 @@
     "num": 146,
     "weather": "화산재",
     "weatherEn": "Volcanic Ash",
-    "unlock": "관동 도감의 불꽃 타입 포켓몬을 모두 등록하세요.",
+    "unlock": "Kanto 도감의 불꽃 타입 포켓몬을 모두 등록하세요.",
     "unlockEn": "Collect all Fire-type Pokémon in Kanto Dex",
     "elite": "-",
     "locationKo": "불타는 동굴"
@@ -69,7 +69,7 @@
     "num": 151,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "관동 도감을 완성하세요.",
+    "unlock": "Complete Kanto Pokédex",
     "unlockEn": "Complete Kanto Pokédex",
     "elite": "-",
     "locationKo": "외딴섬"
@@ -114,7 +114,7 @@
     "num": 251,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "성도 도감을 완성하세요.",
+    "unlock": "Complete Johto Pokédex",
     "unlockEn": "Complete Johto Pokédex",
     "elite": "-",
     "locationKo": "너도밤나무숲"
@@ -204,7 +204,7 @@
     "num": 385,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "호연 도감을 완성하세요.",
+    "unlock": "Complete Hoenn Pokédex",
     "unlockEn": "Complete Hoenn Pokédex",
     "elite": "-",
     "locationKo": "소원의 정상"
@@ -279,7 +279,7 @@
     "num": 483,
     "weather": "낮",
     "weatherEn": "Day",
-    "unlock": "보유: 유크시, 엠라이트, 아그놈 · 챕터 51 / 챕터 58 천관산에서 금강옥을 5% 확률로 획득하세요. (Lake Trio 필요)",
+    "unlock": "보유: 유크시, 엠라이트, 아그놈 · 챕터 51 / 챕터 58 천관산에서 금강옥을 5% 확률로 획득하세요. (호수의 세 포켓몬 필요)",
     "unlockEn": "Own Uxie, Mesprit, Azelf; Drop Adamant Orb at Ch.51 / Ch.58 Mt. Coronet (5% rate, requires Lake Trio)",
     "elite": "-",
     "locationKo": "창기둥"
@@ -294,7 +294,7 @@
     "num": 484,
     "weather": "밤",
     "weatherEn": "Night",
-    "unlock": "보유: 유크시, 엠라이트, 아그놈 · 챕터 51 / 챕터 58 천관산에서 백옥을 5% 확률로 획득하세요. (Lake Trio 필요)",
+    "unlock": "보유: 유크시, 엠라이트, 아그놈 · 챕터 51 / 챕터 58 천관산에서 백옥을 5% 확률로 획득하세요. (호수의 세 포켓몬 필요)",
     "unlockEn": "Own Uxie, Mesprit, Azelf; Drop Lustrous Orb at Ch.51 / Ch.58 Mt. Coronet (5% rate, requires Lake Trio)",
     "elite": "-",
     "locationKo": "창기둥"
@@ -399,7 +399,7 @@
     "num": 492,
     "weather": "밤",
     "weatherEn": "Night",
-    "unlock": "신오 도감을 완성하세요.",
+    "unlock": "Complete Sinnoh Pokédex",
     "unlockEn": "Complete Sinnoh Pokédex",
     "elite": "-",
     "locationKo": "꽃의 낙원"
@@ -429,7 +429,7 @@
     "num": 643,
     "weather": "낮",
     "weatherEn": "Day",
-    "unlock": "Clear Unova League · 챕터 70 고대의 성에서 라이트스톤을 5% 확률로 획득하세요.",
+    "unlock": "하나 리그를 클리어하세요. · 챕터 70 고대의 성에서 라이트스톤을 5% 확률로 획득하세요.",
     "unlockEn": "Clear Unova League; Drop Light Stone at Ch.70 Relic Castle (5% rate)",
     "elite": "-",
     "locationKo": "용나선탑"
@@ -444,7 +444,7 @@
     "num": 644,
     "weather": "밤",
     "weatherEn": "Night",
-    "unlock": "Clear Unova League · 챕터 70 고대의 성에서 다크스톤을 5% 확률로 획득하세요.",
+    "unlock": "하나 리그를 클리어하세요. · 챕터 70 고대의 성에서 다크스톤을 5% 확률로 획득하세요.",
     "unlockEn": "Clear Unova League; Drop Dark Stone at Ch.70 Relic Castle (5% rate)",
     "elite": "-",
     "locationKo": "용나선탑"
@@ -474,7 +474,7 @@
     "num": 64601,
     "weather": "눈",
     "weatherEn": "Snow",
-    "unlock": "보유: 큐레무 · Defeat Elite I 제크로무",
+    "unlock": "보유: 큐레무 · 엘리트 I 제크로무를 격파하세요.",
     "unlockEn": "Own Kyurem; Defeat Elite I Zekrom",
     "elite": "-",
     "locationKo": "자이언트홀"
@@ -489,7 +489,7 @@
     "num": 64602,
     "weather": "눈",
     "weatherEn": "Snow",
-    "unlock": "보유: 큐레무 · Defeat Elite I 레시라무",
+    "unlock": "보유: 큐레무 · 엘리트 I 레시라무를 격파하세요.",
     "unlockEn": "Own Kyurem; Defeat Elite I Reshiram",
     "elite": "-",
     "locationKo": "자이언트홀"
@@ -624,7 +624,7 @@
     "num": 494,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "하나 도감을 완성하세요.",
+    "unlock": "Complete Unova Pokédex",
     "unlockEn": "Complete Unova Pokédex",
     "elite": "-",
     "locationKo": "리버티가든"
@@ -744,7 +744,7 @@
     "num": 716,
     "weather": "낮",
     "weatherEn": "Day",
-    "unlock": "Clear Kalos League · Hatch 50 eggs",
+    "unlock": "칼로스 리그를 클리어하세요. · 알 50개를 부화시키세요.",
     "unlockEn": "Clear Kalos League; Hatch 50 eggs",
     "elite": "-",
     "locationKo": "플레어단 비밀기지"
@@ -759,7 +759,7 @@
     "num": 717,
     "weather": "밤",
     "weatherEn": "Night",
-    "unlock": "Clear Kalos League · Defeat 30,000 Pokémon",
+    "unlock": "칼로스 리그를 클리어하세요. · 포켓몬 30,000마리를 격파하세요.",
     "unlockEn": "Clear Kalos League; Defeat 30,000 Pokémon",
     "elite": "-",
     "locationKo": "플레어단 비밀기지"
@@ -774,7 +774,7 @@
     "num": 718,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "보유: 제르네아스, 이벨타르 · Collect 100 지가르데 Cells",
+    "unlock": "보유: 제르네아스, 이벨타르 · 지가르데 셀 100개를 수집하세요.",
     "unlockEn": "Own Xerneas, Yveltal; Collect 100 Zygarde Cells",
     "elite": "-",
     "locationKo": "끝의 동굴"
@@ -804,7 +804,7 @@
     "num": 720,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "칼로스 도감을 완성하세요.",
+    "unlock": "Complete Kalos Pokédex",
     "unlockEn": "Complete Kalos Pokédex",
     "elite": "-",
     "locationKo": "기남시티"
@@ -819,7 +819,7 @@
     "num": 72001,
     "weather": "무관",
     "weatherEn": "Any",
-    "unlock": "보유: 후파 · 엘리트 I 후파를 격파해 the Prison Bottle을 확정 획득하세요.",
+    "unlock": "보유: 후파 · 엘리트 I 후파를 격파해 굴레의 항아리을 확정 획득하세요.",
     "unlockEn": "Own Hoopa; Defeat Elite I Hoopa for the Prison Bottle (guaranteed)",
     "elite": "-",
     "locationKo": "기남시티"
