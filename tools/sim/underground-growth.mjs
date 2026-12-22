@@ -33,7 +33,7 @@ for (const target of targets.underground.themes) {
 
   const stages = [];
   for (const rank of ranks) {
-    let selected = null;
+    const screened = [];
     for (const candidate of candidates.values()) {
       const team = candidate.ids.map(id => ({ ...defaultMember(id, 100), rank }));
       const seed = 20261223 + target.key.split('').reduce((n, c) => n + c.charCodeAt(0), 0) * 100000
@@ -43,41 +43,48 @@ for (const target of targets.underground.themes) {
         team, night: false, runs: screeningRuns, seed
       });
       const measured = score(result);
-      if (!selected || better(measured, selected.screening)) {
-        selected = { ids: candidate.ids, sources: candidate.sources, screening: measured };
+      screened.push({ ids: candidate.ids, sources: candidate.sources, screening: measured });
+    }
+    screened.sort((a, b) => better(a.screening, b.screening) ? -1 : better(b.screening, a.screening) ? 1 : a.ids.join(',').localeCompare(b.ids.join(',')));
+    const selected = screened.slice(0, Math.min(2, screened.length));
+    const parties = [];
+    for (let partyIndex = 0; partyIndex < selected.length; partyIndex++) {
+      const candidate = selected[partyIndex];
+      const team = candidate.ids.map(id => ({ ...defaultMember(id, 100), rank }));
+      const floors = [];
+      for (const fromFloor of starts) {
+        const seed = 20261223 + target.key.split('').reduce((n, c) => n + c.charCodeAt(0), 0) * 100000
+          + rank * 10000 + (partyIndex + 1) * 1000 + fromFloor;
+        const result = simulate({
+          mode: 'underground', target: target.key, tier: 0, fromFloor,
+          team, night: false, runs, seed
+        });
+        floors.push({
+          fromFloor,
+          meanFloor: Number(result.depth.mean.toFixed(1)),
+          medianFloor: Number(result.depth.median.toFixed(1)),
+          lowFloor: result.depth.low,
+          highFloor: result.depth.high,
+          bestFloor: result.depth.best,
+          stdDev: Number(result.depth.stdDev.toFixed(1)),
+          samples: result.n
+        });
       }
-    }
-
-    const team = selected.ids.map(id => ({ ...defaultMember(id, 100), rank }));
-    const floors = [];
-    for (const fromFloor of starts) {
-      const seed = 20261223 + target.key.split('').reduce((n, c) => n + c.charCodeAt(0), 0) * 100000
-        + rank * 1000 + fromFloor;
-      const result = simulate({
-        mode: 'underground', target: target.key, tier: 0, fromFloor,
-        team, night: false, runs, seed
-      });
-      floors.push({
-        fromFloor,
-        meanFloor: Number(result.depth.mean.toFixed(1)),
-        medianFloor: Number(result.depth.median.toFixed(1)),
-        lowFloor: result.depth.low,
-        highFloor: result.depth.high,
-        bestFloor: result.depth.best,
-        stdDev: Number(result.depth.stdDev.toFixed(1)),
-        samples: result.n
+      parties.push({
+        slot: partyIndex + 1,
+        teamIds: candidate.ids,
+        candidateSources: candidate.sources,
+        screening: candidate.screening,
+        floors
       });
     }
-    stages.push({
-      rank, teamIds: selected.ids, candidateSources: selected.sources, candidatesScreened: candidates.size,
-      screeningRuns, screening: selected.screening, floors
-    });
+    stages.push({ rank, parties, candidatesScreened: candidates.size, screeningRuns });
   }
   themes.push({ key: target.key, status: 'complete', candidatesScreened: candidates.size, stages });
 }
 
 const output = {
-  schema: 'pokecatch-underground-growth-v2',
+  schema: 'pokecatch-underground-growth-v3',
   generatedAt: new Date().toISOString(),
   gameVersion: targets.version,
   build: targets.build,
@@ -90,7 +97,7 @@ const output = {
     night: false,
     runsPerScenario: runs,
     candidateScreeningRuns: screeningRuns,
-    candidateSelection: 'per cave and rank, screen the archived non-legendary push and max-push parties at floor 1; choose highest median depth, then highest mean; re-simulate all listed starts at 1000 runs',
+    candidateSelection: 'per cave and rank, screen archived non-legendary push and max-push parties at floor 1; keep the top two distinct parties by median depth then mean; re-simulate all listed starts at 1000 runs for each party',
     caveDataSource: 'archived v0.6.21 team candidates, all results re-simulated with current engine'
   },
   starts,
@@ -105,5 +112,6 @@ process.stdout.write(JSON.stringify({
   caves: themes.length,
   scenarios: themes.reduce((n, theme) => n + theme.stages.length * starts.length, 0),
   candidateScreeningScenarios: themes.reduce((n, theme) => n + theme.stages.reduce((m, stage) => m + stage.screeningRuns * stage.candidatesScreened, 0), 0),
+  selectedParties: themes.reduce((n, theme) => n + theme.stages.reduce((m, stage) => m + stage.parties.length, 0), 0),
   runsPerScenario: runs
 }) + '\n');
