@@ -57,6 +57,16 @@ function renderRanking(key,tier){
  }).sort((a,b)=>b.s.avg-a.s.avg);
  $("#typeRanking").innerHTML=rows.map(({row,s})=>'<tr class="'+(row.type===$("#type").value?"selected-row":"")+'"><td><span class="type-dot" style="background:'+row.color+'"></span>'+ (ko[row.type]||row.type)+'</td><td><b>'+fmt(s.avg)+'</b></td><td>'+s.min+'–'+s.max+'</td><td>'+fmt(s.pass50Rate)+'%</td><td>'+fmt(s.xl)+'</td><td>'+fmt(s.big)+'</td><td>'+fmt(s.rare)+'</td></tr>').join("");
 }
+function renderTeamSummary(key,tier){
+ const summaryKey=key==="legendTeam"?"specSummary":key==="legendTeamNoLegMega"?"specSummaryNoLegMega":key==="legendTeamNoFarmedMega"?"specSummaryNoFarmedMega":key==="legendTeamNoExtraMega"?"specSummaryNoExtraMega":"specSummaryNoFarmedMega";
+ const s=data[summaryKey]?.[tier];
+ if(!s){$("#teamSummary").innerHTML='<tr><td colspan="5">비교 자료가 없습니다.</td></tr>';return}
+ const rows=[
+  ["전설 포함",s.specLegAvgFloor,s.univLegAvgFloor,s.legFloorGain,s.specLegAvgBig-s.univLegAvgBig],
+  ["비전설",s.specNonLegAvgFloor,s.univNonLegAvgFloor,s.nonLegFloorGain,s.specNonLegAvgBig-s.univNonLegAvgBig]
+ ];
+ $("#teamSummary").innerHTML=rows.map(x=>'<tr><td>'+x[0]+'</td><td>'+fmt(x[1])+'층</td><td>'+fmt(x[2])+'층</td><td>+'+fmt(x[3])+'층</td><td>+'+fmt(x[4])+'</td></tr>').join("");
+}
 function renderMilestones(){
  $("#milestones").innerHTML=data.milestones.map(x=>'<tr><td>'+x.floor+'</td><td>'+x.enemyLv+'</td><td>R'+x.enemyRank+'</td><td>'+fmt(x.cumXl)+'</td><td>'+fmt(x.cumBig)+'</td><td>'+fmt(x.cumRare)+'</td><td>'+fmt(x.totalXp)+'</td><td>'+money(x.sellGold)+'</td><td>'+(tagKo[x.tag]||x.tag||"")+'</td></tr>').join("");
 }
@@ -66,7 +76,7 @@ function renderShop(){
 function render(){
  const {row,key,tier,lineup,stat,subs}=getSelected();
  $("#teamDescription").textContent=variantInfo[key].note+" · "+(data.tierLabels.find(x=>x.key===tier)?.label||tier)+" 기준 파티와 성과";
- renderMetrics(stat);renderTeam(lineup);renderSubs(subs);renderEnemy(row);renderRanking(key,tier);
+ renderMetrics(stat);renderTeam(lineup);renderSubs(subs);renderEnemy(row);renderRanking(key,tier);renderTeamSummary(key,tier);
 }
 async function copyTeam(){
  const {row,tier,lineup}=getSelected();
