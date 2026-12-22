@@ -1,0 +1,344 @@
+{
+  "sourceVersion": "0.6.292",
+  "sourceBuild": "34d9d7d808",
+  "roaming": [
+    {
+      "region": "성도",
+      "unlockKo": "성도 리그 클리어",
+      "unlockEn": "Clear Johto League",
+      "pokemonEn": "Raikou (#243)",
+      "weather": "폭풍",
+      "weatherEn": "Storm",
+      "ids": [
+        243
+      ],
+      "nameKo": "Raikou"
+    },
+    {
+      "region": "성도",
+      "unlockKo": "성도 리그 클리어",
+      "unlockEn": "Clear Johto League",
+      "pokemonEn": "Entei (#244)",
+      "weather": "맑음",
+      "weatherEn": "Sunny",
+      "ids": [
+        244
+      ],
+      "nameKo": "Entei"
+    },
+    {
+      "region": "성도",
+      "unlockKo": "성도 리그 클리어",
+      "unlockEn": "Clear Johto League",
+      "pokemonEn": "Suicune (#245)",
+      "weather": "비",
+      "weatherEn": "Rain",
+      "ids": [
+        245
+      ],
+      "nameKo": "Suicune"
+    },
+    {
+      "region": "호연",
+      "unlockKo": "호연 리그 클리어",
+      "unlockEn": "Clear Hoenn League",
+      "pokemonEn": "Latias (#380) / Latios (#381)",
+      "weather": "산들바람",
+      "weatherEn": "Breeze",
+      "ids": [
+        380,
+        381
+      ],
+      "nameKo": "Latias / Latios"
+    },
+    {
+      "region": "신오",
+      "unlockKo": "신오 리그 클리어",
+      "unlockEn": "Clear Sinnoh League",
+      "pokemonEn": "Mesprit (#481)",
+      "weather": "무관",
+      "weatherEn": "Any",
+      "ids": [
+        481
+      ],
+      "nameKo": "Mesprit"
+    },
+    {
+      "region": "하나",
+      "unlockKo": "하나 리그 클리어",
+      "unlockEn": "Clear Unova League",
+      "pokemonEn": "Tornadus (#641)",
+      "weather": "강풍",
+      "weatherEn": "Gale",
+      "ids": [
+        641
+      ],
+      "nameKo": "Tornadus"
+    },
+    {
+      "region": "하나",
+      "unlockKo": "하나 리그 클리어",
+      "unlockEn": "Clear Unova League",
+      "pokemonEn": "Thundurus (#642)",
+      "weather": "폭풍",
+      "weatherEn": "Storm",
+      "ids": [
+        642
+      ],
+      "nameKo": "Thundurus"
+    }
+  ],
+  "events": [
+    {
+      "id": 146,
+      "nameKo": "파이어",
+      "nameEn": "Moltres",
+      "powerMult": "2.36",
+      "location": "Victory Road",
+      "weaknessKo": "불꽃 / 바위 / 땅",
+      "weaknessEn": "fire / rock / ground",
+      "weather": "맑음",
+      "weatherEn": "Sunny"
+    },
+    {
+      "id": 145,
+      "nameKo": "썬더",
+      "nameEn": "Zapdos",
+      "powerMult": "3.84",
+      "location": "Power Plant",
+      "weaknessKo": "전기 / 비행 / 강철",
+      "weaknessEn": "electric / flying / steel",
+      "weather": "폭풍",
+      "weatherEn": "Storm"
+    },
+    {
+      "id": 144,
+      "nameKo": "프리져",
+      "nameEn": "Articuno",
+      "powerMult": "2.88",
+      "location": "Seafoam Islands",
+      "weaknessKo": "얼음 / 물 / 에스퍼",
+      "weaknessEn": "ice / water / psychic",
+      "weather": "눈",
+      "weatherEn": "Snow"
+    },
+    {
+      "id": 150,
+      "nameKo": "뮤츠",
+      "nameEn": "Mewtwo",
+      "powerMult": "1.98",
+      "location": "Cerulean Cave",
+      "weaknessKo": "에스퍼 / 고스트 / 격투",
+      "weaknessEn": "psychic / Ghost / fighting",
+      "weather": "무관",
+      "weatherEn": "Any"
+    },
+    {
+      "id": 151,
+      "nameKo": "뮤",
+      "nameEn": "Mew",
+      "powerMult": "1.87",
+      "location": "Random Wild / Faraway Island",
+      "weaknessKo": "에스퍼 / 노말 / 풀",
+      "weaknessEn": "psychic / normal / grass",
+      "weather": "무관",
+      "weatherEn": "Any"
+    },
+    {
+      "id": 243,
+      "nameKo": "라이코",
+      "nameEn": "Raikou",
+      "powerMult": "2.49",
+      "location": "Route 38",
+      "weaknessKo": "전기 / 노말 / 강철",
+      "weaknessEn": "electric / normal / steel",
+      "weather": "폭풍",
+      "weatherEn": "Storm"
+    },
+    {
+      "id": 244,
+      "nameKo": "앤테이",
+      "nameEn": "Entei",
+      "powerMult": "3.05",
+      "location": "Burned Tower",
+      "weaknessKo": "불꽃 / 땅 / 바위",
+      "weaknessEn": "fire / ground / rock",
+      "weather": "맑음",
+      "weatherEn": "Sunny"
+    },
+    {
+      "id": 245,
+      "nameKo": "스이쿤",
+      "nameEn": "Suicune",
+      "powerMult": "2.1",
+      "location": "Lake of Rage",
+      "weaknessKo": "물 / 얼음 / 노말",
+      "weaknessEn": "water / ice / normal",
+      "weather": "비",
+      "weatherEn": "Rain"
+    },
+    {
+      "id": 249,
+      "nameKo": "루기아",
+      "nameEn": "Lugia",
+      "powerMult": "2.16",
+      "location": "Whirl Islands",
+      "weaknessKo": "에스퍼 / 비행 / 물",
+      "weaknessEn": "psychic / flying / water",
+      "weather": "폭풍",
+      "weatherEn": "Storm"
+    },
+    {
+      "id": 250,
+      "nameKo": "칠색조",
+      "nameEn": "Ho-Oh",
+      "powerMult": "2.72",
+      "location": "Tin Tower",
+      "weaknessKo": "불꽃 / 비행 / 땅",
+      "weaknessEn": "fire / flying / ground",
+      "weather": "무관",
+      "weatherEn": "Any"
+    },
+    {
+      "id": 251,
+      "nameKo": "세레비",
+      "nameEn": "Celebi",
+      "powerMult": "2.36",
+      "location": "Ilex Forest",
+      "weaknessKo": "풀 / 에스퍼 / 벌레",
+      "weaknessEn": "grass / psychic / bug",
+      "weather": "무관",
+      "weatherEn": "Any"
+    }
+  ],
+  "mega": [
+    {
+      "id": 71501,
+      "nameKo": "메가 뮤츠",
+      "formKo": "메가진화 X",
+      "nameEn": "Mega Mewtwo X (#71501)",
+      "conditionKo": "칼로스 리그 클리어 및 해당 포켓몬 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 레이드 장소의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "location": "레이드 장소",
+      "conditionEn": "Clear the Kalos League and own Mewtwo. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Cerulean Cave. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
+    },
+    {
+      "id": 71502,
+      "nameKo": "메가 뮤츠",
+      "formKo": "메가진화 Y",
+      "nameEn": "Mega Mewtwo Y (#71502)",
+      "conditionKo": "칼로스 리그 클리어 및 해당 포켓몬 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 레이드 장소의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "location": "레이드 장소",
+      "conditionEn": "Clear the Kalos League and own Mewtwo. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Cerulean Cave. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
+    },
+    {
+      "id": 73801,
+      "nameKo": "메가 라티아스",
+      "formKo": "메가진화",
+      "nameEn": "Mega Latias (#73801)",
+      "conditionKo": "칼로스 리그 클리어 및 해당 포켓몬 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 레이드 장소의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "location": "레이드 장소",
+      "conditionEn": "Clear the Kalos League and own Latias. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Southern Island. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
+    },
+    {
+      "id": 73811,
+      "nameKo": "메가 라티오스",
+      "formKo": "메가진화",
+      "nameEn": "Mega Latios (#73811)",
+      "conditionKo": "칼로스 리그 클리어 및 해당 포켓몬 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 레이드 장소의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "location": "레이드 장소",
+      "conditionEn": "Clear the Kalos League and own Latios. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Southern Island. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
+    },
+    {
+      "id": 73821,
+      "nameKo": "원시 가이오가",
+      "formKo": "원시회귀",
+      "nameEn": "Primal Kyogre (#73821)",
+      "conditionKo": "칼로스 리그 클리어 및 해당 포켓몬 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 레이드 장소의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "location": "레이드 장소",
+      "conditionEn": "Clear the Kalos League and own Kyogre. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Cave of Origin. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
+    },
+    {
+      "id": 73831,
+      "nameKo": "원시 그란돈",
+      "formKo": "원시회귀",
+      "nameEn": "Primal Groudon (#73831)",
+      "conditionKo": "칼로스 리그 클리어 및 해당 포켓몬 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 레이드 장소의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "location": "레이드 장소",
+      "conditionEn": "Clear the Kalos League and own Groudon. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Cave of Origin. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
+    },
+    {
+      "id": 73841,
+      "nameKo": "메가 레쿠쟈",
+      "formKo": "메가진화",
+      "nameEn": "Mega Rayquaza (#73841)",
+      "conditionKo": "칼로스 리그 클리어 및 해당 포켓몬 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 레이드 장소의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "location": "레이드 장소",
+      "conditionEn": "Clear the Kalos League and own Rayquaza. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Sky Pillar. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
+    },
+    {
+      "id": 77191,
+      "nameKo": "메가 디안시",
+      "formKo": "메가진화",
+      "nameEn": "Mega Diancie (#77191)",
+      "conditionKo": "칼로스 리그 클리어 및 해당 포켓몬 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 레이드 장소의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "location": "레이드 장소",
+      "conditionEn": "Clear the Kalos League and own Diancie. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Reflection Cave. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
+    }
+  ],
+  "puzzles": [
+    {
+      "id": 377,
+      "nameKo": "레지락",
+      "nameEn": "Regirock (#377)",
+      "region": "호연",
+      "location": "Desert Ruins",
+      "solutionKo": "파티에 격투 타입 포켓몬을 한 마리 이상 넣으세요.",
+      "solutionEn": "Bring any Fighting-type Pokémon in your party"
+    },
+    {
+      "id": 379,
+      "nameKo": "레지스틸",
+      "nameEn": "Registeel (#379)",
+      "region": "호연",
+      "location": "Ancient Tomb",
+      "solutionKo": "파티에 비행 타입 포켓몬을 한 마리 이상 넣으세요.",
+      "solutionEn": "Bring any Flying-type Pokémon in your party"
+    },
+    {
+      "id": 378,
+      "nameKo": "레지아이스",
+      "nameEn": "Regice (#378)",
+      "region": "호연",
+      "location": "Island Cave",
+      "solutionKo": "방 안으로 들어가 움직이지 않고 기다리면 해금됩니다.",
+      "solutionEn": "Enter the chamber and wait still to unlock"
+    },
+    {
+      "id": 486,
+      "nameKo": "레지기가스",
+      "nameEn": "Regigigas (#486)",
+      "region": "신오",
+      "location": "Snowpoint Temple",
+      "solutionKo": "레지락·레지아이스·레지스틸을 함께 파티에 넣으세요.",
+      "solutionEn": "Bring Regirock, Regice, and Registeel together"
+    },
+    {
+      "id": 647,
+      "nameKo": "케르디오",
+      "nameEn": "Keldeo (#647)",
+      "region": "하나",
+      "location": "Moor of Icirrus",
+      "solutionKo": "코바르온·테라키온·비리디온을 함께 파티에 넣으세요.",
+      "solutionEn": "Bring Cobalion, Terrakion, and Virizion together"
+    },
+    {
+      "id": 645,
+      "nameKo": "랜드로스",
+      "nameEn": "Landorus (#645)",
+      "region": "하나",
+      "location": "Abundant Shrine",
+      "solutionKo": "토네로스와 볼트로스를 함께 파티에 넣으세요.",
+      "solutionEn": "Bring Tornadus and Thundurus together"
+    }
+  ]
+}
