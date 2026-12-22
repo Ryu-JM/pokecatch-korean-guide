@@ -5,7 +5,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function weatherRoll(key,slot){let hash=0x811c9dc5;for(const ch of `mraid:${key}|${slot}`){hash=Math.imul(hash^ch.charCodeAt(0),0x01000193)}hash=Math.imul(hash^(hash>>>16),0x85ebca6b);hash=Math.imul(hash^(hash>>>13),0xc2b2ae35);return((hash^(hash>>>16))>>>0)/0x100000000}
 function isOpen(key,slot,threshold){let hits=0;while(hits<16&&weatherRoll(key,slot-hits)<threshold)hits++;return hits%2===1}
 function localDate(d){return new Intl.DateTimeFormat("ko-KR",{month:"long",day:"numeric",weekday:"long"}).format(d)}
-function localTime(d){return new Intl.DateTimeFormat("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false}).format(d)}
+function localTime(d){return d.toTimeString().slice(0,5)}
 function schedule(now,count){
  const base=new Date(now),days=[];
  for(let i=0;i<count;i++){const start=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i),end=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i+1),events=[];
@@ -18,7 +18,7 @@ function schedule(now,count){
  return days;
 }
 function render(){
- const now=new Date(),result=schedule(now,days),todayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+ const now=new Date(),result=schedule(now,days);
  const upcoming=result.flatMap(day=>day.events.map(e=>({...e,day:day.date}))).filter(e=>e.time.getTime()>=Math.floor(now.getTime()/HOUR)*HOUR);
  const next=upcoming[0];
  $("#status").textContent=`현재 현지 시각 ${localDate(now)} ${localTime(now)} · ${Intl.DateTimeFormat().resolvedOptions().timeZone||"현지 시간대"} · 시간 단위 갱신`;
