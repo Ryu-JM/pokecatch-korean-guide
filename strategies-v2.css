@@ -10,3 +10,5 @@
 .team-member>a,.pokemon-rank-item>a{display:block;color:inherit;text-decoration:none}.team-member>a:hover,.pokemon-rank-item>a:hover{filter:brightness(1.18)}
 
 .boss-forms{margin:8px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#101a2a}.boss-forms>b{display:block;margin-bottom:7px;color:var(--accent);font-size:12px}.boss-forms>div{display:flex;flex-wrap:wrap;gap:6px}.boss-form-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;background:#26364b;color:#dce8f5;font-size:11px}.boss-form-pill small{color:var(--muted);font-size:9px}
+
+.boss-form-pill .pk-image{width:36px;height:36px;object-fit:contain}
