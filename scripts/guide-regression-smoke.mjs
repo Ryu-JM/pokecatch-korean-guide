@@ -80,6 +80,7 @@ try {
   await page.locator("#chapter-search").fill("게치스");
   const unovaGhetsis=page.locator('#region-list .region-panel:nth-child(5) .chapter[data-search*="83"]');
   await unovaGhetsis.waitFor({state:"attached"});
+  await ensureOpen(unovaGhetsis);
   assert.ok((await unovaGhetsis.innerText()).includes("포록 보스 해금"),"Unova League clear should unlock Pokéblock Boss");
   await page.locator("#chapter-search").fill("칼로스");
   const kalos=page.locator("#region-list .region-panel").nth(5);
