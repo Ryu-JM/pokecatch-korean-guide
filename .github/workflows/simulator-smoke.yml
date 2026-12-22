@@ -14,7 +14,7 @@ on:
       - 'shiny.html'
       - 'strategies.html'
       - '*-v2.css'
-      - 'data-v2/**'
+      - 'data/**'\n      - 'data-v2/**'
       - 'scripts/site-data.smoke.mjs'
       - 'scripts/optimizer.smoke.mjs'
       - 'scripts/site-links.smoke.mjs'
