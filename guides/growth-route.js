@@ -41,6 +41,14 @@ function stepCopy(x,s){
  if(x.type==="milestone")return {title:"진행 관문",desc:(x.undergroundFloor?"지하 "+x.undergroundFloor+"층":x.blocR5?.length?x.blocR5.map(b=>b.pokemon+" R5").join(", "):"단계 목표")+" 달성 여부를 확인합니다."};
  return {title:"기타 진행",desc:"원본 루트의 해당 행동을 확인합니다."};
 }
+function renderPriority(data){
+ const render=(items,target)=>{ $(target).innerHTML=items.map((x,i)=>{
+  const reasons=(x.reasons||[]).map(v=>'<li>'+esc(v)+'</li>').join('');
+  return '<article class="priority-card"><div class="priority-card-head">'+sprite(x.id,48)+'<div><b>'+esc(mon(x.id))+'</b><small>'+esc(x.tier)+' · 종합 점수 '+esc(x.score)+'</small></div></div><p class="priority-target">'+esc(x.target)+'</p><ul>'+reasons+'</ul></article>';
+ }).join(''); };
+ render(data.regularPriority,'#regular-priority');
+ render(data.legendPriority,'#legend-priority');
+}
 function renderTrainingTargets(data){
  const typeLabel={rank:"랭크 강화",level:"레벨 육성",taste:"맛 보정", "level-rank":"레벨·랭크 육성","rank-taste":"랭크·맛 보정"};
  $("#training-targets").innerHTML=data.stages.map(s=>{
@@ -51,7 +59,7 @@ function renderTrainingTargets(data){
 }
 function renderStages(plan){
  $("#starting").innerHTML=[
- ["필요 포켓몬","54마리 (일반 4 + 전설·환상 50)"],["초기 육성 상태","전원 Lv.100 · R0"],["이로치·맛 보정","없음"],["지하 슬롯","3개 · 하루 10회"],["경험치 보유량","310.2M"],["이상한사탕","301개"],["배틀 포인트","760 BP"],["시작 보석 조각","0개"]
+ ["필요 포켓몬","54마리 (일반 4 + 전설·환상 50)"],["초기 육성 상태","일반 스타터 4마리 Lv.100 목표"],["이로치·맛 보정","없음"],["지하 슬롯","3개 · 하루 10회"],["경험치 보유량","310.2M"],["이상한사탕","301개"],["배틀 포인트","760 BP"],["시작 보석 조각","0개"]
  ].map(([k,v])=>'<div class="start-card"><span class="muted">'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join("");
  $("#overview").innerHTML=[
  ["추천 기간",plan.planWeeks+"주 (시뮬레이션)"],["진행 단계",plan.summary.stages+"단계"],["전체 행동",plan.summary.actions+"회"],["전설 보스 클리어",plan.summary.eliteLegendaryClears+"회"],["엘리트 리그",plan.summary.eliteLeagueClears+"/25"],["획득 보석",plan.summary.eliteGemsEarned+"개"]
@@ -81,14 +89,14 @@ function renderStages(plan){
 }
 Promise.all([
  fetch("../data/growth-route-plan.json").then(r=>{if(!r.ok)throw Error("growth route plan");return r.json()}),
- fetch("../data/growth-training.json").then(r=>{if(!r.ok)throw Error("growth training");return r.json()}),
+ fetch("../data/growth-training.json").then(r=>{if(!r.ok)throw Error("growth training");return r.json()}),\n fetch("../data/growth-priority.json").then(r=>{if(!r.ok)throw Error("growth priority");return r.json()}),
  fetch("../data/priority.json").then(r=>r.json()),
  fetch("../data/rank-priority.json").then(r=>r.json()),
  fetch("../data/pokedex.json").then(r=>r.json())
-]).then(([plan,training,p,r,dex])=>{
+ ]).then(([plan,training,priority,p,r,dex])=>{
  (dex.list||[]).forEach(x=>dexById.set(x.id,x));
  renderStages(plan);
- renderTrainingTargets(training);
+ renderTrainingTargets(training);\n renderPriority(priority);
  $("#growth").innerHTML=p.growthTable.map((x,i)=>'<article class="rank-card"><span class="muted">우선순위 '+(i+1)+'</span><b>'+ko(x.item)+'</b><h3>'+ko(x.statMult)+'</h3><p class="muted">'+ko(x.extra)+'</p></article>').join("");
  $("#rank").innerHTML=r.rankTable.map(x=>'<tr><td>R'+x.rank+'</td><td>'+x.totalGems+'</td><td>'+x.statPct+'</td><td>'+x.xpMult+'</td></tr>').join("");
 }).catch(err=>{console.error(err);$("#overview").innerHTML='<p class="muted">성장 루트 데이터를 불러오지 못했습니다.</p>';$("#stages").innerHTML='<p class="muted">새로고침 후 다시 시도해 주세요.</p>';});
