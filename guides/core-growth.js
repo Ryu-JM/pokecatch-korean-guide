@@ -1,5 +1,12 @@
 const ko=s=>{let t=String(s??"");const rules=[
 [/主攻或速度单项最高 ×1.20（+20%）/g,"주력 공격 또는 스피드 단일 능력치 최대 ×1.20(+20%)"],
+[/培育屋产糖果效率 ×10/g,"보육원 사탕 생산 효율 ×10"],
+[/野生 4 倍/g,"야생보다 4배"],
+[/亲代含异色/g,"부모 중 이로치 포함"],
+[/异色亲代/g,"이로치 부모"],
+[/百变怪喂靛莓果 ×2/g,"메타몽에게 벨루열매 급여 ×2"],
+[/百变怪/g,"메타몽"],
+[/靛莓果/g,"벨루열매"],
 [/对战塔商店 20 BP 换口味糖，性价比极高/g,"배틀타워 상점에서 20 BP로 맛 사탕 교환 · 효율이 높음"],
 [/突破精英 I 骑拉帝纳\/捷克罗姆硬门槛关键档/g,"정예 I 기라티나·제크로무 도전의 핵심 조건"],
 [/突破精英 III\/IV 盖诺赛克特硬门槛，解锁全卡带/g,"정예 III·IV 게노세크트 도전의 핵심 조건 · 모든 카세트 해금"],
@@ -12,7 +19,7 @@ fetch("../data/priority.json").then(r=>{if(!r.ok)throw Error("성장 데이터�
 document.querySelector("#cards").innerHTML=p.growthTable.map(x=>'<article class="card"><b>'+ko(x.item)+'</b><h3>'+ko(x.statMult)+'</h3><p class="muted">'+ko(x.extra)+'</p></article>').join("");
 const m=p.pensionMechanics;
 document.querySelector("#unlock").innerHTML='<b>해금 조건:</b> '+ko(m.unlock);
-const items=[["야생 이로치 확률",m.wildShinyRate],["기본 알 이로치 확률",m.eggBaseShinyRate],["이로치 부모 포함 알",m.eggShinyParentRate],["이로치 부모 + 벨루열매",m.eggShinyParentWithBerry],["알 생성 시간",m.eggTimeHours+"시간"],["알 부화 시간",m.hatchTimeHours+"시간"],["이로치 사탕 생산 간격",m.candyIntervalMin+"분"]];
+const items=[["야생 이로치 확률",m.wildShinyRate],["기본 알 이로치 확률",m.eggBaseShinyRate],["이로치 부모 포함 알",m.eggShinyParentRate],["이로치 부모 + 벨루열매",m.eggShinyParentWithBerry],["알 생성 시간",m.eggTimeHours+"시간"],["알 부화 시간",m.hatchTimeHours+"시간"],["보육원 사탕 생산 주기",m.candyIntervalMin+"분"]];
 document.querySelector("#breeding").innerHTML=items.map(([a,b])=>'<article class="card"><span>'+a+'</span><div class="rate">'+b+'</div></article>').join("");
 document.querySelector("#berry").innerHTML='<b>벨루열매 획득 및 사용</b><p>'+ko(m.belueBerrySource)+'</p><p class="muted">열매 효과는 메타몽에게 급여해 저장하며, 다음 알에 적용되는 방식입니다. 보유 개수 제한을 확인하고 알을 만들기 전에 급여하세요.</p>';
 document.querySelector("#noEgg").innerHTML=m.noEggNames.map(n=>'<span class="pill">'+ko(n)+'</span>').join(" ");
