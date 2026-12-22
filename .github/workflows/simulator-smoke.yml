@@ -21,6 +21,7 @@ on:
       - 'scripts/site-data.smoke.mjs'
       - 'scripts/optimizer.smoke.mjs'
       - 'scripts/site-links.smoke.mjs'
+      - 'scripts/i18n-smoke.mjs'
       - 'index.html'
       - 'team-optimizer.worker.mjs'
       - '.github/workflows/simulator-smoke.yml'
@@ -55,6 +56,8 @@ jobs:
           for file in guides/*.js reference/*.js tools/*.js; do
             node --check --input-type=module < "$file"
           done
+      - name: Check Korean UI text
+        run: node scripts/i18n-smoke.mjs
       - name: Check source data integrity
         run: node scripts/site-data.smoke.mjs
       - name: Check site links and simulator modes
