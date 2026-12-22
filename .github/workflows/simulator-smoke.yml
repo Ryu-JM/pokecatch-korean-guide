@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - 'engine/**'
+      - 'guides/**'
+      - 'reference/**'
       - 'tools/win-rate.js'
       - 'simulator-v2.js'
       - 'dex-v2.js'
@@ -25,6 +27,13 @@ on:
   pull_request:
     paths:
       - 'engine/**'
+      - 'guides/**'
+      - 'reference/**'
+      - 'data/**'
+      - 'data-v2/**'
+      - 'scripts/**'
+      - '*.html'
+      - '*-v2.css'
       - 'tools/win-rate.js'
       - '.github/workflows/simulator-smoke.yml'
 
