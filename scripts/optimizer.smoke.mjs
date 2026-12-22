@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import { optimizeTeam, buildCandidatePool } from '../engine/utils/teamOptimizer.mjs';
+import { available, defaultMember, modeLimit } from '../engine/utils/winModes.mjs';
+
+const input = {
+  mode: 'raid',
+  target: available.raid[0].id,
+  tier: 0,
+  team: [defaultMember(248, 100), defaultMember(94, 100)],
+  night: false,
+  runs: 100,
+  seed: 20261222
+};
+assert.equal(input.team.length, modeLimit(input.mode), 'optimizer party size');
+const pool = buildCandidatePool(input, 2);
+assert.ok(pool.length >= input.team.length, 'candidate pool includes current party');
+const progress = [];
+const result = optimizeTeam(input, p => progress.push(p.done), { candidateLimit: 2 });
+assert.equal(result.team.length, input.team.length, 'optimized party size');
+assert.equal(result.result.n, 100, 'final verification sample count');
+assert.ok(result.evaluations > 0, 'candidate evaluations');
+assert.ok(progress.length > 0, 'optimizer progress events');
+assert.ok(result.rankedCandidates.length > 0, 'candidate ranking output');
+process.stdout.write('team optimizer smoke test passed: candidate search, party constraints, progress, and final verification.\\n');
