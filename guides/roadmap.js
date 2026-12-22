@@ -46,8 +46,14 @@ function renderBranch(b){
 }
 function bindChapter(details,ch){
  const sel=details.querySelector(".branch-select"),easy=details.querySelector(".easy-filter"),content=details.querySelector(".branch-content");
- const update=()=>{const b=ch.branches?.[Number(sel.value)];if(!b)return;let html=renderBranch(b);if(easy.checked){const filtered=(b.teams||[]).filter(t=>t.isEasyObtain);const base=filtered[0];html=renderBranch({...b,teams:filtered});if(!filtered.length)html=html.replace(/<div class="party-grid">[\\s\\S]*?<\\/div><p class="muted">/,'<div class="party-grid"><span class="muted">쉽게 획득 가능한 파티가 이 분기에는 없습니다.</span></div><p class="muted">')}content.innerHTML=html;};
- sel.addEventListener("change",update);easy.addEventListener("change",update);
+ const update=()=>{
+  const branch=ch.branches?.[Number(sel.value)];
+  if(!branch)return;
+  const teams=easy.checked?(branch.teams||[]).filter(t=>t.isEasyObtain):(branch.teams||[]);
+  content.innerHTML=renderBranch({...branch,teams});
+ };
+ sel.addEventListener("change",update);
+ easy.addEventListener("change",update);
 }
 async function loadRegion(region){
  if(storyCache.has(region.key))return storyCache.get(region.key);
