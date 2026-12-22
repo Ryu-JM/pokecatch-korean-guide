@@ -26,7 +26,7 @@ try {
   assert.equal(await page.locator("#region-list .region-panel").count(),6,"roadmap should contain six in-page region accordions");
   assert.equal(await page.locator("#region-list .region-panel:first-child .chapter").count(),14,"Kanto should render all 14 chapters");
   const firstChapter=page.locator("#region-list .region-panel:first-child .chapter").first();
-  await firstChapter.locator("summary").click();
+  await firstChapter.locator(":scope > summary").click();
   await firstChapter.locator(".branch-content .party").first().waitFor({state:"attached",timeout:15000});
   assert.ok(await firstChapter.locator(".enemy-row .mon-card").count()>0,"chapter opponent party should render");
   assert.ok(await firstChapter.locator(".party .mon-card").count()>=6,"recommended party should render six Pokémon");
