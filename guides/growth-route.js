@@ -89,14 +89,16 @@ function renderStages(plan){
 }
 Promise.all([
  fetch("../data/growth-route-plan.json").then(r=>{if(!r.ok)throw Error("growth route plan");return r.json()}),
- fetch("../data/growth-training.json").then(r=>{if(!r.ok)throw Error("growth training");return r.json()}),\n fetch("../data/growth-priority.json").then(r=>{if(!r.ok)throw Error("growth priority");return r.json()}),
+ fetch("../data/growth-training.json").then(r=>{if(!r.ok)throw Error("growth training");return r.json()}),
+ fetch("../data/growth-priority.json").then(r=>{if(!r.ok)throw Error("growth priority");return r.json()}),
  fetch("../data/priority.json").then(r=>r.json()),
  fetch("../data/rank-priority.json").then(r=>r.json()),
  fetch("../data/pokedex.json").then(r=>r.json())
  ]).then(([plan,training,priority,p,r,dex])=>{
  (dex.list||[]).forEach(x=>dexById.set(x.id,x));
  renderStages(plan);
- renderTrainingTargets(training);\n renderPriority(priority);
+ renderTrainingTargets(training);
+ renderPriority(priority);
  $("#growth").innerHTML=p.growthTable.map((x,i)=>'<article class="rank-card"><span class="muted">우선순위 '+(i+1)+'</span><b>'+ko(x.item)+'</b><h3>'+ko(x.statMult)+'</h3><p class="muted">'+ko(x.extra)+'</p></article>').join("");
  $("#rank").innerHTML=r.rankTable.map(x=>'<tr><td>R'+x.rank+'</td><td>'+x.totalGems+'</td><td>'+x.statPct+'</td><td>'+x.xpMult+'</td></tr>').join("");
 }).catch(err=>{console.error(err);$("#overview").innerHTML='<p class="muted">성장 루트 데이터를 불러오지 못했습니다.</p>';$("#stages").innerHTML='<p class="muted">새로고침 후 다시 시도해 주세요.</p>';});
