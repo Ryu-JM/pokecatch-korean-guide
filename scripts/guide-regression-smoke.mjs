@@ -35,6 +35,7 @@ try {
   assert.ok(await page.locator("#region-list .chapter:visible").count()>0,"chapter search should filter the in-page roadmap");
   await page.locator("#chapter-search").fill("성도");
   await page.waitForFunction(()=>document.querySelectorAll("#region-list .region-panel:nth-child(2) .chapter").length===17,{},{timeout:30000});
+  await page.locator("#region-list .region-panel:nth-child(2) > summary").click();
   assert.equal(await page.locator("#region-list .region-panel:nth-child(2) .chapter:visible").count(),17,"search should load and reveal all Johto chapters");
   assert.equal(await page.locator('main a[href*="regional-progression"],main a[href*="underground.html"],main a[href*="bloc-boss.html"],main a[href*="candy-factory.html"]').count(),0,"roadmap content should not navigate to separate guide pages");
   assert.equal(await page.locator("#growth .rm-stage").count(),4,"growth content should be contained in collapsible roadmap panels");
