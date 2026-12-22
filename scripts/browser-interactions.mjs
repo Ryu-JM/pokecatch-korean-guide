@@ -55,7 +55,7 @@ try {
   await page.locator("#start").click();
   await page.waitForFunction(() => !document.querySelector("#output").hidden && document.querySelector("#rate")?.textContent !== "—", null, { timeout: 60000 });
   const rateText = await page.locator("#rate").innerText();
-  assert.match(rateText, /^\\d+(?:\\.\\d+)?%$/, "Simulator should return a formatted win rate");
+  assert.match(rateText, /^\d+(?:\.\d+)?%$/, "Simulator should return a formatted win rate");
   assert.ok((await page.locator("#damage").innerText()).trim().length > 0, "Simulator should calculate average damage");
 
   assert.deepEqual(errors, [], "No uncaught browser errors: " + JSON.stringify(errors));
