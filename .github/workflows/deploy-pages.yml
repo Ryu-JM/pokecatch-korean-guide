@@ -61,3 +61,6 @@ jobs:
 
       - name: Verify key interactions in Chromium
         run: node scripts/browser-interactions.mjs
+
+      - name: Verify Box recommendation Worker in Chromium
+        run: node scripts/box-worker-browser-smoke.mjs
