@@ -86,7 +86,7 @@ export function optimizeTeam(input, onProgress = () => {}, options = {}) {
     baselineScore = chosenScore;
   }
 
-  const verification = simulate({ ...input, team, runs: input.runs });
+  const verification = simulate({ ...input, team, runs: input.runs }, progress => onProgress({ ...progress, phase: 'verify', total: input.runs }));
   const rankedCandidates = [...candidateScores.values()]
     .sort((a, b) => b.score - a.score)
     .slice(0, 10);
