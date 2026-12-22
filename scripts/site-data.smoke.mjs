@@ -47,6 +47,9 @@ for (const [systemName, system] of Object.entries(priority.systems)) {
   for (const item of items) assertDexRef(item.id, `${systemName} priority`);
 }
 const priorityScript = await readFile(new URL('../guides/priority-guides.js', import.meta.url), 'utf8');
+for (const phrase of ['/不可生蛋/g', '/野生闪/g', '/任务后可孵蛋/g', '/普通/g']) {
+  assert.ok(priorityScript.includes(phrase), `priority guide translation exists: ${phrase}`);
+}
 for (const path of ['../data/priority-2d.json', '../data/pokedex.json', '../data/pokemon-index.json']) {
   assert.ok(priorityScript.includes(`fetch("${path}")`), `priority guide data dependency exists: ${path}`);
 }
