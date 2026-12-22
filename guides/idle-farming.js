@@ -9,7 +9,7 @@ function metricLabel(kind){return kind==="exp"?"파티 경험치":kind==="gold"?
 function sortValue(x,s,sort){if(sort==="money")return mean(x[s].total);if(sort==="win")return x[s].winRate||0;return mainMetric(x,s)}
 function render(){
  const region=$("#region").value,speed=$("#speed").value,kind=$("#kind").value,sort=$("#sort").value;
- const list=rows.filter(x=>(kind==="berry"?(mean(x[speed].berryExpected)>0):x.kind===kind)&&(!region||x.region===region)).sort((a,b)=>sortValue(b,speed,sort)-sortValue(a,speed,sort));
+ const list=rows.filter(x=>(kind==="berry"?(mean(x[speed].berryExpected)>0):x.kind===kind)&&(!region||x.region===region)).sort((a,b)=>sortValue(b,speed,sort,kind)-sortValue(a,speed,sort,kind));
  $("#mainYieldHead").textContent=metricLabel(kind);$("#moneyHead").textContent=kind==="gold"?"골드 총가치":"골드 수익";
  $("#rows").innerHTML=list.slice(0,80).map(x=>{
   const s=x[speed],day=x.daytime==="night"?"밤":"낮",location=x.label?.[1]||x.label?.[0]||"";
