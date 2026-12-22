@@ -5,7 +5,7 @@ assert.equal(partyIssue("zone",members),null,"legal ordinary party");
 assert.equal(partyIssue("elite",members),null,"legal elite party");
 assert.equal(partyIssue("zone",[...members.slice(0,5),{...members[0],key:"box:6"}]),"DUPLICATE_FAMILY","ordinary party family restriction");
 assert.equal(partyIssue("elite",[...members.slice(0,5),{...members[0],key:"box:6"}]),"DUPLICATE_FAMILY","elite party species restriction");
-const legends=[643,644,646,6,25,94].map((id,i)=>({id,level:100,rank:0,shiny:false,key:"legend:"+i,ban:[]}));
+const legends=[643,646,250,6,25,94].map((id,i)=>({id,level:100,rank:0,shiny:false,key:"legend:"+i,ban:[]}));
 assert.equal(partyIssue("elite",legends),"LEGEND_LIMIT","elite legendary limit");
 const megas=[70031,70061,94,130,149,248].map((id,i)=>({id,level:100,rank:0,shiny:false,key:"mega:"+i,ban:[]}));
 assert.equal(partyIssue("zone",megas),"MEGA_LIMIT","single Mega slot");
