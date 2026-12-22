@@ -1,3 +1,4 @@
+// Ensure every local page and script referenced by the new frontend exists.
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { constants } from 'node:fs';
