@@ -29,7 +29,7 @@ let current = "";
 page.on("pageerror", error => failures.push({ page: current, kind: "pageerror", message: error.message }));
 page.on("response", response => {
   const url = response.url();
-  if (url.startsWith(base) && response.status() >= 400) {
+  if (current !== "404" && url.startsWith(base) && response.status() >= 400) {
     failures.push({ page: current, kind: "http", status: response.status(), url });
   }
 });
