@@ -53,9 +53,9 @@ const nameTranslations = Object.values(pokemonIndex)
   .map(p => [p.nameZh, koByEnglish.get(p.nameEn)])
   .filter(([source, target]) => source && target)
   .sort((a, b) => b[0].length - a[0].length);
-const termSource = priorityScript.match(/const terms=\\[([\\s\\S]*?)\\n \\];/);
+const termSource = priorityScript.match(/const terms=\[([\s\S]*?)\n \];/);
 assert.ok(termSource, 'priority guide translation table exists');
-const translationRules = [...termSource[1].matchAll(/\\[\\/((?:\\\\.|[^/])*)\\/g,"((?:\\\\.|[^"])*)"\\]/g)]
+const translationRules = [...termSource[1].matchAll(/\[\/((?:\\.|[^/])*)\/g,"((?:\\.|[^"])*)"\]/g)]
   .map(match => [new RegExp(match[1], 'g'), JSON.parse('"' + match[2] + '"')]);
 const translatePriority = value => {
   let result = String(value ?? '');
@@ -63,10 +63,11 @@ const translatePriority = value => {
   for (const [pattern, target] of translationRules) result = result.replace(pattern, target);
   return result;
 };
+const hasCjk = value => Array.from(String(value ?? '')).some(ch => { const code = ch.codePointAt(0); return code >= 0x3400 && code <= 0x9fff; });
 for (const [systemName, system] of Object.entries(priority.systems)) {
   for (const item of system.items) {
     for (const field of ['nameZh', 'tasteMain', 'breedLabel', 'gemTierZh']) {
-      if (item[field]) assert.ok(!/[\\u3400-\\u9fff]/.test(translatePriority(item[field])), `${systemName} ${item.id} ${field} has untranslated CJK text`);
+      if (item[field]) assert.ok(!hasCjk(translatePriority(item[field])), systemName + ' ' + item.id + ' ' + field + ' has untranslated CJK text');
     }
   }
 }
