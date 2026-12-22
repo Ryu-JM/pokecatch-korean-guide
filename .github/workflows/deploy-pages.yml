@@ -55,3 +55,6 @@ jobs:
 
       - name: Verify deployed site in Chromium
         run: node scripts/browser-smoke.mjs
+
+      - name: Verify key interactions in Chromium
+        run: node scripts/browser-interactions.mjs
