@@ -2,3 +2,5 @@
 .rarity-method{margin:14px 2px 4px;color:var(--muted);font-size:11px}
 
 .score-tag{display:inline-block;margin:4px 0 0 4px;font-size:8px;color:#a6b7cb;border:1px solid var(--line);border-radius:20px;padding:2px 6px}.unscored{opacity:.78}.unscored .metric b{color:var(--muted)}
+
+.score-intro{grid-column:1/-1;color:var(--muted);font-size:12px}.score-detail{margin-top:7px;font-size:10px}.score-detail summary{cursor:pointer;color:var(--accent);font-weight:700}.score-detail-grid{display:grid;gap:6px;margin-top:7px;max-width:440px}.score-detail-grid>div{padding:7px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}.score-detail-grid b,.score-detail-grid span{display:block}.score-detail-grid span,.score-detail-grid small{color:var(--muted);line-height:1.5}.score-detail-grid small{display:block;margin-top:3px}
