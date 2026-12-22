@@ -16,7 +16,7 @@ function renderFloorLadder(){
   const cards=simulated.floors.map(row=>{
    return '<article class="tile"><b>출발 '+row.fromFloor+'F → 평균 '+fmt(row.meanFloor)+'F</b><p class="muted">중앙값 '+fmt(row.medianFloor)+'F · 10–90% 범위 '+fmt(row.lowFloor)+'–'+fmt(row.highFloor)+'F</p><div class="pk-inline">'+simulated.teamIds.map(id=>window.pkImage(id,name(id),52)).join("")+'</div><p>'+simulated.teamIds.map(id=>safe(name(id))).join(" · ")+'</p><p class="muted">'+row.samples+'회 · 최고 '+fmt(row.bestFloor)+'F · 표준편차 '+row.stdDev+'</p></article>';
   }).join("");
-  $("#floor-ladder").innerHTML='<div class="tile" style="grid-column:1/-1"><b>'+themeNames[t.key]+' · R'+rank+' 성장 시뮬레이션</b><p class="muted">현재 전투 엔진 '+growthSim.gameVersion+' / '+growthSim.build+' · 파티 3마리 Lv.100, 동일 R'+rank+', 이로치·맛 보정 없음, 주간 상태 아님. 동굴별 후보 파티를 300회 예비검증해 중앙값이 가장 높은 팀을 고른 뒤 각 출발 층을 1,000회 재검증했습니다. 후보 출처: '+(simulated.candidateSources||[]).join(" / ')+'.</p></div>'+cards;
+  $("#floor-ladder").innerHTML='<div class="tile" style="grid-column:1/-1"><b>'+themeNames[t.key]+' · R'+rank+' 성장 시뮬레이션</b><p class="muted">현재 전투 엔진 '+growthSim.gameVersion+' / '+growthSim.build+' · 파티 3마리 Lv.100, 동일 R'+rank+', 이로치·맛 보정 없음, 주간 상태 아님. 동굴별 후보 파티를 300회 예비검증해 중앙값이 가장 높은 팀을 고른 뒤 각 출발 층을 1,000회 재검증했습니다. 후보 출처: '+(simulated.candidateSources||[]).join(" / ")+'.</p></div>'+cards;
   return;
  }
  if(growthSim&&current?.status==="no-candidate"){
