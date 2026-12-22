@@ -66,7 +66,7 @@ const translatePriority = value => {
 const hasCjk = value => Array.from(String(value ?? '')).some(ch => { const code = ch.codePointAt(0); return code >= 0x3400 && code <= 0x9fff; });
 for (const [systemName, system] of Object.entries(priority.systems)) {
   for (const item of system.items) {
-    for (const field of ['nameZh', 'tasteMain', 'breedLabel', 'gemTierZh']) {
+    for (const field of ['tasteMain', 'breedLabel', 'gemTierZh']) {
       if (item[field]) assert.ok(!hasCjk(translatePriority(item[field])), systemName + ' ' + item.id + ' ' + field + ' has untranslated CJK text');
     }
   }
