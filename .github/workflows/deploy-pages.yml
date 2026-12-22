@@ -64,3 +64,6 @@ jobs:
 
       - name: Verify Box recommendation Worker in Chromium
         run: node scripts/box-worker-browser-smoke.mjs
+
+      - name: Verify boss and shiny guide regressions
+        run: node scripts/guide-regression-smoke.mjs
