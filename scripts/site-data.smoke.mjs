@@ -44,7 +44,7 @@ for (const [profileKey, profile] of Object.entries(undergroundDaily.profiles)) {
 }
 assert.equal(chapterRaids.raids.length, 10, 'Chapter Mega Raid count');
 assert.equal(legendaryExtras.mega.length, 8, 'Legendary Mega Raid count');
-assert.ok(legendaryExtrasLegacy.mega.every(x => x.nameKo && x.conditionKo), 'Legendary Mega Raid Korean conditions');
+assert.ok(legendaryExtras.mega.every(x => x.nameKo && x.conditionKo), 'Legendary Mega Raid Korean conditions');
 assert.ok(worldBoss.shield?.pools?.legend?.r5?.teams?.length, 'World boss R5 team data');
 
 const dexIds = new Set(dex.list.map(p => Number(p.id)));
