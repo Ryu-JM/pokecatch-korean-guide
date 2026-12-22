@@ -144,7 +144,7 @@ async function loadGrowth(){
    fetch("../data/bloc-boss.json").then(r=>r.json()),
    fetch("../data/candy-factory.json").then(r=>r.json()),
    fetch("../data/priority.json").then(r=>r.json()),
-   fetch("../data/underground-growth-sim.json").then(r=>r.ok?r.json():null).catch(()=>null)
+   fetch("../data/underground-conquest-parties.json").then(r=>r.ok?r.json():null).catch(()=>null)
   ]);
   renderUnderground(und,dex,sim);renderBloc(bloc);renderCandy(candy);renderCore(priority);
  }catch(e){["#underground-roadmap","#bloc-roadmap","#candy-roadmap","#core-roadmap"].forEach(s=>$(s).innerHTML='<p class="rm-note">성장 데이터 오류: '+esc(e.message)+'</p>')}
