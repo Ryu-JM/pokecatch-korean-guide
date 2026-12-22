@@ -1,1 +1,39 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>전설 도전 추천 팀 | PokeCatch 한국어 가이드</title><link rel="stylesheet" href="../style.css"><style>.page{max-width:1100px;margin:auto;padding:28px 22px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:13px}.field select,.field input{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}.metric,.card{padding:12px;background:var(--bg);border-radius:9px}.metric strong{display:block;font-size:21px}.muted{font-size:12px;color:var(--muted)}.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.mon{padding:10px;background:var(--bg);border-radius:8px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}.wrap{overflow:auto}@media(max-width:600px){.page{padding:18px 12px}}</style></head><body><header class="topbar"><a class="brand" href="../">PokeCatch <span>한국어 가이드</span></a><a class="source" href="https://eeeeeeeedison.github.io/pokecatch-online-guide/en/" target="_blank" rel="noreferrer">원본 출처 ↗</a></header><main class="page"><p class="eyebrow">GUIDE · ELITE CHALLENGES</p><h1>전설 도전 추천 팀</h1><p class="lead">67종 보스의 일반 난이도 및 엘리트 I–V 추천 팀을 검색하고 승률·육성 비용을 비교합니다.</p><section class="panel"><div class="grid"><label class="field">보스 검색<input id="q" placeholder="이름 또는 도감 번호"></label><label class="field">난이도<select id="tier"><option value="normal">일반</option><option value="1">엘리트 I</option><option value="2">엘리트 II</option><option value="3">엘리트 III</option><option value="4">엘리트 IV</option><option value="5">엘리트 V</option></select></label></div></section><section class="panel"><h2 id="title"></h2><p id="meta" class="muted"></p><div id="teams" class="grid"></div></section><p class="muted">데이터 버전 0.6.21. 일반 난이도는 원본에서 단일 전투 승률 80% 이상을 목표로 하는 추천 데이터이며, 엘리트 데이터는 원본의 고정 시드 시뮬레이션 결과입니다.</p></main><script src="../pokemon-images.js"></script><script src="legendary-challenges.js"></script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전설 도전 추천 팀 | PokeCatch 한국어 가이드</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.page{max-width:1280px;margin:auto;padding:28px 22px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:13px}
+.field select,.field input{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);min-width:0}
+.layout{display:grid;grid-template-columns:minmax(240px,310px) minmax(0,1fr);gap:14px;align-items:start}.boss-panel{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.boss-list{overflow:auto;display:grid;gap:6px;margin-top:10px}.boss-item{display:flex;justify-content:space-between;gap:8px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);cursor:pointer}
+.boss-item.active{border-color:var(--accent);outline:1px solid var(--accent)}.boss-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.tag{font-size:11px;color:var(--muted);white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}.metric,.card{padding:12px;background:var(--bg);border-radius:9px}.metric strong{display:block;font-size:20px;margin-top:4px}.muted{font-size:12px;color:var(--muted)}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}.card h3{margin:7px 0}.pk-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.pk-team>div{min-width:0;text-align:center}.pk-team img{display:block;width:58px;height:58px;object-fit:contain;margin:auto}.pk-team small{display:block;font-size:11px;overflow-wrap:anywhere}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.copy{border:1px solid var(--line);border-radius:7px;padding:6px 9px;background:var(--panel);color:var(--text);cursor:pointer;font-size:12px}
+.notice{padding:10px 12px;border-radius:8px;background:var(--bg);font-size:12px;color:var(--muted)}.empty{padding:22px;text-align:center;color:var(--muted)}
+@media(max-width:760px){.page{padding:18px 12px}.layout{grid-template-columns:1fr}.boss-panel{position:static;max-height:none}.boss-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:250px}.boss-item{padding:8px}.teams{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../">PokeCatch <span>한국어 가이드</span></a><a class="source" href="https://eeeeeeeedison.github.io/pokecatch-online-guide/en/" target="_blank" rel="noreferrer">원본 출처 ↗</a></header>
+<main class="page">
+<p class="eyebrow">GUIDE · ELITE CHALLENGES</p><h1>전설 도전 추천 팀</h1>
+<p class="lead">67종 보스의 일반 난이도 및 엘리트 I–V 추천 팀을 검색하고 승률·육성 비용을 비교합니다.</p>
+<section class="panel"><div class="grid">
+<label class="field">보스·포켓몬 검색<input id="q" placeholder="보스 이름, 도감 번호 또는 추천 팀원"></label>
+<label class="field">지역<select id="region"><option value="all">전체 지역</option><option value="kanto">관동</option><option value="johto">성도</option><option value="hoenn">호연</option><option value="sinnoh">신오</option><option value="unova">하나</option><option value="kalos">칼로스</option></select></label>
+<label class="field">난이도<select id="tier"><option value="normal">일반</option><option value="1">엘리트 I</option><option value="2">엘리트 II</option><option value="3">엘리트 III</option><option value="4">엘리트 IV</option><option value="5">엘리트 V</option></select></label>
+<label class="field">추천 팀 정렬<select id="sort"><option value="rank">원본 추천 순서</option><option value="win">승률 높은 순</option><option value="turns">평균 턴 적은 순</option><option value="ko">평균 기절 적은 순</option></select></label>
+</div></section>
+<div class="layout">
+<aside class="panel boss-panel"><div class="card-head"><h2>보스 목록</h2><span id="boss-count" class="muted"></span></div><div id="boss-list" class="boss-list"><p class="muted">데이터 불러오는 중…</p></div></aside>
+<section class="panel"><h2 id="title">보스를 선택해 주세요</h2><p id="meta" class="muted"></p><div id="metrics" class="metrics"></div><div id="teams" class="teams"><p class="empty">데이터를 불러오는 중입니다.</p></div></section>
+</div>
+<p class="notice">데이터 스냅샷: 게임 v0.6.21 · 2026-12-10 생성. 일반 난이도는 원본의 단일 전투 승률 80% 이상 목표 추천 데이터이며, 엘리트 승률은 고정 시드 시뮬레이션 결과입니다. 현재 게임의 실시간 상태와 다를 수 있습니다.</p>
+</main>
+<script src="../pokemon-images.js"></script><script src="legendary-challenges.js"></script>
+</body></html>
