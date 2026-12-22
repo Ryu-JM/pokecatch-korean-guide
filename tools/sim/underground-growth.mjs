@@ -15,9 +15,12 @@ const better = (a, b) => a.median > b.median || (a.median === b.median && a.mean
 for (const target of targets.underground.themes) {
   const old = legacy.themes.find(row => row.key === target.key);
   const sourceRows = [
-    ...(old?.pushNonLegendTeams ?? []).map(team => ({ team, source: 'pushNonLegendTeams' })),
-    ...(old?.maxPushNonLegendTeams ?? []).map(team => ({ team, source: 'maxPushNonLegendTeams' }))
-  ];
+    ['nonLegendTeams', old?.nonLegendTeams],
+    ['pushNonLegendNoFarmMegaTeams', old?.pushNonLegendNoFarmMegaTeams],
+    ['maxPushNonLegendNoFarmMegaTeams', old?.maxPushNonLegendNoFarmMegaTeams],
+    ['pushNonLegendTeams', old?.pushNonLegendTeams],
+    ['maxPushNonLegendTeams', old?.maxPushNonLegendTeams]
+  ].flatMap(([source, rows]) => (rows ?? []).map(team => ({ team, source })));
   const candidates = new Map();
   for (const row of sourceRows) {
     if (!row.team?.ids || row.team.ids.length !== targets.underground.size) continue;
@@ -46,7 +49,13 @@ for (const target of targets.underground.themes) {
       screened.push({ ids: candidate.ids, sources: candidate.sources, screening: measured });
     }
     screened.sort((a, b) => better(a.screening, b.screening) ? -1 : better(b.screening, a.screening) ? 1 : a.ids.join(',').localeCompare(b.ids.join(',')));
-    const selected = screened.slice(0, Math.min(2, screened.length));
+    const primary = screened[0];
+    const overlapCount = candidate => candidate.ids.filter(id => primary.ids.includes(id)).length;
+    const diverseAlternatives = screened.slice(1).filter(candidate =>
+      overlapCount(candidate) <= 1 && candidate.screening.median >= primary.screening.median * 0.8
+    );
+    const secondary = diverseAlternatives[0] ?? screened[1];
+    const selected = [primary, secondary].filter(Boolean);
     const parties = [];
     for (let partyIndex = 0; partyIndex < selected.length; partyIndex++) {
       const candidate = selected[partyIndex];
@@ -75,6 +84,8 @@ for (const target of targets.underground.themes) {
         teamIds: candidate.ids,
         candidateSources: candidate.sources,
         screening: candidate.screening,
+        overlapWithPrimary: partyIndex === 0 ? 3 : overlapCount(candidate),
+        selectionReason: partyIndex === 0 ? 'highest-median' : (diverseAlternatives.includes(candidate) ? 'diverse-alternative' : 'next-best-available'),
         floors
       });
     }
@@ -97,7 +108,7 @@ const output = {
     night: false,
     runsPerScenario: runs,
     candidateScreeningRuns: screeningRuns,
-    candidateSelection: 'per cave and rank, screen archived non-legendary push and max-push parties at floor 1; keep the top two distinct parties by median depth then mean; re-simulate all listed starts at 1000 runs for each party',
+    candidateSelection: 'per cave and rank, screen archived non-legendary push and max-push parties at floor 1; keep the highest-median party plus the best party sharing at most one member and retaining at least 80% of its median where available; re-simulate all listed starts at 1000 runs for each party',
     caveDataSource: 'archived v0.6.21 team candidates, all results re-simulated with current engine'
   },
   starts,
