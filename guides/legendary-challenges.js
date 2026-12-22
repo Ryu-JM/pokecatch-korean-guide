@@ -30,6 +30,30 @@ function teamSort(teams){
  else arr.sort((a,b)=>a.rank-b.rank);
  return arr;
 }
+function statProfile(id){
+ const p=pokemon(id),s=p?.stats||{};
+ const atk=Number(s.atk||0),spa=Number(s.spa||0);
+ return {types:p?.types||[],bst:Number(p?.bst||0),role:spa>atk?"특수":"물리"};
+}
+function replacementCandidates(id,team,allTeams){
+ const base=statProfile(id),used=new Set(team.ids),pool=new Map();
+ for(const other of allTeams||[])if(other!==team)for(const candidate of other.ids||[]){
+  if(candidate===id||used.has(candidate))continue;
+  const profile=statProfile(candidate);if(!profile.bst)continue;
+  const overlap=profile.types.filter(t=>base.types.includes(t)).length;
+  const role=profile.role===base.role?1:0,distance=Math.abs(profile.bst-base.bst);
+  const score=role*4+overlap*3-Math.min(3,distance/35),old=pool.get(candidate);
+  if(!old||score>old.score)pool.set(candidate,{id:candidate,score,distance});
+ }
+ return [...pool.values()].sort((a,b)=>b.score-a.score||a.distance-b.distance).slice(0,3);
+}
+function replacementMarkup(team,allTeams){
+ const rows=team.ids.map(id=>{
+  const options=replacementCandidates(id,team,allTeams);if(!options.length)return '';
+  return '<div class="replacement-row"><b>'+esc(nm(id))+' 대신</b><div class="replacement-options">'+options.map(x=>'<span>'+window.pkImage(x.id,nm(x.id),34)+' '+esc(nm(x.id))+' <small>#'+x.id+'</small></span>').join('')+'</div></div>';
+ }).join('');
+ return rows?'<details class="replacement-box"><summary>보유하지 않은 포켓몬 대체 후보</summary><p class="muted">같은 보스의 다른 추천 파티에 등장한 포켓몬 중 타입·공격 역할·종족값이 가까운 후보입니다. 개별 교체만으로 원래 승률이 유지된다는 보장은 없으므로 전투 결과를 확인하세요.</p>'+rows+'</details>':'';
+}
 function render(){
  const b=d.bosses.find(x=>x.foeId===selectedId);
  if(!b){$("#title").textContent="검색 결과 없음";$("#meta").textContent="조건에 맞는 보스가 없습니다.";$("#metrics").innerHTML="";$("#teams").innerHTML='<p class="empty">지역 또는 검색어를 변경해 주세요.</p>';return;}
@@ -44,7 +68,7 @@ function render(){
  const teams=teamSort(block.top5);
  const best=teams.reduce((x,y)=>!x||y.winRate>x.winRate?y:x,null);
  $("#metrics").innerHTML=[["보스 HP",Number(block.bossHp||0).toLocaleString()],["최소 추천 조건",ko(block.minCostSummary||block.minTierLabel||"자료 없음")],["추천 팀",teams.length+"개"],["최고 승률",best?best.winRate+"%":"—"]].map(([k,v])=>'<div class="metric"><span class="muted">'+esc(k)+'</span><strong>'+esc(v)+'</strong></div>').join("");
- $("#teams").innerHTML=teams.map(x=>'<article class="card"><div class="card-head"><b>추천 팀 '+x.rank+'</b><button class="copy" type="button" data-copy="'+esc(x.ids.join(", "))+'">ID 복사</button></div><h3>'+x.winRate+'% 승률</h3><div class="pk-team">'+x.ids.map(id=>'<div>'+window.pkImage(id,nm(id),58)+'<small>'+esc(nm(id))+'</small><small class="muted">#'+id+'</small></div>').join("")+'</div><p class="muted">'+esc(ko(x.costSummary))+'</p><p class="muted">평균 기절 '+x.avgKo+' · 평균 턴 '+x.avgTurns+'</p></article>').join("")||'<p class="empty">추천 팀 데이터가 없습니다.</p>';
+ $("#teams").innerHTML=teams.map(x=>'<article class="card"><div class="card-head"><b>추천 팀 '+x.rank+'</b><button class="copy" type="button" data-copy="'+esc(x.ids.join(", "))+'">ID 복사</button></div><h3>'+x.winRate+'% 승률</h3><div class="pk-team">'+x.ids.map(id=>'<div>'+window.pkImage(id,nm(id),58)+'<small>'+esc(nm(id))+'</small><small class="muted">#'+id+'</small></div>').join("")+'</div><p class="muted">'+esc(ko(x.costSummary))+'</p><p class="muted">평균 기절 '+x.avgKo+' · 평균 턴 '+x.avgTurns+'</p>'+replacementMarkup(x,block.top5)+'</article>').join("")||'<p class="empty">추천 팀 데이터가 없습니다.</p>';
 }
 function selectBoss(id){selectedId=Number(id);renderList();render();}
 $("#boss-list").addEventListener("click",e=>{const btn=e.target.closest("[data-id]");if(btn)selectBoss(btn.dataset.id);});
