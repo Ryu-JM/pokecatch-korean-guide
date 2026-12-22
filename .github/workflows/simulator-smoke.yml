@@ -43,6 +43,9 @@ jobs:
           done
           node --check --input-type=module < engine/utils/teamOptimizer.mjs
           node --check --input-type=module < team-optimizer.worker.mjs
+          for file in guides/*.js reference/*.js; do
+            node --check --input-type=module < "$file"
+          done
       - name: Check source data integrity
         run: node scripts/site-data.smoke.mjs
       - name: Check site links and simulator modes
