@@ -1,6 +1,7 @@
 // Keep the optimizer candidate search small enough for a deterministic CI smoke test.
 import assert from 'node:assert/strict';
 import { optimizeTeam, buildCandidatePool } from '../engine/utils/teamOptimizer.mjs';
+import { simulate } from '../engine/utils/winRate.mjs';
 import { available, defaultMember, modeLimit } from '../engine/utils/winModes.mjs';
 
 const input = {
@@ -23,4 +24,14 @@ assert.ok(result.evaluations > 0, 'candidate evaluations');
 assert.ok(progress.length > 0, 'optimizer progress events');
 assert.ok(progress.some(p => p.phase === 'verify'), 'final verification progress events');
 assert.ok(result.rankedCandidates.length > 0, 'candidate ranking output');
+const duel = simulate({
+  mode: 'duel',
+  target: available.duel[0].id,
+  team: [248, 94, 212, 47, 442, 130].map(id => defaultMember(id, 100)),
+  enemies: [6, 149, 248, 130, 373, 445].map(id => defaultMember(id, 100)),
+  runs: 20,
+  seed: 20261222
+});
+assert.equal(duel.n, 20, 'custom duel simulation sample count');
+assert.ok(Number.isFinite(duel.rate), 'custom duel win rate');
 process.stdout.write('team optimizer smoke test passed: candidate search, party constraints, progress, and final verification.\\n');
