@@ -24,6 +24,11 @@ try {
   await page.goto(base+"guides/growth-route.html?regression=1",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelectorAll("#growth-cave option").length===6 && document.querySelectorAll("#growth-ladder-summary .rank-card").length===6,{},{timeout:30000});
   assert.ok((await page.locator("#growth-ladder-summary").innerText()).includes("안정 목표"),"cave-specific rank milestones should render");
+  assert.equal(await page.locator("#growth-ladder-summary .party-card").count(),12,"each of six ranks should show two underground parties");
+  assert.equal(await page.locator("#stages details.stage").count(),7,"each growth phase should be collapsible");
+  assert.ok(await page.locator("#stages details.stage[open]").count()>=1,"first growth phase should be expanded by default");
+  assert.ok(await page.locator("details.roadmap-panel").count()>=8,"roadmap sections should be collapsible");
+  assert.equal(await page.locator('a[href="underground.html#floor-progression"]').count(),0,"roadmap should not send users to a separate underground guide");
 
   await page.goto(base+"shiny.html?regression=1",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelectorAll("#shiny-list .shiny-row").length>0,{},{timeout:30000});
