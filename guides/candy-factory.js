@@ -58,7 +58,7 @@ function renderRanking(key,tier){
  $("#typeRanking").innerHTML=rows.map(({row,s})=>'<tr class="'+(row.type===$("#type").value?"selected-row":"")+'"><td><span class="type-dot" style="background:'+row.color+'"></span>'+ (ko[row.type]||row.type)+'</td><td><b>'+fmt(s.avg)+'</b></td><td>'+s.min+'–'+s.max+'</td><td>'+fmt(s.pass50Rate)+'%</td><td>'+fmt(s.xl)+'</td><td>'+fmt(s.big)+'</td><td>'+fmt(s.rare)+'</td></tr>').join("");
 }
 function renderTeamSummary(key,tier){
- const summaryKey=key==="legendTeam"?"specSummary":key==="legendTeamNoLegMega"?"specSummaryNoLegMega":key==="legendTeamNoFarmedMega"?"specSummaryNoFarmedMega":key==="legendTeamNoExtraMega"?"specSummaryNoExtraMega":"specSummaryNoFarmedMega";
+ const summaryKey=key==="legendTeam"?"specSummary":key==="legendTeamNoLegMega"?"specSummaryNoLegMega":key==="legendTeamNoFarmedMega"?"specSummaryNoFarmedMega":key==="legendTeamNoExtraMega"?"specSummaryNoExtraMega":key==="nonLegendTeam"?"specSummary":"specSummaryNoFarmedMega";
  const s=data[summaryKey]?.[tier];
  if(!s){$("#teamSummary").innerHTML='<tr><td colspan="5">비교 자료가 없습니다.</td></tr>';return}
  const rows=[
