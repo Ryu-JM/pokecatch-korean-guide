@@ -123,7 +123,7 @@ function renderCandy(data){
  ["#rm-candy-type","#rm-candy-team","#rm-candy-tier"].forEach(s=>$(s).addEventListener("change",render));render();
 }
 function renderCore(data){
- const m=data.pensionMechanics,root=$("#core-roadmap");
+ const m=data.pension||data.pensionMechanics,root=$("#core-roadmap");
  const labels=["이로치","맛 보정","지하 보석 R1","지하 보석 R2","지하 보석 R3","지하 보석 R4","지하 보석 R5"];
  const statKo=["전체 능력치 ×1.10(+10%)","주력 공격 또는 스피드 단일 능력치 최대 ×1.20(+20%)","전체 능력치 ×1.15(+15%)","전체 능력치 ×1.32(+32.3%)","전체 능력치 ×1.52(+52.1%)","전체 능력치 ×1.75(+74.9%)","전체 능력치 ×2.01(+101.1%)"];
  const extraKo=[
