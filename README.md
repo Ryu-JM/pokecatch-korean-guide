@@ -10,7 +10,14 @@ PokeCatch Online 플레이어를 위한 비공식 한국어 전략 데이터베�
 - **포켓몬 도감**: 909개 항목, 한국어/영어 검색, 타입·희귀도·지역 필터, 상세 능력치·획득 조건·추천 맛·기술
 - **배틀 시뮬레이터**: 원본 전투 엔진의 18개 모드(보스, 이로치 챌린지, 메가 레이드, 리그, 체육관, 스토리, 타워, 콘텐츠, 월드 보스, 이벤트, 커스텀 PvP)
 
-## 배포 상태\n\n소스 코드는 `main`에 병합되었고, GitHub Pages 자동 배포 워크플로도 추가했습니다. 현재 저장소가 비공개이며 Pages 사이트가 아직 생성되지 않았습니다. 연결된 GitHub App에는 Pages 사이트 생성 권한이 없어 자동 활성화가 거부되었습니다. 저장소 소유자가 GitHub 저장소의 **Settings → Pages → Build and deployment → Source → GitHub Actions**를 한 번 설정해야 합니다. 비공개 저장소에서 Pages를 사용할 수 없는 요금제라면 저장소 공개 전환 또는 기존 Cloudflare Pages 프로젝트 연결이 필요합니다. 설정 후 `main`에 푸시하면 자동 배포됩니다.\n\n## 로컬 실행
+## 배포 상태
+
+- **운영 사이트:** https://pokecatch-korean-guide.vercel.app
+- **배포 플랫폼:** Vercel
+- **소스 저장소:** `Ryu-JM/pokecatch-korean-guide`
+- **운영 브랜치:** `main`
+
+Vercel과 GitHub 저장소가 연결되어 있어 `main`에 변경 사항이 푸시되면 자동으로 빌드 및 배포됩니다. 각 배포의 빌드 상태는 Vercel 프로젝트 대시보드에서 확인할 수 있습니다.\n\n## 로컬 실행
 
 Windows에서는 저장소 루트의 `run-local.bat`을 실행하거나, Python이 설치된 환경에서 다음 명령을 실행합니다.
 
