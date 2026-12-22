@@ -28,17 +28,20 @@ function renderParty(t,index,base){
  return '<article class="party"><h4>추천 파티 '+(t.displayRank||t.rank||index+1)+(t.isTied?"위 공동":"위")+(t.isEasyObtain?" · 획득 쉬움":"")+'</h4><div class="metrics">승률 '+fmt(t.winRate)+'% · 평균 '+Number(t.avgTurns||0).toFixed(1)+'턴 · 파티 최고 Lv.'+t.level+' · 필요 경험치 '+fmt(t.totalXp)+'</div><div class="team-row">'+mons+'</div><p class="metrics">교체 정보: '+esc(changes)+'</p>'+(restrictions?'<details><summary class="muted">획득 조건 '+(t.restrictedTagsEn||[]).length+'개 확인</summary><p class="muted">'+esc(restrictions)+'</p></details>':'<p class="muted">별도 시간·날씨 제한 없음으로 표기된 후보</p>')+'</article>';
 }
 function availableAt(chapterNo){
- const hits=dex.filter(p=>(p.habitats||[]).some(h=>new RegExp("(^|\\b)Ch\\.?\\s*"+chapterNo+"(\\b|\\s|$)","i").test(h)));
- return hits;
+ const pattern=new RegExp("(^|\\b)Ch\\.?\\s*"+chapterNo+"(\\b|\\s|$)","i");
+ return dex.filter(p=>(p.habitats||[]).some(h=>pattern.test(h)));
 }
 function renderChapter(ch,regionKey){
  const branch=ch.branches?.[0]||{};
  const regionLabel=regions.find(r=>r.key===regionKey)?.name||"";
  const label=chapterLabel(ch);
  const route=ch.route||"";
- const branchOptions=(ch.branches||[]).map((b,i)=>'<option value="'+i+'">'+esc(leaderName(b.leader))+' · 분기 '+(i+1)+' · '+(typeKo[b.type]||b.type||"전투")+'</option>').join("");
+ const branchOptions=(ch.branches||[]).map((b,i)=>'<option value="'+i+'">'+esc(leaderName(b.leader))+' · 조건 세트 '+(i+1)+' · '+(typeKo[b.type]||b.type||"전투")+'</option>').join("");
  const obtainable=availableAt(ch.chapterNo);
  const unlockNote={2:"이슬의 블루체육관 클리어 · 보육원 해금",48:"호연 리그 챔피언 클리어 · 사탕 공장 해금",83:"하나 리그 챔피언 클리어 · 포록 보스 해금"}[ch.chapterNo];
+ const entryRequirement=ch.chapterNo===1?"스타터 선택 후 첫 챕터 진입":"Ch."+(ch.chapterNo-1)+" 클리어";
+ const nextMilestone=ch.chapterNo===102?"메인 스토리 6개 지방 완료":([14,31,48,66,84].includes(ch.chapterNo)?"다음 지방 Ch."+(ch.chapterNo+1)+" 진입":"다음 챕터 Ch."+(ch.chapterNo+1)+" 진행");
+ const stageGate='<div class="rm-grid stage-gate"><div class="rm-tile"><b>진입 조건</b><span class="muted">'+entryRequirement+'</span></div><div class="rm-tile"><b>이번 단계 클리어</b><span class="muted">표시된 챕터 보스 파티 격파 · 권장 레벨은 필수 제한이 아닌 시뮬레이션 기준</span></div><div class="rm-tile"><b>다음 진행 기준</b><span class="muted">'+nextMilestone+'</span></div></div>';
  return '<details class="chapter" data-search="'+esc((ch.chapterNo+" "+label+" "+route+" "+(ch.branches||[]).map(b=>leaderName(b.leader)).join(" ")+" "+regionLabel).toLowerCase())+'"><summary><span class="chapter-no">CH.'+ch.chapterNo+'</span><span class="chapter-title">'+esc(label)+(ch.isLeague?" · 리그":ch.isPostLeague?" · 리그 이후":"")+'</span><span class="chapter-route">'+esc(route)+'</span></summary><div class="chapter-body"><div class="branch-tools"><label>전투 분기<select class="branch-select">'+branchOptions+'</select></label><label class="rm-check"><input class="easy-filter" type="checkbox"> 쉽게 획득 가능한 파티만</label><span class="muted">'+(ch.branches?.length||0)+'개 분기 · 분기별 추천 파티</span></div><div class="branch-content">'+renderBranch(branch)+'</div>'+(unlockNote?'<div class="rm-note" style="margin-top:10px"><b>다음 성장 콘텐츠 해금:</b> '+unlockNote+'</div>':'')+'<div class="rm-tile" style="margin-top:10px"><b>이 챕터에서 획득 가능한 포켓몬 · '+obtainable.length+'종</b><div class="pokemon-list">'+(obtainable.length?obtainable.slice(0,40).map(p=>'<span class="pokemon-pill">'+image(p.id,28)+'<span>'+esc(p.nameKo||p.name)+'</span></span>').join(""):'<span class="muted">도감 habitat 데이터에서 해당 챕터 번호를 찾지 못했습니다. 획득 가능 대상이 없다는 뜻은 아닙니다.</span>')+'</div>'+(obtainable.length>40?'<p class="muted">상위 40종 표시 · 전체 '+obtainable.length+'종</p>':'')+'</div></div></details>';
 }
 function renderBranch(b){
@@ -97,16 +100,24 @@ function mountRegions(){
 }
 function renderUnderground(data,dexData,sim){
  const root=$("#underground-roadmap"),names={flooded:"침수 동굴",ancient:"고대 동굴",crystal:"수정 동굴",dark:"어둠 동굴",volcanic:"화산 동굴",galleries:"갤러리 통로"};
+ const typeNames={water:"물",grass:"풀",electric:"전기",fire:"불꽃",rock:"바위",ground:"땅",ice:"얼음",psychic:"에스퍼",steel:"강철",ghost:"고스트",dark:"악",poison:"독",dragon:"드래곤",fighting:"격투",fairy:"페어리",normal:"노말",bug:"벌레",flying:"비행"};
  const ranks=[0,1,2,3,4,5],starts=sim?.starts||[1,25,50,75,100,150];
- root.innerHTML='<p>동굴별로 성능이 가장 좋은 기본 파티와, 포켓몬 중복을 줄인 대체 파티를 함께 제시합니다. R0는 100F 첫 돌파 구간입니다. R3부터는 대부분 동굴에서 중앙값 기준 150F를 넘기기 시작하고, R4는 중앙값 200F 이상을 노리는 구간입니다. 10백분위 기준으로 200F를 안정적으로 넘기는 단계는 R5입니다.</p><div class="branch-tools"><label>동굴<select id="rm-cave">'+data.themes.map(t=>'<option value="'+t.key+'">'+names[t.key]+'</option>').join("")+'</select></label><label>랭크<select id="rm-rank">'+ranks.map(r=>'<option value="r'+r+'">R'+r+(r===0?" · 초기 정복":r===5?" · 고층 도전":" · 성장 단계")+'</option>').join("")+'</select></label><label>출발 층수<select id="rm-start-floor">'+starts.map(f=>'<option value="'+f+'">'+f+'F에서 출발</option>').join("")+'</select></label></div><div id="rm-cave-teams"></div><div class="rm-grid"><div class="rm-tile"><b>일일 출발 시스템</b><span class="muted">기본 슬롯 '+data.stamina.baseSlots+'개 · 최대 '+data.stamina.maxSlots+'개 · 기본 일일 총 출발 '+data.stamina.baseDailyTrips+'회 · 최대 '+data.stamina.maxDailyTrips+'회 · 슬롯 확장 비용 '+data.stamina.slotCosts.join(" / ")+'</span></div><div class="rm-tile"><b>층수 목표</b><span class="muted">R0: 100F 첫 돌파 · R3: 150F 중앙값 목표 · R4: 200F 중앙값 목표 · R5: 10백분위 기준 200F 이상을 노리는 안정 구간</span></div></div><p class="muted">표준화 비교: 3마리 Lv.100, 동일 랭크, 낮 시간, 이로치·맛 보정 없음. 후보 파티는 과거 v0.6.21 목록에서 가져왔으며 결과는 현행 엔진 v'+(sim?.gameVersion||"0.6.292")+'로 재검증했습니다. 후보는 100회 예비 검증, 각 출발 층은 파티별 1,000회 재검증입니다. 실제 초반 육성 파티와 동일한 조건은 아닙니다.</p>';
+ const verified=sim?.schema==="pokecatch-underground-growth-v3";
+ const simRuns=sim?.assumptions?.runsPerScenario||1000,screenRuns=sim?.assumptions?.candidateScreeningRuns||100;
+ const selection=sim?.assumptions?.candidateSelection||"동굴·랭크별 주력/저중복 대체 파티";
+ root.innerHTML='<p>동굴마다 하루 최대 2회 공략할 수 있도록 1회차 주력 파티와 2회차 대체 파티를 함께 제공합니다. 랭크와 출발 층수를 바꾸면 각 조합의 층수 분포가 갱신됩니다. R0부터 R5까지는 성장 단계별 비교 기준이며, 아래 수치는 해당 조건의 시뮬레이션 결과이지 게임 내 보장 층수가 아닙니다.</p><div class="rm-grid"><div class="rm-tile"><b>진입·일일 진행</b><span class="muted">지하 통로가 개방된 뒤 이용합니다. 일일 출발 횟수는 빈 슬롯 1~4개 기준 8 / 9 / 10 / 10회이며, 추가 슬롯 비용은 150 / 500 / 1,000 샤드입니다. 한 번 출발할 때 서로 다른 포켓몬 3마리를 사용하고, 같은 개체는 하루 한 번만 출발할 수 있습니다.</span></div><div class="rm-tile"><b>고층 일일 파견 기준</b><span class="muted">원본 v0.6.292 가이드의 4동굴 일일 계획은 빈 슬롯 4개, 당일 출발 10회, Lv.100 R5 파티, 150F 출발을 전제로 합니다. 이 조건은 일반 입장 해금 조건이 아니라 해당 고층 파견 계획의 전제입니다.</span></div><div class="rm-tile"><b>랭크별 권장 목표</b><span class="muted">R0: 100F 첫 돌파 시도 · R1–R2: 100F 이후 안정화와 150F 접근 · R3: 150F 중앙값 돌파 · R4: 200F 중앙값 돌파 · R5: 주력 파티의 10백분위 200F 이상을 노리는 심층 단계</span></div></div><div class="branch-tools"><label>동굴<select id="rm-cave">'+data.themes.map(t=>'<option value="'+t.key+'">'+names[t.key]+'</option>').join("")+'</select></label><label>랭크<select id="rm-rank">'+ranks.map(r=>'<option value="r'+r+'">R'+r+(r===0?" · 첫 돌파":r===5?" · 심층 도전":" · 성장 단계")+'</option>').join("")+'</select></label><label>출발 층수<select id="rm-start-floor">'+starts.map(f=>'<option value="'+f+'">'+f+'F에서 출발</option>').join("")+'</select></label></div><div id="rm-cave-teams"></div><p class="muted">파티 시뮬레이션 v'+(sim?.gameVersion||"자료 없음")+' · 후보 원천 v0.6.21 · '+screenRuns+'회 예비 선별 후 파티·출발 층 조합별 '+simRuns+'회 재검증. 조건: 3마리, Lv.100, 동일 랭크, 비이로치, 맛 보정 없음, 낮 시간. '+esc(selection)+'.</p><div class="rm-note">2회차 파티는 주력 파티와 포켓몬 중복을 최대 1마리로 제한하고, 가능한 경우 주력 파티 중앙값의 80% 이상을 유지하는 조합을 우선했습니다. 후보 풀은 과거 v0.6.21 자료에서 가져왔으므로 현재 메타 전체를 대상으로 한 전역 최적해는 아닙니다. 고대 동굴은 원본 v0.6.292에서 페어리 타입이 추가됐지만, 이 시뮬레이션의 후보 풀은 과거 자료 기반입니다.</div>';
  const render=()=>{
   const t=data.themes.find(x=>x.key===$("#rm-cave").value),rank=Number($("#rm-rank").value.slice(1)),start=Number($("#rm-start-floor").value);
   const pool=rank===0?(t.pushNonLegendTeams||[]):(t.maxPushNonLegendTeams||[]);
+  const simTheme=verified?sim.themes.find(x=>x.key===t.key):null;
+  const stage=simTheme?.stages?.find(x=>x.rank===rank);
   let cards=[];
-  const s=sim?.schema==="pokecatch-underground-growth-v3"?sim.themes.find(x=>x.key===t.key)?.stages?.find(x=>x.rank===rank):null;
-  if(s?.parties?.length)cards=s.parties.map(p=>{const result=p.floors.find(f=>f.fromFloor===start)||p.floors[0];return {ids:p.teamIds,median:result?.medianFloor,low:result?.lowFloor,high:result?.highFloor,samples:result?.samples,overlap:p.overlapWithPrimary,label:p.slot===1?"기본 추천 파티":"대체 추천 파티",reason:p.selectionReason}});
+  if(stage?.parties?.length)cards=stage.parties.map(p=>{const result=p.floors.find(f=>f.fromFloor===start)||p.floors[0];return {ids:p.teamIds,median:result?.medianFloor,mean:result?.meanFloor,low:result?.lowFloor,high:result?.highFloor,samples:result?.samples,overlap:p.overlapWithPrimary,label:p.slot===1?"1회차 · 주력 파티":"2회차 · 대체 파티",reason:p.selectionReason,screening:p.screening};});
   if(!cards.length)cards=pool.slice(0,2).map((p,i)=>({ids:p.ids,median:rank===0?p.r0?.avgFloor:p.r5?.avgFloor,label:i===0?"1회차 추천 후보":"2회차 대체 후보"}));
-  $("#rm-cave-teams").innerHTML='<div class="party-grid">'+cards.map((p,i)=>'<article class="party"><h4>'+p.label+'</h4><div class="team-row">'+p.ids.map(id=>'<div class="mon-card">'+image(id,44)+'<b>'+esc(monName(id))+'</b></div>').join("")+'</div><div class="metrics">'+(p.median!=null?"출발 "+start+"F 기준 중앙값 "+fmt(p.median)+"F":"층수 시뮬레이션 자료 없음")+(p.low!=null?" · 10~90백분위 "+fmt(p.low)+"–"+fmt(p.high)+"F":"")+'</div><p class="muted">'+(p.samples?p.samples+"회 재검증 · ":"")+(i===1&&p.overlap!=null?"1회차와 포켓몬 중복 "+p.overlap+"마리 · ":"")+(p.reason==="diverse-alternative"?"중앙값 80% 이상을 유지하는 저중복 대체 조합":"랭크별 비교 후보")+'</p></article>').join("")+'</div>';
+  const types=(t.types||[]).map(x=>typeNames[x]||x);
+  if(t.key==="ancient")types.push("페어리*");
+  const goal=["100F 첫 돌파를 시도합니다. 결과가 100F에 못 미치면 R1 투자 전에 해당 동굴의 두 파티 평균과 하위 범위를 비교하세요.","100F 이후 구간의 변동을 줄이는 단계입니다. 주력 파티를 먼저 쓰고, 2회차에는 대체 파티로 별도 개체를 운용하세요.","150F 접근 단계입니다. 중앙값이 150F에 못 미치면 R3 승급을 서두르기보다 맛·이로치·랭크 조건을 확인하세요.","150F를 중앙값 기준으로 넘기는 단계입니다. 이 구간부터 150F 이후 출발 시뮬레이션도 함께 비교하세요.","200F 중앙값을 노리는 단계입니다. 10백분위가 200F 아래인 대체 파티는 안정 파밍보다 보조 시도로 취급하세요.","심층 파밍 단계입니다. 주력 파티의 10백분위와 2회차 파티의 중복률을 함께 확인하고, 150F 출발은 별도 수치로 판단하세요."][rank];
+  $("#rm-cave-teams").innerHTML='<div class="rm-grid"><div class="rm-tile"><b>'+names[t.key]+' · 출현 타입 풀</b><span class="muted">'+types.join(" · ")+'</span><p class="muted">'+(t.key==="ancient"?"* 페어리는 원본 v0.6.292의 현재 타입 풀 안내. 후보 원천 데이터는 과거 스냅샷입니다.":"동굴 테마의 출현 타입 분류이며, 이 목록만으로 각 전투의 약점을 단정하지 마세요.")+'</p></div><div class="rm-tile"><b>이번 랭크의 공략 목표</b><span class="muted">'+goal+'</span></div><div class="rm-tile"><b>파티 운용 순서</b><span class="muted">1회차는 중앙값이 가장 높은 주력 조합, 2회차는 포켓몬 중복을 줄인 대체 조합으로 운용합니다. 같은 개체를 같은 날 두 번 출발시키지 마세요.</span></div></div><div class="party-grid">'+cards.map((p,i)=>'<article class="party"><h4>'+p.label+'</h4><div class="team-row">'+p.ids.map(id=>'<div class="mon-card">'+image(id,48)+'<b>'+esc(monName(id))+'</b></div>').join("")+'</div><div class="metrics">'+(p.median!=null?"출발 "+start+"F 기준 중앙값 "+fmt(p.median)+"F":"층수 시뮬레이션 자료 없음")+(p.mean!=null?" · 평균 "+fmt(p.mean)+"F":"")+(p.low!=null?" · 10–90백분위 "+fmt(p.low)+"–"+fmt(p.high)+"F":"")+'</div><p class="muted">'+(p.samples?p.samples+"회 재검증 · ":"")+(p.screening?"예비 선별 중앙값 "+fmt(p.screening.median)+"F · ":"")+(i===1&&p.overlap!=null?"1회차와 중복 "+p.overlap+"마리 · ":"")+(p.reason==="diverse-alternative"?"중앙값 80% 이상을 유지하는 저중복 대체 조합":"해당 랭크의 최고 중앙값 주력 조합")+'</p></article>').join("")+'</div>';
  };
  ["#rm-cave","#rm-rank","#rm-start-floor"].forEach(s=>$(s).addEventListener("change",render));render();
 }
@@ -144,7 +155,7 @@ async function loadGrowth(){
    fetch("../data/bloc-boss.json").then(r=>r.json()),
    fetch("../data/candy-factory.json").then(r=>r.json()),
    fetch("../data/priority.json").then(r=>r.json()),
-   fetch("../data/underground-growth-sim.json").then(r=>r.ok?r.json():null).catch(()=>null)
+   fetch("../data/underground-conquest-parties.json").then(r=>r.ok?r.json():null).catch(()=>null)
   ]);
   renderUnderground(und,dex,sim);renderBloc(bloc);renderCandy(candy);renderCore(priority);
  }catch(e){["#underground-roadmap","#bloc-roadmap","#candy-roadmap","#core-roadmap"].forEach(s=>$(s).innerHTML='<p class="rm-note">성장 데이터 오류: '+esc(e.message)+'</p>')}
