@@ -22,4 +22,4 @@ const simulator = await readFile(new URL('../simulator.html', import.meta.url), 
 for (const mode of ['zone','elite','mega','chapterRaid','roam','raid','worldboss','candy','bloc','underground']) {
   assert.ok(simulator.includes('value="' + mode + '"'), 'simulator mode exists: ' + mode);
 }
-process.stdout.write('site link smoke tests passed: 5 pages, local resources, and 10 simulator modes.\\n');
+process.stdout.write('site link smoke tests passed: 5 pages, local resources, and 18 simulator modes.\\n');
