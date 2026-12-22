@@ -1,0 +1,24 @@
+name: Simulator smoke tests
+
+on:
+  push:
+    paths:
+      - 'engine/**'
+      - 'tools/win-rate.js'
+      - '.github/workflows/simulator-smoke.yml'
+  pull_request:
+    paths:
+      - 'engine/**'
+      - 'tools/win-rate.js'
+      - '.github/workflows/simulator-smoke.yml'
+
+jobs:
+  win-rate-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run win-rate engine smoke tests
+        run: node engine/utils/winRate.smoke.mjs
