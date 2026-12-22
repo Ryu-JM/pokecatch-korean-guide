@@ -46,7 +46,6 @@ function renderPriority(data){
   const reasons=(x.reasons||[]).map(v=>'<li>'+esc(v)+'</li>').join('');
   return '<article class="priority-card"><div class="priority-card-head">'+sprite(x.id,48)+'<div><b>'+esc(mon(x.id))+'</b><small>'+esc(x.tier)+' · 종합 점수 '+esc(x.score)+'</small></div></div><p class="priority-target">'+esc(x.target)+'</p><ul>'+reasons+'</ul></article>';
  }).join(''); };
- render(data.regularPriority,'#regular-priority');
  render(data.legendPriority,'#legend-priority');
 }
 function renderTrainingTargets(data){
