@@ -29,7 +29,6 @@ try {
     assert.ok(acquisition.length > 0, "Legendary acquisition information should render");
     assert.doesNotMatch(acquisition, /[A-Za-z]{3,}/, "Legendary acquisition text should be Korean-localized");
   }
-  await page.locator("#pokemon-modal .modal-close").click();
   await page.locator("#reset-filters").click();
   await page.waitForTimeout(150);
   assert.ok(await page.locator("#dex-grid .dex-card").count() > 0, "Reset should restore results");
