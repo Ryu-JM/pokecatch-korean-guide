@@ -36,13 +36,27 @@ for(const p of all.slice().sort((a,b)=>(b.name||'').length-(a.name||'').length))
 if(!p.name||!p.nameKo||p.name===p.nameKo)continue;
 s=s.split(p.name).join(p.nameKo);
 }
+const rules=[
+[/defeat eligible wild /g,'출현 조건을 충족한 야생 '],
+[/ on these routes/g,'이 지역에서 처치'],
+[/Base chance: ([\\d.]+)%/g,'기본 확률: $1%'],
+[/Add ([\\d.]+) percentage points per defeat from defeat (\\d+)/g,'$2회 처치부터 처치 1회마다 $1%p 상승'],
+[/A stone drops after ([\\d.]+) defeats on average, by defeat (\\d+) at the latest\\./g,'평균 $1회 처치 후 드롭되며, 늦어도 $2회 처치까지 보장됩니다.'],
+[/A drop resets the counter\\./g,'드롭 시 누적 횟수가 초기화됩니다.'],
+[/Only wins against this boss of the matching color count while the stone is missing\\./g,'해당 메가스톤을 보유하지 않은 상태에서 같은 색상의 보스를 처치한 승리만 횟수에 반영됩니다.'],
+[/The first (\\d+) wins have a ([\\d.]+)% drop chance each, rising by ([\\d.]+) percentage point per win from win (\\d+)\\./g,'처음 $1회 승리까지는 매회 $2% 확률이며, $4번째 승리부터 승리 1회마다 $3%p씩 상승합니다.'],
+[/Shiny boss chance: ([\\d.]+)% before the normal stone, then ([\\d.]+)%\\./g,'일반 메가스톤 획득 전 이로치 보스 출현 확률은 $1%, 획득 후에는 $2%입니다.'],
+[/Spend ([\\d,]+) Coins in tier (\\d+) for this one-time reward\\./g,'$2단계에서 코인 $1개를 사용하면 1회 한정 보상을 획득합니다.'],
+[/Clear the Kanto League/g,'관동 리그 클리어']
+];
+for(const [pattern,translated] of rules)s=s.replace(pattern,translated);
 s=s.replace(/\s{2,}/g,' ').trim();
 return s
 }
 function card(p){return '<button class="dex-card" type="button" data-id="'+p.id+'">'+image(p)+'<span class="dex-num">No. '+String(p.num).padStart(3,'0')+' · '+esc(categoryKo[p.category]||p.category)+'</span><strong>'+esc(p.nameKo||p.name)+'</strong><div class="subname">'+esc(p.name)+'</div><div class="type-pills">'+typeTags(p.types)+'</div><div class="rarity">'+esc(rarityKo[p.rarity]||p.rarity)+' · 종족값 '+(p.bst??'—')+'</div></button>'}
 function stats(p){return Object.entries(p.stats||{}).map(([k,v])=>'<div class="stat"><span>'+esc(statKo[k]||k)+'</span><b>'+esc(v)+'</b></div>').join('')+'<div class="stat"><span>종족값 합계</span><b>'+esc(p.bst??'—')+'</b></div>'}
 function detail(p){const t=p.tasteRec||{};const habitat=(p.habitats||[]).length?(p.habitats||[]).map(x=>'<li>'+esc(translateHabitat(x))+'</li>').join(''):p.evolvesFromKo?'<li>직접 출현 정보 없음 · '+esc(p.evolvesFromKo)+'에서 진화</li>':'<li>직접 획득 정보 없음 · 진화 및 특수 획득 조건을 확인하세요.</li>';const moves=(p.topMoves||[]).map(m=>'<div class="move"><b>'+esc(m.name)+'</b><small>Lv.'+esc(m.level)+' · '+esc(typeKo[m.type]||m.type)+' · 위력 '+esc(m.power)+'</small></div>').join('');const evo=[p.evolvesFromKo?('진화 전: '+p.evolvesFromKo):'',...(p.evolvesTo||[]).map(e=>'진화 후: '+(e.nameKo||e.name)+' ('+(e.condition||'조건 미상')+')')].filter(Boolean).join(' · ')||'등록된 진화 정보 없음';
-const legendInfo=p.legendInfo?'<section class="modal-section"><h3>전설 획득 상세 조건</h3><p class="evolution">장소: '+esc(translateHabitat(p.legendInfo.placeEn||p.legendInfo.place||'정보 없음'))+'</p><p class="evolution">환경: '+esc(p.legendInfo.envEn||p.legendInfo.env||'정보 없음')+'</p><p class="evolution">조건: '+esc(p.legendInfo.condEn||p.legendInfo.cond||'정보 없음')+'</p><p class="source-note">원본 가이드의 상세 조건을 영문 기준으로 표시합니다.</p></section>':'';
+const legendInfo=p.legendInfo?'<section class="modal-section"><h3>전설 획득 상세 조건</h3><p class="evolution">장소: '+esc(translateHabitat(p.legendInfo.placeEn||p.legendInfo.place||'정보 없음'))+'</p><p class="evolution">환경: '+esc(translateHabitat(p.legendInfo.envEn||p.legendInfo.env||'정보 없음'))+'</p><p class="evolution">조건: '+esc(translateHabitat(p.legendInfo.condEn||p.legendInfo.cond||'정보 없음'))+'</p><p class="source-note">원본 가이드의 상세 조건을 영문 기준으로 표시합니다.</p></section>':'';
 const formNote=p.formNoteEn?'<section class="modal-section"><h3>특수 폼 설명</h3><p class="evolution">'+esc(p.formNoteEn)+'</p><p class="source-note">원본 가이드의 영문 설명입니다.</p></section>':'';
 
 $modalContent.innerHTML='<div class="modal-head">'+image(p)+'<div><div class="dex-num">No. '+String(p.num).padStart(3,'0')+' · '+esc(regionKo[p.region]||p.region)+'</div><h2 id="modal-name">'+esc(p.nameKo||p.name)+'</h2><p>'+esc(p.name)+'</p><div class="type-pills">'+typeTags(p.types)+'</div><p>'+esc(categoryKo[p.category]||p.category)+' · '+esc(rarityKo[p.rarity]||p.rarity)+'</p></div></div><section class="modal-section"><h3>기본 능력치</h3><div class="stats-grid">'+stats(p)+'</div></section><section class="modal-section"><h3>획득 장소 및 조건</h3><ul class="habitat-list">'+habitat+'</ul><p class="source-note">획득 정보는 원본 가이드 데이터의 표기를 기반으로 하며, 일부 지역명·조건은 원문(영어)으로 표시됩니다.</p></section><section class="modal-section"><h3>추천 맛 설정</h3><div class="taste-box">'+(t.role?'<span class="taste-item">역할 · '+esc(t.role)+'</span>':'')+(t.main?'<span class="taste-item">주 맛 · '+esc(t.main)+'</span>':'')+(t.sub?'<span class="taste-item">보조 맛 · '+esc(t.sub)+'</span>':'')+(t.hate?'<span class="taste-item">기피 맛 · '+esc(t.hate)+'</span>':'')+'</div></section><section class="modal-section"><h3>추천 기술</h3><div class="moves">'+(moves||'<span>기술 정보 없음</span>')+'</div><p class="source-note">기술명은 원본 게임의 영문 표기를 유지합니다.</p></section>'+legendInfo+formNote+'<section class="modal-section"><h3>진화 정보</h3><p class="evolution">'+esc(evo)+'</p></section>';
