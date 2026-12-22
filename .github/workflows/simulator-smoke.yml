@@ -64,6 +64,8 @@ jobs:
         run: node scripts/site-data.smoke.mjs
       - name: Check Box team and move rules
         run: node scripts/box-tools.smoke.mjs
+      - name: Check Box request and inventory engine
+        run: node scripts/box-request.smoke.mjs
       - name: Check daily raid archive
         run: node scripts/daily-raids.smoke.mjs
       - name: Check site links and simulator modes
