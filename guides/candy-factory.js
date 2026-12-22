@@ -10,6 +10,7 @@ const variantInfo={
  nonLegendTeam:{label:"비전설 팀",note:"전설 포켓몬을 사용하지 않는 타입별 추천 파티입니다."},
  nonLegendTeamNoFarmedMega:{label:"비전설 · 파밍 메가진화 제외",note:"전설 포켓몬 없이 파밍 메가진화도 제외한 구성입니다."}
 };
+const tierKo={r0:"R0 · 기본",t20:"단일 맛 +20% · R0",r2:"이로치 · 단일 맛 · R2",r5:"이로치 · 단일 맛 · R5"};
 const tagKo={"头像框①":"프로필 테두리 ①","头像框②":"프로필 테두리 ②","头像框③":"프로필 테두리 ③","开始掉落特大糖":"특대 경험치 사탕 등장","25 神奇糖满额":"신비 사탕 25개 도달","特大糖×2":"특대 경험치 사탕 보상 2배"};
 const candyNames={"exp-candy-s":"경험치 사탕 S","exp-candy-m":"경험치 사탕 M","exp-candy-xl":"경험치 사탕 XL","exp-candy-big":"특대 경험치 사탕"};
 function nm(id){return dex.find(p=>p.id===id)?.nameKo||"포켓몬 #"+id}
@@ -75,7 +76,7 @@ function renderShop(){
 }
 function render(){
  const {row,key,tier,lineup,stat,subs}=getSelected();
- $("#teamDescription").textContent=variantInfo[key].note+" · "+(data.tierLabels.find(x=>x.key===tier)?.label||tier)+" 기준 파티와 성과";
+ $("#teamDescription").textContent=variantInfo[key].note+" · "+(tierKo[tier]||tier)+" 기준 파티와 성과";
  renderMetrics(stat);renderTeam(lineup);renderSubs(subs);renderEnemy(row);renderRanking(key,tier);renderTeamSummary(key,tier);
 }
 async function copyTeam(){
