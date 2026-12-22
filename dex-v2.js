@@ -28,10 +28,15 @@ s=s.replace(/^Ch\.(\d+)/,'챕터 $1');
 s=s.replace(/Sea Route\s+(\d+)/g,'해상 도로 $1번');
 s=s.replace(/\bRoutes?\s+(\d+)(?:\s*[-–]\s*(\d+))?/g,(_,a,b)=>b?a+'~'+b+'번 도로':a+'번 도로');
 const terms=[
-['Starter · Pick 1 of 3','스타팅 포켓몬 3종 중 1종 선택'],['Story Gift · Pick 1 of 3','스토리 보상 · 3종 중 1종 선택'],['Hidden Starter, press Esc on starter pick','숨겨진 스타팅 포켓몬 · 선택 화면에서 Esc 키'],['Wild evolved form','야생 진화형'],['Daily rotation','일일 로테이션'],['Pick 1 of 3','3종 중 1종 선택'],['NPC Trade for','NPC 교환'],['Day Care Egg Hatch','맡기미집 알 부화'],['Game Corner Pachinko','게임코너 슬롯머신'],['After the Kalos League','칼로스 리그 클리어 후'],['Clear the Kalos League','칼로스 리그 클리어'],['press Esc on starter pick','스타팅 선택 화면에서 Esc 키'],['Day','낮'],['Night','밤'],['Morning','아침'],['Evening','저녁'],['Rain','비'],['Snow','눈'],['Sunny','맑음'],['Storm','폭풍'],['Grass','풀'],['Fire','불꽃'],['Water','물'],['Electric','전기'],['Bug','벌레'],['Flying','비행'],['Poison','독'],['Normal','노말'],['Fighting','격투'],['Psychic','에스퍼'],['Ground','땅'],['Rock','바위'],['Ice','얼음'],['Dragon','드래곤'],['Dark','악'],['Steel','강철'],['Fairy','페어리'],['Ghost','고스트'],[' or ',' 또는 '],['coins','코인'],['Coins','코인']
+['Starter · Pick 1 of 3','스타팅 포켓몬 3종 중 1종 선택'],['Story Gift · Pick 1 of 3','스토리 보상 · 3종 중 1종 선택'],['Hidden Starter, press Esc on starter pick','숨겨진 스타팅 포켓몬 · 선택 화면에서 Esc 키'],['Wild evolved form','야생 진화형'],['Daily rotation','일일 로테이션'],['Pick 1 of 3','3종 중 1종 선택'],['NPC Trade for','NPC 교환'],['Day Care Egg Hatch','맡기미집 알 부화'],['Game Corner Pachinko','게임코너 슬롯머신'],['After the Kalos League','칼로스 리그 클리어 후'],['Clear the Kalos League','칼로스 리그 클리어'],['press Esc on starter pick','스타팅 선택 화면에서 Esc 키'],['Day','낮'],['Night','밤'],['Morning','아침'],['Evening','저녁'],['Rain','비'],['Snow','눈'],['Sunny','맑음'],['Storm','폭풍'],['Grass','풀'],['Fire','불꽃'],['Water','물'],['Electric','전기'],['Bug','벌레'],['Flying','비행'],['Poison','독'],['Normal','노말'],['Fighting','격투'],['Psychic','에스퍼'],['Ground','땅'],['Rock','바위'],['Ice','얼음'],['Dragon','드래곤'],['Dark','악'],['Steel','강철'],['Fairy','페어리'],['Ghost','고스트'],[' or ',' 또는 '],['coins','코인'],['Coins','코인'],['Kanto','관동'],['Johto','성도'],['Hoenn','호연'],['Sinnoh','신오'],['Unova','하나'],['Kalos','칼로스'],['Gale','강풍'],['Blizzard','눈보라'],['Fog','안개'],['Pattern depends on world region','월드 지역에 따라 패턴 변경'],['After the Axew Nest quest','터검니 둥지 퀘스트 완료 후'],['After the Larvesta Egg quest','활화르바 알 퀘스트 완료 후']
 ];
 for(const [a,b] of terms)s=s.replaceAll(a,b);
-s=s.replace(/\s{2,}/g,' ').trim();
+// Species names embedded in special acquisition notes use the Pokédex's Korean names.
+for(const p of all.slice().sort((a,b)=>(b.name||'').length-(a.name||'').length)){
+if(!p.name||!p.nameKo||p.name===p.nameKo)continue;
+s=s.split(p.name).join(p.nameKo);
+}
+s=s.replace(/\\s{2,}/g,' ').trim();
 return s
 }
 function card(p){return '<button class="dex-card" type="button" data-id="'+p.id+'">'+image(p)+'<span class="dex-num">No. '+String(p.num).padStart(3,'0')+' · '+esc(categoryKo[p.category]||p.category)+'</span><strong>'+esc(p.nameKo||p.name)+'</strong><div class="subname">'+esc(p.name)+'</div><div class="type-pills">'+typeTags(p.types)+'</div><div class="rarity">'+esc(rarityKo[p.rarity]||p.rarity)+' · 종족값 '+(p.bst??'—')+'</div></button>'}
