@@ -53,7 +53,7 @@ run.addEventListener("click",async()=>{
  const maxTrips=[0,8,9,10,10][box.underground.slots];
  const night=$("#night").checked;
  const input={box,target:{slots:box.underground.slots,maxTrips,starts,themes},
-  context:{simulation:true,snapshot:"new-day",returnedBeforeStart:true,factoryRunning:false},
+  context:{unlocked:true,snapshot:"new-day",returnedBeforeStart:true,factoryRunning:false},
   mode:"underground",night,quality:$("#quality").value,windowMinutes:1440,themeSeed:7027,
   seeds:{screen:13001,verify:23001},profile:{}};
  run.disabled=true;cancel.disabled=false;$("#result").hidden=true;
