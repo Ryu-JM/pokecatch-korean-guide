@@ -22,5 +22,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check browser module syntax
+        run: |
+          for file in dex-v2.js shiny-v2.js strategies-v2.js simulator-v2.js; do
+            node --check --input-type=module < "$file"
+          done
       - name: Run win-rate engine smoke tests
         run: node engine/utils/winRate.smoke.mjs
