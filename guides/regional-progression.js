@@ -61,6 +61,8 @@ Promise.all([fetch("../data/pokedex.json").then(r=>r.json())])
  .then(([p])=>{
   dex=p.list;
   $("#region").innerHTML=Object.entries(regions).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join("");
+  const requestedRegion=new URLSearchParams(location.search).get("region");
+  if(requestedRegion && regions[requestedRegion]) $("#region").value=requestedRegion;
   $("#region").addEventListener("change",load);
   $("#chapter").addEventListener("change",()=>{fillBranches();render()});
   $("#branch").addEventListener("change",render);
