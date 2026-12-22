@@ -101,17 +101,6 @@ function renderBranch(b){
  const parties=chosen.map((t,i)=>renderParty(t,i,chosen[0])).join("");
  return '<div class="rm-tile"><b>공략 요점</b><span class="muted">'+esc(strategy)+'</span></div><div class="rm-grid"><div class="rm-tile"><b>상대 정보</b><span class="muted">타입 '+esc(typeKo[b.type]||b.type||"자료 없음")+' · 최대 레벨 '+(b.enemyMaxLv||"?")+' · 추천 레벨 '+(b.recommendedLevel||"?")+'</span></div><div class="rm-tile"><b>육성 기준</b><span class="muted">최소 총 경험치 '+fmt(b.minTotalXp)+' · 합법 후보 '+(b.legalPoolSize||"?")+'종 · 추천 파티 '+teams.length+'개</span></div><div class="rm-tile"><b>상대 약점</b><span class="muted">'+esc(weak||"원본 약점 자료 없음")+'</span></div></div><h4>상대 파티</h4><div class="enemy-row">'+(enemies||'<span class="muted">상대 파티 자료 없음</span>')+'</div><h4>추천 파티와 교체 후보</h4><div class="party-grid">'+(parties||'<span class="muted">추천 파티 자료 없음</span>')+'</div><p class="muted">추천 파티는 원본 v0.6.21의 승률·턴·경험치 순위입니다. 교체 후보는 같은 분기에서 다음 순위로 제공된 파티이며, 각 파티의 획득 조건을 펼쳐 확인할 수 있습니다.</p>';
 }
-function bindChapter(details,ch){
- const sel=details.querySelector(".branch-select"),easy=details.querySelector(".easy-filter"),content=details.querySelector(".branch-content");
- const update=()=>{
-  const branch=ch.branches?.[Number(sel.value)];
-  if(!branch)return;
-  const teams=easy.checked?(branch.teams||[]).filter(t=>t.isEasyObtain):(branch.teams||[]);
-  content.innerHTML=renderBranch({...branch,teams});
- };
- sel.addEventListener("change",update);
- easy.addEventListener("change",update);
-}
 async function loadRegion(region){
  if(storyCache.has(region.key))return storyCache.get(region.key);
  if(!progressionSetup)progressionSetup=await fetch("../data/progression-setup.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
