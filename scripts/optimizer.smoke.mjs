@@ -21,5 +21,6 @@ assert.equal(result.team.length, input.team.length, 'optimized party size');
 assert.equal(result.result.n, 100, 'final verification sample count');
 assert.ok(result.evaluations > 0, 'candidate evaluations');
 assert.ok(progress.length > 0, 'optimizer progress events');
+assert.ok(progress.some(p => p.phase === 'verify'), 'final verification progress events');
 assert.ok(result.rankedCandidates.length > 0, 'candidate ranking output');
 process.stdout.write('team optimizer smoke test passed: candidate search, party constraints, progress, and final verification.\\n');
