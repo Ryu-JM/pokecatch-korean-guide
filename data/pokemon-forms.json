@@ -1,0 +1,1872 @@
+{
+  "sourceVersion": "0.6.292",
+  "sourceBuild": "34d9d7d808",
+  "forms": [
+    {
+      "id": 17201,
+      "num": 172,
+      "nameKo": "피츄",
+      "nameEn": "Spiky-eared Pichu",
+      "formEn": "Spiky-eared",
+      "formKo": "삐죽귀",
+      "types": [
+        "electric"
+      ],
+      "conditionKo": "폼별 획득·변경 조건은 해당 포켓몬의 출현 정보 및 원본 가이드를 확인하세요.",
+      "conditionEn": "Pichu eggs laid by Pikachu or Raichu at Day Care have a 1% chance to hatch Spiky-eared Pichu, which cannot breed. Limited to 1 per save and untradeable online; duplicate Spiky-eared Pichu eggs convert into family XP."
+    },
+    {
+      "id": 35101,
+      "num": 351,
+      "nameKo": "캐스퐁",
+      "nameEn": "Castform (Sunny Form)",
+      "formEn": "Sunny Form",
+      "formKo": "맑음 폼",
+      "types": [
+        "fire"
+      ],
+      "conditionKo": "날씨가 맑음일 때 자동으로 폼이 바뀝니다.",
+      "conditionEn": "Switches when weather is Sunny"
+    },
+    {
+      "id": 35102,
+      "num": 351,
+      "nameKo": "캐스퐁",
+      "nameEn": "Castform (Rainy Form)",
+      "formEn": "Rainy Form",
+      "formKo": "비 폼",
+      "types": [
+        "water"
+      ],
+      "conditionKo": "비 또는 폭풍 날씨일 때 자동으로 폼이 바뀝니다.",
+      "conditionEn": "Switches when weather is Rain or Storm"
+    },
+    {
+      "id": 35103,
+      "num": 351,
+      "nameKo": "캐스퐁",
+      "nameEn": "Castform (Snowy Form)",
+      "formEn": "Snowy Form",
+      "formKo": "눈 폼",
+      "types": [
+        "ice"
+      ],
+      "conditionKo": "눈 날씨일 때 자동으로 폼이 바뀝니다.",
+      "conditionEn": "Switches when weather is Snow"
+    },
+    {
+      "id": 38601,
+      "num": 386,
+      "nameKo": "테오키스",
+      "nameEn": "Deoxys (Attack Forme)",
+      "formEn": "Attack Forme",
+      "formKo": "어택폼",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "이 폼은 기본 폼과 종족값이 다릅니다. 상세 능력치는 도감에서 확인하세요.",
+      "conditionEn": "Base Stats HP 50 / Atk 180 / Def 20 / SpA 180 / SpD 20 / Spe 150"
+    },
+    {
+      "id": 38602,
+      "num": 386,
+      "nameKo": "테오키스",
+      "nameEn": "Deoxys (Defense Forme)",
+      "formEn": "Defense Forme",
+      "formKo": "디펜스폼",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "이 폼은 기본 폼과 종족값이 다릅니다. 상세 능력치는 도감에서 확인하세요.",
+      "conditionEn": "Base Stats HP 50 / Atk 70 / Def 160 / SpA 70 / SpD 160 / Spe 90"
+    },
+    {
+      "id": 38603,
+      "num": 386,
+      "nameKo": "테오키스",
+      "nameEn": "Deoxys (Speed Forme)",
+      "formEn": "Speed Forme",
+      "formKo": "스피드폼",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "이 폼은 기본 폼과 종족값이 다릅니다. 상세 능력치는 도감에서 확인하세요.",
+      "conditionEn": "Base Stats HP 50 / Atk 95 / Def 90 / SpA 95 / SpD 90 / Spe 180"
+    },
+    {
+      "id": 41201,
+      "num": 412,
+      "nameKo": "도롱충이",
+      "nameEn": "Burmy (Sandy Cloak)",
+      "formEn": "Sandy Cloak",
+      "formKo": "모래땅도롱",
+      "types": [
+        "bug"
+      ],
+      "conditionKo": "신오지방 꿀나무가 챕터 51의 206번도로 또는 챕터 54의 211번도로에 있을 때 등장합니다.",
+      "conditionEn": "Wild Sandy Cloak Burmy appear only when the Sinnoh Honey Tree is on Ch.51 Route 206 or Ch.54 Route 211."
+    },
+    {
+      "id": 41202,
+      "num": 412,
+      "nameKo": "도롱충이",
+      "nameEn": "Burmy (Trash Cloak)",
+      "formEn": "Trash Cloak",
+      "formKo": "쓰레기도롱",
+      "types": [
+        "bug"
+      ],
+      "conditionKo": "신오지방 꿀나무가 챕터 51의 교류광장에 있을 때 등장합니다.",
+      "conditionEn": "Wild Trash Cloak Burmy appear only when the Sinnoh Honey Tree is in Ch.51 Amity Square."
+    },
+    {
+      "id": 41301,
+      "num": 413,
+      "nameKo": "도롱마담",
+      "nameEn": "Wormadam (Sandy Cloak)",
+      "formEn": "Sandy Cloak",
+      "formKo": "모래땅도롱",
+      "types": [
+        "bug",
+        "ground"
+      ],
+      "conditionKo": "알에서 해당 폼으로 부화합니다. 폼별 종족값이 다를 수 있습니다.",
+      "conditionEn": "Inherited from egg; Base Stats HP 60 / Atk 79 / Def 105 / SpA 59 / SpD 85 / Spe 36"
+    },
+    {
+      "id": 41302,
+      "num": 413,
+      "nameKo": "도롱마담",
+      "nameEn": "Wormadam (Trash Cloak)",
+      "formEn": "Trash Cloak",
+      "formKo": "쓰레기도롱",
+      "types": [
+        "bug",
+        "steel"
+      ],
+      "conditionKo": "알에서 해당 폼으로 부화합니다. 폼별 종족값이 다를 수 있습니다.",
+      "conditionEn": "Inherited from egg; Base Stats HP 60 / Atk 69 / Def 95 / SpA 69 / SpD 95 / Spe 36"
+    },
+    {
+      "id": 42101,
+      "num": 421,
+      "nameKo": "체리꼬",
+      "nameEn": "Cherrim (Sunshine Form)",
+      "formEn": "Sunshine Form",
+      "formKo": "선샤인 폼",
+      "types": [
+        "grass"
+      ],
+      "conditionKo": "폼별 획득·변경 조건은 해당 포켓몬의 출현 정보 및 원본 가이드를 확인하세요.",
+      "conditionEn": "Wild at Ch.84 Route 12 in sunny weather. Cherrim eggs also hatch in this form in sunny weather at Day Care."
+    },
+    {
+      "id": 42201,
+      "num": 422,
+      "nameKo": "깝질무",
+      "nameEn": "Shellos (East Sea)",
+      "formEn": "East Sea",
+      "formKo": "동쪽바다",
+      "types": [
+        "water"
+      ],
+      "conditionKo": "진화 조건:  트리토돈(동쪽바다) (레벨 30)",
+      "conditionEn": "Evolves: Gastrodon (East Sea) (Lv.30)"
+    },
+    {
+      "id": 42301,
+      "num": 423,
+      "nameKo": "트리토돈",
+      "nameEn": "Gastrodon (East Sea)",
+      "formEn": "East Sea",
+      "formKo": "동쪽바다",
+      "types": [
+        "water",
+        "ground"
+      ],
+      "conditionKo": "동쪽바다 폼입니다. 동쪽바다 깝질무가 레벨 30에 진화하면 됩니다.",
+      "conditionEn": "East Sea regional form (evolves from East Sea Shellos at Lv.30)"
+    },
+    {
+      "id": 47901,
+      "num": 479,
+      "nameKo": "로토무",
+      "nameEn": "Rotom (Heat Form)",
+      "formEn": "Heat Form",
+      "formKo": "히트로토무",
+      "types": [
+        "electric",
+        "fire"
+      ],
+      "conditionKo": "전용 기술: Overheat · 알에서 해당 폼으로 부화하며 폼별 종족값이 다를 수 있습니다.",
+      "conditionEn": "Signature Move: Overheat; Inherited from egg; Base Stats HP 50 / Atk 65 / Def 107 / SpA 105 / SpD 107 / Spe 86"
+    },
+    {
+      "id": 47902,
+      "num": 479,
+      "nameKo": "로토무",
+      "nameEn": "Rotom (Wash Form)",
+      "formEn": "Wash Form",
+      "formKo": "워시로토무",
+      "types": [
+        "electric",
+        "water"
+      ],
+      "conditionKo": "전용 기술: Hydro Pump · 알에서 해당 폼으로 부화하며 폼별 종족값이 다를 수 있습니다.",
+      "conditionEn": "Signature Move: Hydro Pump; Inherited from egg; Base Stats HP 50 / Atk 65 / Def 107 / SpA 105 / SpD 107 / Spe 86"
+    },
+    {
+      "id": 47903,
+      "num": 479,
+      "nameKo": "로토무",
+      "nameEn": "Rotom (Frost Form)",
+      "formEn": "Frost Form",
+      "formKo": "프로스트로토무",
+      "types": [
+        "electric",
+        "ice"
+      ],
+      "conditionKo": "전용 기술: Blizzard · 알에서 해당 폼으로 부화하며 폼별 종족값이 다를 수 있습니다.",
+      "conditionEn": "Signature Move: Blizzard; Inherited from egg; Base Stats HP 50 / Atk 65 / Def 107 / SpA 105 / SpD 107 / Spe 86"
+    },
+    {
+      "id": 47904,
+      "num": 479,
+      "nameKo": "로토무",
+      "nameEn": "Rotom (Fan Form)",
+      "formEn": "Fan Form",
+      "formKo": "스핀로토무",
+      "types": [
+        "electric",
+        "flying"
+      ],
+      "conditionKo": "전용 기술: Air Slash · 알에서 해당 폼으로 부화하며 폼별 종족값이 다를 수 있습니다.",
+      "conditionEn": "Signature Move: Air Slash; Inherited from egg; Base Stats HP 50 / Atk 65 / Def 107 / SpA 105 / SpD 107 / Spe 86"
+    },
+    {
+      "id": 47905,
+      "num": 479,
+      "nameKo": "로토무",
+      "nameEn": "Rotom (Mow Form)",
+      "formEn": "Mow Form",
+      "formKo": "커트로토무",
+      "types": [
+        "electric",
+        "grass"
+      ],
+      "conditionKo": "전용 기술: Leaf Storm · 알에서 해당 폼으로 부화하며 폼별 종족값이 다를 수 있습니다.",
+      "conditionEn": "Signature Move: Leaf Storm; Inherited from egg; Base Stats HP 50 / Atk 65 / Def 107 / SpA 105 / SpD 107 / Spe 86"
+    },
+    {
+      "id": 48701,
+      "num": 487,
+      "nameKo": "기라티나",
+      "nameEn": "Giratina (Origin Forme)",
+      "formEn": "Origin Forme",
+      "formKo": "오리진폼",
+      "types": [
+        "ghost",
+        "dragon"
+      ],
+      "conditionKo": "이 폼은 기본 폼과 종족값이 다릅니다. 상세 능력치는 도감에서 확인하세요.",
+      "conditionEn": "Base Stats HP 150 / Atk 120 / Def 100 / SpA 120 / SpD 100 / Spe 90"
+    },
+    {
+      "id": 49201,
+      "num": 492,
+      "nameKo": "쉐이미",
+      "nameEn": "Shaymin (Sky Forme)",
+      "formEn": "Sky Forme",
+      "formKo": "스카이폼",
+      "types": [
+        "grass",
+        "flying"
+      ],
+      "conditionKo": "전용 기술: Air Slash · 알에서 해당 폼으로 부화하며 폼별 종족값이 다를 수 있습니다.",
+      "conditionEn": "Signature Move: Air Slash; Base Stats HP 100 / Atk 103 / Def 75 / SpA 120 / SpD 75 / Spe 127"
+    },
+    {
+      "id": 49301,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Fire)",
+      "formEn": "Fire",
+      "formKo": "불꽃 타입",
+      "types": [
+        "fire"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Flame Plate consumes it and permanently changes Arceus’s form. Judgment becomes Fire-type."
+    },
+    {
+      "id": 49302,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Water)",
+      "formEn": "Water",
+      "formKo": "물 타입",
+      "types": [
+        "water"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Splash Plate consumes it and permanently changes Arceus’s form. Judgment becomes Water-type."
+    },
+    {
+      "id": 49303,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Grass)",
+      "formEn": "Grass",
+      "formKo": "풀 타입",
+      "types": [
+        "grass"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Meadow Plate consumes it and permanently changes Arceus’s form. Judgment becomes Grass-type."
+    },
+    {
+      "id": 49304,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Electric)",
+      "formEn": "Electric",
+      "formKo": "전기 타입",
+      "types": [
+        "electric"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Zap Plate consumes it and permanently changes Arceus’s form. Judgment becomes Electric-type."
+    },
+    {
+      "id": 49305,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Ice)",
+      "formEn": "Ice",
+      "formKo": "얼음 타입",
+      "types": [
+        "ice"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Icicle Plate consumes it and permanently changes Arceus’s form. Judgment becomes Ice-type."
+    },
+    {
+      "id": 49306,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Fighting)",
+      "formEn": "Fighting",
+      "formKo": "격투 타입",
+      "types": [
+        "fighting"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Fist Plate consumes it and permanently changes Arceus’s form. Judgment becomes Fighting-type."
+    },
+    {
+      "id": 49307,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Poison)",
+      "formEn": "Poison",
+      "formKo": "독 타입",
+      "types": [
+        "poison"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Toxic Plate consumes it and permanently changes Arceus’s form. Judgment becomes Poison-type."
+    },
+    {
+      "id": 49308,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Ground)",
+      "formEn": "Ground",
+      "formKo": "땅 타입",
+      "types": [
+        "ground"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Earth Plate consumes it and permanently changes Arceus’s form. Judgment becomes Ground-type."
+    },
+    {
+      "id": 49309,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Flying)",
+      "formEn": "Flying",
+      "formKo": "비행 타입",
+      "types": [
+        "flying"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Sky Plate consumes it and permanently changes Arceus’s form. Judgment becomes Flying-type."
+    },
+    {
+      "id": 49310,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Psychic)",
+      "formEn": "Psychic",
+      "formKo": "에스퍼 타입",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Mind Plate consumes it and permanently changes Arceus’s form. Judgment becomes Psychic-type."
+    },
+    {
+      "id": 49311,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Bug)",
+      "formEn": "Bug",
+      "formKo": "벌레 타입",
+      "types": [
+        "bug"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Insect Plate consumes it and permanently changes Arceus’s form. Judgment becomes Bug-type."
+    },
+    {
+      "id": 49312,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Rock)",
+      "formEn": "Rock",
+      "formKo": "바위 타입",
+      "types": [
+        "rock"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Stone Plate consumes it and permanently changes Arceus’s form. Judgment becomes Rock-type."
+    },
+    {
+      "id": 49313,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Ghost)",
+      "formEn": "Ghost",
+      "formKo": "고스트 타입",
+      "types": [
+        "ghost"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Spooky Plate consumes it and permanently changes Arceus’s form. Judgment becomes Ghost-type."
+    },
+    {
+      "id": 49314,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Dragon)",
+      "formEn": "Dragon",
+      "formKo": "드래곤 타입",
+      "types": [
+        "dragon"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Draco Plate consumes it and permanently changes Arceus’s form. Judgment becomes Dragon-type."
+    },
+    {
+      "id": 49315,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Dark)",
+      "formEn": "Dark",
+      "formKo": "악 타입",
+      "types": [
+        "dark"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Dread Plate consumes it and permanently changes Arceus’s form. Judgment becomes Dark-type."
+    },
+    {
+      "id": 49316,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Steel)",
+      "formEn": "Steel",
+      "formKo": "강철 타입",
+      "types": [
+        "steel"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Iron Plate consumes it and permanently changes Arceus’s form. Judgment becomes Steel-type."
+    },
+    {
+      "id": 49317,
+      "num": 493,
+      "nameKo": "아르세우스",
+      "nameEn": "Arceus (Fairy)",
+      "formEn": "Fairy",
+      "formKo": "페어리 타입",
+      "types": [
+        "fairy"
+      ],
+      "conditionKo": "아르세우스에게 해당 플레이트를 사용하면 플레이트가 소모되고 폼이 영구적으로 바뀝니다. 심판의 타입도 해당 플레이트의 타입으로 변경됩니다.",
+      "conditionEn": "Using the Pixie Plate consumes it and permanently changes Arceus’s form. Judgment becomes Fairy-type."
+    },
+    {
+      "id": 52101,
+      "num": 521,
+      "nameKo": "켄호로우",
+      "nameEn": "Unfezant (Female)",
+      "formEn": "Female",
+      "formKo": "암컷",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "conditionKo": "암컷 폼입니다. 야생 출현·교배에서 50% 확률로 등장하며, 진화 시에도 개체의 성별에 따라 폼이 결정됩니다.",
+      "conditionEn": "Female form of Unfezant: 50% chance in wild encounters, hatching at Day Care, and evolving Tranquill at Lv.32."
+    },
+    {
+      "id": 55001,
+      "num": 550,
+      "nameKo": "배쓰나이",
+      "nameEn": "Basculin (Blue-Striped Form)",
+      "formEn": "Blue-Striped Form",
+      "formKo": "청색 줄무늬",
+      "types": [
+        "water"
+      ],
+      "conditionKo": "폼별 획득·변경 조건은 해당 포켓몬의 출현 정보 및 원본 가이드를 확인하세요.",
+      "conditionEn": "Blue stripes appear in the morning and daytime, red stripes at night. This also applies in caves."
+    },
+    {
+      "id": 55501,
+      "num": 555,
+      "nameKo": "불비달마",
+      "nameEn": "Darmanitan (Zen Mode)",
+      "formEn": "Zen Mode",
+      "formKo": "달마모드",
+      "types": [
+        "fire",
+        "psychic"
+      ],
+      "conditionKo": "폼별 획득·변경 조건은 해당 포켓몬의 출현 정보 및 원본 가이드를 확인하세요.",
+      "conditionEn": "Wild at Ch.70 Desert Resort during sandstorms."
+    },
+    {
+      "id": 58501,
+      "num": 585,
+      "nameKo": "사철록",
+      "nameEn": "Deerling (Summer Form)",
+      "formEn": "Summer Form",
+      "formKo": "여름 모습",
+      "types": [
+        "normal",
+        "grass"
+      ],
+      "conditionKo": "여름에 등장하는 폼입니다. 사철록은 레벨 34에 같은 계절의 바라철록으로 진화하며, 알에서도 폼이 유전됩니다.",
+      "conditionEn": "Summer-exclusive form; Evolves: Sawsbuck (Summer Form) (Lv.34)"
+    },
+    {
+      "id": 58502,
+      "num": 585,
+      "nameKo": "사철록",
+      "nameEn": "Deerling (Autumn Form)",
+      "formEn": "Autumn Form",
+      "formKo": "가을 모습",
+      "types": [
+        "normal",
+        "grass"
+      ],
+      "conditionKo": "가을에 등장하는 폼입니다. 사철록은 레벨 34에 같은 계절의 바라철록으로 진화하며, 알에서도 폼이 유전됩니다.",
+      "conditionEn": "Autumn-exclusive form; Evolves: Sawsbuck (Autumn Form) (Lv.34)"
+    },
+    {
+      "id": 58503,
+      "num": 585,
+      "nameKo": "사철록",
+      "nameEn": "Deerling (Winter Form)",
+      "formEn": "Winter Form",
+      "formKo": "겨울 모습",
+      "types": [
+        "normal",
+        "grass"
+      ],
+      "conditionKo": "겨울에 등장하는 폼입니다. 사철록은 레벨 34에 같은 계절의 바라철록으로 진화하며, 알에서도 폼이 유전됩니다.",
+      "conditionEn": "Winter-exclusive form; Evolves: Sawsbuck (Winter Form) (Lv.34)"
+    },
+    {
+      "id": 58601,
+      "num": 586,
+      "nameKo": "바라철록",
+      "nameEn": "Sawsbuck (Summer Form)",
+      "formEn": "Summer Form",
+      "formKo": "여름 모습",
+      "types": [
+        "normal",
+        "grass"
+      ],
+      "conditionKo": "여름에 등장하는 폼입니다. 사철록은 레벨 34에 같은 계절의 바라철록으로 진화하며, 알에서도 폼이 유전됩니다.",
+      "conditionEn": "Summer-exclusive form; Inherited from egg"
+    },
+    {
+      "id": 58602,
+      "num": 586,
+      "nameKo": "바라철록",
+      "nameEn": "Sawsbuck (Autumn Form)",
+      "formEn": "Autumn Form",
+      "formKo": "가을 모습",
+      "types": [
+        "normal",
+        "grass"
+      ],
+      "conditionKo": "가을에 등장하는 폼입니다. 사철록은 레벨 34에 같은 계절의 바라철록으로 진화하며, 알에서도 폼이 유전됩니다.",
+      "conditionEn": "Autumn-exclusive form; Inherited from egg"
+    },
+    {
+      "id": 58603,
+      "num": 586,
+      "nameKo": "바라철록",
+      "nameEn": "Sawsbuck (Winter Form)",
+      "formEn": "Winter Form",
+      "formKo": "겨울 모습",
+      "types": [
+        "normal",
+        "grass"
+      ],
+      "conditionKo": "겨울에 등장하는 폼입니다. 사철록은 레벨 34에 같은 계절의 바라철록으로 진화하며, 알에서도 폼이 유전됩니다.",
+      "conditionEn": "Winter-exclusive form; Inherited from egg"
+    },
+    {
+      "id": 59201,
+      "num": 592,
+      "nameKo": "탱그릴",
+      "nameEn": "Frillish (Female)",
+      "formEn": "Female",
+      "formKo": "암컷",
+      "types": [
+        "water",
+        "ghost"
+      ],
+      "conditionKo": "암컷 폼입니다. 야생 출현·교배에서 50% 확률로 등장하며, 진화 시에도 개체의 성별에 따라 폼이 결정됩니다.",
+      "conditionEn": "Female form of Frillish: 50% chance in wild encounters and hatching at Day Care; evolves into female Jellicent at Lv.40."
+    },
+    {
+      "id": 59301,
+      "num": 593,
+      "nameKo": "탱탱겔",
+      "nameEn": "Jellicent (Female)",
+      "formEn": "Female",
+      "formKo": "암컷",
+      "types": [
+        "water",
+        "ghost"
+      ],
+      "conditionKo": "암컷 폼입니다. 야생 출현·교배에서 50% 확률로 등장하며, 진화 시에도 개체의 성별에 따라 폼이 결정됩니다.",
+      "conditionEn": "Female form of Jellicent: evolves from female Frillish at Lv.40, or 50% chance in wild encounters / hatching."
+    },
+    {
+      "id": 64101,
+      "num": 641,
+      "nameKo": "토네로스",
+      "nameEn": "Tornadus (Therian Forme)",
+      "formEn": "Therian Forme",
+      "formKo": "영물폼",
+      "types": [
+        "flying"
+      ],
+      "conditionKo": "이 폼은 기본 폼과 종족값이 다릅니다. 상세 능력치는 도감에서 확인하세요.",
+      "conditionEn": "Base Stats HP 79 / Atk 100 / Def 80 / SpA 110 / SpD 90 / Spe 121"
+    },
+    {
+      "id": 64201,
+      "num": 642,
+      "nameKo": "볼트로스",
+      "nameEn": "Thundurus (Therian Forme)",
+      "formEn": "Therian Forme",
+      "formKo": "영물폼",
+      "types": [
+        "electric",
+        "flying"
+      ],
+      "conditionKo": "이 폼은 기본 폼과 종족값이 다릅니다. 상세 능력치는 도감에서 확인하세요.",
+      "conditionEn": "Base Stats HP 79 / Atk 105 / Def 70 / SpA 145 / SpD 80 / Spe 101"
+    },
+    {
+      "id": 64501,
+      "num": 645,
+      "nameKo": "랜드로스",
+      "nameEn": "Landorus (Therian Forme)",
+      "formEn": "Therian Forme",
+      "formKo": "영물폼",
+      "types": [
+        "ground",
+        "flying"
+      ],
+      "conditionKo": "이 폼은 기본 폼과 종족값이 다릅니다. 상세 능력치는 도감에서 확인하세요.",
+      "conditionEn": "Base Stats HP 89 / Atk 145 / Def 90 / SpA 105 / SpD 80 / Spe 91"
+    },
+    {
+      "id": 64601,
+      "num": 646,
+      "nameKo": "큐레무",
+      "nameEn": "Black Kyurem",
+      "formEn": "Black Kyurem",
+      "formKo": "블랙큐레무",
+      "types": [
+        "dragon",
+        "ice"
+      ],
+      "conditionKo": "전용 기술: Freeze Shock, Fusion Bolt · 알에서 해당 폼으로 부화하며 폼별 종족값이 다를 수 있습니다.",
+      "conditionEn": "Signature Moves: Freeze Shock, Fusion Bolt; Base Stats HP 125 / Atk 170 / Def 100 / SpA 120 / SpD 90 / Spe 95"
+    },
+    {
+      "id": 64602,
+      "num": 646,
+      "nameKo": "큐레무",
+      "nameEn": "White Kyurem",
+      "formEn": "White Kyurem",
+      "formKo": "화이트큐레무",
+      "types": [
+        "dragon",
+        "ice"
+      ],
+      "conditionKo": "전용 기술: Ice Burn, Fusion Flare · 알에서 해당 폼으로 부화하며 폼별 종족값이 다를 수 있습니다.",
+      "conditionEn": "Signature Moves: Ice Burn, Fusion Flare; Base Stats HP 125 / Atk 120 / Def 90 / SpA 170 / SpD 100 / Spe 95"
+    },
+    {
+      "id": 64801,
+      "num": 648,
+      "nameKo": "메로엣타",
+      "nameEn": "Meloetta (Pirouette Forme)",
+      "formEn": "Pirouette Forme",
+      "formKo": "스텝폼",
+      "types": [
+        "normal",
+        "fighting"
+      ],
+      "conditionKo": "이 폼은 기본 폼과 종족값이 다릅니다. 상세 능력치는 도감에서 확인하세요.",
+      "conditionEn": "Base Stats HP 100 / Atk 128 / Def 90 / SpA 77 / SpD 77 / Spe 128"
+    },
+    {
+      "id": 64901,
+      "num": 649,
+      "nameKo": "게노세크트",
+      "nameEn": "Genesect (Douse Drive)",
+      "formEn": "Douse Drive",
+      "formKo": "아쿠아카세트",
+      "types": [
+        "bug",
+        "steel"
+      ],
+      "conditionKo": "해당 카세트를 지니면 테크노버스터의 타입이 바뀝니다.",
+      "conditionEn": "Hold Douse Drive (Techno Blast becomes Water)"
+    },
+    {
+      "id": 64902,
+      "num": 649,
+      "nameKo": "게노세크트",
+      "nameEn": "Genesect (Shock Drive)",
+      "formEn": "Shock Drive",
+      "formKo": "번개카세트",
+      "types": [
+        "bug",
+        "steel"
+      ],
+      "conditionKo": "해당 카세트를 지니면 테크노버스터의 타입이 바뀝니다.",
+      "conditionEn": "Hold Shock Drive (Techno Blast becomes Electric)"
+    },
+    {
+      "id": 64903,
+      "num": 649,
+      "nameKo": "게노세크트",
+      "nameEn": "Genesect (Burn Drive)",
+      "formEn": "Burn Drive",
+      "formKo": "블레이즈카세트",
+      "types": [
+        "bug",
+        "steel"
+      ],
+      "conditionKo": "해당 카세트를 지니면 테크노버스터의 타입이 바뀝니다.",
+      "conditionEn": "Hold Burn Drive (Techno Blast becomes Fire)"
+    },
+    {
+      "id": 64904,
+      "num": 649,
+      "nameKo": "게노세크트",
+      "nameEn": "Genesect (Chill Drive)",
+      "formEn": "Chill Drive",
+      "formKo": "프리즈카세트",
+      "types": [
+        "bug",
+        "steel"
+      ],
+      "conditionKo": "해당 카세트를 지니면 테크노버스터의 타입이 바뀝니다.",
+      "conditionEn": "Hold Chill Drive (Techno Blast becomes Ice)"
+    },
+    {
+      "id": 66601,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Archipelago Pattern)",
+      "formEn": "Archipelago Pattern",
+      "formKo": "군도 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Southeast Asia, Oceania and Taiwan world region, wild Vivillon and Spewpa evolving at Lv.12 have a 60% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66601 on the wish list to request this pattern."
+    },
+    {
+      "id": 66602,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Continental Pattern)",
+      "formEn": "Continental Pattern",
+      "formKo": "대륙 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Other time zones world region, wild Vivillon and Spewpa evolving at Lv.12 have a 30% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66602 on the wish list to request this pattern."
+    },
+    {
+      "id": 66603,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Elegant Pattern)",
+      "formEn": "Elegant Pattern",
+      "formKo": "우아 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Mainland China world region, wild Vivillon and Spewpa evolving at Lv.12 have a 30% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66603 on the wish list to request this pattern."
+    },
+    {
+      "id": 66604,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Fancy Pattern)",
+      "formEn": "Fancy Pattern",
+      "formKo": "팬시 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "일반 레이드 로테이션에서만 획득할 수 있는 무늬입니다.",
+      "conditionEn": "Pattern exclusive to rotating regular raids."
+    },
+    {
+      "id": 66605,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Garden Pattern)",
+      "formEn": "Garden Pattern",
+      "formKo": "정원 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Mainland China world region, wild Vivillon and Spewpa evolving at Lv.12 have a 15% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66605 on the wish list to request this pattern."
+    },
+    {
+      "id": 66606,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (High Plains Pattern)",
+      "formEn": "High Plains Pattern",
+      "formKo": "대지 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Americas world region, wild Vivillon and Spewpa evolving at Lv.12 have a 60% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66606 on the wish list to request this pattern."
+    },
+    {
+      "id": 66607,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Icy Snow Pattern)",
+      "formEn": "Icy Snow Pattern",
+      "formKo": "빙설 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Americas world region, wild Vivillon and Spewpa evolving at Lv.12 have a 10% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66607 on the wish list to request this pattern."
+    },
+    {
+      "id": 66608,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Jungle Pattern)",
+      "formEn": "Jungle Pattern",
+      "formKo": "정글 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Mainland China world region, wild Vivillon and Spewpa evolving at Lv.12 have a 5% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66608 on the wish list to request this pattern."
+    },
+    {
+      "id": 66609,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Marine Pattern)",
+      "formEn": "Marine Pattern",
+      "formKo": "대양 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Other time zones world region, wild Vivillon and Spewpa evolving at Lv.12 have a 10% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66609 on the wish list to request this pattern."
+    },
+    {
+      "id": 66610,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Modern Pattern)",
+      "formEn": "Modern Pattern",
+      "formKo": "모던 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the East Asia (including Hong Kong and Macau) world region, wild Vivillon and Spewpa evolving at Lv.12 have a 60% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66610 on the wish list to request this pattern."
+    },
+    {
+      "id": 66611,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Monsoon Pattern)",
+      "formEn": "Monsoon Pattern",
+      "formKo": "스콜 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Southeast Asia, Oceania and Taiwan world region, wild Vivillon and Spewpa evolving at Lv.12 have a 30% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66611 on the wish list to request this pattern."
+    },
+    {
+      "id": 66612,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Ocean Pattern)",
+      "formEn": "Ocean Pattern",
+      "formKo": "오션 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the East Asia (including Hong Kong and Macau) world region, wild Vivillon and Spewpa evolving at Lv.12 have a 30% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66612 on the wish list to request this pattern."
+    },
+    {
+      "id": 66613,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Poké Ball Pattern)",
+      "formEn": "Poké Ball Pattern",
+      "formKo": "볼 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "일반 레이드 로테이션에서만 획득할 수 있는 무늬입니다.",
+      "conditionEn": "Pattern exclusive to rotating regular raids."
+    },
+    {
+      "id": 66614,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Polar Pattern)",
+      "formEn": "Polar Pattern",
+      "formKo": "설원 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the East Asia (including Hong Kong and Macau) world region, wild Vivillon and Spewpa evolving at Lv.12 have a 10% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66614 on the wish list to request this pattern."
+    },
+    {
+      "id": 66615,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (River Pattern)",
+      "formEn": "River Pattern",
+      "formKo": "강 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Mainland China world region, wild Vivillon and Spewpa evolving at Lv.12 have a 5% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66615 on the wish list to request this pattern."
+    },
+    {
+      "id": 66616,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Sandstorm Pattern)",
+      "formEn": "Sandstorm Pattern",
+      "formKo": "모래바람 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Mainland China world region, wild Vivillon and Spewpa evolving at Lv.12 have a 30% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66616 on the wish list to request this pattern."
+    },
+    {
+      "id": 66617,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Savanna Pattern)",
+      "formEn": "Savanna Pattern",
+      "formKo": "사바나 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Southeast Asia, Oceania and Taiwan world region, wild Vivillon and Spewpa evolving at Lv.12 have a 10% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66617 on the wish list to request this pattern."
+    },
+    {
+      "id": 66618,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Sun Pattern)",
+      "formEn": "Sun Pattern",
+      "formKo": "태양 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Americas world region, wild Vivillon and Spewpa evolving at Lv.12 have a 30% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66618 on the wish list to request this pattern."
+    },
+    {
+      "id": 66619,
+      "num": 666,
+      "nameKo": "비비용",
+      "nameEn": "Vivillon (Tundra Pattern)",
+      "formEn": "Tundra Pattern",
+      "formKo": "빙하 무늬",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "conditionKo": "지역별 시간대에 따라 비비용의 무늬가 결정됩니다. 비비용 또는 분홍장이가 레벨 12에 진화할 때 확률적으로 무늬가 정해지며, 친구 사파리 로테이션과 무관합니다. 첫 조우 시 기기 시간대가 지역을 결정하고 30일마다 변경할 수 있습니다. 다른 지역 무늬는 교환으로 획득하세요.",
+      "conditionEn": "In the Mainland China world region, wild Vivillon and Spewpa evolving at Lv.12 have a 15% chance of this pattern. Evolution is independent of the Friend Safari rotation. Your device time zone sets the region on first encounter; it can change once every 30 days. Trade for patterns from other regions. Select #66619 on the wish list to request this pattern."
+    },
+    {
+      "id": 66801,
+      "num": 668,
+      "nameKo": "화염레오",
+      "nameEn": "Pyroar (Female)",
+      "formEn": "Female",
+      "formKo": "암컷",
+      "types": [
+        "fire",
+        "normal"
+      ],
+      "conditionKo": "암컷 폼입니다. 야생 출현·교배에서 50% 확률로 등장하며, 진화 시에도 개체의 성별에 따라 폼이 결정됩니다.",
+      "conditionEn": "Female form of Pyroar: 50% chance in wild encounters, hatching at Day Care, and evolving Litleo at Lv.35."
+    },
+    {
+      "id": 66901,
+      "num": 669,
+      "nameKo": "플라베베",
+      "nameEn": "Flabébé (Yellow Flower)",
+      "formEn": "Yellow Flower",
+      "formKo": "노란 꽃",
+      "types": [
+        "fairy"
+      ],
+      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Ch.86 Route 4, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+    },
+    {
+      "id": 66902,
+      "num": 669,
+      "nameKo": "플라베베",
+      "nameEn": "Flabébé (Orange Flower)",
+      "formEn": "Orange Flower",
+      "formKo": "주황 꽃",
+      "types": [
+        "fairy"
+      ],
+      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+    },
+    {
+      "id": 66903,
+      "num": 669,
+      "nameKo": "플라베베",
+      "nameEn": "Flabébé (Blue Flower)",
+      "formEn": "Blue Flower",
+      "formKo": "파란 꽃",
+      "types": [
+        "fairy"
+      ],
+      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7 (rain), evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+    },
+    {
+      "id": 66904,
+      "num": 669,
+      "nameKo": "플라베베",
+      "nameEn": "Flabébé (White Flower)",
+      "formEn": "White Flower",
+      "formKo": "하얀 꽃",
+      "types": [
+        "fairy"
+      ],
+      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+    },
+    {
+      "id": 67001,
+      "num": 670,
+      "nameKo": "플라엣테",
+      "nameEn": "Floette (Yellow Flower)",
+      "formEn": "Yellow Flower",
+      "formKo": "노란 꽃",
+      "types": [
+        "fairy"
+      ],
+      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Ch.86 Route 4, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+    },
+    {
+      "id": 67002,
+      "num": 670,
+      "nameKo": "플라엣테",
+      "nameEn": "Floette (Orange Flower)",
+      "formEn": "Orange Flower",
+      "formKo": "주황 꽃",
+      "types": [
+        "fairy"
+      ],
+      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+    },
+    {
+      "id": 67003,
+      "num": 670,
+      "nameKo": "플라엣테",
+      "nameEn": "Floette (Blue Flower)",
+      "formEn": "Blue Flower",
+      "formKo": "파란 꽃",
+      "types": [
+        "fairy"
+      ],
+      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7 (rain), evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+    },
+    {
+      "id": 67004,
+      "num": 670,
+      "nameKo": "플라엣테",
+      "nameEn": "Floette (White Flower)",
+      "formEn": "White Flower",
+      "formKo": "하얀 꽃",
+      "types": [
+        "fairy"
+      ],
+      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+    },
+    {
+      "id": 67101,
+      "num": 671,
+      "nameKo": "플라제스",
+      "nameEn": "Florges (Yellow Flower)",
+      "formEn": "Yellow Flower",
+      "formKo": "노란 꽃",
+      "types": [
+        "fairy"
+      ],
+      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Ch.86 Route 4, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+    },
+    {
+      "id": 67102,
+      "num": 671,
+      "nameKo": "플라제스",
+      "nameEn": "Florges (Orange Flower)",
+      "formEn": "Orange Flower",
+      "formKo": "주황 꽃",
+      "types": [
+        "fairy"
+      ],
+      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+    },
+    {
+      "id": 67103,
+      "num": 671,
+      "nameKo": "플라제스",
+      "nameEn": "Florges (Blue Flower)",
+      "formEn": "Blue Flower",
+      "formKo": "파란 꽃",
+      "types": [
+        "fairy"
+      ],
+      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7 (rain), evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+    },
+    {
+      "id": 67104,
+      "num": 671,
+      "nameKo": "플라제스",
+      "nameEn": "Florges (White Flower)",
+      "formEn": "White Flower",
+      "formKo": "하얀 꽃",
+      "types": [
+        "fairy"
+      ],
+      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+    },
+    {
+      "id": 67601,
+      "num": 676,
+      "nameKo": "트리미앙",
+      "nameEn": "Furfrou (Heart Trim)",
+      "formEn": "Heart Trim",
+      "formKo": "하트 컷",
+      "types": [
+        "normal"
+      ],
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is sweet / spicy or sweet / bitter to change to this trim."
+    },
+    {
+      "id": 67602,
+      "num": 676,
+      "nameKo": "트리미앙",
+      "nameEn": "Furfrou (Star Trim)",
+      "formEn": "Star Trim",
+      "formKo": "스타 컷",
+      "types": [
+        "normal"
+      ],
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is sour / sweet or sour / dry to change to this trim."
+    },
+    {
+      "id": 67603,
+      "num": 676,
+      "nameKo": "트리미앙",
+      "nameEn": "Furfrou (Diamond Trim)",
+      "formEn": "Diamond Trim",
+      "formKo": "다이아 컷",
+      "types": [
+        "normal"
+      ],
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is dry / spicy or dry / bitter or sour / spicy or sour / bitter to change to this trim."
+    },
+    {
+      "id": 67604,
+      "num": 676,
+      "nameKo": "트리미앙",
+      "nameEn": "Furfrou (Debutante Trim)",
+      "formEn": "Debutante Trim",
+      "formKo": "레이디 컷",
+      "types": [
+        "normal"
+      ],
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is sweet / sour or sweet / dry to change to this trim."
+    },
+    {
+      "id": 67605,
+      "num": 676,
+      "nameKo": "트리미앙",
+      "nameEn": "Furfrou (Matron Trim)",
+      "formEn": "Matron Trim",
+      "formKo": "마담 컷",
+      "types": [
+        "normal"
+      ],
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is bitter / sweet or bitter / spicy to change to this trim."
+    },
+    {
+      "id": 67606,
+      "num": 676,
+      "nameKo": "트리미앙",
+      "nameEn": "Furfrou (Dandy Trim)",
+      "formEn": "Dandy Trim",
+      "formKo": "젠틀 컷",
+      "types": [
+        "normal"
+      ],
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is spicy / sour or spicy / dry to change to this trim."
+    },
+    {
+      "id": 67607,
+      "num": 676,
+      "nameKo": "트리미앙",
+      "nameEn": "Furfrou (La Reine Trim)",
+      "formEn": "La Reine Trim",
+      "formKo": "퀸 컷",
+      "types": [
+        "normal"
+      ],
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is bitter / sour or bitter / dry to change to this trim."
+    },
+    {
+      "id": 67608,
+      "num": 676,
+      "nameKo": "트리미앙",
+      "nameEn": "Furfrou (Kabuki Trim)",
+      "formEn": "Kabuki Trim",
+      "formKo": "가부키 컷",
+      "types": [
+        "normal"
+      ],
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is spicy / sweet or spicy / bitter to change to this trim."
+    },
+    {
+      "id": 67609,
+      "num": 676,
+      "nameKo": "트리미앙",
+      "nameEn": "Furfrou (Pharaoh Trim)",
+      "formEn": "Pharaoh Trim",
+      "formKo": "왕가의 컷",
+      "types": [
+        "normal"
+      ],
+      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤, 좋아하는 맛과 싫어하는 맛의 조합을 조절해 해당 컷으로 변경하세요.",
+      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is dry / sweet or dry / sour to change to this trim."
+    },
+    {
+      "id": 67801,
+      "num": 678,
+      "nameKo": "냐오닉스",
+      "nameEn": "Meowstic (Female)",
+      "formEn": "Female",
+      "formKo": "암컷",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "에스퍼의 암컷 외형 분기입니다. 레벨 25 진화 시 개체의 성별에 따라 결정됩니다.",
+      "conditionEn": "Female appearance branch of Espurr evolution at Lv.25, determined by the individual Pokémon."
+    },
+    {
+      "id": 68101,
+      "num": 681,
+      "nameKo": "킬가르도",
+      "nameEn": "Aegislash (Blade Forme)",
+      "formEn": "Blade Forme",
+      "formKo": "블레이드폼",
+      "types": [
+        "steel",
+        "ghost"
+      ],
+      "conditionKo": "폼별 획득·변경 조건은 해당 포켓몬의 출현 정보 및 원본 가이드를 확인하세요.",
+      "conditionEn": "Use a Dawn Stone on Doublade for Blade Forme, or a Dusk Stone for Shield Forme."
+    },
+    {
+      "id": 71001,
+      "num": 710,
+      "nameKo": "호바귀",
+      "nameEn": "Pumpkaboo (Small Size)",
+      "formEn": "Small Size",
+      "formKo": "소형",
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "conditionKo": "챕터 93의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
+      "conditionEn": "Catch a matching-size Pumpkaboo on Ch.93 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
+    },
+    {
+      "id": 71002,
+      "num": 710,
+      "nameKo": "호바귀",
+      "nameEn": "Pumpkaboo (Large Size)",
+      "formEn": "Large Size",
+      "formKo": "대형",
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "conditionKo": "챕터 93의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
+      "conditionEn": "Catch a matching-size Pumpkaboo on Ch.93 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
+    },
+    {
+      "id": 71003,
+      "num": 710,
+      "nameKo": "호바귀",
+      "nameEn": "Pumpkaboo (Super Size)",
+      "formEn": "Super Size",
+      "formKo": "특대형",
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "conditionKo": "챕터 93의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
+      "conditionEn": "Catch a matching-size Pumpkaboo on Ch.93 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
+    },
+    {
+      "id": 71101,
+      "num": 711,
+      "nameKo": "펌킨인",
+      "nameEn": "Gourgeist (Small Size)",
+      "formEn": "Small Size",
+      "formKo": "소형",
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "conditionKo": "챕터 93의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
+      "conditionEn": "Catch a matching-size Pumpkaboo on Ch.93 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
+    },
+    {
+      "id": 71102,
+      "num": 711,
+      "nameKo": "펌킨인",
+      "nameEn": "Gourgeist (Large Size)",
+      "formEn": "Large Size",
+      "formKo": "대형",
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "conditionKo": "챕터 93의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
+      "conditionEn": "Catch a matching-size Pumpkaboo on Ch.93 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
+    },
+    {
+      "id": 71103,
+      "num": 711,
+      "nameKo": "펌킨인",
+      "nameEn": "Gourgeist (Super Size)",
+      "formEn": "Super Size",
+      "formKo": "특대형",
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "conditionKo": "챕터 93의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
+      "conditionEn": "Catch a matching-size Pumpkaboo on Ch.93 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
+    },
+    {
+      "id": 72001,
+      "num": 720,
+      "nameKo": "후파",
+      "nameEn": "Hoopa Unbound",
+      "formEn": "Hoopa Unbound",
+      "formKo": "굴레를 벗어난 후파",
+      "types": [
+        "psychic",
+        "dark"
+      ],
+      "conditionKo": "후파를 보유한 상태에서 엘리트 I 후파를 쓰러뜨려 굴레의 항아리를 얻으면 칼로스 킬루드시의 별도 출현이 해금됩니다.",
+      "conditionEn": "Own Hoopa and obtain the Prison Bottle by defeating Elite I Hoopa to unlock a separate legendary encounter in Kiloude City."
+    },
+    {
+      "id": 90025,
+      "num": 25,
+      "nameKo": "피카츄",
+      "nameEn": "Pikachu (Special)",
+      "formEn": "Special",
+      "formKo": "특별 피카츄",
+      "types": [
+        "electric"
+      ],
+      "conditionKo": "일반적인 방법으로 획득할 수 없는 특별 폼입니다.",
+      "conditionEn": "Not obtainable normally (Unique special form; no wild spawns, breeding, or trading)"
+    },
+    {
+      "id": 90225,
+      "num": 25,
+      "nameKo": "피카츄",
+      "nameEn": "Pikachu Illustrator",
+      "formEn": "Pikachu Illustrator",
+      "formKo": "일러스트 피카츄",
+      "types": [
+        "electric"
+      ],
+      "conditionKo": "Discord 이모트 콘테스트 우승자 한정 폼입니다.",
+      "conditionEn": "Discord Emote Contest winner exclusive (Unique special form; no wild spawns, breeding, or trading)"
+    }
+  ],
+  "unown": [
+    {
+      "id": 201,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (A)",
+      "formEn": "(A)",
+      "formKo": "(A) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20101,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (B)",
+      "formEn": "(B)",
+      "formKo": "(B) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20102,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (C)",
+      "formEn": "(C)",
+      "formKo": "(C) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20103,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (D)",
+      "formEn": "(D)",
+      "formKo": "(D) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20104,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (E)",
+      "formEn": "(E)",
+      "formKo": "(E) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20105,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (F)",
+      "formEn": "(F)",
+      "formKo": "(F) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20106,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (G)",
+      "formEn": "(G)",
+      "formKo": "(G) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20107,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (H)",
+      "formEn": "(H)",
+      "formKo": "(H) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20108,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (I)",
+      "formEn": "(I)",
+      "formKo": "(I) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20109,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (J)",
+      "formEn": "(J)",
+      "formKo": "(J) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20110,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (K)",
+      "formEn": "(K)",
+      "formKo": "(K) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20111,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (L)",
+      "formEn": "(L)",
+      "formKo": "(L) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20112,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (M)",
+      "formEn": "(M)",
+      "formKo": "(M) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20113,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (N)",
+      "formEn": "(N)",
+      "formKo": "(N) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20114,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (O)",
+      "formEn": "(O)",
+      "formKo": "(O) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20115,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (P)",
+      "formEn": "(P)",
+      "formKo": "(P) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20116,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (Q)",
+      "formEn": "(Q)",
+      "formKo": "(Q) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20117,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (R)",
+      "formEn": "(R)",
+      "formKo": "(R) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20118,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (S)",
+      "formEn": "(S)",
+      "formKo": "(S) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20119,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (T)",
+      "formEn": "(T)",
+      "formKo": "(T) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20120,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (U)",
+      "formEn": "(U)",
+      "formKo": "(U) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20121,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (V)",
+      "formEn": "(V)",
+      "formKo": "(V) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20122,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (W)",
+      "formEn": "(W)",
+      "formKo": "(W) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20123,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (X)",
+      "formEn": "(X)",
+      "formKo": "(X) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20124,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (Y)",
+      "formEn": "(Y)",
+      "formKo": "(Y) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20125,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (Z)",
+      "formEn": "(Z)",
+      "formKo": "(Z) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20126,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (!)",
+      "formEn": "(!)",
+      "formKo": "(!) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    },
+    {
+      "id": 20127,
+      "num": 201,
+      "nameKo": "안농",
+      "nameEn": "Unown (?)",
+      "formEn": "(?)",
+      "formKo": "(?) 문자",
+      "types": [
+        "psychic"
+      ],
+      "conditionKo": "A~Z 알파벳 26종과 !, ? 기호 2종으로 구성된 안농 문자 폼입니다.",
+      "conditionEn": "Unown letter form."
+    }
+  ]
+}
