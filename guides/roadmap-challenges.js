@@ -13,7 +13,7 @@ function renderLeagueEliteChallenges(data){
   const l=data.leagues.find(x=>x.region===$("#rm-league-region").value),tier=$("#rm-league-tier").value,block=l?.elites?.[tier];
   if(!l||!block){$("#rm-league-result").innerHTML='<div class="rm-note">선택한 지역·난이도의 자료가 없습니다.</div>';return}
   const members=l.members.map((m,i)=>'<span class="chip">'+(i+1)+'. '+esc(trainerKo[m.sprite]||m.leader)+' · '+esc(challengeTypeKo[m.type]||m.type)+(m.champion?" · 챔피언":"")+'</span>').join(" ");
-  $("#rm-league-result").innerHTML='<div class="rm-grid"><div class="rm-tile"><b>'+esc(regionKo[l.region]||l.regionEn)+' 리그 상대</b><span class="muted">'+l.battleCount+'연전 · '+l.members.length+'명</span><p>'+members+'</p></div><div class="rm-tile"><b>최소 추천 육성</b><span class="muted">'+esc(costKo(block.minCostSummary||block.minTierLabel))+'</span></div><div class="rm-tile"><b>진행·완료 기준</b><span class="muted">선택한 정예 등급에서 리그 상대 전원을 격파하면 해당 등급 완료. 다음 등급은 I → V 순서로 도전합니다.</span></div></div>'+challengePartyCards(block.top3,"리그 파티");
+  $("#rm-league-result").innerHTML='<div class="rm-grid"><div class="rm-tile"><b>'+esc(regionKo[l.region]||l.regionEn)+' 리그 상대</b><span class="muted">'+l.battleCount+'연전 · '+l.members.length+'명</span><p>'+members+'</p></div><div class="rm-tile"><b>최소 추천 육성</b><span class="muted">'+esc(costKo(block.minCostSummary||block.minTierLabel))+'</span></div><div class="rm-tile"><b>진행·완료 기준</b><span class="muted">선택한 등급은 해당 지역의 5~6명 연속 전투를 기준으로 한 도전입니다. I → V는 권장 난이도 순서이며, 실제 등급별 해금·보상 조건은 원본 데이터에 명시되지 않아 단정하지 않습니다.</span></div></div>'+challengePartyCards(block.top3,"리그 파티");
  };
  $("#rm-league-region").addEventListener("change",render);$("#rm-league-tier").addEventListener("change",render);render();
 }
