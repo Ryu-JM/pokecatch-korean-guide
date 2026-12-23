@@ -76,11 +76,11 @@ function renderReserves(){
   const choice=slot.choices[reserveActive]||slot.choices[0];
   const ids=row.ids.map((id,i)=>i===slot.position?choice.id:id);
   $("#reserve-summary").innerHTML='<div class="tile"><b>팀 '+safe(row.letter||String(slot.team+1))+' · '+safe(themeNames[row.cave]||row.cave)+'</b><p>교체 위치 '+(slot.position+1)+'번 · 기준 팀 샤드 등가 '+fmt(row.eq)+'</p><p>대체 후 '+fmt(choice.eq)+' · 변화 '+signed(choice.delta)+' · '+reserveData.runs+'회 표본</p></div>';
-  $("#reserve-result").innerHTML='<div class="reserve-trio">'+ids.map((id,i)=>reserveMember(id,i===slot.position)).join("")+'</div><h4>대체 후보 비교</h4><div class="reserve-choice-list">'+slot.choices.map((op,i)=>'<button type="button" data-reserve-choice="'+i+'" aria-pressed="'+(i===reserveActive)+'"><span><b>'+safe(name(Math.abs(op.id)))+'</b><small>'+safe(reserveCategory(op.id))+'</small></span><b>'+fmt(op.eq)+'</b><span>'+signed(op.delta)+'</span></button>').join("")+'</div><p class="muted">나머지 두 멤버는 고정하고 한 자리만 교체한 실측 결과입니다. 대체 후보는 해당 팀의 다른 두 멤버와 함께 사용합니다.</p>';
+  $("#reserve-result").innerHTML='<div class="reserve-trio">'+ids.map((id,i)=>reserveMember(id,i===slot.position)).join("")+'</div><button type="button" data-reserve-sim="single">시뮬레이터에서 검증</button><h4>대체 후보 비교</h4><div class="reserve-choice-list">'+slot.choices.map((op,i)=>'<button type="button" data-reserve-choice="'+i+'" aria-pressed="'+(i===reserveActive)+'"><span><b>'+safe(name(Math.abs(op.id)))+'</b><small>'+safe(reserveCategory(op.id))+'</small></span><b>'+fmt(op.eq)+'</b><span>'+signed(op.delta)+'</span></button>').join("")+'</div><p class="muted">나머지 두 멤버는 고정하고 한 자리만 교체한 실측 결과입니다. 대체 후보는 해당 팀의 다른 두 멤버와 함께 사용합니다.</p>';
  }else{
   const plan=reserveData.plans[reserveGroup];
   $("#reserve-summary").innerHTML='<div class="tile"><b>'+fmt(plan.eq)+' 샤드 등가 / 하루</b><p>원본 전체 팀 '+fmt(reserveData.eq)+' · 차이 '+signed(plan.delta)+' · 10개 팀 합산</p></div>';
-  $("#reserve-result").innerHTML='<div class="reserve-plan-grid">'+reserveTeams.map((team,i)=>'<article class="tile reserve-plan-team"><b>팀 '+safe(team.letter||String(i+1))+' · '+safe(themeNames[team.cave]||team.cave)+'</b><div class="reserve-trio">'+plan.ids[i].map((id,pos)=>reserveMember(id,id!==team.ids[pos])).join("")+'</div></article>').join("")+'</div><p class="muted">색이 강조된 멤버가 원래 파티에서 교체된 자리입니다. 각 시나리오의 10개 팀은 서로 다른 개체를 사용하도록 구성되어 있습니다.</p>';
+  $("#reserve-result").innerHTML='<div class="reserve-plan-grid">'+reserveTeams.map((team,i)=>'<article class="tile reserve-plan-team"><b>팀 '+safe(team.letter||String(i+1))+' · '+safe(themeNames[team.cave]||team.cave)+'</b><div class="reserve-trio">'+plan.ids[i].map((id,pos)=>reserveMember(id,id!==team.ids[pos])).join("")+'</div><button type="button" data-reserve-sim="full" data-reserve-index="'+i+'">시뮬레이터에서 검증</button></article>').join("")+'</div><p class="muted">색이 강조된 멤버가 원래 파티에서 교체된 자리입니다. 각 시나리오의 10개 팀은 서로 다른 개체를 사용하도록 구성되어 있습니다.</p>';
  }
  $("#reserve-note").textContent='기준: Lv.100 · R5 · 최대 맛 보정 · 150층 시작 · '+reserveData.runs+'회 검증. 게임 내 파견을 자동 실행하지 않는 참고용 대체 파티 데이터입니다.';
 }
@@ -95,6 +95,16 @@ function readState(){try{const s=JSON.parse(localStorage.getItem(storageKey)||"n
 function saveState(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{}}
 function routeFor(){if(state.picked.length!==daily.limits.slots)return null;const missing=daily.themeKeys.filter(k=>!state.picked.includes(k));return daily.profiles[state.profile].routes.find(r=>r.missing.length===missing.length&&missing.every(k=>r.missing.includes(k)))||null;}
 function teamMap(){return new Map(daily.profiles[state.profile].teams.map(t=>[t.id,t]));}
+const tasteCode={辣:"atk",涩:"def",酸:"spa",甜:"spd",苦:"spe"};
+function sendTeamToSimulator(cave,fromFloor,codes,members=alternativeRules.members){
+ const team=codes.map(code=>{
+  const meta=members[code]||{},shiny=meta.shiny??(code>0);
+  return {id:Math.abs(Number(code)),level:100,rank:5,shiny,shinyBonus:shiny?20:0,taste:tasteCode[meta.flavor]||"",tastePct:20,penalty:tasteCode[meta.hate]||"spa",penaltyPct:20,ban:[]};
+ });
+ const request={mode:"underground",target:cave,fromFloor:fromFloor||150,night:false,autoSwitch:true,runs:1000,seed:23001,team};
+ sessionStorage.setItem("pokecatch-guide:team-sim:v1",JSON.stringify({version:1,request}));
+ location.href="../tools/win-rate.html?from=team";
+}
 function altBadge(code){
  const meta=alternativeRules.members[code]||{};
  return (code>0?"이로치":"일반색")+(meta.pool&&meta.pool!=="ordinary"?" · "+meta.pool:"");
@@ -128,7 +138,7 @@ function teamCard(t){
   const token=planner.encode(t.id,regular);
   if(regular.join()!==codes.join()&&planner.accepts(t.id,token,state.choices))regularButton='<button type="button" data-alt-regular="'+safe(t.id)+'">전설 일반색으로</button>';
  }
- return '<article class="dispatch-team"><b>팀 '+safe(t.id)+' · '+themeNames[t.key]+'</b><p>출발 F'+fmt(t.fromFloor)+' · 평균 도달 F'+fmt(t.holdout.meanFloor)+' · 평균 소요 '+mins(t.holdout.meanMin)+'</p><p>샤드 등가 '+fmt(t.holdout.meanEq)+' · 검증 표본 '+t.holdout.runs+'회</p><p class="muted">'+(editable?altMetric(t.id,codes,base):"원본 검증 파티")+'</p><div class="alt-members">'+memberHtml+'</div>'+(editable?'<div class="box-actions">'+regularButton+(changed?'<button type="button" data-alt-reset="'+safe(t.id)+'">이 팀 원래 구성 복원</button>':"")+'</div>':"")+'</article>';
+ return '<article class="dispatch-team"><b>팀 '+safe(t.id)+' · '+themeNames[t.key]+'</b><p>출발 F'+fmt(t.fromFloor)+' · 평균 도달 F'+fmt(t.holdout.meanFloor)+' · 평균 소요 '+mins(t.holdout.meanMin)+'</p><p>샤드 등가 '+fmt(t.holdout.meanEq)+' · 검증 표본 '+t.holdout.runs+'회</p><p class="muted">'+(editable?altMetric(t.id,codes,base):"원본 검증 파티")+'</p><div class="alt-members">'+memberHtml+'</div><div class="box-actions"><button type="button" data-sim-team="'+safe(t.id)+'">시뮬레이터에서 검증</button>'+(editable?regularButton+(changed?'<button type="button" data-alt-reset="'+safe(t.id)+'">이 팀 원래 구성 복원</button>':""):"")+'</div></article>';
 }
 function renderDaily(){
  const labels=daily.themeKeys.map(k=>'<button type="button" data-cave="'+k+'" aria-pressed="'+state.picked.includes(k)+'">'+(state.picked.includes(k)?"✓ ":"○ ")+themeNames[k]+'</button>').join("");
@@ -152,6 +162,8 @@ function renderDaily(){
 $("#current-wave").addEventListener("click",e=>{
  const open=e.target.closest("[data-alt-open]");
  if(open){const [teamId,pos]=open.dataset.altOpen.split(":");state.editing=state.editing?.teamId===teamId&&state.editing?.pos===Number(pos)?null:{teamId,pos:Number(pos)};renderDaily();return;}
+ const sim=e.target.closest("[data-sim-team]");
+ if(sim){const team=daily.profiles[state.profile].teams.find(t=>t.id===sim.dataset.simTeam);if(team)sendTeamToSimulator(team.key,team.fromFloor,state.profile==="allRobust"&&planner.compatible?planner.current(team.id,state.choices):team.ids);return;}
  const reset=e.target.closest("[data-alt-reset]");
  if(reset){delete state.choices[reset.dataset.altReset];state.editing=null;saveState();renderDaily();return;}
  const regular=e.target.closest("[data-alt-regular]");
@@ -180,7 +192,7 @@ $("#reset-plan").addEventListener("click",()=>{state.picked=[];state.confirmed=f
 $("#reserve-mode").addEventListener("change",()=>{reserveActive=0;renderReserves();});
 $("#reserve-slot").addEventListener("change",()=>{reserveSelected=Number($("#reserve-slot").value);reserveActive=0;renderReserves();});
 $("#reserve-group").addEventListener("change",()=>{reserveGroup=Number($("#reserve-group").value);renderReserves();});
-$("#reserve-result").addEventListener("click",e=>{const b=e.target.closest("[data-reserve-choice]");if(!b)return;reserveActive=Number(b.dataset.reserveChoice);renderReserves();});
+$("#reserve-result").addEventListener("click",e=>{const sim=e.target.closest("[data-reserve-sim]");if(sim){if(sim.dataset.reserveSim==="single"){const slot=reserveData.slots[reserveSelected],row=reserveData.teams[slot.team],choice=slot.choices[reserveActive]||slot.choices[0],ids=row.ids.map((id,i)=>i===slot.position?choice.id:id);sendTeamToSimulator(row.cave,150,ids);}else{const i=Number(sim.dataset.reserveIndex),row=reserveTeams[i];sendTeamToSimulator(row.cave,150,reserveData.plans[reserveGroup].ids[i]);}return;}const b=e.target.closest("[data-reserve-choice]");if(!b)return;reserveActive=Number(b.dataset.reserveChoice);renderReserves();});
 $("#progress-theme").innerHTML=data.themes.map(t=>'<option value="'+t.key+'">'+(themeNames[t.key]||t.key)+'</option>').join("");
 $("#progress-theme").addEventListener("change",renderFloorLadder);
 $("#progress-stage").addEventListener("change",renderFloorLadder);
