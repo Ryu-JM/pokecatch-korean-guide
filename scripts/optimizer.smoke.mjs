@@ -17,7 +17,7 @@ assert.equal(input.team.length, modeLimit(input.mode), 'optimizer party size');
 const pool = buildCandidatePool(input, 2);
 assert.ok(pool.length >= input.team.length, 'candidate pool includes current party');
 const ownedOnly = buildCandidatePool({ ...input, candidateIds: [248] }, 24);
-assert.deepEqual(new Set(ownedOnly), new Set([248, 94]), 'Box restriction excludes Pokémon not owned while retaining current party');
+assert.deepEqual(new Set(ownedOnly), new Set([248]), 'Box restriction excludes every Pokémon not present in the owned Box');
 const ownedProfile = buildCandidateMember(6, input.team[0], { 6: { level: 63, rank: 2, shiny: true, taste: 'atk', tastePct: 20 } });
 assert.deepEqual({ id: ownedProfile.id, level: ownedProfile.level, rank: ownedProfile.rank, shiny: ownedProfile.shiny, taste: ownedProfile.taste }, { id: 6, level: 63, rank: 2, shiny: true, taste: 'atk' }, 'optimizer replacement uses the actual owned Pokémon profile');
 const progress = [];
