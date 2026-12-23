@@ -393,6 +393,22 @@ try {
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("pokecatch-korean-resources-v1")).shard1),680,"all resource balances should persist locally");
   assert.deepEqual(errors,[],"uncaught errors after Box advisor checks: "+JSON.stringify(errors));
 
+  await page.goto(base+"guides/idle-farming.html?regression=experience-bus",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.querySelectorAll("#rows tr").length>0,{},{timeout:30000});
+  await page.locator("#kind").selectOption("exp");
+  await page.locator("#region").selectOption("kanto");
+  await page.locator("#speed").selectOption("standard");
+  await page.locator("#sort").selectOption("yield");
+  const farmingRankText=await page.locator("#rows").innerText();
+  assert.ok(farmingRankText.includes("R5 · 맛 보정 최대") && farmingRankText.includes("R0"),"experience farming table should disclose both maxed R5 and R0 investment tiers");
+  const whiteKyuremBus=await page.evaluate(async()=>{
+    const data=await fetch("../data/farming-0.6.29.json").then(r=>r.json());
+    const rows=data.routes.filter(x=>x.kind==="exp"&&x.ids?.length===1&&x.ids[0]===64602&&x.level===100&&x.tier==="full"&&x.trainees?.length===5);
+    const r0Solo=data.routes.filter(x=>x.kind==="exp"&&x.ids?.length===1&&x.ids[0]===64602&&x.tier==="r0"&&x.trainees?.length===5);
+    return {rows:rows.length,r0Solo:r0Solo.length,winRate:rows[0]?.standard?.winRate};
+  });
+  assert.ok(whiteKyuremBus.rows>0 && whiteKyuremBus.r0Solo===0 && whiteKyuremBus.winRate>=0.99,"White Kyurem solo 1+5 experience bus should be backed by the Lv.100 R5 simulation, not R0 data");
+
   await page.goto(base+"guides/shiny-priority.html?regression=1",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelectorAll("#items .priority-card").length>0,{},{timeout:30000});
   assert.equal(await page.locator("#pool").inputValue(),"regular","shiny priority should default to non-legendary Pokémon");
