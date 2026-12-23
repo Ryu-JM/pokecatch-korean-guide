@@ -20,7 +20,8 @@ export function buildCandidatePool(input, limit) {
   const mode = input.mode;
   const target = (available[mode] || []).find(x => String(x.id) === String(input.target));
   const damage = target?.damage || {};
-  const rows = dex.list.filter(p => index[p.id] && p.stats && p.topMoves?.length)
+  const allowed = Array.isArray(input.candidateIds) ? new Set(input.candidateIds.map(Number).filter(Number.isSafeInteger)) : null;
+  const rows = dex.list.filter(p => (!allowed || allowed.has(Number(p.id))) && index[p.id] && p.stats && p.topMoves?.length)
     .map(p => ({ id: p.id, dps: estimate(p, damage), bulk: (p.stats.hp || 0) + (p.stats.def || 0) + (p.stats.spd || 0) }));
   const dps = rows.slice().sort((a, b) => b.dps - a.dps).slice(0, Math.ceil(limit * 0.75));
   const bulk = rows.slice().sort((a, b) => b.bulk - a.bulk).slice(0, Math.floor(limit * 0.25));
