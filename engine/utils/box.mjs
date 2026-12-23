@@ -1,3 +1,4 @@
+import dex from '../data/pokemon-index.json' with {type:'json'};
 import rules from '../data/box-rules.json' with {type:'json'};
 import targets from '../data/win-targets.json' with {type:'json'};
 import db from '../data/win-rules.json' with {type:'json'};
@@ -92,7 +93,7 @@ export function parseBox(text){
 }
 
 export function boxMembers(box){
-  const got=new Set(box.shinyDex.flatMap(id=>[id,rules.forms[id]]));
+  const got=new Set(box.shinyDex.flatMap(id=>[id,dex[id]?.num===201?201:rules.forms[id]]));
   const bonuses={};
   for(const [region,pool] of Object.entries(rules.pools)){
     const n=pool.filter(id=>got.has(id)).length;
