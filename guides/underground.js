@@ -5,6 +5,7 @@ import alternativeRules from "../data/underground-party-options.json" with {type
 import {createPartyPlanner} from "../engine/utils/undergroundAlternatives.mjs";
 import review from "../data/underground-review.json" with {type:"json"};
 import {reviewedSchedule} from "../engine/utils/undergroundProjection.mjs";
+import reserveData from "../data/underground-reserves.json" with {type:"json"};
 const $=s=>document.querySelector(s),pk=new Map(dex.list.map(p=>[Number(p.id),p]));
 const name=id=>pk.get(Number(id))?.nameKo||pk.get(Number(id))?.name||"포켓몬 #"+id;
 const fmt=n=>Math.round(n).toLocaleString("ko-KR");
@@ -49,6 +50,40 @@ function renderFloorLadder(){
  $("#floor-ladder").innerHTML='<div class="tile" style="grid-column:1/-1"><b>'+themeNames[t.key]+' · '+label+'</b><p class="muted">최신 엔진 시뮬레이션 데이터가 아직 이 페이지에 반영되지 않았습니다. 잠시 후 새로고침해 주세요.</p></div>'+cards;
 }
 function renderPools(){const t=data.themes.find(x=>x.key===$("#theme").value)||data.themes[0],rows=t[$("#pool").value]||[];$("#theme-info").innerHTML='<div class="tile">추천 타입<b>'+t.types.map(x=>types[x]||x).join(" · ")+'</b></div><div class="tile">추천 포켓몬<b>'+rows.length+'마리</b></div><div class="tile">테마<b>'+themeNames[t.key]+'</b></div>';$("#mons").innerHTML=rows.slice(0,18).map((p,i)=>'<div class="tile">'+window.pkImage(p.id,name(p.id),64)+'<b>'+(i+1)+'. '+name(p.id)+'</b><span class="muted">#'+p.id+' · '+(p.isLegend?"전설":"비전설")+(p.isMega?" · 메가":"")+'</span><p>R0 점수 '+p.soloR0+' · R5 점수 '+(p.soloR5??"-")+'</p><p class="muted">추천 맛: '+(p.flavorKo||({辣:"매운맛",涩:"떫은맛",苦:"쓴맛",甜:"단맛",酸:"신맛"}[p.flavorZh]||"확인 필요"))+'</p></div>').join("");}
+let reserveMode="one";
+let reserveSelected=Math.max(0,reserveData.slots.findIndex(s=>s.target===73821));
+let reserveActive=0;
+let reserveGroup=0;
+const reserveTeams=Object.values(reserveData.teams);
+const signed=n=>(n>0?"+":"")+fmt(n);
+function reserveCategory(code){
+ const id=Math.abs(Number(code));
+ return code<0?"일반색":"이로치 · "+(reserveData.pools[id]||"전설");
+}
+function reserveMember(code,changed=false){
+ const id=Math.abs(Number(code));
+ return '<div class="reserve-member'+(changed?" is-replaced":"")+'">'+window.pkImage(id,name(id),56)+'<b>'+safe(name(id))+'</b><small>'+safe(reserveCategory(code))+'</small></div>';
+}
+function renderReserves(){
+ const mode=$("#reserve-mode").value||reserveMode;
+ reserveMode=mode;
+ const one=mode==="one";
+ $("#reserve-slot-wrap").hidden=!one;
+ $("#reserve-group-wrap").hidden=one;
+ if(one){
+  const slot=reserveData.slots[reserveSelected]||reserveData.slots[0];
+  const row=reserveData.teams[slot.team];
+  const choice=slot.choices[reserveActive]||slot.choices[0];
+  const ids=row.ids.map((id,i)=>i===slot.position?choice.id:id);
+  $("#reserve-summary").innerHTML='<div class="tile"><b>팀 '+safe(row.letter||String(slot.team+1))+' · '+safe(themeNames[row.cave]||row.cave)+'</b><p>교체 위치 '+(slot.position+1)+'번 · 기준 팀 샤드 등가 '+fmt(row.eq)+'</p><p>대체 후 '+fmt(choice.eq)+' · 변화 '+signed(choice.delta)+' · '+reserveData.runs+'회 표본</p></div>';
+  $("#reserve-result").innerHTML='<div class="reserve-trio">'+ids.map((id,i)=>reserveMember(id,i===slot.position)).join("")+'</div><h4>대체 후보 비교</h4><div class="reserve-choice-list">'+slot.choices.map((op,i)=>'<button type="button" data-reserve-choice="'+i+'" aria-pressed="'+(i===reserveActive)+'"><span><b>'+safe(name(Math.abs(op.id)))+'</b><small>'+safe(reserveCategory(op.id))+'</small></span><b>'+fmt(op.eq)+'</b><span>'+signed(op.delta)+'</span></button>').join("")+'</div><p class="muted">나머지 두 멤버는 고정하고 한 자리만 교체한 실측 결과입니다. 대체 후보는 해당 팀의 다른 두 멤버와 함께 사용합니다.</p>';
+ }else{
+  const plan=reserveData.plans[reserveGroup];
+  $("#reserve-summary").innerHTML='<div class="tile"><b>'+fmt(plan.eq)+' 샤드 등가 / 하루</b><p>원본 전체 팀 '+fmt(reserveData.eq)+' · 차이 '+signed(plan.delta)+' · 10개 팀 합산</p></div>';
+  $("#reserve-result").innerHTML='<div class="reserve-plan-grid">'+reserveTeams.map((team,i)=>'<article class="tile reserve-plan-team"><b>팀 '+safe(team.letter||String(i+1))+' · '+safe(themeNames[team.cave]||team.cave)+'</b><div class="reserve-trio">'+plan.ids[i].map((id,pos)=>reserveMember(id,id!==team.ids[pos])).join("")+'</div></article>').join("")+'</div><p class="muted">색이 강조된 멤버가 원래 파티에서 교체된 자리입니다. 각 시나리오의 10개 팀은 서로 다른 개체를 사용하도록 구성되어 있습니다.</p>';
+ }
+ $("#reserve-note").textContent='기준: Lv.100 · R5 · 최대 맛 보정 · 150층 시작 · '+reserveData.runs+'회 검증. 게임 내 파견을 자동 실행하지 않는 참고용 대체 파티 데이터입니다.';
+}
 function renderStamina(){const s=data.stamina;$("#stamina").innerHTML=[["파티 인원",s.teamSize+"마리"],["기본 슬롯",s.baseSlots+"개"],["최대 슬롯",s.maxSlots+"개"],["기본 일일 원정",s.baseDailyTrips+"회"],["최대 일일 원정",s.maxDailyTrips+"회"],["최대 층수",fmt(s.maxFloors)+"층"],["추가 슬롯 비용",s.slotCosts.map(fmt).join(" / ")],["최대 고유 포켓몬",s.maxUniqueMons+"마리"]].map(x=>'<div class="tile">'+x[0]+'<b>'+x[1]+'</b></div>').join("");$("#schedules").innerHTML=Object.entries(data.pushSchedules).map(([key,v])=>'<div class="tile" style="margin:8px 0"><h3>'+({nonLegendNoFarmMega:"비전설 · 메가 파밍 제외",nonLegend:"비전설",noLegOrFarmMega:"전설 제외 · 메가 파밍 제외",noFarmRegMega:"일반 메가 파밍 제외",noLegMega:"전설 메가 제외",withLegend:"전설 포함"}[key]||key)+'</h3><p>원정 '+v.tripCount+'회 · 샤드 환산 '+fmt(v.totalShardEq)+' · 총 소요 '+mins(v.totalDurationMin)+'</p><p class="muted">최장 단일 원정 '+mins(v.maxSingleMin)+' · 슬롯 최장 '+mins(v.maxSlotMin)+'</p></div>').join("");}
 const frozenDaily=await fetch("../data/underground-daily-batches-0.6.232.json").then(r=>{if(!r.ok)throw Error("daily data HTTP "+r.status);return r.json()});
 const daily=reviewedSchedule(frozenDaily,review);
@@ -142,9 +177,15 @@ $("#start-plan").addEventListener("click",()=>{const route=routeFor();if(state.p
 $("#complete-wave").addEventListener("click",()=>{const r=routeFor();if(r&&state.wave<r.waves.length){state.wave++;saveState();renderDaily();}});
 $("#undo-wave").addEventListener("click",()=>{state.wave=Math.max(0,state.wave-1);saveState();renderDaily();});
 $("#reset-plan").addEventListener("click",()=>{state.picked=[];state.confirmed=false;state.wave=0;state.choices={};state.editing=null;saveState();renderDaily();});
+$("#reserve-mode").addEventListener("change",()=>{reserveActive=0;renderReserves();});
+$("#reserve-slot").addEventListener("change",()=>{reserveSelected=Number($("#reserve-slot").value);reserveActive=0;renderReserves();});
+$("#reserve-group").addEventListener("change",()=>{reserveGroup=Number($("#reserve-group").value);renderReserves();});
+$("#reserve-result").addEventListener("click",e=>{const b=e.target.closest("[data-reserve-choice]");if(!b)return;reserveActive=Number(b.dataset.reserveChoice);renderReserves();});
 $("#progress-theme").innerHTML=data.themes.map(t=>'<option value="'+t.key+'">'+(themeNames[t.key]||t.key)+'</option>').join("");
 $("#progress-theme").addEventListener("change",renderFloorLadder);
 $("#progress-stage").addEventListener("change",renderFloorLadder);
 $("#theme").innerHTML=data.themes.map(t=>'<option value="'+t.key+'">'+(themeNames[t.key]||t.key)+'</option>').join("");
 ["theme","pool"].forEach(id=>$("#"+id).addEventListener("change",renderPools));
-readState();renderPools();renderStamina();renderDaily();renderFloorLadder();
+$("#reserve-slot").innerHTML=reserveData.slots.map((slot,i)=>'<option value="'+i+'">팀 '+safe(reserveData.teams[slot.team].letter||String(slot.team+1))+' · '+safe(name(slot.target))+'</option>').join("");
+$("#reserve-group").innerHTML=["원시·메가 전설 4종 부족","4종 형태 모두 없음","이로치 전설 22종 없음","전설 사용 불가"].map((label,i)=>'<option value="'+i+'">'+label+'</option>').join("");
+readState();renderPools();renderStamina();renderDaily();renderFloorLadder();renderReserves();
