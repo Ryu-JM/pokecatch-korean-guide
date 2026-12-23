@@ -24,9 +24,12 @@ function opts(){
  }else if(mode==="mega"){
   tier.innerHTML='<option value="1">R1 (고정)</option>';
   tier.disabled=true;
- }else{
+ }else if(mode==="underground"){
   tier.innerHTML='<option value="0">R0</option>';
   tier.disabled=true;
+ }else{
+  tier.disabled=false;
+  tier.innerHTML=[0,1,2,3,4,5].map(n=>'<option value="'+n+'">R'+n+'</option>').join("");
  }
 }
 
