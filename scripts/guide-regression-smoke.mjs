@@ -57,6 +57,14 @@ try {
   assert.equal(await firstRegion.locator(".setup-starter").inputValue(),"1","Kanto default setup should select Bulbasaur");
   assert.equal(await firstRegion.locator(".setup-fossil").inputValue(),"dome-fossil","Kanto default setup should select Dome Fossil");
   assert.equal(await firstChapter.locator(".branch-content").getAttribute("data-branch-index"),"6","default Bulbasaur + Dome Fossil + easy pool must map to official branch 6");
+  const extraTeams=firstChapter.locator(".rm-extra-teams");
+  await ensureOpen(extraTeams);
+  const extraSelect=extraTeams.locator(".extra-team-select");
+  assert.equal(await extraSelect.locator("option").count(),8,"the seven remaining original team candidates should be selectable");
+  await extraSelect.selectOption("3");
+  assert.equal(await extraTeams.locator(".extra-team-result .mon-card").count(),6,"selecting an additional team should render all six Pokémon");
+  await extraSelect.selectOption("");
+  assert.equal(await extraTeams.locator(".extra-team-result .party").count(),0,"clearing the extra team selection should clear its card");
   await firstRegion.locator(".setup-starter").selectOption("4");
   assert.equal(await firstChapter.locator(".branch-content").getAttribute("data-branch-index"),"8","switching to Charmander must update the official branch mapping");
   await firstRegion.locator(".setup-starter").selectOption("1");
