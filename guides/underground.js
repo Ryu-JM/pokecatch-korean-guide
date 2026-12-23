@@ -1,5 +1,8 @@
 import data from "../data/underground-full.json" with {type:"json"};
 import dex from "../data/pokedex.json" with {type:"json"};
+import alternativeData from "../data/underground-daily-alternatives.json" with {type:"json"};
+import alternativeRules from "../data/underground-party-options.json" with {type:"json"};
+import {createPartyPlanner} from "../engine/utils/undergroundAlternatives.mjs";
 const $=s=>document.querySelector(s),pk=new Map(dex.list.map(p=>[Number(p.id),p]));
 const name=id=>pk.get(Number(id))?.nameKo||pk.get(Number(id))?.name||"포켓몬 #"+id;
 const fmt=n=>Math.round(n).toLocaleString("ko-KR");
@@ -48,12 +51,47 @@ function renderStamina(){const s=data.stamina;$("#stamina").innerHTML=[["파티 
 const daily=await fetch("../data/underground-daily-batches-0.6.232.json").then(r=>{if(!r.ok)throw Error("daily data HTTP "+r.status);return r.json()});
 const growthSim=await fetch("../data/underground-growth-sim.json").then(r=>r.ok?r.json():null).catch(()=>null);
 const storageKey="pc-kr-underground-daily:"+daily.schema+":"+daily.build;
-const state={picked:[],profile:daily.defaultProfile,confirmed:false,wave:0};
-function readState(){try{const s=JSON.parse(localStorage.getItem(storageKey)||"null");if(s){state.picked=[...new Set((s.picked||[]).filter(k=>daily.themeKeys.includes(k)))].slice(0,daily.limits.slots);state.profile=["allRobust","fourWaves"].includes(s.profile)?s.profile:daily.defaultProfile;state.confirmed=!!s.confirmed&&state.picked.length===daily.limits.slots;state.wave=Math.max(0,Math.min(Number(s.wave)||0,10));}}catch{}}
+const planner=createPartyPlanner(alternativeData,alternativeRules);
+const state={picked:[],profile:daily.defaultProfile,confirmed:false,wave:0,choices:{},editing:null};
+function readState(){try{const s=JSON.parse(localStorage.getItem(storageKey)||"null");if(s){state.picked=[...new Set((s.picked||[]).filter(k=>daily.themeKeys.includes(k)))].slice(0,daily.limits.slots);state.profile=["allRobust","fourWaves"].includes(s.profile)?s.profile:daily.defaultProfile;state.confirmed=!!s.confirmed&&state.picked.length===daily.limits.slots;state.wave=Math.max(0,Math.min(Number(s.wave)||0,10));const route=routeFor();state.choices=planner.compatible&&state.profile==="allRobust"&&route?planner.restore(s.choices,route.waves):{};}}catch{}}
 function saveState(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{}}
 function routeFor(){if(state.picked.length!==daily.limits.slots)return null;const missing=daily.themeKeys.filter(k=>!state.picked.includes(k));return daily.profiles[state.profile].routes.find(r=>r.missing.length===missing.length&&missing.every(k=>r.missing.includes(k)))||null;}
 function teamMap(){return new Map(daily.profiles[state.profile].teams.map(t=>[t.id,t]));}
-function teamCard(t){return '<article class="dispatch-team"><b>팀 '+safe(t.id)+' · '+themeNames[t.key]+'</b><p>출발 F'+fmt(t.fromFloor)+' · 평균 도달 F'+fmt(t.holdout.meanFloor)+' · 평균 소요 '+mins(t.holdout.meanMin)+'</p><p>샤드 등가 '+fmt(t.holdout.meanEq)+' · 검증 표본 '+t.holdout.runs+'회</p><div class="pk-inline">'+t.ids.map(id=>window.pkImage(id,name(id),48)).join("")+'</div><small>'+t.ids.map(id=>safe(name(id))).join(" · ")+'</small></article>';}
+function altBadge(code){
+ const meta=alternativeRules.members[code]||{};
+ return (code>0?"이로치":"일반색")+(meta.pool&&meta.pool!=="ordinary"?" · "+meta.pool:"");
+}
+function altTaste(code){
+ const meta=alternativeRules.members[code]||{};
+ const tastes={辣:"매운맛",涩:"떫은맛",酸:"신맛",苦:"쓴맛",甜:"단맛"};
+ return [meta.flavor&&tastes[meta.flavor]?tastes[meta.flavor]+" +20%":"",meta.hate&&tastes[meta.hate]?"싫어함 "+tastes[meta.hate]:""].filter(Boolean).join(" · ");
+}
+function altMetric(teamId,codes,base){
+ const row=planner.stats(teamId,codes);
+ if(!row)return codes.join()===base.ids.join()?"기준 팀 측정값 사용":"이 조합은 실측 수익 데이터가 없습니다.";
+ const delta=Math.round(row.eq)-Math.round(base.eq);
+ return "실측 샤드 등가 "+fmt(row.eq)+" · 평균 F"+Number(row.floor).toFixed(1)+" · 최소 F"+Number(row.min).toFixed(1)+(codes.join()===base.ids.join()?"":" · 원래 팀 대비 "+(delta>0?"+":"")+fmt(delta));
+}
+function teamCard(t){
+ const base=alternativeData.teams[t.id];
+ const editable=planner.compatible&&state.profile==="allRobust"&&!!base;
+ const codes=editable?planner.current(t.id,state.choices):t.ids;
+ const changed=editable&&codes.join()!==base.ids.join();
+ const memberHtml=codes.map((code,i)=>{
+  const pos=alternativeRules.slots[t.id]?.includes(i);
+  const open=state.editing?.teamId===t.id&&state.editing?.pos===i;
+  const options=pos&&open?planner.alternatives(t.id,i,state.choices):[];
+  const candidates=options.slice(0,12).map(o=>'<option value="'+safe(o.token)+'">'+safe(name(Math.abs(o.code)))+' · '+altBadge(o.code)+' · '+(o.stats?fmt(o.stats.eq)+" 등가":"미실측")+'</option>').join("");
+  return '<div class="alt-member">'+window.pkImage(Math.abs(code),name(Math.abs(code)),48)+'<b>'+safe(name(Math.abs(code)))+'</b><small>'+altBadge(code)+'</small><small>'+safe(altTaste(code))+'</small>'+(pos?'<button type="button" data-alt-open="'+safe(t.id)+':'+i+'">'+(open?"닫기":"교체")+'</button>':"")+(open?'<div class="alt-edit"><input type="search" data-alt-search="'+safe(t.id)+':'+i+'" placeholder="후보 포켓몬 검색"><select data-alt-choice="'+safe(t.id)+':'+i+'"><option value="">교체 후보 선택</option>'+candidates+'</select><small>상위 12개 표시 · 검색하면 다른 후보도 찾을 수 있습니다.</small></div>':"")+'</div>';
+ }).join("");
+ let regularButton="";
+ if(editable){
+  const regular=codes.map((code,i)=>code===base.ids[i]&&alternativeRules.members[code]?.legend?-code:code);
+  const token=planner.encode(t.id,regular);
+  if(regular.join()!==codes.join()&&planner.accepts(t.id,token,state.choices))regularButton='<button type="button" data-alt-regular="'+safe(t.id)+'">전설 일반색으로</button>';
+ }
+ return '<article class="dispatch-team"><b>팀 '+safe(t.id)+' · '+themeNames[t.key]+'</b><p>출발 F'+fmt(t.fromFloor)+' · 평균 도달 F'+fmt(t.holdout.meanFloor)+' · 평균 소요 '+mins(t.holdout.meanMin)+'</p><p>샤드 등가 '+fmt(t.holdout.meanEq)+' · 검증 표본 '+t.holdout.runs+'회</p><p class="muted">'+(editable?altMetric(t.id,codes,base):"원본 검증 파티")+'</p><div class="alt-members">'+memberHtml+'</div>'+(editable?'<div class="box-actions">'+regularButton+(changed?'<button type="button" data-alt-reset="'+safe(t.id)+'">이 팀 원래 구성 복원</button>':"")+'</div>':"")+'</article>';
+}
 function renderDaily(){
  const labels=daily.themeKeys.map(k=>'<button type="button" data-cave="'+k+'" aria-pressed="'+state.picked.includes(k)+'">'+(state.picked.includes(k)?"✓ ":"○ ")+themeNames[k]+'</button>').join("");
  $("#cave-picker").innerHTML=labels;
@@ -71,12 +109,36 @@ function renderDaily(){
  $("#undo-wave").disabled=state.wave===0;
  $("#all-waves").innerHTML=waves.map((w,i)=>'<section class="tile"><b>파동 '+(i+1)+(i<state.wave?" · 수령 기록 완료":i===state.wave?" · 현재":" · 대기")+'</b><p>'+w.map(t=>safe(themeNames[t.key])+" · 팀 "+t.id).join(" / ")+'</p></section>').join("");
 }
+
+// Alternative party controls are constrained by the original same-day identity rules.
+$("#current-wave").addEventListener("click",e=>{
+ const open=e.target.closest("[data-alt-open]");
+ if(open){const [teamId,pos]=open.dataset.altOpen.split(":");state.editing=state.editing?.teamId===teamId&&state.editing?.pos===Number(pos)?null:{teamId,pos:Number(pos)};renderDaily();return;}
+ const reset=e.target.closest("[data-alt-reset]");
+ if(reset){delete state.choices[reset.dataset.altReset];state.editing=null;saveState();renderDaily();return;}
+ const regular=e.target.closest("[data-alt-regular]");
+ if(regular){const id=regular.dataset.altRegular,base=alternativeData.teams[id],codes=planner.current(id,state.choices);const next=codes.map((code,i)=>code===base.ids[i]&&alternativeRules.members[code]?.legend?-code:code);const token=planner.encode(id,next);if(planner.accepts(id,token,state.choices)){state.choices[id]=token;state.editing=null;saveState();renderDaily();}}
+});
+$("#current-wave").addEventListener("input",e=>{
+ const input=e.target.closest("[data-alt-search]");if(!input)return;
+ const [teamId,pos]=input.dataset.altSearch.split(":");
+ const select=input.parentElement.querySelector("[data-alt-choice]");
+ const term=input.value.trim().toLowerCase();
+ const rows=planner.alternatives(teamId,Number(pos),state.choices).filter(o=>!term||name(Math.abs(o.code)).toLowerCase().includes(term)).slice(0,30);
+ select.innerHTML='<option value="">교체 후보 선택</option>'+rows.map(o=>'<option value="'+safe(o.token)+'">'+safe(name(Math.abs(o.code)))+' · '+altBadge(o.code)+' · '+(o.stats?fmt(o.stats.eq)+" 등가":"미실측")+'</option>').join("");
+});
+$("#current-wave").addEventListener("change",e=>{
+ const select=e.target.closest("[data-alt-choice]");if(!select||!select.value)return;
+ const [teamId]=select.dataset.altChoice.split(":");
+ if(planner.accepts(teamId,select.value,state.choices)){state.choices[teamId]=select.value;state.editing=null;saveState();renderDaily();}
+});
+
 $("#cave-picker").addEventListener("click",e=>{const b=e.target.closest("[data-cave]");if(!b||state.confirmed)return;const k=b.dataset.cave;if(state.picked.includes(k))state.picked=state.picked.filter(x=>x!==k);else if(state.picked.length<4)state.picked.push(k);saveState();renderDaily();});
-$("#profile-picker").addEventListener("click",e=>{const b=e.target.closest("[data-profile]");if(!b||state.confirmed)return;state.profile=b.dataset.profile;saveState();renderDaily();});
-$("#start-plan").addEventListener("click",()=>{if(state.picked.length!==4||!routeFor())return;state.confirmed=true;state.wave=0;saveState();renderDaily();});
+$("#profile-picker").addEventListener("click",e=>{const b=e.target.closest("[data-profile]");if(!b||state.confirmed)return;state.profile=b.dataset.profile;state.editing=null;saveState();renderDaily();});
+$("#start-plan").addEventListener("click",()=>{const route=routeFor();if(state.picked.length!==4||!route)return;state.confirmed=true;state.wave=0;state.editing=null;state.choices=state.profile==="allRobust"&&planner.compatible?planner.restore(state.choices,route.waves):{};saveState();renderDaily();});
 $("#complete-wave").addEventListener("click",()=>{const r=routeFor();if(r&&state.wave<r.waves.length){state.wave++;saveState();renderDaily();}});
 $("#undo-wave").addEventListener("click",()=>{state.wave=Math.max(0,state.wave-1);saveState();renderDaily();});
-$("#reset-plan").addEventListener("click",()=>{state.picked=[];state.confirmed=false;state.wave=0;saveState();renderDaily();});
+$("#reset-plan").addEventListener("click",()=>{state.picked=[];state.confirmed=false;state.wave=0;state.choices={};state.editing=null;saveState();renderDaily();});
 $("#progress-theme").innerHTML=data.themes.map(t=>'<option value="'+t.key+'">'+(themeNames[t.key]||t.key)+'</option>').join("");
 $("#progress-theme").addEventListener("change",renderFloorLadder);
 $("#progress-stage").addEventListener("change",renderFloorLadder);
