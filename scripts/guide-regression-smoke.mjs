@@ -233,9 +233,9 @@ try {
   await page.waitForFunction(()=>document.querySelectorAll("#rm-legend-wave option").length>=10,{},{timeout:30000});
   assert.ok(await page.locator("#rm-legend-wave-result .rm-tile").count()>0,"legendary route should render wave steps");
   assert.ok((await page.locator("#rm-legend-wave-result").innerText()).includes("해금"),"legendary route should show per-Pokémon unlock conditions");
-  const waveCoverage=await page.evaluate(()=>{
-    const data=window.__roadmapSnowballData;
-    return data?{steps:data.mainSteps.length,waves:[...new Set(data.mainSteps.map(x=>x.wave))].length,elitePrereqs:data.elitePrereqs.length,specialSteps:data.specialSteps.length}:null;
+  const waveCoverage=await page.evaluate(async()=>{
+    const data=await fetch("../data/snowball.json").then(r=>r.json());
+    return {steps:data.mainSteps.length,waves:[...new Set(data.mainSteps.map(x=>x.wave))].length,elitePrereqs:data.elitePrereqs.length,specialSteps:data.specialSteps.length};
   });
   assert.equal(waveCoverage?.steps,58,"legendary snowball route should retain all 58 main steps");
   assert.equal(waveCoverage?.waves,14,"legendary snowball route should expose all 14 waves");
