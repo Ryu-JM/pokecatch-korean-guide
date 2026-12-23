@@ -20,6 +20,7 @@ on:
       - 'data-v2/**'
       - 'scripts/site-data.smoke.mjs'
       - 'scripts/optimizer.smoke.mjs'
+      - 'scripts/underground-alternatives.smoke.mjs'
       - 'scripts/site-links.smoke.mjs'
       - 'scripts/i18n-smoke.mjs'
       - 'scripts/daily-raids.smoke.mjs'
@@ -68,6 +69,8 @@ jobs:
         run: node scripts/box-tools.smoke.mjs
       - name: Check Box request and inventory engine
         run: node scripts/box-request.smoke.mjs
+      - name: Check underground daily party alternatives
+        run: node scripts/underground-alternatives.smoke.mjs
       - name: Check daily raid archive
         run: node scripts/daily-raids.smoke.mjs
       - name: Check site links and simulator modes
