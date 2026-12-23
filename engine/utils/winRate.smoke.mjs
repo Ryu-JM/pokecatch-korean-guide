@@ -46,7 +46,7 @@ process.stdout.write('win-rate smoke tests passed: 18 modes; deterministic seed,
 
 {
   const progress = [];
-  const sample = { mode: 'zone', target: available.zone[0].id, tier: 0, team: party('zone'), runs: 10, seed: 20261222 };
+  const sample = { mode: 'underground', target: available.underground[0].id, fromFloor: 150, tier: 0, team: party('underground'), runs: 10, seed: 20261222 };
   const result = simulateBatch(sample, value => progress.push(value));
   assert.equal(result.n, 10, 'Box Worker batch sample count');
   assert.deepEqual(progress, [5], 'Box Worker should emit partial progress while processing a batch');
