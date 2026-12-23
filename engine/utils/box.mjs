@@ -15,7 +15,7 @@ export function pickBox(s){
   const factoryIndices=[];
   function add(m,source){
     // Borrowed expedition copies are never part of the player's owned Box.
-    if(m.lent)return;
+    if(!m||m.lent)return;
     const reg=m.reg==='kanto2'?'johto':m.reg||'kanto';
     const up={};
     for(const k of stats)if(m.taste?.up?.[k])up[k]=Number(m.taste.up[k]);
