@@ -28,7 +28,7 @@ function render(){
   const best=candidates[0];if(!best)return '<article class="best-card"><small>'+modeNames[mode]+'</small><p>조건에 맞는 경로가 없습니다.</p></article>';
   const value=kind==="soul"?fmt(mean(best[mode].souls))+"개":kind==="berry"?fmt(mean(best[mode].berryExpected))+"개":kind==="gold"&&sort==="money"?fmt(mean(best[mode].total))+"골드":fmt(mainMetric(best,mode,kind));
   const label=kind==="exp"?"파티 경험치/시간":kind==="gold"?(sort==="money"?"골드 총가치/시간":"직접 획득 골드/시간"):kind==="berry"?"벨루열매 기대/시간":"영혼/시간";
-  return '<article class="best-card"><small>'+modeNames[mode]+' 1위 · '+reg[best.region]+' Ch.'+best.chapter+(best.end!==best.chapter?"–"+best.end:"")+'</small><b>'+esc(best.label?.[1]||best.label?.[0]||"")+'</b><strong>'+value+'</strong><small>'+label+' · 승률 '+(best.winRate==null?"미측정":(best.winRate*100).toFixed(1)+"%")+'</small></article>';
+  return '<article class="best-card"><small>'+modeNames[mode]+' 1위 · '+reg[best.region]+' Ch.'+best.chapter+(best.end!==best.chapter?"–"+best.end:"")+' · '+tierLabel(best)+'</small><b>'+esc(best.label?.[1]||best.label?.[0]||"")+'</b><strong>'+value+'</strong><small>'+label+' · 승률 '+(best.winRate==null?"미측정":(best.winRate*100).toFixed(1)+"%")+'</small></article>';
  }).join("");
  $("#mainYieldHead").textContent=metricLabel(kind);$("#moneyHead").textContent=kind==="gold"?"골드 총가치":"골드 수익";
  renderBest(list,speed,kind,sort);
