@@ -52,6 +52,20 @@ try {
   assert.equal(progressionAudit.schema,"pokecatch-progression-setup-v1");
   assert.equal(progressionAudit.chapters,102,"all 102 regional chapters should have current official setup mappings");
   assert.deepEqual(progressionAudit.missing,[],"every official starter/fossil branch mapping should resolve to a local branch");
+  const recommendationAudit=await page.evaluate(async()=>{
+    const files=["progression-kanto.json","progression-johto.json","progression-hoenn.json","progression-sinnoh.json","progression-unova.json","progression-kalos-a.json","progression-kalos-b.json"];
+    const chapters=(await Promise.all(files.map(file=>fetch("../data/"+file).then(r=>r.json())))).flatMap(x=>x.chapters);
+    const branches=chapters.flatMap(ch=>ch.branches.map(branch=>({chapter:ch.chapterNo,branch})));
+    const withoutQualified=branches.filter(x=>!x.branch.teams?.some(team=>Number(team.winRate)>=80));
+    const target=chapters.find(ch=>ch.chapterNo===38).branches[6];
+    const root=document.createElement("div");root.innerHTML=renderBranch(target,38);
+    const shown=[...root.querySelectorAll(".party .metrics")].map(el=>Number(el.textContent.match(/승률\\s+([\\d.]+)/)?.[1]));
+    return {branchCount:branches.length,withoutQualified:withoutQualified.length,shown,note:root.textContent.includes("승률 80% 미만 후보")};
+  });
+  assert.equal(recommendationAudit.branchCount,1173,"all story branches should be audited for the 80% win-rate threshold");
+  assert.equal(recommendationAudit.withoutQualified,0,"every story branch should retain at least one party meeting the 80% win-rate threshold");
+  assert.ok(recommendationAudit.shown.length>0 && recommendationAudit.shown.every(rate=>rate>=80),"visible story recommendations must all meet the 80% win-rate threshold");
+  assert.ok(recommendationAudit.note,"sub-80% alternatives should be disclosed as excluded rather than recommended");
   const firstRegion=page.locator("#region-list .region-panel").first();
   await ensureOpen(firstRegion);
   const firstChapter=firstRegion.locator(".chapter").first();
