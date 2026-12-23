@@ -14,7 +14,7 @@ function pickBox(s){
  const shinyDex=Object.keys(s.dex??{}).filter(id=>s.dex[id]?.shiny).map(Number),under=s.under,run=s.candy?.run;
 
  const underground=under?{extra:under.extra??0,slots:Math.max(1+(under.extra??0),under.slots?.length??0),best:under.best??0}:undefined;
- return{format:"pc-box-1",mons,shinyDex,autoSwitch:s.autoSwitch!==false,linkTo,...underground&&{underground},...factoryIndices&&{factoryIndices}};
+ return{format:"pc-box-1",mons,shinyDex,autoSwitch:s.autoSwitch!==false,linkTo,...underground&&{underground},...run&&{factoryIndices}};
 }
 function downloadBox(select){if(location.origin!=="https://pokecatch-online.app")return alert("게임 페이지에서 실행하세요.");const raw=localStorage.getItem("gachamon-save-v1");if(!raw)return alert("이 브라우저에서 게임 저장 데이터를 찾지 못했습니다.");try{const file=new Blob([JSON.stringify(select(JSON.parse(raw)))],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="pokecatch-box.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}catch(e){alert("Box 추출 실패: "+e.message)}}
 const bookmark="javascript:(()=>{const s=document.createElement('script');s.src='https://pokecatch-korean-guide.vercel.app/tools/box-export.js';document.head.appendChild(s)})()";
