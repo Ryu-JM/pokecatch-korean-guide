@@ -232,11 +232,32 @@ try {
   assert.ok((await page.locator("#shiny-endgame-roadmap").innerText()).includes("각 보스의 정예 V"),"shiny capture should require the final stage of every Legendary Mega Raid");
   assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
 
+  assert.equal(await page.locator('#growth a[href="./underground-box.html"]').count(),1,"roadmap should link to the daily underground dispatch planner");
+  await page.evaluate(()=>{
+    localStorage.setItem("pokecatch-korean-box-v1",JSON.stringify({
+      format:"pc-box-1",shinyDex:[],autoSwitch:true,mons:[
+        {id:1,level:100,rank:0,shiny:false,source:"box",away:false,up:{},h:"",ban:[]}
+      ],underground:{extra:3,slots:4,best:150}
+    }));
+  });
+  await page.goto(base+"guides/underground-box.html?regression=1",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.querySelector("#file-info")?.innerText.includes("자동 불러오기 완료"),{},{timeout:30000});
+  assert.ok((await page.locator("#file-info").innerText()).includes("동굴 슬롯 4개"),"underground planner should load saved Box slot capacity");
+  assert.equal(await page.locator("#themes input[type=checkbox]").count(),6,"all six cave themes should be selectable");
+  for(const theme of await page.locator("#themes input[type=checkbox]").all()) {
+    if(await page.locator("#themes input:checked").count()===4)break;
+    await theme.check();
+  }
+  assert.equal(await page.locator("#themes input:checked").count(),4,"four unlocked caves should be selectable");
+  assert.equal((await page.locator("#theme-count").innerText()).trim(),"4/4","cave selector should enforce the four-slot capacity");
+  assert.ok((await page.locator("main").innerText()).includes("하루 최대 10회"),"daily planner should disclose the ten-trip limit");
+  assert.deepEqual(errors,[],"uncaught errors in underground planner: "+JSON.stringify(errors));
+
   await page.goto(base+"shiny.html?regression=1",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelectorAll("#shiny-list .shiny-row").length>0,{},{timeout:30000});
   assert.equal(await page.locator("#shiny-rarity").count(),0,"rarity sort/filter control should be removed");
   assert.equal(await page.locator("#shiny-list .unscored").count(),0,"unscored Pokémon should not appear");
   assert.ok((await page.locator("#shiny-total").innerText()).trim().length>0);
   assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
-  console.log("Guide regression smoke passed: 102 story gates, zero-overlap cave parties, regional leagues, legendary and Mega raids, world boss, tower, and shiny roadmaps.");
+  console.log("Guide regression smoke passed: 102 story gates, zero-overlap cave parties, four-slot daily underground planner, regional leagues, legendary and Mega raids, world boss, tower, and shiny roadmaps.");
 } finally { await browser.close(); }
