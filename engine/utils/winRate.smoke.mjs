@@ -37,6 +37,12 @@ for (const encounter of cases) {
   assert.equal(first.n, 100, encounter.mode + ': trial count');
   assert.ok(first.rate >= 0 && first.rate <= 1, encounter.mode + ': result rate range');
   assert.equal(first.interval.length, 2, encounter.mode + ': confidence interval');
+  if (['elite','zone','roam','mega','chroma','chapterRaid','league'].includes(encounter.mode)) {
+    assert.ok(Number.isFinite(first.avgFainted), encounter.mode + ': average fainted count is reported');
+  }
+  if (['tower','candy','underground'].includes(encounter.mode) && first.scheduled?.lowest?.end) {
+    assert.equal(typeof first.scheduled.lowest.end.stalled, 'boolean', encounter.mode + ': climb report retains stall/limit diagnosis');
+  }
   assert.deepEqual(first.interval, second.interval, encounter.mode + ': deterministic replay');
   assert.equal(first.rate, second.rate, encounter.mode + ': deterministic rate');
   assert.ok(progress.length > 0, encounter.mode + ': progress callback');
