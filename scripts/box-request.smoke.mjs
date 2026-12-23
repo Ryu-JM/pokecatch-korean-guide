@@ -37,4 +37,10 @@ assert.equal(partial.status, "partial", "one dispatch is not misreported as a co
 assert.equal(partial.missingTrips, 7, "daily plan reports remaining dispatches");
 assert.equal(requestContext({ ...input, night: undefined, context: { simulation: true, night: "false" } }).status, "invalid",
   "invalid night context is rejected");
-console.log("Box request smoke passed: inventory, context gates, availability, legal teams and daily dispatch validation.");
+const unknownBox={...box,linkTo:null};
+const unknownStock=inventory(2,unknownBox);
+const unknownScope=requestContext({...input,revision:2,box:unknownBox},unknownStock);
+assert.equal(unknownScope.status,"ready","missing region link must not block an underground plan");
+assert.equal(unknownScope.eligibility.every(x=>x.reason===""),true,"unknown region metadata does not silently exclude members");
+assert.equal(capacity(unknownScope).possible,true,"unknown region metadata still permits team planning");
+console.log("Box request smoke passed: inventory, context gates, unknown-region fallback, legal teams and daily dispatch validation.");
