@@ -286,7 +286,7 @@ try {
     await page.goto(base+route+"?korean-audit=1",{waitUntil:"domcontentloaded"});
     await page.waitForTimeout(900);
     const visible=await page.locator("body").innerText();
-    const hits=[...new Set(visible.match(/[\\u3400-\\u9fff]{1,16}/g)||[])];
+    const hits=[...new Set(visible.match(/[\u3400-\u9fff]{1,16}/g)||[])];
     if(hits.length)koreanAudit.push({route,hits:hits.slice(0,12)});
   }
   assert.deepEqual(koreanAudit,[],"visible Chinese remains on Korean guide pages: "+JSON.stringify(koreanAudit));
