@@ -1,6 +1,7 @@
 (() => {
  const $ = s => document.querySelector(s);
  const kind = document.body.dataset.kind || "rank";
+ let model = {};
  const typeNames = {normal:"노말",fire:"불꽃",water:"물",electric:"전기",grass:"풀",ice:"얼음",fighting:"격투",poison:"독",ground:"땅",flying:"비행",psychic:"에스퍼",bug:"벌레",rock:"바위",ghost:"고스트",dragon:"드래곤",dark:"악",steel:"강철",fairy:"페어리"};
  const terms=[
   [/传说宝石池/g,"전설 보석"],[/稀有宝石池/g,"희귀 보석"],[/罕见宝石池/g,"일반 보석"],[/传说/g,"전설"],[/稀有/g,"희귀"],[/罕见/g,"일반"],
@@ -27,13 +28,14 @@
   const bars=metrics.map(([label,value])=>'<div class="priority-bar"><div><small>'+label+'</small><b>'+fmt(value)+'</b></div><span><i style="width:'+Math.max(0,Math.min(100,Number(value)||0))+'%"></i></span></div>').join("");
   const hits=item.hits||{};
   const usage='정예 '+(hits.elite??0)+'회 · 블록 보스 '+(hits.bloc??0)+'회 · 사탕 공장 '+(hits.candy??0)+'회 · 지하 통로 '+(hits.ug??0)+'회';
-  return '<article class="priority-card" data-pokemon-id="'+item.id+'"><div class="priority-top"><div class="priority-rank">'+rank+'</div>'+window.pkImage(item.spriteId||item.id,name,84)+'<div class="priority-name"><strong>'+esc(name)+'</strong><small>#'+(item.num||item.id)+' · '+esc(types)+'</small><small>'+esc(meta)+'</small></div></div><div class="priority-bars">'+bars+'</div><p>'+esc(detail)+'</p><details><summary>활용 지표 자세히 보기</summary><p>'+esc(usage)+'</p><p>최종 콘텐츠 점수: 정예 '+fmt(item.endDetail?.elite)+' · 블록 보스 '+fmt(item.endDetail?.bloc)+' · 사탕 공장 '+fmt(item.endDetail?.candy)+' · 지하 통로 '+fmt(item.endDetail?.ug)+'</p><p>자원 점수: 지하 통로 '+fmt(item.resDetail?.ug)+' · 블록 보스 '+fmt(item.resDetail?.bloc)+' · 사탕 공장 '+fmt(item.resDetail?.candy)+'</p><p>종합 점수 산식: 최종 콘텐츠 '+Math.round((data.model?.comboWeights?.end??0.5)*100)+'% + 자원 효율 '+Math.round((data.model?.comboWeights?.res??0.5)*100)+'%. 최종 콘텐츠는 정예·블록 보스·사탕 공장·지하 통로를 각각 '+Math.round((data.model?.endWeights?.elite??0.25)*100)+'% 반영합니다. 자원 효율은 획득 효율 60%와 소비 비용 효율 40%를 반영하며, 획득 효율은 지하 통로·블록 보스·사탕 공장을 각각 33.3% 반영합니다.</p></details></article>';
+  return '<article class="priority-card" data-pokemon-id="'+item.id+'"><div class="priority-top"><div class="priority-rank">'+rank+'</div>'+window.pkImage(item.spriteId||item.id,name,84)+'<div class="priority-name"><strong>'+esc(name)+'</strong><small>#'+(item.num||item.id)+' · '+esc(types)+'</small><small>'+esc(meta)+'</small></div></div><div class="priority-bars">'+bars+'</div><p>'+esc(detail)+'</p><details><summary>활용 지표 자세히 보기</summary><p>'+esc(usage)+'</p><p>최종 콘텐츠 점수: 정예 '+fmt(item.endDetail?.elite)+' · 블록 보스 '+fmt(item.endDetail?.bloc)+' · 사탕 공장 '+fmt(item.endDetail?.candy)+' · 지하 통로 '+fmt(item.endDetail?.ug)+'</p><p>자원 점수: 지하 통로 '+fmt(item.resDetail?.ug)+' · 블록 보스 '+fmt(item.resDetail?.bloc)+' · 사탕 공장 '+fmt(item.resDetail?.candy)+'</p><p>종합 점수 산식: 최종 콘텐츠 '+Math.round((model?.comboWeights?.end??0.5)*100)+'% + 자원 효율 '+Math.round((model?.comboWeights?.res??0.5)*100)+'%. 최종 콘텐츠는 정예·블록 보스·사탕 공장·지하 통로를 각각 '+Math.round((model?.endWeights?.elite??0.25)*100)+'% 반영합니다. 자원 효율은 획득 효율 60%와 소비 비용 효율 40%를 반영하며, 획득 효율은 지하 통로·블록 보스·사탕 공장을 각각 33.3% 반영합니다.</p></details></article>';
  };
  Promise.all([
   fetch("../data/priority-2d.json").then(r=>{if(!r.ok)throw Error("우선순위 데이터를 불러오지 못했습니다.");return r.json()}),
   fetch("../data/pokedex.json").then(r=>{if(!r.ok)throw Error("도감 데이터를 불러오지 못했습니다.");return r.json()}),
   fetch("../data/pokemon-index.json").then(r=>{if(!r.ok)throw Error("포켓몬 이름 데이터를 불러오지 못했습니다.");return r.json()})
  ]).then(([data,pokedex,index])=>{
+  model=data.model||{};
   const payload=data.systems[kind];if(!payload?.items?.length)throw Error("해당 우선순위 데이터가 비어 있습니다.");
   const dex=pokedex.list||[],all=payload.items.slice(),pool=$("#pool"),metric=$("#metric"),top=$("#top"),breedFilter=$("#breed");
   const koByEnglish=new Map(dex.map(p=>[p.name,p.nameKo||p.name]));
