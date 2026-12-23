@@ -115,6 +115,7 @@ function restoreTeamRequest(){
  $("#seed").value=String(request.seed??23001);
  $("#night").value=String(!!request.night);
  sessionStorage.removeItem(teamTransferKey);
+ history.replaceState(null,"",location.pathname);
  $("#status").textContent="원정 파티를 가져왔습니다. 시작 층과 조건을 확인한 뒤 시뮬레이션을 실행하세요.";
 }
 
