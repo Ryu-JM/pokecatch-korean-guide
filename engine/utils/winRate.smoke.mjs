@@ -50,6 +50,13 @@ process.stdout.write('win-rate smoke tests passed: 18 modes; deterministic seed,
   const result = simulateBatch(sample, value => progress.push(value));
   assert.equal(result.n, 10, 'Box Worker batch sample count');
   assert.deepEqual(progress, [5], 'Box Worker should emit partial progress while processing a batch');
+  const elite = simulateBatch({
+    mode: 'elite', target: available.elite[0].id, tier: 1,
+    team: party('elite'), runs: 10, seed: 20261240, night: false
+  });
+  assert.equal(elite.party.damage.length, 6, 'Box elite batches should retain per-member damage');
+  assert.ok(Number.isFinite(elite.party.min) && Number.isFinite(elite.party.max) && elite.party.max >= elite.party.min,
+    'Box elite batches should retain min/max party damage ranges');
 }
 
 
