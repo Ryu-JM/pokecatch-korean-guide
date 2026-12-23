@@ -1,5 +1,5 @@
 import {createUndergroundSolver} from "../engine/utils/undergroundBoxSolver.mjs";
-import {boxMembers} from "../engine/utils/box.mjs";
+import {boxMembers,parseBox} from "../engine/utils/box.mjs";
 import targets from "../engine/data/win-targets.json" with {type:"json"};
 import dex from "../data/pokedex.json" with {type:"json"};
 
@@ -8,7 +8,7 @@ const labels={flooded:"침수 동굴",ancient:"고대 동굴",crystal:"수정 �
 const names=new Map(dex.list.map(p=>[Number(p.id),p.nameKo||p.name||("#"+p.id)]));
 const themeRows=targets.underground.themes;
 let box=null,solver=null,memberNames=new Map();
-const fileInput=$("#box-file"),themeBox=$("#themes"),run=$("#run"),cancel=$("#cancel");
+const fileInput=$("#box-file"),themeBox=$("#themes"),run=$("#run"),cancel=$("#cancel"),BOX_KEY="pokecatch-korean-box-v1";
 function log(s){$("#status").textContent=s;}
 function renderThemes(){
  themeBox.innerHTML=themeRows.map(t=>'<label class="theme"><input type="checkbox" value="'+t.key+'"> '+(labels[t.key]||t.key)+'</label>').join("");
@@ -22,14 +22,28 @@ fileInput.addEventListener("change",async()=>{
  box=null;$("#file-info").textContent="";
  const f=fileInput.files?.[0];if(!f)return;
  try{
-  const parsed=JSON.parse(await f.text());
-  if(parsed.format!=="pc-box-1"||!Array.isArray(parsed.mons))throw Error("지원하지 않는 Box JSON 형식입니다.");
+  const parsed=parseBox(await f.text());
   if(!parsed.underground)throw Error("지하 통로 정보가 없는 Box JSON입니다.");
   box=parsed;memberNames=new Map(boxMembers(parsed).map((m,i)=>["0:"+i,names.get(Number(m.id))||("포켓몬 #"+m.id)]));
   $("#file-info").textContent=parsed.mons.length+"마리 불러옴 · 슬롯 "+parsed.underground.slots+"개 · 최고 층 F"+parsed.underground.best;
-  log("Box 파일을 읽었습니다. 실제 게임의 현재 동굴 테마 3개와 야간 여부를 선택하세요.");
+  log("Box 파일을 읽었습니다. 실제 게임의 현재 동굴 테마 "+parsed.underground.slots+"개와 야간 여부를 선택하세요.");
  }catch(e){log("파일 오류: "+e.message);}
 });
+function loadSavedBox(){
+ const raw=localStorage.getItem(BOX_KEY);
+ if(!raw){box=null;$("#file-info").textContent="저장된 Box가 없습니다. Box 관리 페이지에서 먼저 Box를 가져오세요.";return false;}
+ try{
+  const parsed=parseBox(raw);
+  if(!parsed.underground)throw Error("지하 통로 진행 정보가 없습니다.");
+  box=parsed;
+  memberNames=new Map(boxMembers(parsed).map((m,i)=>["0:"+i,names.get(Number(m.id))||("포켓몬 #"+m.id)]));
+  $("#file-info").textContent="저장된 Box 자동 불러오기 완료 · "+parsed.mons.length+"마리 · 동굴 슬롯 "+parsed.underground.slots+"개 · 최고 층 F"+parsed.underground.best;
+  $("#theme-count").textContent=themeBox.querySelectorAll("input:checked").length+"/"+parsed.underground.slots;
+  log("저장된 Box를 불러왔습니다. 게임 첫 화면에 보이는 동굴 "+parsed.underground.slots+"개를 선택하세요.");
+  return true;
+ }catch(e){box=null;$("#file-info").textContent="저장된 Box를 읽지 못했습니다: "+e.message;log("Box 정보를 확인해 주세요.");return false;}
+}
+$("#reload-box").addEventListener("click",()=>loadSavedBox());
 function showPlan(result){
  const plan=result.income;
  const fmt=n=>Math.round(n).toLocaleString("ko-KR");
@@ -68,3 +82,4 @@ run.addEventListener("click",async()=>{
 });
 cancel.addEventListener("click",()=>{solver?.cancel();log("계산 취소 요청을 보냈습니다.");});
 renderThemes();
+loadSavedBox();
