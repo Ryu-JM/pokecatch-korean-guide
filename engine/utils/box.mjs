@@ -10,15 +10,20 @@ export const boxKey='pokecatch-guide:box:v1';
 export function pickBox(s){
   const mons=[];
   const stats=['atk','spa','def','spd','spe'];
+  const run=s.candy?.run;
+  const factoryUids=new Set(run?.mons?.map(entry=>entry.src)??[]);
+  const factoryIndices=[];
   function add(m,source){
     // Borrowed expedition copies are never part of the player's owned Box.
     if(m.lent)return;
     const reg=m.reg==='kanto2'?'johto':m.reg||'kanto';
     const up={};
     for(const k of stats)if(m.taste?.up?.[k])up[k]=Number(m.taste.up[k]);
+    const index=mons.length;
     mons.push({id:Number(m.id),level:Number(m.level),rank:Number(m.rank??0),shiny:!!m.shiny,
       source,away:reg===s.link?.to,up,h:stats.includes(m.taste?.h)?m.taste.h:'',
       ban:(m.ban??[]).filter(k=>/^[a-z0-9-]+$/.test(k)&&typeof k==='string')});
+    if(source==='box'&&m.uid!=null&&factoryUids.has(m.uid))factoryIndices.push(index);
   }
   for(const m of s.mons)add(m,'box');
   for(const slot of s.under?.slots??[])for(const m of slot.mons??[])add(m,'under');
@@ -30,10 +35,7 @@ export function pickBox(s){
     extra:under.extra??0,slots:Math.max(1+(under.extra??0),under.slots?.length??0),
     best:under.best??0
   };
-  // A running factory stores the source UID. Keep only original Box offsets.
-  const run=s.candy?.run;
-  const factoryIndices=run&&s.mons.flatMap((m,i)=>
-    m.uid!=null&&run.mons.some(entry=>entry.src===m.uid)?[i]:[]);
+  // Factory offsets refer to the filtered owned Box array, not raw save slots.
   const rawLink=s.link?.to;
   const linkTo=typeof rawLink==='string'&&Object.hasOwn(rules.pools,rawLink)?rawLink:null;
   return {format:'pc-box-1',ownedOnly:true,mons,shinyDex,autoSwitch:s.autoSwitch!==false,
