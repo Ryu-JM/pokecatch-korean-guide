@@ -104,16 +104,25 @@ function loadResources(){
 }
 function renderResources(owned){
  const state=loadResources(),names=["일반","고급","희귀","전설"];
- const upgrades=[...owned.entries()].map(([id,mon])=>{
+ const candidates=[...owned.entries()].map(([id,mon])=>{
   const item=rankItems.get(Number(id));if(!item||mon.rank>=5)return null;
   const tier=Number(item.gemTier);if(!Number.isInteger(tier)||tier<0||tier>3)return null;
   const cost=Number(item.shardPrice||rankRules?.mechanics?.gemPrices?.[tier]||0)*(mon.rank+1);
   return {id,mon,item,tier,cost,score:Number(item.combo||item.end||0)};
- }).filter(x=>x&&x.cost>0&&state["shard"+x.tier]>=x.cost)
-  .sort((a,b)=>b.score-a.score||a.cost-b.cost).slice(0,8);
- const totalByTier=[0,1,2,3].map(t=>({tier:t,count:[...owned.keys()].filter(id=>Number(rankItems.get(Number(id))?.gemTier)===t&&Number(owned.get(id)?.rank)<5).length}));
+ }).filter(x=>x&&x.cost>0)
+  .sort((a,b)=>b.score-a.score||a.tier-b.tier||a.cost-b.cost||a.id-b.id);
+ // Allocate each shard balance only once. Independent cards must not all claim the same
+ // balance can fund them; recommendations are a sequential, affordable upgrade plan.
+ const remaining={...state},upgrades=[],deferred=[];
+ for(const candidate of candidates){
+  if(remaining["shard"+candidate.tier]>=candidate.cost){
+   remaining["shard"+candidate.tier]-=candidate.cost;
+   upgrades.push({...candidate,remaining:remaining["shard"+candidate.tier]});
+  }else deferred.push({...candidate,shortage:candidate.cost-remaining["shard"+candidate.tier]});
+ }
+ const totalByTier=[0,1,2,3].map(t=>({tier:t,count:candidates.filter(x=>x.tier===t).length}));
  const panel=document.querySelector("#box-resource-advisor");if(!panel)return;
- panel.innerHTML='<div class="rm-advisor-head"><div><b>내 재화 현황 · 즉시 가능한 스펙업</b><p>잔액은 직접 입력해 이 브라우저에 저장합니다. Box와 별도로 관리됩니다.</p></div><button type="button" id="resource-clear">재화 입력 초기화</button></div><div class="branch-tools">'+RESOURCE_FIELDS.map(([key,label])=>'<label>'+label+'<input inputmode="numeric" min="0" step="1" data-resource="'+key+'" value="'+state[key]+'" style="width:150px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)"></label>').join("")+'</div><p class="muted">보유 포켓몬 중 다음 랭크에 필요한 보석 조각을 충족하는 대상을 추천합니다. 랭크 비용은 해당 등급 보석 조각 '+names.map((n,i)=>n+" "+(rankRules?.mechanics?.gemPrices?.[i]??0)).join(" · ")+'개를 기준으로 계산합니다. 골드·BP·경험치·희귀 사탕은 잔액만 기록하며, 신뢰할 수 있는 투자 비용표가 연결되기 전까지 추천 가능 여부에는 사용하지 않습니다.</p><div class="rm-grid">'+(upgrades.map(x=>'<div class="rm-tile"><div class="row" style="align-items:center;gap:8px">'+img(x.id)+'<b>'+esc(name(x.id))+'</b></div><p class="muted">R'+x.mon.rank+' → R'+(x.mon.rank+1)+' · '+names[x.tier]+' 보석 조각 '+fmt(x.cost)+'개</p><b>종합 우선순위 '+x.score.toFixed(1)+'</b><p class="muted">현재 잔액으로 바로 투자 가능</p></div>').join("")||'<p class="muted">현재 입력한 보석 잔액으로 가능한 랭크업이 없습니다. 잔액을 입력하거나 Box의 랭크 정보를 확인하세요.</p>')+'</div><p class="muted">다음 랭크업 대상 후보 '+totalByTier.reduce((a,x)=>a+x.count,0)+'마리 · 재화 입력은 게임 서버로 전송되지 않습니다.</p>';
+ panel.innerHTML='<div class="rm-advisor-head"><div><b>내 재화 현황 · 즉시 가능한 스펙업</b><p>잔액은 직접 입력해 이 브라우저에 저장합니다. Box와 별도로 관리됩니다.</p></div><button type="button" id="resource-clear">재화 입력 초기화</button></div><div class="branch-tools">'+RESOURCE_FIELDS.map(([key,label])=>'<label>'+label+'<input inputmode="numeric" min="0" step="1" data-resource="'+key+'" value="'+state[key]+'" style="width:150px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)"></label>').join("")+'</div><p class="muted">랭크업 비용은 다음 단계에 필요한 해당 등급 보석 조각 '+names.map((n,i)=>n+" "+(rankRules?.mechanics?.gemPrices?.[i]??0)).join(" · ")+'개에 현재 랭크 단계 수를 곱해 계산합니다. 추천 우선순위가 높은 대상부터 잔액을 차감해, 같은 재화를 여러 포켓몬에 중복 배정하지 않습니다. 골드·BP·경험치·희귀 사탕은 잔액만 기록하며 검증된 투자 비용표가 연결되기 전까지 가능 여부에는 사용하지 않습니다.</p><div class="rm-advisor-head"><b>예산 내 실행 가능한 랭크업 '+upgrades.length+'건</b><span class="muted">추천 후보 '+candidates.length+'마리</span></div><div class="rm-grid">'+(upgrades.slice(0,8).map(x=>'<div class="rm-tile"><div class="row" style="align-items:center;gap:8px">'+img(x.id)+'<b>'+esc(name(x.id))+'</b></div><p class="muted">R'+x.mon.rank+' → R'+(x.mon.rank+1)+' · '+names[x.tier]+' 보석 조각 '+fmt(x.cost)+'개</p><b>종합 우선순위 '+x.score.toFixed(1)+'</b><p class="muted">배정 후 남은 '+names[x.tier]+' 조각 '+fmt(x.remaining)+'개</p></div>').join("")||'<p class="muted">현재 입력한 재화로 실행 가능한 랭크업이 없습니다.</p>')+'</div><div class="rm-advisor-head" style="margin-top:14px"><b>재화 부족으로 대기 중인 다음 후보</b></div><div class="rm-grid">'+(deferred.slice(0,4).map(x=>'<div class="rm-tile"><div class="row" style="align-items:center;gap:8px">'+img(x.id)+'<b>'+esc(name(x.id))+'</b></div><p class="muted">R'+x.mon.rank+' → R'+(x.mon.rank+1)+' · '+names[x.tier]+' 조각 '+fmt(x.cost)+'개 필요</p><p class="muted">현재 배정 가능 잔액보다 '+fmt(x.shortage)+'개 부족</p></div>').join("")||'<p class="muted">대기 중인 랭크업 후보가 없습니다.</p>')+'</div><p class="muted">랭크업 대상 후보 '+totalByTier.reduce((a,x)=>a+x.count,0)+'마리 · 배정 후 잔여 재화: '+[0,1,2,3].map(t=>names[t]+" "+fmt(remaining["shard"+t])).join(" · ")+'개. 재화 입력은 게임 서버로 전송되지 않습니다.</p>';
  panel.querySelectorAll("[data-resource]").forEach(input=>input.addEventListener("change",()=>{
   const next=loadResources();next[input.dataset.resource]=Math.max(0,Math.floor(Number(input.value)||0));localStorage.setItem(RESOURCE_KEY,JSON.stringify(next));renderResources(owned);
  }));
