@@ -3,6 +3,7 @@ import { simulate } from './winRate.mjs';
 import { statsOf } from './winStats.mjs';
 import rules from '../data/win-rules.json' with { type: 'json' };
 import targets from '../data/win-targets.json' with { type: 'json' };
+import refs from '../data/win-reference.json' with { type: 'json' };
 import { available, defaultMember, modeLimit } from './winModes.mjs';
 
 const ids = [248, 94, 212, 47, 442, 130, 409, 483, 486, 64601];
@@ -42,6 +43,17 @@ for (const encounter of cases) {
   assert.equal(progress.at(-1), 100, encounter.mode + ': final progress');
 }
 process.stdout.write('win-rate smoke tests passed: 18 modes; deterministic seed, mode party limits, and progress verified.\\n');
+
+// Compare all captured reference samples against the current engine build.
+assert.equal(refs.version, rules.version, 'reference/rules version');
+assert.equal(refs.build, rules.build, 'reference/rules build');
+for (const sample of refs.samples) {
+  const result = simulate(sample);
+  assert.equal(result.n, sample.runs, sample.mode + ': reference sample count');
+  assert.ok(Math.abs(result.rate - sample.wins / sample.runs) <= 0.12,
+    sample.mode + ': current engine should remain within 12 percentage points of captured reference rate');
+}
+
 
 // Independent stat-formula cross-checks against the captured game rules.
 assert.equal(rules.version, targets.version, 'rules/targets version');
