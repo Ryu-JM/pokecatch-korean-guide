@@ -268,6 +268,11 @@ try {
     assert.doesNotMatch(visibleChinese,/[\u3400-\u9fff]/,kind+" Box advisor should not expose Chinese text: "+visibleChinese.match(/[\u3400-\u9fff]{1,20}/)?.[0]);
   }
   assert.ok((await page.locator("#box-growth-advisor").innerText()).includes("Box 1마리"),"Box advisor should load the locally stored Box");
+  assert.ok(await page.locator("#box-resource-advisor [data-resource='shard3']").count(),"resource advisor should expose legendary shard balance");
+  await page.locator("#box-resource-advisor [data-resource='shard3']").fill("1000");
+  await page.locator("#box-resource-advisor [data-resource='shard3']").dispatchEvent("change");
+  assert.ok((await page.locator("#box-resource-advisor").innerText()).includes("현재 입력한 보석 잔액")||(await page.locator("#box-resource-advisor").innerText()).includes("현재 잔액으로 바로 투자 가능"),"resource advisor should recalculate affordable upgrades");
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("pokecatch-korean-resources-v1")).shard3),1000,"resource balances should persist locally");
   assert.deepEqual(errors,[],"uncaught errors after Box advisor checks: "+JSON.stringify(errors));
 
   await page.goto(base+"guides/shiny-priority.html?regression=1",{waitUntil:"domcontentloaded"});
