@@ -10,6 +10,28 @@ const planner=createPartyPlanner(alternatives,rules);
 assert.equal(planner.compatible,true,'alternative and party rules must share the same certified roster');
 assert.equal(alternatives.build,rules.build,'alternative build');
 assert.equal(alternatives.rosterHash,rules.rosterHash,'alternative roster hash');
+assert.equal(reserves.build,rules.build,'reserve reference build');
+assert.equal(reserves.rosterHash,rules.rosterHash,'reserve reference roster hash');
+assert.equal(reserves.plans.length,4,'reserve reference should include four missing-legendary scenarios');
+assert.equal(reserves.slots.length,22,'reserve reference should include all single-slot substitutions');
+for(const [i,plan] of reserves.plans.entries()){
+  assert.equal(plan.ids.length,10,'reserve scenario '+i+' should include ten teams');
+  const units=plan.ids.flatMap(ids=>ids.map(code=>rules.members[code]?.unit));
+  assert.equal(units.length,30,'reserve scenario '+i+' should include thirty members');
+  assert.ok(units.every(Boolean),'reserve scenario '+i+' should use known members');
+  assert.equal(new Set(units).size,30,'reserve scenario '+i+' should keep teams disjoint');
+  for(const ids of plan.ids){
+    assert.equal(ids.length,3,'reserve scenario '+i+' party size');
+    assert.ok(ids.filter(code=>rules.members[code]?.mega).length<=1,'reserve scenario '+i+' Mega cap');
+  }
+}
+for(const slot of reserves.slots){
+  const team=reserves.teams[slot.team];
+  for(const choice of slot.choices){
+    const ids=team.ids.map((id,i)=>i===slot.position?choice.id:id);
+    assert.equal(new Set(ids.map(code=>rules.members[code]?.unit)).size,3,'single-slot reserve should keep a valid trio');
+  }
+}
 
 const reviewed=reviewedSchedule(frozen,review);
 assert.equal(reviewed.build,rules.build,'reviewed daily schedule should align with replacement data');
