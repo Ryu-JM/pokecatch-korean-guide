@@ -61,7 +61,7 @@ function showPlan(result){
 }
 run.addEventListener("click",async()=>{
  if(!box){log("먼저 Box 관리 페이지에서 Box를 가져오거나 백업 JSON 파일을 선택하세요.");return;}
- if(box.linkTo==null||box.linkTo==="unknown"){log("지역 연결 정보가 확인되지 않습니다. 게임에서 지역 연결을 설정한 뒤 Box를 다시 가져오세요.");return;}
+ // Missing region-link metadata is non-blocking; requestContext treats region eligibility as unverified.
  const themes=[...themeBox.querySelectorAll("input:checked")].map(x=>x.value);
  if(themes.length!==box.underground.slots){log("현재 Box 슬롯 수에 맞춰 동굴 테마를 "+box.underground.slots+"개 선택하세요.");return;}
  const starts=targets.underground.starts.filter(f=>f<=Math.max(1,box.underground.best));
