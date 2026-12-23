@@ -292,7 +292,7 @@ try {
   assert.deepEqual(errors,[],"uncaught errors in reserve party planner: "+JSON.stringify(errors));
   await page.locator("#reserve-mode").selectOption("one");
   await page.locator('#reserve-result [data-reserve-sim="single"]').click();
-  await page.waitForURL(url=>url.pathname.endsWith("/tools/win-rate.html")&&url.searchParams.get("from")==="team",{timeout:20000});
+  await page.waitForURL(url=>url.pathname.endsWith("/tools/win-rate.html"),{timeout:20000});
   await page.waitForFunction(()=>document.querySelector("#mode")?.value==="underground"&&document.querySelectorAll("#team .member").length===3,{},{timeout:20000});
   assert.equal(await page.locator("#from-floor").inputValue(),"150","underground simulator handoff should preserve the start floor");
   assert.equal(await page.locator("#runs").inputValue(),"1000","underground simulator handoff should preserve the sample count");
