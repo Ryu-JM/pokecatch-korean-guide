@@ -18,6 +18,7 @@ on:
       - '*-v2.css'
       - 'data/**'
       - 'data-v2/**'
+      - 'scripts/**'
       - 'scripts/site-data.smoke.mjs'
       - 'scripts/optimizer.smoke.mjs'
       - 'scripts/underground-alternatives.smoke.mjs'
