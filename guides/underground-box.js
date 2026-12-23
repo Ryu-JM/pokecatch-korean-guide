@@ -26,7 +26,7 @@ fileInput.addEventListener("change",async()=>{
   if(!parsed.underground)throw Error("지하 통로 정보가 없는 Box JSON입니다.");
   box=parsed;memberNames=new Map(boxMembers(parsed).map((m,i)=>["0:"+i,names.get(Number(m.id))||("포켓몬 #"+m.id)]));
   $("#file-info").textContent=parsed.mons.length+"마리 불러옴 · 슬롯 "+parsed.underground.slots+"개 · 최고 층 F"+parsed.underground.best;
-  log("Box 파일을 읽었습니다. 실제 게임의 현재 동굴 테마 "+parsed.underground.slots+"개와 야간 여부를 선택하세요.");
+  log("Box 파일을 읽었습니다. 실제 게임의 현재 동굴 테마 "+parsed.underground.slots+"개와 야간 여부를 선택하세요."+(parsed.linkTo==null?" 지역 연결 정보가 없어 지역 제한은 적용하지 않습니다. 실제 게임에서 원정 가능 여부를 확인하세요.":""));
  }catch(e){log("파일 오류: "+(e.message==="Invalid Box file"?"지원하지 않는 Box JSON 형식이거나 필수 정보가 누락되었습니다.":e.message));}
 });
 function loadSavedBox(){
@@ -39,7 +39,7 @@ function loadSavedBox(){
   memberNames=new Map(boxMembers(parsed).map((m,i)=>["0:"+i,names.get(Number(m.id))||("포켓몬 #"+m.id)]));
   $("#file-info").textContent="저장된 Box 자동 불러오기 완료 · "+parsed.mons.length+"마리 · 동굴 슬롯 "+parsed.underground.slots+"개 · 최고 층 F"+parsed.underground.best;
   $("#theme-count").textContent=themeBox.querySelectorAll("input:checked").length+"/"+parsed.underground.slots;
-  log("저장된 Box를 불러왔습니다. 게임 첫 화면에 보이는 동굴 "+parsed.underground.slots+"개를 선택하세요.");
+  log("저장된 Box를 불러왔습니다. 게임 첫 화면에 보이는 동굴 "+parsed.underground.slots+"개를 선택하세요."+(parsed.linkTo==null?" 지역 연결 정보가 없어 지역 제한은 적용하지 않습니다. 실제 게임에서 원정 가능 여부를 확인하세요.":""));
   return true;
  }catch(e){box=null;$("#file-info").textContent="저장된 Box를 읽지 못했습니다: "+(e.message==="Invalid Box file"?"Box 형식이 올바르지 않습니다.":e.message);log("Box 관리 페이지에서 다시 가져와 주세요.");return false;}
 }

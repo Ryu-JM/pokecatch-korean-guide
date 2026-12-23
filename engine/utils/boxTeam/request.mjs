@@ -55,7 +55,8 @@ export function availability(m,mode,target,context,linkTo){
   }
   if(mode==='candy'||mode==='bloc')return m.away?'REGION':'';
   if(mode==='underground'&&context.inCandy?.includes(m.key))return 'FACTORY_BUSY';
-  if(linkTo===undefined||linkTo==='unknown')return 'UNKNOWN_REGION';
+  // Without a known link, the away flag cannot be interpreted safely. Keep members available, but the UI warns that region eligibility is unverified.
+  if(linkTo==null||linkTo==='unknown')return '';
   const region=mode==='underground'?'sinnoh':challengeRegion(target);
   if(m.away!==(linkTo===region))return 'REGION';
   return '';
@@ -106,7 +107,6 @@ export function requestContext(input,stock=inventory(input.revision,input.box)){
     if(context.unlocked===false)return {status:'locked',reason:'LOCKED'};
     if(context.unlocked!==true)missing.push('unlocked');
   }
-  if(['elite','underground'].includes(mode)&&linkTo===undefined)missing.push('linkTo');
   if(mode==='underground'&&context.snapshot==='new-day'&&'returnedBeforeStart' in context&&
     unknown(context.returnedBeforeStart)&&stock.members.some(m=>m.source==='under'))missing.push('returnedBeforeStart');
   let effective=context;
