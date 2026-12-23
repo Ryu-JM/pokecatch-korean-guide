@@ -96,10 +96,11 @@ function renderChapter(ch,regionKey,meta,panel){
 function bindExtraTeam(content,branch,chapterNo){
  const select=content?.querySelector(".extra-team-select"),result=content?.querySelector(".extra-team-result");
  if(!select||!result)return;
+ const qualified=(branch.teams||[]).filter(t=>Number(t.winRate)>=80);
  select.addEventListener("change",()=>{
   if(select.value===""){result.innerHTML="";return;}
-  const index=Number(select.value),team=branch.teams?.[index];
-  result.innerHTML=team?'<div class="party-grid">'+renderParty(team,index,branch.teams[0],chapterNo)+'</div>':"";
+  const index=Number(select.value),team=qualified[index];
+  result.innerHTML=team?'<div class="party-grid">'+renderParty(team,index,qualified[0],chapterNo)+'</div>':"";
  });
 }
 function refreshChapter(details,ch,regionKey,panel){
@@ -135,12 +136,14 @@ function renderBranch(b,chapterNo){
   ? "공략 순서: "+(weaknessRows.some(w=>w.quad)?"4배 약점 타입을 우선 편성하고, ":"")+"표시된 약점("+weak+")에 맞는 공격기를 준비하세요. 추천 파티는 해당 분기의 시뮬레이션 순위이며, 획득 조건이 맞는 상위 파티부터 선택하면 됩니다."
   : "공략 순서: 원본 데이터에 별도 약점이 기록되지 않았습니다. 추천 파티의 승률과 평균 턴을 비교하고, 상대 파티의 타입이 겹치지 않도록 공격 범위를 확보하세요.";
  const enemies=(b.enemy||[]).map(x=>'<div class="mon-card">'+image(x.id,54)+'<b>'+esc(monName(x.id))+'</b><small>Lv.'+x.level+'</small></div>').join("");
- const teams=(b.teams||[]).slice(0,10);
+ const teams=(b.teams||[]).filter(t=>Number(t.winRate)>=80).slice(0,10);
+ const excluded=(b.teams||[]).filter(t=>Number(t.winRate)<80).length;
  const chosen=teams.slice(0,3);
  const parties=chosen.map((t,i)=>renderParty(t,i,chosen[0],chapterNo)).join("");
  const extraOptions=teams.slice(3).map((t,i)=>'<option value="'+(i+3)+'">추천 파티 '+(t.displayRank||t.rank||i+4)+'위 · 승률 '+fmt(t.winRate)+'%</option>').join("");
  const extraTeams=extraOptions?'<details class="rm-extra-teams"><summary>추가 추천 파티 '+(teams.length-3)+'개 더 보기</summary><div class="branch-tools"><label>추가 파티 선택<select class="extra-team-select"><option value="">파티를 선택하세요</option>'+extraOptions+'</select></label></div><div class="extra-team-result"></div></details>':"";
- return '<div class="rm-tile"><b>공략 요점</b><span class="muted">'+esc(strategy)+'</span></div><div class="rm-grid"><div class="rm-tile"><b>상대 정보</b><span class="muted">타입 '+esc(typeKo[b.type]||b.type||"자료 없음")+' · 최대 레벨 '+(b.enemyMaxLv||"?")+' · 추천 레벨 '+(b.recommendedLevel||"?")+'</span></div><div class="rm-tile"><b>육성 기준</b><span class="muted">최소 총 경험치 '+fmt(b.minTotalXp)+' · 합법 후보 '+(b.legalPoolSize||"?")+'종 · 추천 파티 '+teams.length+'개</span></div><div class="rm-tile"><b>상대 약점</b><span class="muted">'+esc(weak||"원본 약점 자료 없음")+'</span></div></div><h4>상대 파티</h4><div class="enemy-row">'+(enemies||'<span class="muted">상대 파티 자료 없음</span>')+'</div><h4>추천 파티와 교체 후보</h4><div class="party-grid">'+(parties||'<span class="muted">추천 파티 자료 없음</span>')+'</div>'+extraTeams+'<p class="muted">추천 파티는 원본 v0.6.21의 승률·턴·경험치 순위입니다. 상위 3개를 먼저 표시하며, 나머지 후보도 선택해 비교할 수 있습니다. 각 파티의 획득 조건을 펼쳐 확인하세요.</p>';
+ const excludedNote=excluded?'<p class="rm-note">승률 80% 미만 후보 '+excluded+'개는 추천 파티에서 제외했습니다. 아래 파티는 원본 시뮬레이션에서 최소 통과 기준을 충족한 조합입니다.</p>':"";
+ return '<div class="rm-tile"><b>공략 요점</b><span class="muted">'+esc(strategy)+'</span></div><div class="rm-grid"><div class="rm-tile"><b>상대 정보</b><span class="muted">타입 '+esc(typeKo[b.type]||b.type||"자료 없음")+' · 최대 레벨 '+(b.enemyMaxLv||"?")+' · 추천 레벨 '+(b.recommendedLevel||"?")+'</span></div><div class="rm-tile"><b>육성 기준</b><span class="muted">최소 총 경험치 '+fmt(b.minTotalXp)+' · 합법 후보 '+(b.legalPoolSize||"?")+'종 · 추천 파티 '+teams.length+'개(승률 80% 이상)</span></div><div class="rm-tile"><b>상대 약점</b><span class="muted">'+esc(weak||"원본 약점 자료 없음")+'</span></div></div><h4>상대 파티</h4><div class="enemy-row">'+(enemies||'<span class="muted">상대 파티 자료 없음</span>')+'</div><h4>추천 파티와 교체 후보</h4><div class="party-grid">'+(parties||'<span class="muted">승률 80% 이상 추천 파티 자료가 없습니다.</span>')+'</div>'+extraTeams+excludedNote+'<p class="muted">추천 파티는 원본 v0.6.21 시뮬레이션의 승률·턴·경험치 순위입니다. 상위 3개를 먼저 표시하며, 나머지 80% 이상 후보도 선택해 비교할 수 있습니다. 각 파티의 획득 조건을 펼쳐 확인하세요.</p>';
 }
 async function loadRegion(region){
  if(storyCache.has(region.key))return storyCache.get(region.key);
