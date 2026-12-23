@@ -172,7 +172,8 @@ function applySearch(){
  $("#story-status").textContent=q?("검색 결과 "+visible+"개 챕터"):("전체 102개 챕터 · 지역을 펼쳐 확인");
 }
 function mountRegions(){
- $("#region-list").innerHTML=regions.map((r,i)=>'<details class="rm-panel region-panel" data-region-search="'+esc(r.name.toLowerCase())+'" '+(i===0?"open":"")+'><summary><span class="chapter-no">0'+(i+1)+'</span><span>'+r.name+' 지방</span><span class="rm-count">Ch.'+r.first+'–'+r.last+' · '+r.chapters+'개 챕터</span></summary><div class="rm-body region-content"><p class="muted">지역을 펼치면 챕터 데이터가 표시됩니다.</p></div></details>').join("");
+ const groudonGoal='<section class="rm-note groudon-goal"><b>목표 포켓몬: 원시그란돈</b><p>① 일반 그란돈을 먼저 보유해야 합니다. 원본 v0.6.292 도감 기준 호연 · 대지의 동굴(Terra Cave), 해금 조건은 전국도감 #1~#386의 땅·불꽃 타입 포켓몬 수집입니다.</p><p>② 대지의 동굴은 레벨 100 전설 구역입니다. 그란돈의 기본 포획률은 도감 기준 약 1.18%이므로 포획 시도와 볼을 준비하세요.</p><p>③ 일반 그란돈을 보유하면 화요일 전설 메가 레이드에서 원시그란돈에 도전할 수 있습니다. 파리 시간 화요일 00:00~수요일 00:00은 한국 시간 화요일 08:00~수요일 08:00이며, 메가스톤은 필요하지 않습니다.</p><p class="muted">주간 대상과 실제 시작·종료 시각은 게임 내 이벤트 화면을 최종 기준으로 확인하세요.</p></section>';
+ $("#region-list").innerHTML=groudonGoal+regions.map((r,i)=>'<details class="rm-panel region-panel" data-region-search="'+esc(r.name.toLowerCase())+'" '+(i===0?"open":"")+'><summary><span class="chapter-no">0'+(i+1)+'</span><span>'+r.name+' 지방</span><span class="rm-count">Ch.'+r.first+'–'+r.last+' · '+r.chapters+'개 챕터</span></summary><div class="rm-body region-content"><p class="muted">지역을 펼치면 챕터 데이터가 표시됩니다.</p></div></details>').join("");
  document.querySelectorAll(".region-panel").forEach((el,i)=>{const r=regions[i];el.addEventListener("toggle",()=>{if(el.open)openRegion(r,el)})});
  const first=document.querySelector(".region-panel");if(first?.open)openRegion(regions[0],first);
 }
