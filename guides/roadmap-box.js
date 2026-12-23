@@ -92,7 +92,7 @@ function renderResources(owned){
 }
 function render(){
  boxData=loadBox();
- if(!boxData){ROOT.innerHTML='<b>내 Box 육성 추천</b><p>Box 데이터가 없습니다. Box 페이지에서 JSON을 가져온 뒤 이 페이지를 새로고침하세요.</p><a href="../tools/box.html">내 Box 가져오기 ↗</a>';return;}
+ if(!boxData){ROOT.innerHTML='<b>내 재화 현황</b><p>Box가 없어도 재화 잔액은 기록할 수 있습니다. 포켓몬별 스펙업 추천을 받으려면 Box를 가져오세요.</p><section id="box-resource-advisor" class="rm-tile" style="margin:14px 0"></section><a href="../tools/box.html">내 Box 가져오기 ↗</a>';renderResources(new Map());return;}
  const owned=bestOwned(),priorityMap=buildPriority();
  const kind=document.querySelector("#box-advisor-kind")?.value||"underground";
  const sub=document.querySelector("#box-advisor-sub")?.value||underground?.themes?.[0]?.key||"flooded";
