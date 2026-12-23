@@ -3,6 +3,7 @@ import alternatives from '../data/underground-daily-alternatives.json' with {typ
 import rules from '../data/underground-party-options.json' with {type:'json'};
 import frozen from '../data/underground-daily-batches-0.6.232.json' with {type:'json'};
 import review from '../data/underground-review.json' with {type:'json'};
+import reserves from '../data/underground-reserves.json' with {type:'json'}';
 import {createPartyPlanner,choiceId,lineup} from '../engine/utils/undergroundAlternatives.mjs';
 import {reviewedSchedule} from '../engine/utils/undergroundProjection.mjs';
 
