@@ -28,6 +28,9 @@ try {
   assert.equal(await page.locator("#region-list .region-panel:first-child .chapter").count(),14,"Kanto should render all 14 chapters");
   const progressionAudit=await page.evaluate(async()=>{
     const setup=await fetch("../data/progression-setup.json").then(r=>r.json());
+    const pokedex=await fetch("../data-v2/pokedex.json").then(r=>r.json());
+    const groudon=pokedex.list.find(x=>x.id===383);
+    if(!groudon?.legendInfo?.condEn?.includes("Ground / Fire")||!groudon?.legendInfo?.placeEn?.includes("Terra Cave"))throw new Error("Groudon legendary-zone source data is incomplete");
     const files={kanto:["progression-kanto.json"],johto:["progression-johto.json"],hoenn:["progression-hoenn.json"],sinnoh:["progression-sinnoh.json"],unova:["progression-unova.json"],kalos:["progression-kalos-a.json","progression-kalos-b.json"]};
     let chapters=0;const missing=[];
     for(const [region,parts] of Object.entries(files)){
@@ -74,6 +77,8 @@ try {
   assert.ok(await firstChapter.locator(".branch-select").count()===0,"setup variants must not be exposed as arbitrary per-chapter branch choices");
   assert.ok(await firstChapter.locator(".enemy-row .mon-card").count()>0,"chapter opponent party should render");
   assert.ok(await firstChapter.locator(".party .mon-card").count()>=6,"recommended party should render six Pokémon");
+  assert.equal(await firstChapter.locator(".party .mon-acquisition").count(),6,"each recommended Pokémon should expose its acquisition details");
+  assert.ok((await page.locator(".groudon-goal").innerText()).includes("대지의 동굴"),"roadmap should show Primal Groudon unlock requirements");
   assert.ok(await firstChapter.locator(".pokemon-list .pokemon-pill").count()>0,"chapter obtainable Pokémon should render when habitat data exists");
   assert.ok((await firstChapter.innerText()).includes("진입 조건") && (await firstChapter.innerText()).includes("다음 진행 기준"),"each chapter should show entry and next-stage gates");
   assert.ok((await firstChapter.innerText()).includes("공략 요점"),"each chapter branch should include an actionable clear strategy");
