@@ -77,7 +77,10 @@ try {
   assert.ok(await firstChapter.locator(".branch-select").count()===0,"setup variants must not be exposed as arbitrary per-chapter branch choices");
   assert.ok(await firstChapter.locator(".enemy-row .mon-card").count()>0,"chapter opponent party should render");
   assert.ok(await firstChapter.locator(".party .mon-card").count()>=6,"recommended party should render six Pokémon");
-  assert.equal(await firstChapter.locator(".party .mon-acquisition").count(),6,"each recommended Pokémon should expose its acquisition details");
+  const recommendedMonCount=await firstChapter.locator(".party .mon-card").count();
+  assert.equal(await firstChapter.locator(".party .mon-acquisition").count(),recommendedMonCount,"each displayed recommended Pokémon should expose its acquisition details");
+  assert.equal(await firstRegion.locator(".rm-route-stop").count(),14,"Kanto route overview should link all 14 chapters");
+  assert.ok(await firstChapter.locator(".copy-team").count()>=3,"each visible recommended party should have a copy action");
   assert.ok((await page.locator(".groudon-goal").innerText()).includes("대지의 동굴"),"roadmap should show Primal Groudon unlock requirements");
   assert.ok(await firstChapter.locator(".pokemon-list .pokemon-pill").count()>0,"chapter obtainable Pokémon should render when habitat data exists");
   assert.ok((await firstChapter.innerText()).includes("진입 조건") && (await firstChapter.innerText()).includes("다음 진행 기준"),"each chapter should show entry and next-stage gates");
