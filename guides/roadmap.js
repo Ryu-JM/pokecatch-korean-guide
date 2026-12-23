@@ -11,7 +11,7 @@ const regions=[
 const leaders={"Angry Gyarados":"분노의 갸라도스","Team Aqua Admin":"아쿠아단 간부","Rocket Executive":"로켓단 간부","Mawile (Mega)":"메가입치트","Tyranitar (Mega)":"메가마기라스","Prof. Sycamore":"플라타느박사",AZ:"AZ",Aaron:"충호",Agatha:"국화",Alder:"노간주",Archie:"아강",Barry:"용식",Bianca:"벨",Blue:"그린",Bruno:"시바",Caitlin:"카틀레야",Charon:"플루토",Chili:"팟",Cilan:"덴트",Cress:"콘",Cynthia:"난천",Cyrus:"태홍",Diantha:"카르네",Drake:"권수",Drasna:"드라세나",Flint:"대엽",Ghetsis:"게치스",Glacia:"미혜",Grimsley:"블래리",Karen:"카렌",Lance:"목호",Lenora:"알로에",Lorelei:"칸나",Lucian:"오엽",Lysandre:"플라드리",Malva:"파키라",Mars:"마스",Marshal:"렌부",Maxie:"마적",N:"N",Phoebe:"회연",Red:"레드",Saturn:"새턴",Shauntal:"시키미",Sidney:"혁진",Siebold:"즈미",Silver:"실버",Steven:"성호",Wally:"민진",Wikstrom:"간피",Will:"일목",Brock:"웅",Misty:"이슬","Lt. Surge":"마티스",Erika:"민화",Koga:"독수",Sabrina:"초련",Blaine:"강연",Giovanni:"비주기",Falkner:"비상",Bugsy:"호일",Whitney:"꼭두",Morty:"유빈",Chuck:"사도",Jasmine:"규리",Pryce:"류옹",Clair:"이향",Roxanne:"원규",Brawly:"철구",Wattson:"암페어",Flannery:"민지",Norman:"종길",Winona:"은송","Tate & Liza":"풍과 란",Juan:"윤진",Roark:"강석",Gardenia:"유채",Maylene:"자두","Crasher Wake":"맥실러",Fantina:"멜리사",Byron:"동관",Candice:"무청",Volkner:"전진",Cheren:"체렌",Roxie:"보미",Burgh:"아티",Elesa:"카밀레",Clay:"야콘",Skyla:"풍란",Brycen:"담죽",Drayden:"사간",Marlon:"시즈",Viola:"비올라",Grant:"자크로",Korrina:"코르니",Ramos:"후쿠지",Clemont:"시트론",Valerie:"마슈",Olympia:"고지카",Wulfric:"우르프","Tate":"풍","Liza":"란","Crasher":"맥실러","Mawile":"입치트","Tyranitar":"마기라스"};
 const typeKo={normal:"노말",fire:"불꽃",water:"물",electric:"전기",grass:"풀",ice:"얼음",fighting:"격투",poison:"독",ground:"땅",flying:"비행",psychic:"에스퍼",bug:"벌레",rock:"바위",ghost:"고스트",dragon:"드래곤",dark:"악",steel:"강철",fairy:"페어리"};
 const condKo={"Day only":"낮에만","Night only":"밤에만","Rain":"비","Storm":"폭풍","Snow":"눈","Sandstorm":"모래바람","Sunny":"맑은 날","Game Corner":"게임 코너","Spring only":"봄에만","Summer only":"여름에만","Autumn only":"가을에만","Winter only":"겨울에만","暴风雨":"폭풍","浓雾进化":"안개 속 진화"};
-let dex=[],byId=new Map(),storyCache=new Map(),searchText="",progressionSetup=null;
+let dex=[],byId=new Map(),storyCache=new Map(),searchText="",progressionSetup=null,buddyOrders={};
 const monName=id=>byId.get(Number(id))?.nameKo||byId.get(Number(id))?.name||("포켓몬 #"+id);
 const image=(id,size=52)=>window.pkImage?window.pkImage(Number(id),monName(id),size):"";
 const fmt=n=>Math.round(Number(n)||0).toLocaleString("ko-KR");
@@ -42,9 +42,14 @@ function acquisitionInfo(id){
  const evolution=p.evolvesFrom?'<p>진화로 획득: '+esc(p.evolvesFromKo||p.evolvesFrom)+'</p>':"";
  return '<details class="mon-acquisition"><summary>획득 위치·조건</summary>'+(lines?'<ul>'+lines+'</ul>':evolution||'<p>현재 도감 데이터에 직접 획득 위치가 없습니다. 진화·스토리 보상 여부를 확인하세요.</p>')+(habitats.length>6?'<p>외 '+(habitats.length-6)+'개 위치</p>':'')+evolution+'</details>';
 }
-function renderParty(t,index,base){
+function buddyOrderFor(chapterNo,t){
+ const levels=(t.levels||t.ids.map(()=>t.level||0)).join(",");
+ return buddyOrders[chapterNo+"|"+t.ids.join(",")+"|"+levels]||[];
+}
+function renderParty(t,index,base,chapterNo){
+ const buddy=buddyOrderFor(chapterNo,t),first=buddy.indexOf(1);
  const changes=index===0?"기준 추천 파티":teamChanges(base,t);
- const mons=t.ids.map((id,i)=>'<div class="mon-card">'+image(id,44)+'<b>'+esc(monName(id))+'</b><small>Lv.'+(t.levels?.[i]??t.level??"?")+'</small>'+acquisitionInfo(id)+'</div>').join("");
+ const mons=t.ids.map((id,i)=>'<div class="mon-card">'+image(id,44)+'<b>'+esc(monName(id))+'</b><small>Lv.'+(t.levels?.[i]??t.level??"?")+'</small>'+(buddy[i]?'<small>♥ 파트너 '+buddy[i]+'순위</small>':"")+acquisitionInfo(id)+'</div>').join("");
  const restrictions=(t.restrictedTagsEn||[]).map(restriction).join(" · ");
  return '<article class="party"><div class="row" style="align-items:center;justify-content:space-between"><h4>추천 파티 '+(t.displayRank||t.rank||index+1)+(t.isTied?"위 공동":"위")+(t.isEasyObtain?" · 획득 쉬움":"")+'</h4><button type="button" class="copy-team" data-team-ids="'+t.ids.join(",")+'" data-team-levels="'+(t.levels||[]).join(",")+'">파티 복사</button></div><div class="metrics">승률 '+fmt(t.winRate)+'% · 평균 '+Number(t.avgTurns||0).toFixed(1)+'턴 · 파티 최고 Lv.'+t.level+' · 필요 경험치 '+fmt(t.totalXp)+'</div><div class="team-row">'+mons+'</div><p class="metrics">교체 정보: '+esc(changes)+'</p>'+(restrictions?'<details><summary class="muted">획득 조건 '+(t.restrictedTagsEn||[]).length+'개 확인</summary><p class="muted">'+esc(restrictions)+'</p></details>':'<p class="muted">별도 시간·날씨 제한 없음으로 표기된 후보</p>')+'</article>';
 }
@@ -85,16 +90,16 @@ function renderChapter(ch,regionKey,meta,panel){
  const nextMilestone=ch.chapterNo===102?"메인 스토리 6개 지방 완료":([14,31,48,66,84].includes(ch.chapterNo)?"다음 지방 Ch."+(ch.chapterNo+1)+" 진입":"다음 챕터 Ch."+(ch.chapterNo+1)+" 진행");
  const clearRequirement=ch.isPostLeague?"표시된 리그 이후 스토리 전투 격파":ch.isLeague?(ch.badge?"해당 지역 리그 챔피언 격파":"표시된 리그 상대 격파"):"표시된 챕터 보스 파티 전원 격파";
  const stageGate='<div class="rm-grid stage-gate"><div class="rm-tile"><b>진입 조건</b><span class="muted">'+entryRequirement+'</span></div><div class="rm-tile"><b>이번 단계 클리어</b><span class="muted">'+clearRequirement+' · 권장 레벨은 필수 제한이 아닌 시뮬레이션 기준</span></div><div class="rm-tile"><b>다음 진행 기준</b><span class="muted">'+nextMilestone+'</span></div></div>';
- const content=selected.branch?renderBranch(branch):'<div class="rm-note">선택한 스타터·화석 조합에 해당하는 원본 추천 파티 데이터가 없습니다. 설정을 바꾸거나 원본 공략을 확인하세요.</div>';
+ const content=selected.branch?renderBranch(branch,ch.chapterNo):'<div class="rm-note">선택한 스타터·화석 조합에 해당하는 원본 추천 파티 데이터가 없습니다. 설정을 바꾸거나 원본 공략을 확인하세요.</div>';
  return '<details id="chapter-'+ch.chapterNo+'" class="chapter" data-chapter-no="'+ch.chapterNo+'" data-search="'+esc((ch.chapterNo+" "+label+" "+route+" "+(ch.branches||[]).map(b=>leaderName(b.leader)).join(" ")+" "+regionLabel).toLowerCase())+'"><summary><span class="chapter-no">CH.'+ch.chapterNo+'</span><span class="chapter-title">'+esc(label)+(ch.isLeague?" · 리그":ch.isPostLeague?" · 리그 이후":"")+'</span><span class="chapter-route">'+esc(route)+'</span></summary><div class="chapter-body">'+stageGate+'<div class="branch-tools"><label class="rm-check"><input class="easy-filter" type="checkbox"> 시간·날씨 제한 없는 파티만</label><span class="muted">선택한 스타터 설정에 맞춘 추천 파티</span></div><div class="branch-content" data-branch-index="'+(selected.index??"")+'" data-branch-key="'+esc(selected.key)+'">'+content+'</div>'+(unlockNote?'<div class="rm-note" style="margin-top:10px"><b>클리어 후 해금 콘텐츠:</b> '+unlockNote+'</div>':'')+'<div class="rm-tile" style="margin-top:10px"><b>이 챕터에서 획득 가능한 포켓몬 · '+obtainable.length+'종</b><div class="pokemon-list">'+(obtainable.length?obtainable.slice(0,40).map(p=>'<span class="pokemon-pill">'+image(p.id,28)+'<span>'+esc(p.nameKo||p.name)+'</span></span>').join(""):'<span class="muted">도감 habitat 데이터에서 해당 챕터 번호를 찾지 못했습니다. 획득 가능 대상이 없다는 뜻은 아닙니다.</span>')+'</div>'+(obtainable.length>40?'<p class="muted">상위 40종 표시 · 전체 '+obtainable.length+'종</p>':'')+'</div></div></details>';
 }
-function bindExtraTeam(content,branch){
+function bindExtraTeam(content,branch,chapterNo){
  const select=content?.querySelector(".extra-team-select"),result=content?.querySelector(".extra-team-result");
  if(!select||!result)return;
  select.addEventListener("change",()=>{
   if(select.value===""){result.innerHTML="";return;}
   const index=Number(select.value),team=branch.teams?.[index];
-  result.innerHTML=team?'<div class="party-grid">'+renderParty(team,index,branch.teams[0])+'</div>':"";
+  result.innerHTML=team?'<div class="party-grid">'+renderParty(team,index,branch.teams[0],chapterNo)+'</div>':"";
  });
 }
 function refreshChapter(details,ch,regionKey,panel){
@@ -106,14 +111,14 @@ function refreshChapter(details,ch,regionKey,panel){
  const easy=details.querySelector(".easy-filter")?.checked;
  const teams=easy?(selected.branch.teams||[]).filter(t=>!t.hasSeasonOrWeather):(selected.branch.teams||[]);
  const rendered={...selected.branch,teams};
- content.innerHTML=renderBranch(rendered);
- bindExtraTeam(content,rendered);
+ content.innerHTML=renderBranch(rendered,ch.chapterNo);
+ bindExtraTeam(content,rendered,ch.chapterNo);
 }
 function bindChapter(details,ch,regionKey,panel){
  const easy=details.querySelector(".easy-filter");
  easy?.addEventListener("change",()=>refreshChapter(details,ch,regionKey,panel));
  const selected=branchFor(ch,regionKey,panel);
- if(selected.branch)bindExtraTeam(details.querySelector(".branch-content"),selected.branch);
+ if(selected.branch)bindExtraTeam(details.querySelector(".branch-content"),selected.branch,ch.chapterNo);
 }
 function bindRegionSetup(panel,region,d){
  const controls=panel.querySelectorAll(".setup-starter,.setup-fossil,.setup-second-starter,.setup-hard-pool");
@@ -123,7 +128,7 @@ function bindRegionSetup(panel,region,d){
  });
  controls.forEach(el=>el.addEventListener("change",refresh));
 }
-function renderBranch(b){
+function renderBranch(b,chapterNo){
  const weaknessRows=b.weaknesses||[];
  const weak=weaknessRows.map(w=>(typeKo[w.type]||w.type)+(w.quad?" · 4배 약점":"")).join(" / ");
  const strategy=weaknessRows.length
@@ -132,7 +137,7 @@ function renderBranch(b){
  const enemies=(b.enemy||[]).map(x=>'<div class="mon-card">'+image(x.id,54)+'<b>'+esc(monName(x.id))+'</b><small>Lv.'+x.level+'</small></div>').join("");
  const teams=(b.teams||[]).slice(0,10);
  const chosen=teams.slice(0,3);
- const parties=chosen.map((t,i)=>renderParty(t,i,chosen[0])).join("");
+ const parties=chosen.map((t,i)=>renderParty(t,i,chosen[0],chapterNo)).join("");
  const extraOptions=teams.slice(3).map((t,i)=>'<option value="'+(i+3)+'">추천 파티 '+(t.displayRank||t.rank||i+4)+'위 · 승률 '+fmt(t.winRate)+'%</option>').join("");
  const extraTeams=extraOptions?'<details class="rm-extra-teams"><summary>추가 추천 파티 '+(teams.length-3)+'개 더 보기</summary><div class="branch-tools"><label>추가 파티 선택<select class="extra-team-select"><option value="">파티를 선택하세요</option>'+extraOptions+'</select></label></div><div class="extra-team-result"></div></details>':"";
  return '<div class="rm-tile"><b>공략 요점</b><span class="muted">'+esc(strategy)+'</span></div><div class="rm-grid"><div class="rm-tile"><b>상대 정보</b><span class="muted">타입 '+esc(typeKo[b.type]||b.type||"자료 없음")+' · 최대 레벨 '+(b.enemyMaxLv||"?")+' · 추천 레벨 '+(b.recommendedLevel||"?")+'</span></div><div class="rm-tile"><b>육성 기준</b><span class="muted">최소 총 경험치 '+fmt(b.minTotalXp)+' · 합법 후보 '+(b.legalPoolSize||"?")+'종 · 추천 파티 '+teams.length+'개</span></div><div class="rm-tile"><b>상대 약점</b><span class="muted">'+esc(weak||"원본 약점 자료 없음")+'</span></div></div><h4>상대 파티</h4><div class="enemy-row">'+(enemies||'<span class="muted">상대 파티 자료 없음</span>')+'</div><h4>추천 파티와 교체 후보</h4><div class="party-grid">'+(parties||'<span class="muted">추천 파티 자료 없음</span>')+'</div>'+extraTeams+'<p class="muted">추천 파티는 원본 v0.6.21의 승률·턴·경험치 순위입니다. 상위 3개를 먼저 표시하며, 나머지 후보도 선택해 비교할 수 있습니다. 각 파티의 획득 조건을 펼쳐 확인하세요.</p>';
@@ -252,7 +257,7 @@ async function loadGrowth(){
 $("#chapter-search").addEventListener("input",async e=>{searchText=e.target.value;if(searchText.trim()){const panels=[...document.querySelectorAll(".region-panel")];await Promise.all(panels.map((panel,i)=>openRegion(regions[i],panel)));}applySearch()});
 async function init(){
  try{
-  const p=await fetch("../data-v2/pokedex.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()});dex=p.list||[];byId=new Map(dex.map(x=>[Number(x.id),x]));
+  const [p,b]=await Promise.all([fetch("../data-v2/pokedex.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),fetch("../data/buddy-orders.json").then(r=>r.ok?r.json():null).catch(()=>null)]);dex=p.list||[];byId=new Map(dex.map(x=>[Number(x.id),x]));buddyOrders=b?.orders||{};
   mountRegions();loadGrowth();window.__roadmapDexReady=true;window.dispatchEvent(new Event("roadmap:dex-ready"));
  }catch(e){$("#region-list").innerHTML='<div class="rm-note">도감 데이터를 불러오지 못했습니다: '+esc(e.message)+'</div>'}
 }
