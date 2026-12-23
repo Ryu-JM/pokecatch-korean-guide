@@ -58,6 +58,7 @@ function battleSummary(input,group,result,review,fullHp,fightsSinceHeal){
   }
   const remaining=enemies.filter(m=>m.hp>0);
   return {...common,active,slots,misses,allyCrits,foeCrits,statuses:review.statuses,exited:result.exited,
+    stalled:review.finish?.cause==='stall'||review.finish?.cause==='limit',
     remaining:remaining.length,teamSize:team.length,
     theme:input.mode==='tower'?towerFloor(floor,input.date).theme:undefined};
 }
