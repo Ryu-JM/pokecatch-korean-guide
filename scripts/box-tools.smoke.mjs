@@ -33,7 +33,16 @@ const exported=pickBox({mons:[
   {id:25,level:100,rank:0,shiny:false,lent:true}
 ],dex:{},link:{to:"kanto"}});
 assert.deepEqual(exported.mons.map(m=>m.id),[6],"lent expedition copies must not be exported as owned Box members");
+const factoryExport=pickBox({mons:[
+  {uid:"borrowed",id:25,level:50,rank:0,shiny:false,lent:true},
+  {uid:"factory",id:6,level:100,rank:0,shiny:false,lent:false},
+  {uid:"normal",id:94,level:80,rank:0,shiny:false,lent:false}
+],candy:{run:{mons:[{src:"factory"}]}},dex:{}});
+assert.deepEqual(factoryExport.factoryIndices,[0],"factory offsets must reference filtered owned Box indices");
+
 const browserBoxSource = await readFile(new URL("../tools/box.js", import.meta.url), "utf8");
 assert.match(browserBoxSource, /function add\(m,source\)\{if\(!m\|\|m\.lent\)return;/,
   "browser Box import must also exclude borrowed expedition copies");
+assert.match(browserBoxSource, /factoryIndices\.push\(index\)/,
+  "browser Box import must remap factory offsets after excluding borrowed copies");
 console.log("Box team smoke passed: party rules, move toggles and optional region-link metadata.");
