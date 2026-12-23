@@ -253,11 +253,26 @@ try {
   assert.ok((await page.locator("main").innerText()).includes("하루 최대 10회"),"daily planner should disclose the ten-trip limit");
   assert.deepEqual(errors,[],"uncaught errors in underground planner: "+JSON.stringify(errors));
 
+  await page.evaluate(()=>{
+    localStorage.setItem("pokecatch-korean-box-v1",JSON.stringify({
+      format:"pc-box-1",mons:[{id:598,level:74,rank:1,shiny:false,source:"box",up:{atk:0.2},h:"spa"}]
+    }));
+  });
+  await page.reload({waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.querySelector("#box-advisor-kind")?.options.length===5,{},{timeout:30000});
+  for(const kind of ["underground","candy","bloc","elite","world"]){
+    await page.locator("#box-advisor-kind").selectOption(kind);
+    await page.waitForFunction(()=>document.querySelectorAll("#box-advisor-sub option").length>0);
+    assert.ok(await page.locator("#box-advisor-result .rm-tile").count()>0,kind+" Box advisor should render its reference party data");
+  }
+  assert.ok((await page.locator("#box-growth-advisor").innerText()).includes("Box 1마리"),"Box advisor should load the locally stored Box");
+  assert.deepEqual(errors,[],"uncaught errors after Box advisor checks: "+JSON.stringify(errors));
+
   await page.goto(base+"shiny.html?regression=1",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelectorAll("#shiny-list .shiny-row").length>0,{},{timeout:30000});
   assert.equal(await page.locator("#shiny-rarity").count(),0,"rarity sort/filter control should be removed");
   assert.equal(await page.locator("#shiny-list .unscored").count(),0,"unscored Pokémon should not appear");
   assert.ok((await page.locator("#shiny-total").innerText()).trim().length>0);
   assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
-  console.log("Guide regression smoke passed: 102 story gates, zero-overlap cave parties, four-slot daily underground planner, regional leagues, legendary and Mega raids, world boss, tower, and shiny roadmaps.");
+  console.log("Guide regression smoke passed: 102 story gates, zero-overlap cave parties, four-slot daily underground planner, five-category Box advisor, regional leagues, legendary and Mega raids, world boss, tower, and shiny roadmaps.");
 } finally { await browser.close(); }
