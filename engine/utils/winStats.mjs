@@ -37,6 +37,14 @@ export function towerMinimum(floor){
   return Math.min(cap,Math.floor(start+(floor-1)*step))-margin;
 }
 
+const towerMaximum=min=>Math.min(targets.tower.cap,min+targets.tower.margin+targets.tower.above);
+export function* towerOrder(roster,floor){
+  const min=towerMinimum(floor),max=towerMaximum(min);
+  // The game first chooses strongest members inside the normal level band,
+  // then admits over-level reserves in ascending level/strength order.
+  for(const row of roster.eligible)if(row.level>=min&&row.level<=max)yield row;
+  for(const row of roster.reserves)if(row.level>max)yield row;
+}
 export function towerRoster(team,floor){
   const rows=[];
   const plates=new Set();
@@ -44,14 +52,15 @@ export function towerRoster(team,floor){
     if(m.away||m.source==='daycare')return;
     const family=box.singles[m.id]||m.id;
     if(family===493)plates.add(m.id);
-    rows.push({index,family,score:Object.values(statsOf(m)).reduce((a,b)=>a+b,0)});
+    rows.push({index,family,level:m.level,score:Object.values(statsOf(m)).reduce((a,b)=>a+b,0)});
   });
   rows.sort((a,b)=>b.score-a.score);
   const seen=new Set();
   const unique=rows.filter(({family})=>!seen.has(family)&&seen.add(family));
   const min=towerMinimum(floor);
-  const eligible=unique.filter(row=>team[row.index].level>=min);
+  const eligible=unique.filter(row=>row.level>=min);
   const arceus=eligible.find(m=>m.family===493);
   if(arceus&&plates.size>1)arceus.forms=[...plates].sort((a,b)=>a-b);
-  return {eligible,min,duplicates:rows.length-unique.length,low:unique.length-eligible.length,excluded:team.length-rows.length};
+  const reserves=eligible.slice().sort((a,b)=>a.level-b.level||a.score-b.score);
+  return {eligible,reserves,min,max:towerMaximum(min),duplicates:rows.length-unique.length,low:unique.length-eligible.length,excluded:team.length-rows.length};
 }
