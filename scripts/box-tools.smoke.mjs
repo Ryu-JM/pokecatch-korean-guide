@@ -45,4 +45,9 @@ assert.match(browserBoxSource, /function add\(m,source\)\{if\(!m\|\|m\.lent\)ret
   "browser Box import must also exclude borrowed expedition copies");
 assert.match(browserBoxSource, /factoryIndices\.push\(index\)/,
   "browser Box import must remap factory offsets after excluding borrowed copies");
+const bookmarkletSource = await readFile(new URL("../tools/box-export.js", import.meta.url), "utf8");
+assert.match(bookmarkletSource, /if\(!m\|\|m\.lent\)return/,
+  "the actual game bookmarklet must exclude borrowed expedition copies");
+assert.match(bookmarkletSource, /factoryIndices\.push\(index\)/,
+  "the actual game bookmarklet must remap factory offsets after filtering");
 console.log("Box team smoke passed: party rules, move toggles and optional region-link metadata.");
