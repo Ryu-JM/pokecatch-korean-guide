@@ -26,7 +26,7 @@ const unownBox={...boxFixture,mons:[{...boxFixture.mons[0],id:201}]};
 const letterCoverage=boxMembers({...unownBox,shinyDex:[20101]})[0].shinyBonus;
 const baseCoverage=boxMembers({...unownBox,shinyDex:[201]})[0].shinyBonus;
 assert.equal(letterCoverage,baseCoverage,"any shiny Unown letter should count toward the single Unown dex entry");
-assert.equal(JSON.parse((await import("../engine/data/box-rules.json", { with: { type: "json" } })).default).forms[20101],201,"Unown letter forms should normalize to the single dex entry");
+assert.equal((await import("../engine/data/box-rules.json", { with: { type: "json" } })).default.forms[20101],201,"Unown letter forms should normalize to the single dex entry");
 const exported=pickBox({mons:[
   {id:6,level:100,rank:0,shiny:false,lent:false},
   {id:25,level:100,rank:0,shiny:false,lent:true}
