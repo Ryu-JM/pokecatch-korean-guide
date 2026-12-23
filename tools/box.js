@@ -4,14 +4,15 @@ import boxRules from "../engine/data/box-rules.json" with { type: "json" };
 import targets from "../engine/data/win-targets.json" with { type: "json" };
 
 function pickBox(s){
- const mons=[],stats=["atk","spa","def","spd","spe"];
+ const mons=[],stats=["atk","spa","def","spd","spe"],run=s.candy?.run;
+ const factoryUids=new Set(run?.mons?.map(entry=>entry.src)??[]),factoryIndices=[];
  const rawLink=s.link?.to,linkTo=typeof rawLink==="string"&&Object.hasOwn(boxRules.pools,rawLink)?rawLink:null;
- function add(m,source){if(!m||m.lent)return;const reg=m.reg==="kanto2"?"johto":m.reg||"kanto",up={};for(const k of stats)if(m.taste?.up?.[k])up[k]=Number(m.taste.up[k]);mons.push({id:Number(m.id),level:Number(m.level),rank:Number(m.rank??0),shiny:!!m.shiny,source,away:!!linkTo&&reg===linkTo,up,h:stats.includes(m.taste?.h)?m.taste.h:"",ban:(m.ban??[]).filter(k=>typeof k==="string"&&Object.hasOwn(db.moves,k))})}
+ function add(m,source){if(!m||m.lent)return;const reg=m.reg==="kanto2"?"johto":m.reg||"kanto",up={};for(const k of stats)if(m.taste?.up?.[k])up[k]=Number(m.taste.up[k]);const index=mons.length;mons.push({id:Number(m.id),level:Number(m.level),rank:Number(m.rank??0),shiny:!!m.shiny,source,away:!!linkTo&&reg===linkTo,up,h:stats.includes(m.taste?.h)?m.taste.h:"",ban:(m.ban??[]).filter(k=>typeof k==="string"&&Object.hasOwn(db.moves,k))});if(source==="box"&&m.uid!=null&&factoryUids.has(m.uid))factoryIndices.push(index)}
  for(const m of s.mons??[])add(m,"box");
  for(const slot of s.under?.slots??[])for(const m of slot.mons??[])add(m,"under");
  for(const item of s.pension?.mons??[])add(item.mon,"daycare");
  const shinyDex=Object.keys(s.dex??{}).filter(id=>s.dex[id]?.shiny).map(Number),under=s.under,run=s.candy?.run;
- const factoryIndices=run?s.mons.flatMap((m,i)=>m.uid!=null&&run.mons.some(e=>e.src===m.uid)?[i]:[]):undefined;
+
  const underground=under?{extra:under.extra??0,slots:Math.max(1+(under.extra??0),under.slots?.length??0),best:under.best??0}:undefined;
  return{format:"pc-box-1",mons,shinyDex,autoSwitch:s.autoSwitch!==false,linkTo,...underground&&{underground},...factoryIndices&&{factoryIndices}};
 }
