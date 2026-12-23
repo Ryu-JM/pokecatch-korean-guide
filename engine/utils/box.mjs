@@ -36,7 +36,7 @@ export function pickBox(s){
     m.uid!=null&&run.mons.some(entry=>entry.src===m.uid)?[i]:[]);
   const rawLink=s.link?.to;
   const linkTo=typeof rawLink==='string'&&Object.hasOwn(rules.pools,rawLink)?rawLink:null;
-  return {format:'pc-box-1',mons,shinyDex,autoSwitch:s.autoSwitch!==false,
+  return {format:'pc-box-1',ownedOnly:true,mons,shinyDex,autoSwitch:s.autoSwitch!==false,
     linkTo,...underground&&{underground},...run&&{factoryIndices}};
 }
 
