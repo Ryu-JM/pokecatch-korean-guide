@@ -4,6 +4,7 @@ const reg={kanto:"관동",johto:"성도",hoenn:"호연",sinnoh:"신오",unova:"�
 function nm(id){return dex.find(p=>p.id===id)?.nameKo||"ID "+id}
 function mean(x){return x?.mean??0}
 function fmt(x){return Math.round(x||0).toLocaleString("ko-KR")}
+function tierLabel(x){return x.tier==="full"?"R5 · 맛 보정 최대":(String(x.tier||"").toUpperCase()||"랭크 정보 없음")}
 function esc(x){return String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function mainMetric(x,s,kind){if(kind==="exp")return mean(x[s].partyXp);if(kind==="gold")return mean(x[s].direct);if(kind==="berry")return mean(x[s].berryExpected);return mean(x[s].souls)}
 function metricLabel(kind){return kind==="exp"?"파티 경험치":kind==="gold"?"시간당 골드 수익":kind==="berry"?"시간당 벨루열매":"시간당 영혼 획득"}
@@ -14,7 +15,7 @@ function renderBest(list,speed,kind,sort){
   const val=kind==="soul"?fmt(mean(s.souls))+"개":kind==="berry"?fmt(mean(s.berryExpected))+"개":kind==="gold"&&sort==="money"?fmt(mean(s.total)):fmt(mainMetric(x,speed,kind));
   const unit=kind==="exp"?"파티 경험치/시간":kind==="gold"?(sort==="money"?"골드 총가치/시간":"직접 획득 골드/시간"):kind==="berry"?"벨루열매 기대/시간":"영혼/시간";
   const goldDetail=kind==="gold"?'<small>직접 획득 '+fmt(mean(s.direct))+' · 판매 가치 포함 '+fmt(mean(s.total))+'</small>':"";
-  return `<article class="best-card"><small>${i===0?"현재 조건 1위":"추천 "+(i+1)} · ${reg[x.region]} · Ch.${x.chapter}${x.end!==x.chapter?"–"+x.end:""}</small><b>${esc(loc)} · ${x.daytime==="night"?"밤":"낮"}</b><strong>${val}</strong><small>${unit} · 승률 ${x.winRate==null?"미측정":(x.winRate*100).toFixed(1)+"%"}</small>${goldDetail}<div class="pk-inline">${x.ids.map(id=>window.pkImage(id,nm(id),38)).join("")}</div><small>${x.ids.map(nm).join(", ")}</small></article>`;
+  return `<article class="best-card"><small>${i===0?"현재 조건 1위":"추천 "+(i+1)} · ${reg[x.region]} · Ch.${x.chapter}${x.end!==x.chapter?"–"+x.end:""} · ${tierLabel(x)}</small><b>${esc(loc)} · ${x.daytime==="night"?"밤":"낮"}</b><strong>${val}</strong><small>${unit} · 승률 ${x.winRate==null?"미측정":(x.winRate*100).toFixed(1)+"%"}</small>${goldDetail}<div class="pk-inline">${x.ids.map(id=>window.pkImage(id,nm(id),38)).join("")}</div><small>${x.ids.map(nm).join(", ")}</small></article>`;
  }).join(""):'<div class="muted">선택한 조건에 맞는 경로가 없습니다.</div>';
 }
 function sortValue(x,s,sort,kind){if(sort==="money")return mean(x[s].total);if(sort==="win")return x[s].winRate||0;return mainMetric(x,s,kind)}
@@ -35,7 +36,7 @@ function render(){
   const s=x[speed],day=x.daytime==="night"?"밤":"낮",location=x.label?.[1]||x.label?.[0]||"";
   const yieldValue=kind==="soul"?fmt(mean(s.souls))+"개 (기대 "+fmt(mean(s.soulExpected))+"개)":kind==="berry"?fmt(mean(s.berry))+"개 (기대 "+fmt(mean(s.berryExpected))+"개)":fmt(mainMetric(x,speed,kind));
   const gold=kind==="gold"?fmt(mean(s.total)):fmt(mean(s.direct)),win=s.winRate==null?"-":(s.winRate*100).toFixed(1)+"%";
-  return '<tr><td>'+reg[x.region]+' Ch.'+x.chapter+(x.end!==x.chapter?"–"+x.end:"")+'<div class="muted">'+location+' · '+day+'</div></td>'+
+  return '<tr><td>'+reg[x.region]+' Ch.'+x.chapter+(x.end!==x.chapter?"–"+x.end:"")+'<div class="muted">'+location+' · '+day+' · '+tierLabel(x)+'</div></td>'+
    '<td><div class="pk-inline">'+x.ids.map(id=>window.pkImage(id,nm(id),40)).join("")+'</div><div class="muted">'+x.ids.map(nm).join(", ")+'</div></td>'+
    '<td><div class="pk-inline">'+x.trainees.map(id=>window.pkImage(id,nm(id),34)).join("")+'</div><div class="muted">'+(x.trainees.length?x.trainees.map(nm).join(", "):"육성 대상 없음")+'</div></td>'+
    '<td><b>'+yieldValue+'</b></td><td>'+gold+'</td><td>'+win+'</td></tr>';
