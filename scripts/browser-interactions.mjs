@@ -73,6 +73,23 @@ try {
   assert.match(rateText, /^\d+(?:\.\d+)?%$/, "Simulator should return a formatted win rate");
   assert.ok((await page.locator("#damage").innerText()).trim().length > 0, "Simulator should calculate average damage");
 
+  // Roadmap resource advisor: a shard balance must be allocated once, not reused by every card.
+  await page.addInitScript(() => {
+    const mons = [382, 484, 250].map(id => ({ id, level: 100, rank: 0, shiny: false, source: "box", away: false, up: {}, h: "", ban: [] }));
+    localStorage.setItem("pokecatch-korean-box-v1", JSON.stringify({ format: "pc-box-1", mons, shinyDex: [], autoSwitch: true }));
+    localStorage.setItem("pokecatch-korean-resources-v1", JSON.stringify({ gold: 0, bp: 0, expM: 0, rareCandy: 0, shard0: 0, shard1: 0, shard2: 0, shard3: 1500 }));
+  });
+  await page.goto(base + "guides/roadmap.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#box-resource-advisor")?.innerText.includes("예산 내 실행 가능한 랭크업"), null, { timeout: 20000 });
+  const initialBudget = await page.locator("#box-resource-advisor").innerText();
+  assert.match(initialBudget, /예산 내 실행 가능한 랭크업 1건/, "1500 legendary shards should fund only one R0→R1 upgrade");
+  assert.match(initialBudget, /재화 부족으로 대기 중인 다음 후보/, "Unfunded upgrades should be shown separately");
+  await page.locator('#box-resource-advisor [data-resource="shard3"]').fill("5000");
+  await page.locator('#box-resource-advisor [data-resource="shard3"]').dispatchEvent("change");
+  await page.waitForFunction(() => document.querySelector("#box-resource-advisor")?.innerText.includes("예산 내 실행 가능한 랭크업 3건"));
+  const expandedBudget = await page.locator("#box-resource-advisor").innerText();
+  assert.match(expandedBudget, /전설 2,000개/, "The advisor should show the unspent balance after allocating three upgrades");
+
   assert.deepEqual(errors, [], "No uncaught browser errors: " + JSON.stringify(errors));
   console.log("Browser interaction smoke passed: Pokédex search/detail/reset and simulator party/duel controls.");
 } finally {
