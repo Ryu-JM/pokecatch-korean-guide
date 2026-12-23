@@ -290,6 +290,16 @@ try {
   assert.equal(await page.locator("#reserve-result .reserve-member").count(),30,"full reserve mode should render thirty members");
   assert.doesNotMatch(await page.locator("#reserve-planner").innerText(),/[\u3400-\u9fff]/,"reserve party reference should be fully localized");
   assert.deepEqual(errors,[],"uncaught errors in reserve party planner: "+JSON.stringify(errors));
+  await page.locator("#reserve-mode").selectOption("one");
+  await page.locator('#reserve-result [data-reserve-sim="single"]').click();
+  await page.waitForURL(url=>url.pathname.endsWith("/tools/win-rate.html")&&url.searchParams.get("from")==="team",{timeout:20000});
+  await page.waitForFunction(()=>document.querySelector("#mode")?.value==="underground"&&document.querySelectorAll("#team .member").length===3,{},{timeout:20000});
+  assert.equal(await page.locator("#from-floor").inputValue(),"150","underground simulator handoff should preserve the start floor");
+  assert.equal(await page.locator("#runs").inputValue(),"1000","underground simulator handoff should preserve the sample count");
+  assert.equal(await page.locator("#seed").inputValue(),"23001","underground simulator handoff should preserve the deterministic seed");
+  assert.match(await page.locator("#status").innerText(),/원정 파티를 가져왔습니다/,"underground simulator should acknowledge the transferred party");
+  assert.equal(await page.locator('#team .member input[data-k="id"]').count(),3,"underground simulator should load exactly three party members");
+  assert.deepEqual(errors,[],"uncaught errors in underground simulator handoff: "+JSON.stringify(errors));
 
   await page.evaluate(()=>{
     localStorage.setItem("pokecatch-korean-box-v1",JSON.stringify({
