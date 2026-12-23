@@ -64,20 +64,27 @@ function legendaryChallengeRecommendations(owned){
   for(const [key,label,difficulty] of tiers){
    const block=key==="normal"?boss.normal:boss.elites?.[key];
    for(const team of block?.top5||[]){
-    const ids=(team.ids||[]).map(Number),have=ids.filter(id=>owned.has(id)),missing=ids.filter(id=>!owned.has(id));
+    const ids=(team.ids||[]).map(Number);
     if(ids.length!==6)continue;
-    const coverage=have.length/ids.length;
-    const score=coverage*100+have.length*1.5+Number(team.winRate||0)*.04-difficulty*1.25;
-    rows.push({boss,key,label,difficulty,team,ids,have,missing,coverage,score,block});
+    const members=ids.map(id=>owned.get(id)||null),have=members.filter(Boolean),missing=ids.filter((id,i)=>!members[i]);
+    const levels=have.map(m=>Number(m.level)||0),ranks=have.map(m=>Number(m.rank)||0);
+    const ready=levels.filter(level=>level>=90).length,under70=levels.filter(level=>level<70).length;
+    const avgLevel=levels.length?levels.reduce((a,b)=>a+b,0)/levels.length:0,minLevel=levels.length?Math.min(...levels):0;
+    const avgRank=ranks.length?ranks.reduce((a,b)=>a+b,0)/ranks.length:0,coverage=have.length/6;
+    const score=coverage*48+ready*6+avgLevel*.22+avgRank*2+Number(team.winRate||0)*.015-difficulty*1.1-under70*2;
+    const status=missing.length?"추가 확보 필요":minLevel>=90?"즉시 도전 후보":minLevel>=70?"육성 후 도전":"집중 육성 필요";
+    rows.push({boss,key,label,difficulty,team,ids,have,missing,coverage,score,block,levels,ready,under70,avgLevel,minLevel,avgRank,status});
    }
   }
  }
- rows.sort((a,b)=>b.score-a.score||b.have.length-a.have.length||a.difficulty-b.difficulty||Number(b.team.winRate||0)-Number(a.team.winRate||0)||Number(a.team.avgTurns||99)-Number(b.team.avgTurns||99));
+ rows.sort((a,b)=>b.score-a.score||b.ready-a.ready||b.avgLevel-a.avgLevel||b.have.length-a.have.length||a.difficulty-b.difficulty||Number(b.team.winRate||0)-Number(a.team.winRate||0)||Number(a.team.avgTurns||99)-Number(b.team.avgTurns||99));
  const bestByBoss=new Map();
  for(const row of rows)if(!bestByBoss.has(row.boss.foeId))bestByBoss.set(row.boss.foeId,row);
- return [...bestByBoss.values()].sort((a,b)=>b.score-a.score||b.have.length-a.have.length).slice(0,8).map(row=>{
+ const ranked=[...bestByBoss.values()].sort((a,b)=>b.score-a.score||b.ready-a.ready||b.avgLevel-a.avgLevel).slice(0,8);
+ const statusText=row=>row.status==="즉시 도전 후보"?"현재 Box 레벨 기준 즉시 도전 후보":row.status==="육성 후 도전"?"최저 레벨 멤버를 Lv.90 이상으로 육성 권장":row.status==="집중 육성 필요"?"저레벨 멤버가 있어 집중 육성 필요":"미보유 멤버 확보 필요";
+ return ranked.map(row=>{
   const region=({kanto:"관동",johto:"성도",hoenn:"호연",sinnoh:"신오",unova:"하나",kalos:"칼로스"})[row.boss.region]||row.boss.region;
-  return '<article class="rm-tile"><div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>'+esc(name(row.boss.foeId))+' · '+esc(row.label)+'</b><span class="muted">'+region+' · #'+row.boss.foeId+'</span></div><p><b>'+row.have.length+'/6마리 보유</b> · 파티 보유율 '+Math.round(row.coverage*100)+'% · 원본 추천 승률 '+Number(row.team.winRate||0)+'%</p><div class="pokemon-list">'+row.ids.map(id=>'<span class="pokemon-pill">'+img(id)+'<span>'+esc(name(id))+(owned.has(id)?" · 보유":" · 미보유")+'</span></span>').join("")+'</div><p class="muted">평균 '+Number(row.team.avgTurns||0).toFixed(1)+'턴 · 평균 기절 '+Number(row.team.avgKo||0).toFixed(2)+' · '+esc(costKo(row.team.costSummary||row.block.minCostSummary||""))+'</p><p class="muted">'+(row.missing.length?"추가 확보 필요: "+row.missing.map(name).join(" · "):"추천 파티 6마리를 모두 보유하고 있습니다.")+'</p><button type="button" class="copy-team" data-open-elite="'+row.boss.foeId+'" data-tier="'+row.key+'">이 보스로 상세 추천 보기</button></article>';
+  return '<article class="rm-tile"><div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>'+esc(name(row.boss.foeId))+' · '+esc(row.label)+'</b><span class="muted">'+esc(region)+' · #'+row.boss.foeId+'</span></div><p><b>'+row.have.length+'/6마리 보유</b> · Lv.90 이상 '+row.ready+'/6 · 평균 Lv.'+row.avgLevel.toFixed(1)+' · 최저 Lv.'+(row.minLevel||0)+'</p><p><b>'+esc(row.status)+'</b> · '+esc(statusText(row))+'</p><div class="pokemon-list">'+row.ids.map(id=>{const mon=owned.get(id);return '<span class="pokemon-pill">'+img(id)+'<span>'+esc(name(id))+(mon?' · Lv.'+mon.level+' R'+mon.rank:' · 미보유')+'</span></span>'}).join("")+'</div><p class="muted">원본 추천 승률 '+Number(row.team.winRate||0)+'% · 평균 '+Number(row.team.avgTurns||0).toFixed(1)+'턴 · 평균 기절 '+Number(row.team.avgKo||0).toFixed(2)+' · '+esc(costKo(row.team.costSummary||row.block.minCostSummary||""))+'</p><p class="muted">'+(row.missing.length?"추가 확보 필요: "+row.missing.map(name).join(" · "):"Box 내 6마리 확보")+'</p><button type="button" class="copy-team" data-open-elite="'+row.boss.foeId+'" data-tier="'+row.key+'">이 보스로 상세 추천 보기</button></article>';
  }).join("")||'<p class="muted">전설 도전 추천 데이터를 찾지 못했습니다.</p>';
 }
 function makeCard(id,owned,priorityMap,usageCount=0){
