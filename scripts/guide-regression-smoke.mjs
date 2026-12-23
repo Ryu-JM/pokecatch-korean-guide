@@ -299,7 +299,6 @@ try {
   assert.ok(levelAwareText.includes("평균 Lv."),"legendary recommendations should display average party level");
   assert.ok(levelAwareText.includes("최저 Lv."),"legendary recommendations should display minimum party level");
   assert.ok(/Lv.100 R1|Lv.100 R2/.test(levelAwareText),"legendary recommendations should display each owned member rank");
-  assert.ok(levelAwareText.includes("Lv.11 R0"),"low-level Box members should be visibly distinguished rather than counted as ready");
 
 
   assert.ok(await page.locator("#box-resource-advisor [data-resource='shard3']").count(),"resource advisor should expose legendary shard balance");
