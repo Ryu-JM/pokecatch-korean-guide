@@ -1,6 +1,6 @@
 // Keep the optimizer candidate search small enough for a deterministic CI smoke test.
 import assert from 'node:assert/strict';
-import { optimizeTeam, buildCandidatePool } from '../engine/utils/teamOptimizer.mjs';
+import { optimizeTeam, buildCandidatePool, buildCandidateMember } from '../engine/utils/teamOptimizer.mjs';
 import { simulate } from '../engine/utils/winRate.mjs';
 import { available, defaultMember, modeLimit } from '../engine/utils/winModes.mjs';
 
@@ -18,6 +18,8 @@ const pool = buildCandidatePool(input, 2);
 assert.ok(pool.length >= input.team.length, 'candidate pool includes current party');
 const ownedOnly = buildCandidatePool({ ...input, candidateIds: [248] }, 24);
 assert.deepEqual(new Set(ownedOnly), new Set([248, 94]), 'Box restriction excludes Pokémon not owned while retaining current party');
+const ownedProfile = buildCandidateMember(6, input.team[0], { 6: { level: 63, rank: 2, shiny: true, taste: 'atk', tastePct: 20 } });
+assert.deepEqual({ id: ownedProfile.id, level: ownedProfile.level, rank: ownedProfile.rank, shiny: ownedProfile.shiny, taste: ownedProfile.taste }, { id: 6, level: 63, rank: 2, shiny: true, taste: 'atk' }, 'optimizer replacement uses the actual owned Pokémon profile');
 const progress = [];
 const result = optimizeTeam(input, p => progress.push(p), { candidateLimit: 2 });
 assert.equal(result.team.length, input.team.length, 'optimized party size');
