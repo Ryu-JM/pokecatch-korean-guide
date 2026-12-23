@@ -214,6 +214,7 @@ export function simulate(input,progress=()=>{}){
   return {...stats,n,rate,exits,depth,underground,scheduled,route:route?.result(),bloc:bloc?.result(n),
     ...(stats.steps!==undefined&&{avgSteps:stats.steps/n}),
     avgDamage:stats.total/n,avgStage:stats.stage/n,avgCleared:stats.cleared/n,
+    ...(['elite','zone','roam','mega','chroma','chapterRaid','league'].includes(model.mode)&&{avgFainted:averageFainted(stats.alive,n)}),
     catchRate:model.catchRate,catchChance:chance,catchIn100:-Math.expm1(100*Math.log1p(-chance)),
     attempts:chance?1/chance:null,interval:interval(stats.wins,n),avgTurns:stats.turns/n,
     enemies:model.foes.map(m=>m.id)};
