@@ -279,6 +279,18 @@ try {
   assert.equal(await page.locator("#current-wave [data-alt-reset]").count(),0,"reset should restore the original daily party");
   assert.deepEqual(errors,[],"uncaught errors in underground alternative planner: "+JSON.stringify(errors));
 
+  await page.locator("#reserve-mode").selectOption("one");
+  assert.equal(await page.locator("#reserve-slot option").count(),22,"reserve planner should expose all 22 single-slot substitutions");
+  assert.ok(await page.locator("#reserve-result [data-reserve-choice]").count()>1,"single-slot reserve mode should compare replacement candidates");
+  await page.locator("#reserve-result [data-reserve-choice]").nth(1).click();
+  assert.equal(await page.locator('#reserve-result [data-reserve-choice][aria-pressed="true"]').count(),1,"single-slot replacement should have one active candidate");
+  await page.locator("#reserve-mode").selectOption("many");
+  await page.locator("#reserve-group").selectOption("3");
+  assert.equal(await page.locator("#reserve-result .reserve-plan-team").count(),10,"full reserve mode should render all ten substitute teams");
+  assert.equal(await page.locator("#reserve-result .reserve-member").count(),30,"full reserve mode should render thirty members");
+  assert.doesNotMatch(await page.locator("#reserve-planner").innerText(),/[\u3400-\u9fff]/,"reserve party reference should be fully localized");
+  assert.deepEqual(errors,[],"uncaught errors in reserve party planner: "+JSON.stringify(errors));
+
   await page.evaluate(()=>{
     localStorage.setItem("pokecatch-korean-box-v1",JSON.stringify({
       format:"pc-box-1",mons:[{id:598,level:74,rank:1,shiny:false,source:"box",up:{atk:0.2},h:"spa"}]
