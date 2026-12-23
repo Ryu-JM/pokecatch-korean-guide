@@ -268,6 +268,18 @@ try {
     assert.doesNotMatch(visibleChinese,/[\u3400-\u9fff]/,kind+" Box advisor should not expose Chinese text: "+visibleChinese.match(/[\u3400-\u9fff]{1,20}/)?.[0]);
   }
   assert.ok((await page.locator("#box-growth-advisor").innerText()).includes("Box 1마리"),"Box advisor should load the locally stored Box");
+  const legendaryAdvisor=page.locator("#box-growth-advisor").locator(".rm-tile").filter({hasText:"내 Box 기반 전설 도전 추천"}).first();
+  assert.ok(await legendaryAdvisor.count(),"Box advisor should expose legendary challenge recommendations");
+  assert.ok(await legendaryAdvisor.locator("[data-open-elite]").count()>0,"legendary recommendations should link to detailed boss teams");
+  assert.doesNotMatch(await legendaryAdvisor.innerText(),/[\\u3400-\\u9fff]/,"legendary recommendation cards should be fully localized");
+  const firstLegendButton=legendaryAdvisor.locator("[data-open-elite]").first();
+  const targetBoss=await firstLegendButton.getAttribute("data-open-elite");
+  const targetTier=await firstLegendButton.getAttribute("data-tier");
+  await firstLegendButton.click();
+  assert.equal(await page.locator("#box-advisor-kind").inputValue(),"elite","legendary detail action should switch the Box advisor to elite challenges");
+  assert.equal(await page.locator("#box-advisor-sub").inputValue(),targetBoss,"legendary detail action should select the recommended boss");
+  assert.equal(await page.locator("#box-advisor-rank").inputValue(),targetTier,"legendary detail action should select the recommended difficulty");
+
   assert.ok(await page.locator("#box-resource-advisor [data-resource='shard3']").count(),"resource advisor should expose legendary shard balance");
   await page.locator("#box-resource-advisor [data-resource='shard3']").fill("1000");
   await page.locator("#box-resource-advisor [data-resource='shard3']").dispatchEvent("change");
