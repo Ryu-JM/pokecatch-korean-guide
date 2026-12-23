@@ -253,6 +253,31 @@ try {
   assert.ok((await page.locator("main").innerText()).includes("하루 최대 10회"),"daily planner should disclose the ten-trip limit");
   assert.deepEqual(errors,[],"uncaught errors in underground planner: "+JSON.stringify(errors));
 
+  await page.goto(base+"guides/underground.html?regression=alternatives",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.querySelectorAll("#cave-picker [data-cave]").length===6,{},{timeout:30000});
+  await page.evaluate(()=>localStorage.removeItem("pc-kr-underground-daily:4:5c4243f096"));
+  await page.reload({waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.querySelectorAll("#cave-picker [data-cave]").length===6);
+  for(const cave of await page.locator("#cave-picker [data-cave]").all().slice(0,4)) await cave.click();
+  await page.locator('#profile-picker [data-profile="allRobust"]').click();
+  await page.locator("#start-plan").click();
+  await page.waitForFunction(()=>document.querySelectorAll("#current-wave .alt-member").length>=3,{},{timeout:30000});
+  assert.ok(await page.locator("#current-wave [data-alt-open]").count()>0,"daily dispatch should expose per-slot alternative controls");
+  await page.locator("#current-wave [data-alt-open]").first().click();
+  const alternativeSelect=page.locator("#current-wave [data-alt-choice]").first();
+  await page.waitForFunction(()=>document.querySelector("#current-wave [data-alt-choice]")?.options.length>1);
+  const chosenToken=await alternativeSelect.locator("option").nth(1).getAttribute("value");
+  assert.ok(chosenToken,"replacement option should carry a stable party token");
+  await alternativeSelect.selectOption(chosenToken);
+  assert.ok(await page.locator("#current-wave [data-alt-reset]").count()>0,"selected alternative should be saved and visibly marked as changed");
+  const alternativeText=await page.locator("#current-wave").innerText();
+  assert.doesNotMatch(alternativeText,/[\u3400-\u9fff]/,"alternative party controls should be fully localized");
+  await page.reload({waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.querySelectorAll("#current-wave [data-alt-reset]").length>0,{},{timeout:30000});
+  await page.locator("#current-wave [data-alt-reset]").first().click();
+  assert.equal(await page.locator("#current-wave [data-alt-reset]").count(),0,"reset should restore the original daily party");
+  assert.deepEqual(errors,[],"uncaught errors in underground alternative planner: "+JSON.stringify(errors));
+
   await page.evaluate(()=>{
     localStorage.setItem("pokecatch-korean-box-v1",JSON.stringify({
       format:"pc-box-1",mons:[{id:598,level:74,rank:1,shiny:false,source:"box",up:{atk:0.2},h:"spa"}]
@@ -339,5 +364,5 @@ try {
   }
   assert.deepEqual(koreanAudit,[],"visible Chinese remains on Korean guide pages: "+JSON.stringify(koreanAudit));
 
-  console.log("Guide regression smoke passed: 102 story gates, zero-overlap cave parties, four-slot daily underground planner, five-category Box advisor, regional leagues, legendary and Mega raids, world boss, tower, and shiny roadmaps.");
+  console.log("Guide regression smoke passed: 102 story gates, zero-overlap cave parties, four-slot daily underground planner with measured party alternatives, five-category Box advisor, regional leagues, legendary and Mega raids, world boss, tower, and shiny roadmaps.");
 } finally { await browser.close(); }
