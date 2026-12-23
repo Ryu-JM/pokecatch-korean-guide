@@ -16,6 +16,7 @@ function opts(){
  const rows=available[mode]||[];
  $("#target").innerHTML=rows.map(x=>'<option value="'+x.id+'">'+(mode==="underground"?(themeNames[x.id]||x.id):(ko.get(x.id)||index[x.id]?.nameEn||("No."+x.id))+" · #"+x.id)+'</option>').join("");
  const tier=$("#tier"),tierWrap=$("#tier-wrap"),floorWrap=$("#from-floor-wrap");
+ $("#stage-label").textContent=mode==="underground"?"평균 도달 층":"평균 진행 단계";
  tierWrap.hidden=mode==="underground";
  floorWrap.hidden=mode!=="underground";
  if(mode==="elite"){
