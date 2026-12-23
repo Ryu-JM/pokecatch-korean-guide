@@ -11,7 +11,7 @@ function pickBox(s){
  for(const m of s.mons??[])add(m,"box");
  for(const slot of s.under?.slots??[])for(const m of slot.mons??[])add(m,"under");
  for(const item of s.pension?.mons??[])add(item.mon,"daycare");
- const shinyDex=Object.keys(s.dex??{}).filter(id=>s.dex[id]?.shiny).map(Number),under=s.under,run=s.candy?.run;
+ const shinyDex=Object.keys(s.dex??{}).filter(id=>s.dex[id]?.shiny).map(Number),under=s.under;
 
  const underground=under?{extra:under.extra??0,slots:Math.max(1+(under.extra??0),under.slots?.length??0),best:under.best??0}:undefined;
  return{format:"pc-box-1",mons,shinyDex,autoSwitch:s.autoSwitch!==false,linkTo,...underground&&{underground},...run&&{factoryIndices}};
