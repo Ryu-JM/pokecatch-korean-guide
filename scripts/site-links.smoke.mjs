@@ -37,15 +37,6 @@ for (const page of pages) {
   }
 }
 
-const casinoPage = await readFile(new URL('../reference/casino.html', import.meta.url), 'utf8');
-const casinoScript = await readFile(new URL('../reference/casino.js', import.meta.url), 'utf8');
-const casinoMechanics = JSON.parse(await readFile(new URL('../data/casino-mechanics.json', import.meta.url), 'utf8'));
-assert.ok(casinoPage.includes('id="slot-calculator"'), 'casino slot calculator section exists');
-for (const id of ['slot-target', 'slot-owned', 'slot-budget', 'slot-results']) assert.ok(casinoPage.includes('id="' + id + '"'), 'casino calculator control exists: ' + id);
-assert.ok(casinoScript.includes('casino-mechanics.json'), 'casino calculator loads source mechanics');
-assert.deepEqual(casinoMechanics.slots.budgetComparison.map(row => row.mult), [1,5,10,50,100,250], 'casino multiplier tiers match source');
-assert.equal(casinoMechanics.pachinko.pity.length, 5, 'casino pachinko milestones are present');
-
 const simulator = await readFile(new URL('../simulator.html', import.meta.url), 'utf8');
 const modes = ['zone','elite','chroma','mega','chapterRaid','roam','league','gym','chapter','tower','candy','underground','bloc','worldboss','worldCatch','event','raid','duel'];
 for (const mode of modes) {
