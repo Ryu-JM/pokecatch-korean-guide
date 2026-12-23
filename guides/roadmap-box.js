@@ -5,6 +5,7 @@ if(!ROOT)return;
 const BOX_KEY="pokecatch-korean-box-v1";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Number(n||0).toLocaleString("ko-KR");
+const statNames={atk:"공격",spa:"특수공격",def:"방어",spd:"특수방어",spe:"스피드"};
 let boxData=null,dex=new Map(),priority=[],underground=null,candy=null,bloc=null;
 const themeNames={flooded:"침수 동굴",volcanic:"화산 동굴",crystal:"수정 동굴",dark:"어둠 동굴",ancient:"고대 동굴",galleries:"갤러리 통로"};
 const typeNames={normal:"노말",fire:"불꽃",water:"물",electric:"전기",grass:"풀",ice:"얼음",fighting:"격투",poison:"독",ground:"땅",flying:"비행",psychic:"에스퍼",bug:"벌레",rock:"바위",ghost:"고스트",dragon:"드래곤",dark:"악",steel:"강철",fairy:"페어리"};
@@ -38,7 +39,8 @@ function makeCard(id,owned,priorityMap){
  if(rankGoal&&p.rank<rankGoal)gap.push("R"+p.rank+" → R"+rankGoal);
  if(!p.shiny&&/闪光|이로치|闪/i.test(pr?.targetBuild||""))gap.push("이로치 목표");
  const goal=pr?.targetBuild||"콘텐츠 추천 파티 포함";
- return '<div class="rm-tile"><div class="row" style="align-items:center;gap:8px">'+img(id)+'<b>'+esc(name(id))+'</b></div><span class="muted">보유 · Lv.'+p.level+' · R'+p.rank+(p.shiny?" · 이로치":"")+'</span><span class="muted">권장 목표: '+esc(goal)+'</span><span class="muted">'+(gap.length?"다음 육성: "+esc(gap.join(" / ")):"주요 육성 조건 충족")+'</span>'+(pr?.reasons?.length?'<span class="muted">'+esc(pr.reasons.slice(0,2).join(" · "))+'</span>':"")+'</div>';
+ const taste=[...Object.entries(p.up||{}).map(([k,v])=>(statNames[k]||k)+" +"+Math.round(Number(v)*100)+"%"),...(p.h?[ (statNames[p.h]||p.h)+" 하락"]:[])].join(" · ");
+ return '<div class="rm-tile"><div class="row" style="align-items:center;gap:8px">'+img(id)+'<b>'+esc(name(id))+'</b></div><span class="muted">보유 · Lv.'+p.level+' · R'+p.rank+(p.shiny?" · 이로치":"")+'</span>'+(taste?'<span class="muted">현재 맛 보정: '+esc(taste)+'</span>':'<span class="muted">맛 보정 정보 없음</span>')+'<span class="muted">권장 목표: '+esc(goal)+'</span><span class="muted">'+(gap.length?"다음 육성: "+esc(gap.join(" / ")):"주요 육성 조건 충족")+'</span>'+(pr?.reasons?.length?'<span class="muted">'+esc(pr.reasons.slice(0,2).join(" · "))+'</span>':"")+'</div>';
 }
 function render(){
  boxData=loadBox();
