@@ -277,7 +277,8 @@ try {
   const shinyIds=await page.locator("#items .priority-card").evaluateAll(cards=>cards.map(x=>Number(x.dataset.pokemonId)));
   const shinyDex=await page.evaluate(()=>fetch("../data/priority-2d.json").then(r=>r.json()));
   assert.ok(shinyIds.every(id=>shinyDex.systems.shiny.items.find(x=>x.id===id)?.isLegend===false),"shiny priority should exclude legendary and mythical Pokémon");
-  assert.ok((await page.locator("#items").innerText()).includes("종합 점수 산식"),"shiny priority should explain score weights and criteria");
+  await page.locator("#items .priority-card details summary").first().click();
+  assert.ok((await page.locator("#items .priority-card").first().innerText()).includes("종합 점수 산식"),"shiny priority should explain score weights and criteria");
   assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
   const koreanAudit=[];
   for(const route of [
