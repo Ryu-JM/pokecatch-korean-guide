@@ -188,6 +188,15 @@ try {
   assert.ok(await page.locator("#rm-elite-result .party .mon-card").count()>=6,"elite challenge should render recommended teams");
   assert.ok((await page.locator("#elite-roadmap").innerText()).includes("정예 I·II·IV·V 첫 승리"),"elite rewards should follow the current four-gem and V-frame rules");
   assert.ok((await page.locator("#elite-roadmap").innerText()).includes("정예 V 첫 승리"),"shiny legendary challenge should require Elite V across all legendary areas");
+  await page.locator("#rm-elite-region").selectOption("unova");
+  for (const id of ["64901","64902","64903","64904"]) {
+    await page.locator("#rm-elite-boss").selectOption(id);
+    await page.locator("#rm-elite-tier").selectOption("1");
+    assert.ok((await page.locator("#rm-elite-result").innerText()).includes("기본 게노세크트의 정예 모드를 먼저 클리어"),
+      "Genesect cassette form "+id+" should explain that it has no independent Elite mode");
+  }
+  await page.locator("#rm-elite-tier").selectOption("normal");
+  assert.ok((await page.locator("#rm-elite-result").innerText()).includes("추천 파티"),"Genesect cassette form should retain its normal capture recommendation");
   await page.waitForFunction(()=>document.querySelectorAll("#rm-league-region option").length===6 && document.querySelectorAll("#rm-mega-raid-boss option").length===8,{},{timeout:30000});
   await ensureOpen(page.locator("#rm-league-elite-panel"));
   await page.locator("#rm-league-region").selectOption("kanto");
