@@ -258,7 +258,7 @@ try {
       format:"pc-box-1",mons:[{id:598,level:74,rank:1,shiny:false,source:"box",up:{atk:0.2},h:"spa"}]
     }));
   });
-  await page.reload({waitUntil:"domcontentloaded"});
+  await page.goto(base+"guides/roadmap.html?regression=box-advisor",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelector("#box-advisor-kind")?.options.length===5,{},{timeout:30000});
   for(const kind of ["underground","candy","bloc","elite","world"]){
     await page.locator("#box-advisor-kind").selectOption(kind);
