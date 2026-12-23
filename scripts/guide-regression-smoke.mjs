@@ -276,5 +276,20 @@ try {
   assert.equal(await page.locator("#shiny-list .unscored").count(),0,"unscored Pokémon should not appear");
   assert.ok((await page.locator("#shiny-total").innerText()).trim().length>0);
   assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
+  const koreanAudit=[];
+  for(const route of [
+    "guides/core-growth.html","guides/growth-route.html","guides/rank-priority.html",
+    "guides/shiny-priority.html","guides/taste-priority.html","guides/candy-factory.html",
+    "guides/bloc-boss.html","guides/legendary-challenges.html","guides/world-boss.html",
+    "guides/roadmap.html","guides/roadmap-endgame.html"
+  ]){
+    await page.goto(base+route+"?korean-audit=1",{waitUntil:"domcontentloaded"});
+    await page.waitForTimeout(900);
+    const visible=await page.locator("body").innerText();
+    const hits=[...new Set(visible.match(/[\\u3400-\\u9fff]{1,16}/g)||[])];
+    if(hits.length)koreanAudit.push({route,hits:hits.slice(0,12)});
+  }
+  assert.deepEqual(koreanAudit,[],"visible Chinese remains on Korean guide pages: "+JSON.stringify(koreanAudit));
+
   console.log("Guide regression smoke passed: 102 story gates, zero-overlap cave parties, four-slot daily underground planner, five-category Box advisor, regional leagues, legendary and Mega raids, world boss, tower, and shiny roadmaps.");
 } finally { await browser.close(); }
