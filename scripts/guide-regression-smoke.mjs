@@ -304,8 +304,14 @@ try {
   assert.ok(await page.locator("#box-resource-advisor [data-resource='shard3']").count(),"resource advisor should expose legendary shard balance");
   await page.locator("#box-resource-advisor [data-resource='shard3']").fill("1000");
   await page.locator("#box-resource-advisor [data-resource='shard3']").dispatchEvent("change");
-  assert.ok((await page.locator("#box-resource-advisor").innerText()).includes("현재 입력한 보석 잔액")||(await page.locator("#box-resource-advisor").innerText()).includes("현재 잔액으로 바로 투자 가능"),"resource advisor should recalculate affordable upgrades");
+  assert.match(await page.locator("#box-resource-advisor").innerText(),/예산 내 실행 가능한 랭크업 0건/,"1000 legendary shards must not fund a rank-up that costs 2000");
+  await page.locator('#box-resource-advisor [data-resource="shard1"]').fill("680");
+  await page.locator('#box-resource-advisor [data-resource="shard1"]').dispatchEvent("change");
+  await page.locator('#box-resource-advisor [data-resource="shard2"]').fill("680");
+  await page.locator('#box-resource-advisor [data-resource="shard2"]').dispatchEvent("change");
+  assert.match(await page.locator("#box-resource-advisor").innerText(),/예산 내 실행 가능한 랭크업 4건/,"resource advisor should allocate each shard tier once across affordable upgrades");
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("pokecatch-korean-resources-v1")).shard3),1000,"resource balances should persist locally");
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("pokecatch-korean-resources-v1")).shard1),680,"all resource balances should persist locally");
   assert.deepEqual(errors,[],"uncaught errors after Box advisor checks: "+JSON.stringify(errors));
 
   await page.goto(base+"guides/shiny-priority.html?regression=1",{waitUntil:"domcontentloaded"});
