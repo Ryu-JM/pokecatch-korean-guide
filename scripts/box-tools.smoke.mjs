@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {partyIssue,moveOptions,editMoves} from "../engine/utils/boxTeam/party.mjs";
-import {parseBox,boxMembers} from "../engine/utils/box.mjs";
+import {parseBox,boxMembers,pickBox} from "../engine/utils/box.mjs";
 const members=[6,25,94,130,149,248].map((id,i)=>({id,level:100,rank:0,shiny:false,key:"box:"+i,ban:[]}));
 assert.equal(partyIssue("zone",members),null,"legal ordinary party");
 assert.equal(partyIssue("elite",members),null,"legal elite party");
@@ -27,4 +27,9 @@ const letterCoverage=boxMembers({...unownBox,shinyDex:[20101]})[0].shinyBonus;
 const baseCoverage=boxMembers({...unownBox,shinyDex:[201]})[0].shinyBonus;
 assert.equal(letterCoverage,baseCoverage,"any shiny Unown letter should count toward the single Unown dex entry");
 assert.ok(letterCoverage>0,"Unown shiny dex coverage should contribute to regional shiny bonus");
+const exported=pickBox({mons:[
+  {id:6,level:100,rank:0,shiny:false,lent:false},
+  {id:25,level:100,rank:0,shiny:false,lent:true}
+],dex:{},link:{to:"kanto"}});
+assert.deepEqual(exported.mons.map(m=>m.id),[6],"lent expedition copies must not be exported as owned Box members");
 console.log("Box team smoke passed: party rules, move toggles and optional region-link metadata.");
