@@ -1,5 +1,5 @@
 import { simulate } from './winRate.mjs';
-import { available, modeLimit } from './winModes.mjs';
+import { available, defaultMember, modeLimit } from './winModes.mjs';
 import dex from '../../data-v2/pokedex.json' with { type: 'json' };
 import index from '../data/pokemon-index.json' with { type: 'json' };
 
@@ -66,7 +66,9 @@ export function optimizeTeam(input, onProgress = () => {}, options = {}) {
         continue;
       }
       try {
-        const trialTeam = team.map((member, i) => i === slot ? { ...member, id } : member);
+        const profile = input.candidateProfiles?.[id];
+        const replacement = profile ? { ...defaultMember(id, Number(profile.level) || member.level), ...profile, id } : { ...member, id };
+        const trialTeam = team.map((member, i) => i === slot ? replacement : member);
         const result = simulate({ ...searchInput, team: trialTeam });
         const score = objective(result, input.mode);
         const previous = candidateScores.get(id);
