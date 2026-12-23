@@ -43,7 +43,7 @@ function normalize(input){
  if(data.underground!==undefined){const u=data.underground;if(!u||!Number.isInteger(u.extra)||u.extra<0||u.extra>3||!Number.isInteger(u.slots)||u.slots<1+u.extra||u.slots>4||!Number.isInteger(u.best)||u.best<0||u.best>targets.underground.cap)throw Error("지하 통로 진행 정보가 올바르지 않습니다.");underground={extra:u.extra,slots:u.slots,best:u.best}}
  const factoryIndices=data.factoryIndices??[];
  if(!Array.isArray(factoryIndices)||factoryIndices.some(i=>!Number.isInteger(i)||!mons[i]||mons[i].source!=="box"))throw Error("사탕 공장 점유 정보가 올바르지 않습니다.");
- return{format:"pc-box-1",mons,shinyDex:[...new Set(data.shinyDex)],autoSwitch:data.autoSwitch,linkTo:data.linkTo??null,...underground&&{underground},linkTo,factoryIndices:[...new Set(factoryIndices)]};
+ return{format:"pc-box-1",mons,shinyDex:[...new Set(data.shinyDex)],autoSwitch:data.autoSwitch,...underground&&{underground},linkTo,factoryIndices:[...new Set(factoryIndices)]};
 }
 function planList(){try{const p=JSON.parse(localStorage.getItem(PLAN_KEY)||"[]");return Array.isArray(p)?p:[]}catch{return[]}}
 function savePlans(p){localStorage.setItem(PLAN_KEY,JSON.stringify(p.slice(-3)))}
