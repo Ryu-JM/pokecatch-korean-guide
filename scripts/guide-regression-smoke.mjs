@@ -255,7 +255,7 @@ try {
 
   await page.goto(base+"guides/underground.html?regression=alternatives",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelectorAll("#cave-picker [data-cave]").length===6,{},{timeout:30000});
-  await page.evaluate(()=>localStorage.removeItem("pc-kr-underground-daily:4:5c4243f096"));
+  await page.evaluate(()=>{localStorage.removeItem("pc-kr-underground-daily:4:5c4243f096");localStorage.removeItem("pc-kr-underground-daily:4:c3fc96bd86");});
   await page.reload({waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelectorAll("#cave-picker [data-cave]").length===6);
   const caveButtons=await page.locator("#cave-picker [data-cave]").all();
