@@ -59,7 +59,7 @@ try {
     const withoutQualified=branches.filter(x=>!x.branch.teams?.some(team=>Number(team.winRate)>=80));
     const target=chapters.find(ch=>ch.chapterNo===38).branches[6];
     const root=document.createElement("div");root.innerHTML=renderBranch(target,38);
-    const shown=[...root.querySelectorAll(".party .metrics")].map(el=>Number(el.textContent.match(/승률\s+([\d.]+)/)?.[1]));
+    const shown=[...root.querySelectorAll(".party > div.metrics")].map(el=>Number(el.textContent.match(/승률\s+([\d.]+)/)?.[1]));
     return {branchCount:branches.length,withoutQualified:withoutQualified.length,shown,note:root.textContent.includes("승률 80% 미만 후보")};
   });
   assert.equal(recommendationAudit.branchCount,1173,"all story branches should be audited for the 80% win-rate threshold");
