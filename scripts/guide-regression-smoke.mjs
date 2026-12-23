@@ -264,6 +264,8 @@ try {
     await page.locator("#box-advisor-kind").selectOption(kind);
     await page.waitForFunction(()=>document.querySelectorAll("#box-advisor-sub option").length>0);
     assert.ok(await page.locator("#box-advisor-result .rm-tile").count()>0,kind+" Box advisor should render its reference party data");
+    const visibleChinese=await page.locator("#box-growth-advisor").innerText();
+    assert.doesNotMatch(visibleChinese,/[\\u3400-\\u9fff]/,kind+" Box advisor should not expose Chinese text: "+visibleChinese.match(/[\\u3400-\\u9fff]{1,20}/)?.[0]);
   }
   assert.ok((await page.locator("#box-growth-advisor").innerText()).includes("Box 1마리"),"Box advisor should load the locally stored Box");
   assert.deepEqual(errors,[],"uncaught errors after Box advisor checks: "+JSON.stringify(errors));
