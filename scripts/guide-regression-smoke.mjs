@@ -258,7 +258,8 @@ try {
   await page.evaluate(()=>localStorage.removeItem("pc-kr-underground-daily:4:5c4243f096"));
   await page.reload({waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelectorAll("#cave-picker [data-cave]").length===6);
-  for(const cave of await page.locator("#cave-picker [data-cave]").all().slice(0,4)) await cave.click();
+  const caveButtons=await page.locator("#cave-picker [data-cave]").all();
+  for(const cave of caveButtons.slice(0,4)) await cave.click();
   await page.locator('#profile-picker [data-profile="allRobust"]').click();
   await page.locator("#start-plan").click();
   await page.waitForFunction(()=>document.querySelectorAll("#current-wave .alt-member").length>=3,{},{timeout:30000});
