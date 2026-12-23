@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {partyIssue,moveOptions,editMoves} from "../engine/utils/boxTeam/party.mjs";
-import {parseBox} from "../engine/utils/box.mjs";
+import {parseBox,boxMembers} from "../engine/utils/box.mjs";
 const members=[6,25,94,130,149,248].map((id,i)=>({id,level:100,rank:0,shiny:false,key:"box:"+i,ban:[]}));
 assert.equal(partyIssue("zone",members),null,"legal ordinary party");
 assert.equal(partyIssue("elite",members),null,"legal elite party");
@@ -22,4 +22,9 @@ const boxFixture={format:"pc-box-1",autoSwitch:true,shinyDex:[],mons:[{id:6,leve
 assert.equal(parseBox(JSON.stringify({...boxFixture,linkTo:"legacy-region-token"})).linkTo,null,"unknown region-link metadata should not block a valid Box");
 assert.equal(parseBox(JSON.stringify(boxFixture)).linkTo,null,"missing region-link metadata should be optional");
 assert.equal(parseBox(JSON.stringify({...boxFixture,linkTo:"sinnoh"})).linkTo,"sinnoh","recognized region-link metadata should be preserved");
+const unownBox={...boxFixture,mons:[{...boxFixture.mons[0],id:201}]};
+const letterCoverage=boxMembers({...unownBox,shinyDex:[20101]})[0].shinyBonus;
+const baseCoverage=boxMembers({...unownBox,shinyDex:[201]})[0].shinyBonus;
+assert.equal(letterCoverage,baseCoverage,"any shiny Unown letter should count toward the single Unown dex entry");
+assert.ok(letterCoverage>0,"Unown shiny dex coverage should contribute to regional shiny bonus");
 console.log("Box team smoke passed: party rules, move toggles and optional region-link metadata.");
