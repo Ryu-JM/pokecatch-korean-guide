@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { simulate } from './winRate.mjs';
+import { simulate, simulateBatch } from './winRate.mjs';
 import { statsOf, towerRoster, towerOrder, towerMinimum } from './winStats.mjs';
 import rules from '../data/win-rules.json' with { type: 'json' };
 import targets from '../data/win-targets.json' with { type: 'json' };
@@ -43,6 +43,15 @@ for (const encounter of cases) {
   assert.equal(progress.at(-1), 100, encounter.mode + ': final progress');
 }
 process.stdout.write('win-rate smoke tests passed: 18 modes; deterministic seed, mode party limits, and progress verified.\\n');
+
+{
+  const progress = [];
+  const sample = { mode: 'zone', target: available.zone[0].id, tier: 0, team: party('zone'), runs: 10, seed: 20261222 };
+  const result = simulateBatch(sample, value => progress.push(value));
+  assert.equal(result.n, 10, 'Box Worker batch sample count');
+  assert.deepEqual(progress, [5], 'Box Worker should emit partial progress while processing a batch');
+}
+
 
 // Compare all captured reference samples against the current engine build.
 assert.equal(refs.version, rules.version, 'reference/rules version');
