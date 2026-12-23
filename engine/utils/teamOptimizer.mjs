@@ -40,6 +40,11 @@ function objective(result, mode) {
   return (result.rate || 0) * 1_000_000 - (result.avgTurns || 0) * 100 + (result.avgDamage || 0);
 }
 
+export function buildCandidateMember(id, current, profiles = {}) {
+  const profile = profiles?.[id];
+  return profile ? { ...defaultMember(id, Number(profile.level) || current.level), ...profile, id } : { ...current, id };
+}
+
 export function optimizeTeam(input, onProgress = () => {}, options = {}) {
   const size = modeLimit(input.mode);
   if (!Array.isArray(input.team) || input.team.length !== size) {
@@ -66,8 +71,7 @@ export function optimizeTeam(input, onProgress = () => {}, options = {}) {
         continue;
       }
       try {
-        const profile = input.candidateProfiles?.[id];
-        const replacement = profile ? { ...defaultMember(id, Number(profile.level) || member.level), ...profile, id } : { ...member, id };
+        const replacement = buildCandidateMember(id, member, input.candidateProfiles);
         const trialTeam = team.map((member, i) => i === slot ? replacement : member);
         const result = simulate({ ...searchInput, team: trialTeam });
         const score = objective(result, input.mode);
