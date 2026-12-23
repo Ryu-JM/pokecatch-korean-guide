@@ -98,7 +98,7 @@ function recordSteps(stats,result){
 
 // Return integer sufficient statistics, not an average of batch percentiles.
 // One call owns one model and one team's matchup cache.
-export function simulateBatch(input){
+export function simulateBatch(input,onProgress=()=>{}){
   const {mode,runs,seed}=input;
   if(mode==='underground'&&input.team?.length!==modeLimit(mode))throw new RangeError('Invalid party');
   if(!boxModes.includes(mode)||!Number.isInteger(runs)||runs<1||runs>100||
@@ -142,6 +142,7 @@ export function simulateBatch(input){
       batch.party.max=Math.max(batch.party.max,total);
       batch.damage+=total;
     }else for(const d of result.damage)batch.damage+=d;
+    if(onProgress&&j+1<runs&&(j+1)%5===0)onProgress(j+1);
   }
   return batch;
 }
