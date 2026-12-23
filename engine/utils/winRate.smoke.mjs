@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { simulate } from './winRate.mjs';
-import { statsOf } from './winStats.mjs';
+import { statsOf, towerRoster, towerOrder, towerMinimum } from './winStats.mjs';
 import rules from '../data/win-rules.json' with { type: 'json' };
 import targets from '../data/win-targets.json' with { type: 'json' };
 import refs from '../data/win-reference.json' with { type: 'json' };
@@ -54,6 +54,28 @@ for (const sample of refs.samples) {
     sample.mode + ': current engine should remain within 12 percentage points of captured reference rate');
 }
 
+
+
+// Tower parity: normal-band members are ranked by strength, while over-level
+// reserves are admitted afterward in ascending level/strength order.
+{
+  const roster = [248, 94, 212, 47, 442, 130, 445, 149].map((id, i) => defaultMember(id, [50, 52, 54, 56, 58, 60, 90, 70][i]));
+  const floor = 1;
+  const model = towerRoster(roster, floor);
+  const order = [...towerOrder(model, floor)];
+  const min = towerMinimum(floor);
+  const max = targets.tower.cap < min + targets.tower.margin + targets.tower.above
+    ? targets.tower.cap : min + targets.tower.margin + targets.tower.above;
+  const normal = model.eligible.filter(row => row.level >= min && row.level <= max);
+  const reserves = model.reserves.filter(row => row.level > max);
+  assert.deepEqual(order.slice(0, normal.length).map(row => row.index), normal.map(row => row.index),
+    'Tower normal-band members retain strength ordering');
+  assert.deepEqual(order.slice(normal.length).map(row => row.index), reserves.map(row => row.index),
+    'Tower over-level reserves are ordered separately');
+  assert.deepEqual(reserves.map(row => row.level), reserves.map(row => row.level).slice().sort((a, b) => a - b),
+    'Tower reserves enter from lower to higher levels');
+  assert.equal(targets.tower.above, 10, 'Tower over-level band must match source rules');
+}
 
 // Independent stat-formula cross-checks against the captured game rules.
 assert.equal(rules.version, targets.version, 'rules/targets version');
