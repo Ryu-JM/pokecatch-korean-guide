@@ -67,6 +67,15 @@ function renderChapter(ch,regionKey,meta,panel){
  const content=selected.branch?renderBranch(branch):'<div class="rm-note">선택한 스타터·화석 조합에 해당하는 원본 추천 파티 데이터가 없습니다. 설정을 바꾸거나 원본 공략을 확인하세요.</div>';
  return '<details class="chapter" data-chapter-no="'+ch.chapterNo+'" data-search="'+esc((ch.chapterNo+" "+label+" "+route+" "+(ch.branches||[]).map(b=>leaderName(b.leader)).join(" ")+" "+regionLabel).toLowerCase())+'"><summary><span class="chapter-no">CH.'+ch.chapterNo+'</span><span class="chapter-title">'+esc(label)+(ch.isLeague?" · 리그":ch.isPostLeague?" · 리그 이후":"")+'</span><span class="chapter-route">'+esc(route)+'</span></summary><div class="chapter-body">'+stageGate+'<div class="branch-tools"><label class="rm-check"><input class="easy-filter" type="checkbox"> 시간·날씨 제한 없는 파티만</label><span class="muted">선택한 스타터 설정에 맞춘 추천 파티</span></div><div class="branch-content" data-branch-index="'+(selected.index??"")+'" data-branch-key="'+esc(selected.key)+'">'+content+'</div>'+(unlockNote?'<div class="rm-note" style="margin-top:10px"><b>클리어 후 해금 콘텐츠:</b> '+unlockNote+'</div>':'')+'<div class="rm-tile" style="margin-top:10px"><b>이 챕터에서 획득 가능한 포켓몬 · '+obtainable.length+'종</b><div class="pokemon-list">'+(obtainable.length?obtainable.slice(0,40).map(p=>'<span class="pokemon-pill">'+image(p.id,28)+'<span>'+esc(p.nameKo||p.name)+'</span></span>').join(""):'<span class="muted">도감 habitat 데이터에서 해당 챕터 번호를 찾지 못했습니다. 획득 가능 대상이 없다는 뜻은 아닙니다.</span>')+'</div>'+(obtainable.length>40?'<p class="muted">상위 40종 표시 · 전체 '+obtainable.length+'종</p>':'')+'</div></div></details>';
 }
+function bindExtraTeam(content,branch){
+ const select=content?.querySelector(".extra-team-select"),result=content?.querySelector(".extra-team-result");
+ if(!select||!result)return;
+ select.addEventListener("change",()=>{
+  if(select.value===""){result.innerHTML="";return;}
+  const index=Number(select.value),team=branch.teams?.[index];
+  result.innerHTML=team?'<div class="party-grid">'+renderParty(team,index,branch.teams[0])+'</div>':"";
+ });
+}
 function refreshChapter(details,ch,regionKey,panel){
  const selected=branchFor(ch,regionKey,panel),content=details.querySelector(".branch-content");
  if(!content)return;
@@ -75,11 +84,15 @@ function refreshChapter(details,ch,regionKey,panel){
  if(!selected.branch){content.innerHTML='<div class="rm-note">선택한 스타터·화석 조합에 해당하는 원본 추천 파티 데이터가 없습니다. 설정을 바꾸거나 원본 공략을 확인하세요.</div>';return;}
  const easy=details.querySelector(".easy-filter")?.checked;
  const teams=easy?(selected.branch.teams||[]).filter(t=>!t.hasSeasonOrWeather):(selected.branch.teams||[]);
- content.innerHTML=renderBranch({...selected.branch,teams});
+ const rendered={...selected.branch,teams};
+ content.innerHTML=renderBranch(rendered);
+ bindExtraTeam(content,rendered);
 }
 function bindChapter(details,ch,regionKey,panel){
  const easy=details.querySelector(".easy-filter");
  easy?.addEventListener("change",()=>refreshChapter(details,ch,regionKey,panel));
+ const selected=branchFor(ch,regionKey,panel);
+ if(selected.branch)bindExtraTeam(details.querySelector(".branch-content"),selected.branch);
 }
 function bindRegionSetup(panel,region,d){
  const controls=panel.querySelectorAll(".setup-starter,.setup-fossil,.setup-second-starter,.setup-hard-pool");
@@ -99,7 +112,9 @@ function renderBranch(b){
  const teams=(b.teams||[]).slice(0,10);
  const chosen=teams.slice(0,3);
  const parties=chosen.map((t,i)=>renderParty(t,i,chosen[0])).join("");
- return '<div class="rm-tile"><b>공략 요점</b><span class="muted">'+esc(strategy)+'</span></div><div class="rm-grid"><div class="rm-tile"><b>상대 정보</b><span class="muted">타입 '+esc(typeKo[b.type]||b.type||"자료 없음")+' · 최대 레벨 '+(b.enemyMaxLv||"?")+' · 추천 레벨 '+(b.recommendedLevel||"?")+'</span></div><div class="rm-tile"><b>육성 기준</b><span class="muted">최소 총 경험치 '+fmt(b.minTotalXp)+' · 합법 후보 '+(b.legalPoolSize||"?")+'종 · 추천 파티 '+teams.length+'개</span></div><div class="rm-tile"><b>상대 약점</b><span class="muted">'+esc(weak||"원본 약점 자료 없음")+'</span></div></div><h4>상대 파티</h4><div class="enemy-row">'+(enemies||'<span class="muted">상대 파티 자료 없음</span>')+'</div><h4>추천 파티와 교체 후보</h4><div class="party-grid">'+(parties||'<span class="muted">추천 파티 자료 없음</span>')+'</div><p class="muted">추천 파티는 원본 v0.6.21의 승률·턴·경험치 순위입니다. 교체 후보는 같은 분기에서 다음 순위로 제공된 파티이며, 각 파티의 획득 조건을 펼쳐 확인할 수 있습니다.</p>';
+ const extraOptions=teams.slice(3).map((t,i)=>'<option value="'+(i+3)+'">추천 파티 '+(t.displayRank||t.rank||i+4)+'위 · 승률 '+fmt(t.winRate)+'%</option>').join("");
+ const extraTeams=extraOptions?'<details class="rm-extra-teams"><summary>추가 추천 파티 '+(teams.length-3)+'개 더 보기</summary><div class="branch-tools"><label>추가 파티 선택<select class="extra-team-select"><option value="">파티를 선택하세요</option>'+extraOptions+'</select></label></div><div class="extra-team-result"></div></details>':"";
+ return '<div class="rm-tile"><b>공략 요점</b><span class="muted">'+esc(strategy)+'</span></div><div class="rm-grid"><div class="rm-tile"><b>상대 정보</b><span class="muted">타입 '+esc(typeKo[b.type]||b.type||"자료 없음")+' · 최대 레벨 '+(b.enemyMaxLv||"?")+' · 추천 레벨 '+(b.recommendedLevel||"?")+'</span></div><div class="rm-tile"><b>육성 기준</b><span class="muted">최소 총 경험치 '+fmt(b.minTotalXp)+' · 합법 후보 '+(b.legalPoolSize||"?")+'종 · 추천 파티 '+teams.length+'개</span></div><div class="rm-tile"><b>상대 약점</b><span class="muted">'+esc(weak||"원본 약점 자료 없음")+'</span></div></div><h4>상대 파티</h4><div class="enemy-row">'+(enemies||'<span class="muted">상대 파티 자료 없음</span>')+'</div><h4>추천 파티와 교체 후보</h4><div class="party-grid">'+(parties||'<span class="muted">추천 파티 자료 없음</span>')+'</div>'+extraTeams+'<p class="muted">추천 파티는 원본 v0.6.21의 승률·턴·경험치 순위입니다. 상위 3개를 먼저 표시하며, 나머지 후보도 선택해 비교할 수 있습니다. 각 파티의 획득 조건을 펼쳐 확인하세요.</p>';
 }
 async function loadRegion(region){
  if(storyCache.has(region.key))return storyCache.get(region.key);
