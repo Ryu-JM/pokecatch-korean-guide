@@ -271,7 +271,7 @@ try {
   const legendaryAdvisor=page.locator("#box-growth-advisor").locator(".rm-tile").filter({hasText:"내 Box 기반 전설 도전 추천"}).first();
   assert.ok(await legendaryAdvisor.count(),"Box advisor should expose legendary challenge recommendations");
   assert.ok(await legendaryAdvisor.locator("[data-open-elite]").count()>0,"legendary recommendations should link to detailed boss teams");
-  assert.doesNotMatch(await legendaryAdvisor.innerText(),/[\\u3400-\\u9fff]/,"legendary recommendation cards should be fully localized");
+  assert.doesNotMatch(await legendaryAdvisor.innerText(),/[\u3400-\u9fff]/,"legendary recommendation cards should be fully localized");
   const firstLegendButton=legendaryAdvisor.locator("[data-open-elite]").first();
   const targetBoss=await firstLegendButton.getAttribute("data-open-elite");
   const targetTier=await firstLegendButton.getAttribute("data-tier");
