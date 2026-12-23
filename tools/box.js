@@ -6,7 +6,7 @@ import targets from "../engine/data/win-targets.json" with { type: "json" };
 function pickBox(s){
  const mons=[],stats=["atk","spa","def","spd","spe"];
  const rawLink=s.link?.to,linkTo=typeof rawLink==="string"&&Object.hasOwn(boxRules.pools,rawLink)?rawLink:null;
- function add(m,source){if(!m)return;const reg=m.reg==="kanto2"?"johto":m.reg||"kanto",up={};for(const k of stats)if(m.taste?.up?.[k])up[k]=Number(m.taste.up[k]);mons.push({id:Number(m.id),level:Number(m.level),rank:Number(m.rank??0),shiny:!!m.shiny,source,away:!!linkTo&&reg===linkTo,up,h:stats.includes(m.taste?.h)?m.taste.h:"",ban:(m.ban??[]).filter(k=>typeof k==="string"&&Object.hasOwn(db.moves,k))})}
+ function add(m,source){if(!m||m.lent)return;const reg=m.reg==="kanto2"?"johto":m.reg||"kanto",up={};for(const k of stats)if(m.taste?.up?.[k])up[k]=Number(m.taste.up[k]);mons.push({id:Number(m.id),level:Number(m.level),rank:Number(m.rank??0),shiny:!!m.shiny,source,away:!!linkTo&&reg===linkTo,up,h:stats.includes(m.taste?.h)?m.taste.h:"",ban:(m.ban??[]).filter(k=>typeof k==="string"&&Object.hasOwn(db.moves,k))})}
  for(const m of s.mons??[])add(m,"box");
  for(const slot of s.under?.slots??[])for(const m of slot.mons??[])add(m,"under");
  for(const item of s.pension?.mons??[])add(item.mon,"daycare");
