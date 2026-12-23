@@ -23,9 +23,9 @@ try {
   assert.ok((await page.locator("#detail").innerText()).includes("추천 파티"),"Block boss detail should render");
 
   await page.goto(base+"guides/roadmap.html?regression=1",{waitUntil:"domcontentloaded"});
-  await page.waitForFunction(()=>document.querySelectorAll("#region-list .region-panel").length===6 && document.querySelectorAll("#region-list .region-panel:first-child .chapter").length===14,{},{timeout:30000});
+  await page.waitForFunction(()=>document.querySelectorAll("#region-list .region-panel").length===6 && document.querySelectorAll("#region-list .region-panel:first-of-type .chapter").length===14,{},{timeout:30000});
   assert.equal(await page.locator("#region-list .region-panel").count(),6,"roadmap should contain six in-page region accordions");
-  assert.equal(await page.locator("#region-list .region-panel:first-child .chapter").count(),14,"Kanto should render all 14 chapters");
+  assert.equal(await page.locator("#region-list .region-panel:first-of-type .chapter").count(),14,"Kanto should render all 14 chapters");
   const progressionAudit=await page.evaluate(async()=>{
     const setup=await fetch("../data/progression-setup.json").then(r=>r.json());
     const pokedex=await fetch("../data-v2/pokedex.json").then(r=>r.json());
@@ -112,9 +112,9 @@ try {
   await page.locator("#chapter-search").fill("웅");
   assert.ok(await page.locator("#region-list .chapter:visible").count()>0,"chapter search should filter the in-page roadmap");
   await page.locator("#chapter-search").fill("성도");
-  await page.waitForFunction(()=>document.querySelectorAll("#region-list .region-panel:nth-child(2) .chapter").length===17,{},{timeout:30000});
-  await ensureOpen(page.locator("#region-list .region-panel:nth-child(2)"));
-  assert.equal(await page.locator("#region-list .region-panel:nth-child(2) .chapter:visible").count(),17,"search should load and reveal all Johto chapters");
+  await page.waitForFunction(()=>document.querySelectorAll("#region-list .region-panel:nth-of-type(2) .chapter").length===17,{},{timeout:30000});
+  await ensureOpen(page.locator("#region-list .region-panel:nth-of-type(2)"));
+  assert.equal(await page.locator("#region-list .region-panel:nth-of-type(2) .chapter:visible").count(),17,"search should load and reveal all Johto chapters");
   await page.locator("#chapter-search").fill("");
   const expectedRegionChapters=[14,17,17,18,18,18];
   for(let i=0;i<expectedRegionChapters.length;i++){
