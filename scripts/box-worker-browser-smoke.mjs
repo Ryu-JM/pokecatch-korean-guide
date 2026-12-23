@@ -11,7 +11,7 @@ const fixture = {
   format: "pc-box-1",
   autoSwitch: false,
   shinyDex: [],
-  linkTo: "sinnoh",
+  linkTo: "legacy-region-token",
   underground: { extra: 0, slots: 1, best: 1 },
   mons: [6, 25, 94, 130, 149, 248].map(id => ({
     id, level: 100, rank: 0, shiny: false, source: "box",

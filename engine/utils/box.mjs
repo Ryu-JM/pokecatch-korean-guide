@@ -31,8 +31,10 @@ export function pickBox(s){
   const run=s.candy?.run;
   const factoryIndices=run&&s.mons.flatMap((m,i)=>
     m.uid!=null&&run.mons.some(entry=>entry.src===m.uid)?[i]:[]);
+  const rawLink=s.link?.to;
+  const linkTo=typeof rawLink==='string'&&Object.hasOwn(rules.pools,rawLink)?rawLink:null;
   return {format:'pc-box-1',mons,shinyDex,autoSwitch:s.autoSwitch!==false,
-    linkTo:s.link?.to??null,...underground&&{underground},...run&&{factoryIndices}};
+    linkTo,...underground&&{underground},...run&&{factoryIndices}};
 }
 
 function downloadBox(select){
@@ -77,10 +79,10 @@ export function parseBox(text){
       Number.isInteger(i)&&mons[i]?.source==='box'));
     result.factoryIndices=[...new Set(box.factoryIndices)];
   }
-  if(box.linkTo!==undefined&&box.linkTo!=='unknown'){
-    check(box.linkTo===null||Object.hasOwn(rules.pools,box.linkTo));
-    result.linkTo=box.linkTo;
-  }
+  // Region-link metadata is optional and can vary between game-save versions.
+  // Keep only recognized pool keys; never reject an otherwise valid Box for this field.
+  const rawLink=box.linkTo;
+  result.linkTo=typeof rawLink==='string'&&Object.hasOwn(rules.pools,rawLink)?rawLink:null;
   if(box.underground!==undefined){
     const {extra,slots,best}=box.underground??{};
     check(int(extra,3)&&int(slots,4)&&slots>=1+extra&&int(best,targets.underground.cap));

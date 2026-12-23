@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {partyIssue,moveOptions,editMoves} from "../engine/utils/boxTeam/party.mjs";
+import {parseBox} from "../engine/utils/box.mjs";
 const members=[6,25,94,130,149,248].map((id,i)=>({id,level:100,rank:0,shiny:false,key:"box:"+i,ban:[]}));
 assert.equal(partyIssue("zone",members),null,"legal ordinary party");
 assert.equal(partyIssue("elite",members),null,"legal elite party");
@@ -17,4 +18,8 @@ assert.ok(changed&&changed.ban.includes(damaging[0]),"move can be disabled");
 const restored=editMoves(changed,{restore:[damaging[0]]});
 assert.ok(restored&&!restored.ban.includes(damaging[0]),"disabled move can be restored");
 assert.equal(editMoves(member,{disable:moves}),null,"cannot disable every learned move");
-console.log("Box team smoke passed: legal-party rules, Mega/legend limits and move toggles.");
+const boxFixture={format:"pc-box-1",autoSwitch:true,shinyDex:[],mons:[{id:6,level:100,rank:0,shiny:false,source:"box",away:false,up:{},h:"",ban:[]}]};
+assert.equal(parseBox(JSON.stringify({...boxFixture,linkTo:"legacy-region-token"})).linkTo,null,"unknown region-link metadata should not block a valid Box");
+assert.equal(parseBox(JSON.stringify(boxFixture)).linkTo,null,"missing region-link metadata should be optional");
+assert.equal(parseBox(JSON.stringify({...boxFixture,linkTo:"sinnoh"})).linkTo,"sinnoh","recognized region-link metadata should be preserved");
+console.log("Box team smoke passed: party rules, move toggles and optional region-link metadata.");

@@ -5,14 +5,15 @@ import targets from "../engine/data/win-targets.json" with { type: "json" };
 
 function pickBox(s){
  const mons=[],stats=["atk","spa","def","spd","spe"];
- function add(m,source){if(!m)return;const reg=m.reg==="kanto2"?"johto":m.reg||"kanto",up={};for(const k of stats)if(m.taste?.up?.[k])up[k]=Number(m.taste.up[k]);mons.push({id:Number(m.id),level:Number(m.level),rank:Number(m.rank??0),shiny:!!m.shiny,source,away:reg===s.link?.to,up,h:stats.includes(m.taste?.h)?m.taste.h:"",ban:(m.ban??[]).filter(k=>typeof k==="string"&&Object.hasOwn(db.moves,k))})}
+ const rawLink=s.link?.to,linkTo=typeof rawLink==="string"&&Object.hasOwn(boxRules.pools,rawLink)?rawLink:null;
+ function add(m,source){if(!m)return;const reg=m.reg==="kanto2"?"johto":m.reg||"kanto",up={};for(const k of stats)if(m.taste?.up?.[k])up[k]=Number(m.taste.up[k]);mons.push({id:Number(m.id),level:Number(m.level),rank:Number(m.rank??0),shiny:!!m.shiny,source,away:!!linkTo&&reg===linkTo,up,h:stats.includes(m.taste?.h)?m.taste.h:"",ban:(m.ban??[]).filter(k=>typeof k==="string"&&Object.hasOwn(db.moves,k))})}
  for(const m of s.mons??[])add(m,"box");
  for(const slot of s.under?.slots??[])for(const m of slot.mons??[])add(m,"under");
  for(const item of s.pension?.mons??[])add(item.mon,"daycare");
  const shinyDex=Object.keys(s.dex??{}).filter(id=>s.dex[id]?.shiny).map(Number),under=s.under,run=s.candy?.run;
  const factoryIndices=run?s.mons.flatMap((m,i)=>m.uid!=null&&run.mons.some(e=>e.src===m.uid)?[i]:[]):undefined;
  const underground=under?{extra:under.extra??0,slots:Math.max(1+(under.extra??0),under.slots?.length??0),best:under.best??0}:undefined;
- return{format:"pc-box-1",mons,shinyDex,autoSwitch:s.autoSwitch!==false,linkTo:s.link?.to??null,...underground&&{underground},...factoryIndices&&{factoryIndices}};
+ return{format:"pc-box-1",mons,shinyDex,autoSwitch:s.autoSwitch!==false,linkTo,...underground&&{underground},...factoryIndices&&{factoryIndices}};
 }
 function downloadBox(select){if(location.origin!=="https://pokecatch-online.app")return alert("게임 페이지에서 실행하세요.");const raw=localStorage.getItem("gachamon-save-v1");if(!raw)return alert("이 브라우저에서 게임 저장 데이터를 찾지 못했습니다.");try{const file=new Blob([JSON.stringify(select(JSON.parse(raw)))],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="pokecatch-box.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}catch(e){alert("Box 추출 실패: "+e.message)}}
 const bookmark="javascript:(()=>{const s=document.createElement('script');s.src='https://pokecatch-korean-guide.vercel.app/tools/box-export.js';document.head.appendChild(s)})()";
@@ -37,12 +38,12 @@ function normalize(input){
   return{id,level,rank,shiny:m.shiny,source:m.source,away:m.away,up:{...up},h,ban};
  });
  if(data.shinyDex.some(id=>!Number.isSafeInteger(id)||!db.stats[id]))throw Error("이로치 도감 ID가 올바르지 않습니다.");
- if(data.linkTo!==undefined&&data.linkTo!==null&&data.linkTo!=="unknown"&&!Object.hasOwn(boxRules.pools,data.linkTo))throw Error("지역 연결 정보가 올바르지 않습니다.");
+ const linkTo=typeof data.linkTo==="string"&&Object.hasOwn(boxRules.pools,data.linkTo)?data.linkTo:null;
  let underground;
  if(data.underground!==undefined){const u=data.underground;if(!u||!Number.isInteger(u.extra)||u.extra<0||u.extra>3||!Number.isInteger(u.slots)||u.slots<1+u.extra||u.slots>4||!Number.isInteger(u.best)||u.best<0||u.best>targets.underground.cap)throw Error("지하 통로 진행 정보가 올바르지 않습니다.");underground={extra:u.extra,slots:u.slots,best:u.best}}
  const factoryIndices=data.factoryIndices??[];
  if(!Array.isArray(factoryIndices)||factoryIndices.some(i=>!Number.isInteger(i)||!mons[i]||mons[i].source!=="box"))throw Error("사탕 공장 점유 정보가 올바르지 않습니다.");
- return{format:"pc-box-1",mons,shinyDex:[...new Set(data.shinyDex)],autoSwitch:data.autoSwitch,linkTo:data.linkTo??null,...underground&&{underground},factoryIndices:[...new Set(factoryIndices)]};
+ return{format:"pc-box-1",mons,shinyDex:[...new Set(data.shinyDex)],autoSwitch:data.autoSwitch,linkTo:data.linkTo??null,...underground&&{underground},linkTo,factoryIndices:[...new Set(factoryIndices)]};
 }
 function planList(){try{const p=JSON.parse(localStorage.getItem(PLAN_KEY)||"[]");return Array.isArray(p)?p:[]}catch{return[]}}
 function savePlans(p){localStorage.setItem(PLAN_KEY,JSON.stringify(p.slice(-3)))}
