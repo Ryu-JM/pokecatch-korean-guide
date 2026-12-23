@@ -16,6 +16,8 @@ const input = {
 assert.equal(input.team.length, modeLimit(input.mode), 'optimizer party size');
 const pool = buildCandidatePool(input, 2);
 assert.ok(pool.length >= input.team.length, 'candidate pool includes current party');
+const ownedOnly = buildCandidatePool({ ...input, candidateIds: [248] }, 24);
+assert.deepEqual(new Set(ownedOnly), new Set([248, 94]), 'Box restriction excludes Pokémon not owned while retaining current party');
 const progress = [];
 const result = optimizeTeam(input, p => progress.push(p), { candidateLimit: 2 });
 assert.equal(result.team.length, input.team.length, 'optimized party size');
