@@ -273,6 +273,12 @@ try {
   await page.goto(base+"shiny.html?regression=1",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelectorAll("#shiny-list .shiny-row").length>0,{},{timeout:30000});
   assert.equal(await page.locator("#shiny-rarity").count(),0,"rarity sort/filter control should be removed");
+  assert.equal(await page.locator("#pool").inputValue(),"regular","shiny priority should default to non-legendary Pokémon");
+  assert.equal(await page.locator("#pool option").count(),1,"shiny priority should not offer legendary Pokémon");
+  const shinyIds=await page.locator("#items .priority-card").evaluateAll(cards=>cards.map(x=>Number(x.dataset.pokemonId)));
+  const shinyDex=await page.evaluate(()=>fetch("../data/priority-2d.json").then(r=>r.json()));
+  assert.ok(shinyIds.every(id=>shinyDex.systems.shiny.items.find(x=>x.id===id)?.isLegend===false),"shiny priority should exclude legendary and mythical Pokémon");
+  assert.ok((await page.locator("#items").innerText()).includes("종합 점수 산식"),"shiny priority should explain score weights and criteria");
   assert.equal(await page.locator("#shiny-list .unscored").count(),0,"unscored Pokémon should not appear");
   assert.ok((await page.locator("#shiny-total").innerText()).trim().length>0);
   assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));

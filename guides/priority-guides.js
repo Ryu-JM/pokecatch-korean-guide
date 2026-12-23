@@ -27,7 +27,7 @@
   const bars=metrics.map(([label,value])=>'<div class="priority-bar"><div><small>'+label+'</small><b>'+fmt(value)+'</b></div><span><i style="width:'+Math.max(0,Math.min(100,Number(value)||0))+'%"></i></span></div>').join("");
   const hits=item.hits||{};
   const usage='정예 '+(hits.elite??0)+'회 · 블록 보스 '+(hits.bloc??0)+'회 · 사탕 공장 '+(hits.candy??0)+'회 · 지하 통로 '+(hits.ug??0)+'회';
-  return '<article class="priority-card"><div class="priority-top"><div class="priority-rank">'+rank+'</div>'+window.pkImage(item.spriteId||item.id,name,84)+'<div class="priority-name"><strong>'+esc(name)+'</strong><small>#'+(item.num||item.id)+' · '+esc(types)+'</small><small>'+esc(meta)+'</small></div></div><div class="priority-bars">'+bars+'</div><p>'+esc(detail)+'</p><details><summary>활용 지표 자세히 보기</summary><p>'+esc(usage)+'</p><p>최종 콘텐츠 점수: 정예 '+fmt(item.endDetail?.elite)+' · 블록 보스 '+fmt(item.endDetail?.bloc)+' · 사탕 공장 '+fmt(item.endDetail?.candy)+' · 지하 통로 '+fmt(item.endDetail?.ug)+'</p><p>자원 점수: 지하 통로 '+fmt(item.resDetail?.ug)+' · 블록 보스 '+fmt(item.resDetail?.bloc)+' · 사탕 공장 '+fmt(item.resDetail?.candy)+'</p></details></article>';
+  return '<article class="priority-card" data-pokemon-id="'+item.id+'"><div class="priority-top"><div class="priority-rank">'+rank+'</div>'+window.pkImage(item.spriteId||item.id,name,84)+'<div class="priority-name"><strong>'+esc(name)+'</strong><small>#'+(item.num||item.id)+' · '+esc(types)+'</small><small>'+esc(meta)+'</small></div></div><div class="priority-bars">'+bars+'</div><p>'+esc(detail)+'</p><details><summary>활용 지표 자세히 보기</summary><p>'+esc(usage)+'</p><p>최종 콘텐츠 점수: 정예 '+fmt(item.endDetail?.elite)+' · 블록 보스 '+fmt(item.endDetail?.bloc)+' · 사탕 공장 '+fmt(item.endDetail?.candy)+' · 지하 통로 '+fmt(item.endDetail?.ug)+'</p><p>자원 점수: 지하 통로 '+fmt(item.resDetail?.ug)+' · 블록 보스 '+fmt(item.resDetail?.bloc)+' · 사탕 공장 '+fmt(item.resDetail?.candy)+'</p><p>종합 점수 산식: 최종 콘텐츠 '+Math.round((data.model?.comboWeights?.end??0.5)*100)+'% + 자원 효율 '+Math.round((data.model?.comboWeights?.res??0.5)*100)+'%. 최종 콘텐츠는 정예·블록 보스·사탕 공장·지하 통로를 각각 '+Math.round((data.model?.endWeights?.elite??0.25)*100)+'% 반영합니다. 자원 효율은 지하 통로·블록 보스·사탕 공장 획득 효율을 종합합니다.</p></details></article>';
  };
  Promise.all([
   fetch("../data/priority-2d.json").then(r=>{if(!r.ok)throw Error("우선순위 데이터를 불러오지 못했습니다.");return r.json()}),
@@ -40,12 +40,15 @@
   const names=Object.values(index).map(p=>[p.nameZh,koByEnglish.get(p.nameEn)]).filter(x=>x[0]&&x[1]).sort((a,b)=>b[0].length-a[0].length);
   const translate=value=>{let s=String(value??"");for(const [cn,ko] of names)s=s.split(cn).join(ko);for(const [re,to] of terms)s=s.replace(re,to);return s;};
   if(kind==="rank")pool.innerHTML='<option value="all">모든 보석</option><option value="3">전설 보석</option><option value="2">희귀 보석</option><option value="1">일반 보석</option>';
+  else if(kind==="shiny")pool.innerHTML='<option value="regular">일반 포켓몬</option>';
   else pool.innerHTML='<option value="all">전체 포켓몬</option><option value="legend">전설·환상</option><option value="regular">일반 포켓몬</option>';
+  if(kind==="shiny")pool.value="regular";
   if(kind!=="shiny")breedFilter.hidden=true;
   $("#intro").innerHTML=kind==="rank"?'<h2>랭크 투자 기준</h2><p>원본 추천 모델 데이터 '+all.length+'종을 표시합니다. 보석 등급과 조각 비용을 확인하고 종합 점수·최종 콘텐츠·자원 효율을 비교하세요.</p>':kind==="shiny"?'<h2>이로치 육성 우선순위</h2><p>원본 추천 모델 데이터 '+all.length+'종을 표시합니다. 보육원 부화 가능 여부와 주요 활용처를 함께 확인하세요.</p>':'<h2>맛 보정 우선순위</h2><p>원본 추천 모델 데이터 '+all.length+'종을 표시합니다. 추천 맛과 활용 점수를 비교하세요.</p>';
   const render=()=>{
    const q=$("#q").value.trim().toLowerCase(),p=pool.value,b=breedFilter.value;
    let ranked=all.filter(item=>{
+    if(kind==="shiny"&&item.isLegend)return false;
     if(kind==="rank"&&p!=="all"&&String(item.gemTier)!==p)return false;
     if(kind!=="rank"&&p==="legend"&&!item.isLegend)return false;
     if(kind!=="rank"&&p==="regular"&&item.isLegend)return false;
