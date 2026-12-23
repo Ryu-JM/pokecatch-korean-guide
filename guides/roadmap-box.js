@@ -12,6 +12,22 @@ const poolNames={legend:"전설 허용",nonLegend:"전설 제외",sinnohNonLegen
 const typeNames={normal:"노말",fire:"불꽃",water:"물",electric:"전기",grass:"풀",ice:"얼음",fighting:"격투",poison:"독",ground:"땅",flying:"비행",psychic:"에스퍼",bug:"벌레",rock:"바위",ghost:"고스트",dragon:"드래곤",dark:"악",steel:"강철",fairy:"페어리"};
 const name=id=>dex.get(Number(id))?.nameKo||dex.get(Number(id))?.name||("도감 #"+id);
 const img=id=>window.pkImage?window.pkImage(Number(id),name(id),42):"";
+const translatePriority=value=>{
+ let t=String(value??"");
+ const rules=[
+ [/闪光/g,"이로치"],[/满口味/g,"최대 맛 보정"],[/精英前置硬门槛核心/g,"정예 공략 선행 필수 핵심"],[/刚需/g,"필수"],[/场/g,"회"],[/零传说起步/g,"전설 없이 시작하는"],[/宠之一/g,"마리 중 하나"],[/地下大洞窟/g,"지하 대동굴"],[/高效刷宝石主力/g,"보석 파밍 주력"],[/全五区神兽通池/g,"5개 지역 전설 공통 풀"],[/全卡带/g,"모든 카세트"],[/解锁/g,"해금"],[/Rank/g,"R"],[/稳定过/g,"안정적으로 클리어"],[/稳过/g,"안정적으로 클리어"],[/闪/g,"이로치"],[/神兽/g,"전설 포켓몬"],[/通池/g,"공통 후보"],[/主力/g,"주력"],[/起步/g,"초기 구성"],[/口味/g,"맛 보정"],[/宝石/g,"보석"],[/（/g,"("],[/）/g,")"],[/，/g,", "]
+ ];
+ for(const [re,to] of rules)t=t.replace(re,to);
+ return t;
+};
+const costKo=value=>{
+ let t=String(value??"자료 없음");
+ const rules=[
+ [/全员裸面板/g,"전원 기본 능력치"],[/裸面板/g,"기본 능력치"],[/含传说(\\d+)阶/g,"전설 보석 $1단계 포함"],[/(\\d+)阶/g,"$1단계"],[/(\\d+)颗宝石/g,"$1개 보석"],[/传说阶/g,"전설 단계"],[/无传说阶|0传说阶/g,"전설 보석 없음"],[/\\b(\\d+)闪/g,"이로치 $1마리"],[/口味\\(共(\\d+)颗\\)/g,"맛 보정(총 $1개)"],[/\\b(\\d+)口味/g,"$1마리 맛 보정"],[/裸R0/g,"기본 R0"],[/1 Mega/g,"메가진화 1마리"],[/Mega/g,"메가진화"],[/闪图/g,"이로치 도감"],[/关都/g,"관동"],[/城都/g,"성도"],[/丰缘/g,"호연"],[/神奥/g,"신오"],[/合众/g,"하나"],[/卡洛斯/g,"칼로스"],[/天然味/g,"기본 맛"],[/无口味/g,"맛 보정 없음"],[/口味/g,"맛 보정"],[/颗/g,"개"]
+ ];
+ for(const [re,to] of rules)t=t.replace(re,to);
+ return t;
+};
 const bestOwned=()=>{const out=new Map();for(const m of boxData?.mons||[]){const id=Number(m.id),old=out.get(id);if(!old||m.rank>old.rank||m.rank===old.rank&&m.level>old.level||m.rank===old.rank&&m.level===old.level&&m.shiny&&!old.shiny)out.set(id,m)}return out};
 const buildPriority=()=>new Map(priority.map(p=>[Number(p.id),p]));
 function loadBox(){
@@ -27,7 +43,7 @@ function targets(kind,sub,rank){
  if(kind==="candy"){
   const row=candy?.types?.find(x=>x.type===sub),team=row?.nonLegendTeam;
   const tier=team?.byTier?.[rank]||team;
-  return tier?.ids?.length?[{title:"비전설 타입 대응 파티",ids:tier.ids,detail:(typeNames[sub]||sub)+" 타입 상대 · "+(candy.tierLabels?.find(x=>x.key===rank)?.label||rank)}]:[];
+  return tier?.ids?.length?[{title:"비전설 타입 대응 파티",ids:tier.ids,detail:(typeNames[sub]||sub)+" 타입 상대 · "+({r0:"기본 R0",t20:"단일 맛 +20% R0",r2:"이로치 · 단일 맛 R2",r5:"이로치 · 단일 맛 R5"}[rank]||rank)}]:[];
  }
  if(kind==="bloc"){
   const boss=bloc?.bosses?.find(x=>String(x.bossId)===String(sub)),plan=boss?.plans?.[rank];
@@ -35,7 +51,7 @@ function targets(kind,sub,rank){
  }
  if(kind==="elite"){
   const boss=elite?.bosses?.find(x=>Number(x.foeId)===Number(sub)),block=rank==="normal"?boss?.normal:boss?.elites?.[rank];
-  return (block?.top5||[]).map((t,i)=>({title:"추천 파티 "+(i+1)+"위",ids:t.ids,detail:"승률 "+t.winRate+"% · 평균 "+Number(t.avgTurns||0).toFixed(1)+"턴 · "+(t.costSummary||block.minCostSummary||"")}));
+  return (block?.top5||[]).map((t,i)=>({title:"추천 파티 "+(i+1)+"위",ids:t.ids,detail:"승률 "+t.winRate+"% · 평균 "+Number(t.avgTurns||0).toFixed(1)+"턴 · "+costKo(t.costSummary||block.minCostSummary||"")}));
  }
  const pool=world?.shield?.pools?.[sub]?.[rank];
  return (pool?.teams||[]).map((t,i)=>({title:"월드 보스 "+(i+1)+"라운드",ids:t.ids,detail:"예상 피해 "+fmt(t.expectedDmg)+" · 팀 전투력 "+fmt(t.sumPower)}));
@@ -48,9 +64,9 @@ function makeCard(id,owned,priorityMap,usageCount=0){
  const rankGoal=Number(String(pr?.targetBuild||"").match(/Rank\s*(\d+)/i)?.[1]||0);
  if(rankGoal&&p.rank<rankGoal)gap.push("R"+p.rank+" → R"+rankGoal);
  if(!p.shiny&&/闪光|이로치|闪/i.test(pr?.targetBuild||""))gap.push("이로치 목표");
- const goal=pr?.targetBuild||"콘텐츠 추천 파티 포함";
+ const goal=translatePriority(pr?.targetBuild||"콘텐츠 추천 파티 포함");
  const taste=[...Object.entries(p.up||{}).map(([k,v])=>(statNames[k]||k)+" +"+Math.round(Number(v)*100)+"%"),...(p.h?[(statNames[p.h]||p.h)+" 하락"]:[])].join(" · ");
- return '<div class="rm-tile"><div class="row" style="align-items:center;gap:8px">'+img(id)+'<b>'+esc(name(id))+'</b></div><span class="muted">보유 · Lv.'+p.level+' · R'+p.rank+(p.shiny?" · 이로치":"")+'</span>'+(taste?'<span class="muted">현재 맛 보정: '+esc(taste)+'</span>':'<span class="muted">맛 보정 정보 없음</span>')+'<span class="muted">권장 목표: '+esc(goal)+'</span><span class="muted">'+(gap.length?"다음 육성: "+esc(gap.join(" / ")):"주요 육성 조건 충족")+'</span>'+usageLine+(pr?.reasons?.length?'<span class="muted">'+esc(pr.reasons.slice(0,2).join(" · "))+'</span>':"")+'</div>';
+ return '<div class="rm-tile"><div class="row" style="align-items:center;gap:8px">'+img(id)+'<b>'+esc(name(id))+'</b></div><span class="muted">보유 · Lv.'+p.level+' · R'+p.rank+(p.shiny?" · 이로치":"")+'</span>'+(taste?'<span class="muted">현재 맛 보정: '+esc(taste)+'</span>':'<span class="muted">맛 보정 정보 없음</span>')+'<span class="muted">권장 목표: '+esc(goal)+'</span><span class="muted">'+(gap.length?"다음 육성: "+esc(gap.join(" / ")):"주요 육성 조건 충족")+'</span>'+usageLine+(pr?.reasons?.length?'<span class="muted">'+esc(pr.reasons.slice(0,2).map(translatePriority).join(" · "))+'</span>':"")+'</div>';
 }
 function render(){
  boxData=loadBox();
