@@ -149,9 +149,9 @@ async function loadRegion(region){
  d.chapters.forEach(ch=>{ch.branchRef=progressionSetup.branchRef[String(ch.chapterNo)]||{};});
  storyCache.set(region.key,d);return d;
 }
-function renderRegionRouteMap(d){
+function renderRegionRouteMap(d,region){
  const stops=d.chapters.map(ch=>'<a class="rm-route-stop" href="#chapter-'+ch.chapterNo+'" data-jump-chapter="'+ch.chapterNo+'"><b>CH.'+ch.chapterNo+'</b><span>'+esc(chapterLabel(ch))+'</span><small>'+esc(ch.route||"")+'</small></a>').join("");
- return '<section class="rm-route-overview"><div class="row" style="justify-content:space-between;align-items:center"><b>'+esc(regions.find(r=>r.key===d.chapters[0]?.region?.toLowerCase())?.name||"지역")+' 진행 경로</b><span class="muted">'+d.chapters.length+'개 챕터 · 항목을 누르면 상세 공략으로 이동</span></div><div class="rm-route-map">'+stops+'</div></section>';
+ return '<section class="rm-route-overview"><div class="row" style="justify-content:space-between;align-items:center"><b>'+esc(region?.name||"지역")+' 진행 경로</b><span class="muted">'+d.chapters.length+'개 챕터 · 항목을 누르면 상세 공략으로 이동</span></div><div class="rm-route-map">'+stops+'</div></section>';
 }
 async function openRegion(region,details){
  const box=details.querySelector(".region-content");
@@ -159,7 +159,7 @@ async function openRegion(region,details){
  box.innerHTML='<p class="muted">챕터 데이터를 구성하는 중입니다.</p>';
  try{
   const d=await loadRegion(region),meta=d.regionMeta;
-  box.innerHTML='<div class="rm-note" style="margin:8px 0 12px">파티 데이터 v'+esc(d.gameVersion)+' · 게임 v0.6.292 · 원본 공략 갱신 '+esc(progressionSetup.sourceUpdatedAt)+' · '+(d.chapters.length)+'개 챕터. 스타터·화석 설정에 따라 원본의 서로 다른 추천 파티가 표시됩니다.</div>'+renderRegionSetup(region.key,meta)+renderRegionRouteMap(d)+'<div class="chapter-list">'+d.chapters.map(ch=>renderChapter(ch,region.key,meta,details)).join("")+'</div>';
+  box.innerHTML='<div class="rm-note" style="margin:8px 0 12px">파티 데이터 v'+esc(d.gameVersion)+' · 게임 v0.6.292 · 원본 공략 갱신 '+esc(progressionSetup.sourceUpdatedAt)+' · '+(d.chapters.length)+'개 챕터. 스타터·화석 설정에 따라 원본의 서로 다른 추천 파티가 표시됩니다.</div>'+renderRegionSetup(region.key,meta)+renderRegionRouteMap(d,region)+'<div class="chapter-list">'+d.chapters.map(ch=>renderChapter(ch,region.key,meta,details)).join("")+'</div>';
   box.onclick=async event=>{
    const jump=event.target.closest("[data-jump-chapter]");
    if(jump){event.preventDefault();const target=box.querySelector('#chapter-'+jump.dataset.jumpChapter);if(target){target.open=true;target.scrollIntoView({behavior:"smooth",block:"start"})}return;}
