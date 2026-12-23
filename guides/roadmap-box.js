@@ -4,20 +4,73 @@ const ROOT=document.querySelector("#box-growth-advisor");
 if(!ROOT)return;
 const BOX_KEY="pokecatch-korean-box-v1";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const stat=(m)=>"Lv."+m.level+" · R"+m.rank+(m.shiny?" · 이로치":"");
-function render(data,dex){
+const fmt=n=>Number(n||0).toLocaleString("ko-KR");
+let boxData=null,dex=new Map(),priority=[],underground=null,candy=null,bloc=null;
+const themeNames={flooded:"침수 동굴",volcanic:"화산 동굴",crystal:"수정 동굴",dark:"어둠 동굴",ancient:"고대 동굴",galleries:"갤러리 통로"};
+const typeNames={normal:"노말",fire:"불꽃",water:"물",electric:"전기",grass:"풀",ice:"얼음",fighting:"격투",poison:"독",ground:"땅",flying:"비행",psychic:"에스퍼",bug:"벌레",rock:"바위",ghost:"고스트",dragon:"드래곤",dark:"악",steel:"강철",fairy:"페어리"};
+const name=id=>dex.get(Number(id))?.nameKo||dex.get(Number(id))?.name||("도감 #"+id);
+const img=id=>window.pkImage?window.pkImage(Number(id),name(id),42):"";
+const bestOwned=()=>{const out=new Map();for(const m of boxData?.mons||[]){const id=Number(m.id),old=out.get(id);if(!old||m.rank>old.rank||m.rank===old.rank&&m.level>old.level||m.rank===old.rank&&m.level===old.level&&m.shiny&&!old.shiny)out.set(id,m)}return out};
+const buildPriority=()=>new Map(priority.map(p=>[Number(p.id),p]));
+function loadBox(){
  const raw=localStorage.getItem(BOX_KEY);
- if(!raw){ROOT.innerHTML='<b>내 Box 육성 추천</b><p>아직 이 브라우저에 Box 데이터가 없습니다. Box 페이지에서 JSON을 가져오면 보유 포켓몬을 기준으로 추천합니다.</p><a href="../tools/box.html">내 Box 가져오기 ↗</a>';return;}
- let box;try{box=JSON.parse(raw)}catch{ROOT.innerHTML='<b>내 Box 데이터 확인 필요</b><p>저장된 Box 정보를 읽을 수 없습니다. Box 페이지에서 JSON을 다시 가져와 주세요.</p><a href="../tools/box.html">내 Box 열기 ↗</a>';return;}
- if(box.format!=="pc-box-1"||!Array.isArray(box.mons)){ROOT.innerHTML='<b>내 Box 데이터 형식 확인 필요</b><p>Box 페이지에서 최신 형식으로 다시 가져와 주세요.</p><a href="../tools/box.html">내 Box 열기 ↗</a>';return;}
- const owned=new Map();
- for(const m of box.mons){const p=owned.get(Number(m.id));if(!p||m.rank>p.rank||m.rank===p.rank&&m.level>p.level||m.rank===p.rank&&m.level===p.level&&m.shiny&&!p.shiny)owned.set(Number(m.id),m);}
- const priorities=(data.regularPriority||[]).map(p=>({...p,mon:dex.get(Number(p.id))})).filter(p=>p.mon);
- const have=priorities.filter(p=>owned.has(Number(p.id))).sort((a,b)=>(b.priorityScore||0)-(a.priorityScore||0));
- const missing=priorities.filter(p=>!owned.has(Number(p.id))).sort((a,b)=>(b.priorityScore||0)-(a.priorityScore||0)).slice(0,5);
- const total=owned.size,rankTarget=p=>{const m=String(p.targetBuild||"").match(/Rank\s*(\d+)/i);return m?Number(m[1]):0};
- const card=p=>{const m=owned.get(Number(p.id)),target=rankTarget(p),gap=[];if(m.level<100)gap.push("레벨 "+m.level+" → 100");if(m.rank<target)gap.push("랭크 R"+m.rank+" → R"+target);if(!m.shiny&&/闪光|이로치|闪/i.test(p.targetBuild||""))gap.push("이로치 목표");return '<article class="rm-tile"><b>'+esc(p.mon.nameKo||p.mon.name||p.nameZh||("도감 #"+p.id))+' · #'+p.id+'</b><span class="muted">'+esc(stat(m))+' · 우선순위 점수 '+Number(p.priorityScore||0).toFixed(1)+'</span><span class="muted">'+esc(p.targetBuild||"권장 육성 조건 미기재")+'</span><span class="muted">'+(gap.length?"다음 육성: "+esc(gap.join(" / ")):"현재 기록상 주요 육성 조건 충족")+'</span><span class="muted">'+esc((p.reasons||[]).slice(0,2).join(" · "))+'</span></article>'};
- ROOT.innerHTML='<div class="rm-advisor-head"><div><b>내 Box 육성 추천</b><p>보유 '+total+'종 · 핵심 우선순위 후보 '+priorities.length+'종 중 보유 '+have.length+'종</p></div><a href="../tools/box.html">Box 수정 ↗</a></div><p class="muted">우선순위 점수와 추천 이유는 현재 저장된 성장 분석 데이터 기준입니다. 아래는 보유 여부와 현재 육성 상태를 대조한 목록이며, 전투 시뮬레이션으로 검증한 최적 파티를 뜻하지는 않습니다.</p><h3>보유 중 · 우선 육성 후보</h3><div class="rm-grid">'+(have.slice(0,12).map(card).join("")||'<p class="muted">현재 Box에서 핵심 우선순위 후보를 찾지 못했습니다.</p>')+'</div><h3>미보유 · 확보 고려 후보</h3><div class="rm-grid">'+(missing.map(p=>'<article class="rm-tile"><b>'+esc(p.mon.nameKo||p.mon.name||p.nameZh||("도감 #"+p.id))+' · #'+p.id+'</b><span class="muted">우선순위 점수 '+Number(p.priorityScore||0).toFixed(1)+' · '+esc(p.targetBuild||"")+'</span><span class="muted">'+esc((p.reasons||[]).slice(0,2).join(" · "))+'</span></article>').join("")||'<p class="muted">미보유 핵심 후보가 없습니다.</p>')+'</div>';
+ if(!raw)return null;
+ try{const d=JSON.parse(raw);return d?.format==="pc-box-1"&&Array.isArray(d.mons)?d:null}catch{return null}
 }
-Promise.all([fetch("../data/priority.json").then(r=>{if(!r.ok)throw Error("priority "+r.status);return r.json()}),fetch("../data-v2/pokedex.json").then(r=>{if(!r.ok)throw Error("dex "+r.status);return r.json()})]).then(([data,p])=>render(data,new Map((p.list||[]).map(m=>[Number(m.id),m])))).catch(e=>{ROOT.innerHTML='<b>내 Box 추천 데이터를 불러오지 못했습니다.</b><p>'+esc(e.message)+'</p>';});
+function targets(kind,sub,rank){
+ if(kind==="underground"){
+  const theme=underground?.themes?.find(x=>x.key===sub),stage=theme?.stages?.find(x=>x.rank===Number(rank));
+  return (stage?.parties||[]).map(p=>({title:"추천 파티 "+p.slot,ids:p.teamIds,detail:"시뮬레이션 중앙값 "+p.screening?.median+"층 · 100회 후보 선별",floors:p.floors}));
+ }
+ if(kind==="candy"){
+  const row=candy?.types?.find(x=>x.type===sub),team=row?.nonLegendTeam;
+  const tier=team?.byTier?.[rank]||team;
+  return tier?.ids?.length?[{title:"비전설 타입 대응 파티",ids:tier.ids,detail:(typeNames[sub]||sub)+" 타입 상대 · "+(candy.tierLabels?.find(x=>x.key===rank)?.label||rank)}]:[];
+ }
+ const boss=bloc?.bosses?.find(x=>String(x.bossId)===String(sub)),plan=boss?.plans?.[rank];
+ return plan?.ids?.length?[{title:name(boss.bossId)+" 대응 파티",ids:plan.ids,detail:"포록 보스 · "+rank.toUpperCase()}]:[];
+}
+function makeCard(id,owned,priorityMap){
+ const p=owned.get(Number(id)),pr=priorityMap.get(Number(id)),gap=[];
+ if(!p)return '<div class="rm-tile"><div class="row" style="align-items:center;gap:8px">'+img(id)+'<b>'+esc(name(id))+'</b></div><span class="muted">미보유 · 확보 필요</span></div>';
+ if(p.level<100)gap.push("Lv."+p.level+" → 100");
+ const rankGoal=Number(String(pr?.targetBuild||"").match(/Rank\s*(\d+)/i)?.[1]||0);
+ if(rankGoal&&p.rank<rankGoal)gap.push("R"+p.rank+" → R"+rankGoal);
+ if(!p.shiny&&/闪光|이로치|闪/i.test(pr?.targetBuild||""))gap.push("이로치 목표");
+ const goal=pr?.targetBuild||"콘텐츠 추천 파티 포함";
+ return '<div class="rm-tile"><div class="row" style="align-items:center;gap:8px">'+img(id)+'<b>'+esc(name(id))+'</b></div><span class="muted">보유 · Lv.'+p.level+' · R'+p.rank+(p.shiny?" · 이로치":"")+'</span><span class="muted">권장 목표: '+esc(goal)+'</span><span class="muted">'+(gap.length?"다음 육성: "+esc(gap.join(" / ")):"주요 육성 조건 충족")+'</span>'+(pr?.reasons?.length?'<span class="muted">'+esc(pr.reasons.slice(0,2).join(" · "))+'</span>':"")+'</div>';
+}
+function render(){
+ boxData=loadBox();
+ if(!boxData){ROOT.innerHTML='<b>내 Box 육성 추천</b><p>Box 데이터가 없습니다. Box 페이지에서 JSON을 가져온 뒤 이 페이지를 새로고침하세요.</p><a href="../tools/box.html">내 Box 가져오기 ↗</a>';return;}
+ const owned=bestOwned(),priorityMap=buildPriority();
+ const kind=document.querySelector("#box-advisor-kind")?.value||"underground";
+ const sub=document.querySelector("#box-advisor-sub")?.value||underground?.themes?.[0]?.key||"flooded";
+ const rank=document.querySelector("#box-advisor-rank")?.value||"0";
+ const groups=targets(kind,sub,rank);
+ const allIds=[...new Set(groups.flatMap(g=>g.ids||[]))];
+ const ownedIds=allIds.filter(id=>owned.has(Number(id)));
+ const missingIds=allIds.filter(id=>!owned.has(Number(id)));
+ const priorityOwned=[...owned.keys()].map(id=>priorityMap.get(id)).filter(Boolean).sort((a,b)=>(b.priorityScore||0)-(a.priorityScore||0));
+ const selectorOptions=kind==="underground"?(underground?.themes||[]).map(x=>'<option value="'+x.key+'">'+themeNames[x.key]+'</option>').join(""):kind==="candy"?(candy?.types||[]).map(x=>'<option value="'+x.type+'">'+(typeNames[x.type]||x.type)+'</option>').join(""):(bloc?.bosses||[]).map(x=>'<option value="'+x.bossId+'">'+esc(name(x.bossId))+'</option>').join("");
+ const rankOptions=kind==="underground"?[0,1,2,3,4,5].map(x=>'<option value="'+x+'">R'+x+'</option>').join(""):kind==="candy"?'<option value="r0">R0</option><option value="t20">T20</option><option value="r2">R2</option><option value="r5">R5</option>':'<option value="r0">R0</option><option value="r5">R5</option>';
+ ROOT.innerHTML='<div class="rm-advisor-head"><div><b>내 Box 기반 콘텐츠별 육성 추천</b><p>Box '+boxData.mons.length+'마리 · '+owned.size+'종 보유 · 핵심 성장 후보 '+priority.length+'종 중 '+priorityOwned.length+'종 보유</p></div><a href="../tools/box.html">Box 수정 ↗</a></div><div class="branch-tools"><label>공략 콘텐츠<select id="box-advisor-kind"><option value="underground">지하 통로</option><option value="candy">사탕 공장</option><option value="bloc">포록 보스</option></select></label><label id="box-advisor-sub-label">구역<select id="box-advisor-sub">'+selectorOptions+'</select></label><label>육성 랭크<select id="box-advisor-rank">'+rankOptions+'</select></label></div><div id="box-advisor-result"></div><div class="rm-note">추천 파티는 공략 데이터에 기록된 기준 파티와 내 Box의 보유 여부를 대조한 결과입니다. 보유하지 않은 포켓몬을 임의로 대체하거나, Box 개체의 기술·맛·개체별 성능까지 재시뮬레이션한 결과는 아닙니다.</div><h3>전체 공통 육성 우선순위 · 보유 포켓몬</h3><div class="rm-grid">'+(priorityOwned.slice(0,8).map(p=>makeCard(p.id,owned,priorityMap)).join("")||'<p class="muted">현재 Box에 공통 성장 우선순위 후보가 없습니다.</p>')+'</div>';
+ document.querySelector("#box-advisor-kind").value=kind;
+ document.querySelector("#box-advisor-sub").value=sub;
+ document.querySelector("#box-advisor-rank").value=rank;
+ const kindEl=document.querySelector("#box-advisor-kind"),subEl=document.querySelector("#box-advisor-sub"),rankEl=document.querySelector("#box-advisor-rank");
+ const update=()=>{const k=kindEl.value,opts=k==="underground"?(underground?.themes||[]).map(x=>({value:x.key,label:themeNames[x.key]})):k==="candy"?(candy?.types||[]).map(x=>({value:x.type,label:typeNames[x.type]||x.type})):(bloc?.bosses||[]).map(x=>({value:String(x.bossId),label:name(x.bossId)}));subEl.innerHTML=opts.map(x=>'<option value="'+x.value+'">'+esc(x.label)+'</option>').join("");const rk=k==="underground"?[0,1,2,3,4,5].map(x=>({value:String(x),label:"R"+x})):k==="candy"?["r0","t20","r2","r5"].map(x=>({value:x,label:x.toUpperCase()})):["r0","r5"].map(x=>({value:x,label:x.toUpperCase()}));rankEl.innerHTML=rk.map(x=>'<option value="'+x.value+'">'+x.label+'</option>').join("");subEl.value=opts[0]?.value||"";rankEl.value=rk[0]?.value||"";show();};
+ const show=()=>{const list=targets(kindEl.value,subEl.value,rankEl.value);const ids=[...new Set(list.flatMap(x=>x.ids||[]))],have=ids.filter(id=>owned.has(Number(id))),miss=ids.filter(id=>!owned.has(Number(id)));const el=document.querySelector("#box-advisor-result");el.innerHTML=list.map(g=>'<div class="rm-tile"><b>'+esc(g.title)+'</b><p class="muted">'+esc(g.detail||"")+'</p><p><b>'+have.length+'/'+ids.length+'</b>종 보유 · 기준 파티 충족도 '+Math.round(have.length/Math.max(1,ids.length)*100)+'%</p><div class="pokemon-list">'+g.ids.map(id=>'<span class="pokemon-pill">'+img(id)+'<span>'+esc(name(id))+(owned.has(Number(id))?" · 보유":" · 미보유")+'</span></span>').join("")+'</div></div>').join("")+(have.length?'<h3>지금 키울 보유 멤버</h3><div class="rm-grid">'+have.map(id=>makeCard(id,owned,priorityMap)).join("")+'</div>':"")+(miss.length?'<h3>기준 파티의 미보유 멤버</h3><div class="rm-grid">'+miss.map(id=>makeCard(id,owned,priorityMap)).join("")+'</div>':"")+(ids.length?"":'<p class="muted">이 조건의 추천 파티 데이터가 없습니다.</p>');};
+ kindEl.addEventListener("change",update);
+ subEl.addEventListener("change",show);
+ rankEl.addEventListener("change",show);
+ show();
+}
+Promise.all([
+ fetch("../data/priority.json").then(r=>{if(!r.ok)throw Error("priority "+r.status);return r.json()}),
+ fetch("../data-v2/pokedex.json").then(r=>{if(!r.ok)throw Error("dex "+r.status);return r.json()}),
+ fetch("../data/underground-conquest-parties.json").then(r=>{if(!r.ok)throw Error("underground "+r.status);return r.json()}),
+ fetch("../data/candy-factory.json").then(r=>{if(!r.ok)throw Error("candy "+r.status);return r.json()}),
+ fetch("../data/bloc-boss.json").then(r=>{if(!r.ok)throw Error("bloc "+r.status);return r.json()})
+]).then(([p,d,u,c,b])=>{priority=p.regularPriority||[];dex=new Map((d.list||[]).map(m=>[Number(m.id),m]));underground=u;candy=c;bloc=b;render()}).catch(e=>{ROOT.innerHTML='<b>내 Box 추천 데이터를 불러오지 못했습니다.</b><p>'+esc(e.message)+'</p>';});
 })();
