@@ -38,7 +38,9 @@ function loadSavedBox(){
   const parsed=parseBox(raw);
   if(!parsed.underground)throw Error("지하 통로 진행 정보가 없습니다.");
   box=parsed;
-  memberNames=new Map(boxMembers(parsed).map((m,i)=>["0:"+i,names.get(Number(m.id))||("포켓몬 #"+m.id)]));
+  const members=boxMembers(parsed);
+  memberByKey=new Map(members.map((m,i)=>["0:"+i,m]));
+  memberNames=new Map(members.map((m,i)=>["0:"+i,names.get(Number(m.id))||("포켓몬 #"+m.id)]));
   $("#file-info").textContent="저장된 Box 자동 불러오기 완료 · "+parsed.mons.length+"마리 · 동굴 슬롯 "+parsed.underground.slots+"개 · 최고 층 F"+parsed.underground.best;
   $("#theme-count").textContent=themeBox.querySelectorAll("input:checked").length+"/"+parsed.underground.slots;
   log("저장된 Box를 불러왔습니다. 게임 첫 화면에 보이는 동굴 "+parsed.underground.slots+"개를 선택하세요."+(parsed.linkTo==null?" 지역 연결 정보가 없어 지역 제한은 적용하지 않습니다. 실제 게임에서 원정 가능 여부를 확인하세요.":""));
