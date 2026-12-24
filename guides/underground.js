@@ -1,5 +1,6 @@
 import data from "../data/underground-full.json" with {type:"json"};
 import dex from "../data/pokedex.json" with {type:"json"};
+import formData from "../data/pokemon-forms.json" with {type:"json"};
 import alternativeData from "../data/underground-daily-alternatives.json" with {type:"json"};
 import alternativeRules from "../data/underground-party-options.json" with {type:"json"};
 import {createPartyPlanner} from "../engine/utils/undergroundAlternatives.mjs";
@@ -7,6 +8,7 @@ import review from "../data/underground-review.json" with {type:"json"};
 import {reviewedSchedule} from "../engine/utils/undergroundProjection.mjs";
 import reserveData from "../data/underground-reserves.json" with {type:"json"};
 const $=s=>document.querySelector(s),pk=new Map(dex.list.map(p=>[Number(p.id),p]));
+const formById=new Map((formData.forms||[]).map(f=>[Number(f.id),f]));
 const name=id=>pk.get(Number(id))?.nameKo||pk.get(Number(id))?.name||"포켓몬 #"+id;
 const fmt=n=>Math.round(n).toLocaleString("ko-KR");
 const mins=n=>{const m=Math.ceil(n);return m>=60?Math.floor(m/60)+"시간 "+String(m%60).padStart(2,"0")+"분":m+"분"};
@@ -130,7 +132,7 @@ function teamCard(t){
   const open=state.editing?.teamId===t.id&&state.editing?.pos===i;
   const options=pos&&open?planner.alternatives(t.id,i,state.choices):[];
   const candidates=options.slice(0,12).map(o=>'<option value="'+safe(o.token)+'">'+safe(name(Math.abs(o.code)))+' · '+altBadge(o.code)+' · '+(o.stats?fmt(o.stats.eq)+" 등가":"미실측")+'</option>').join("");
-  return '<div class="alt-member">'+window.pkImage(Math.abs(code),name(Math.abs(code)),48)+'<b>'+safe(name(Math.abs(code)))+'</b><small>'+altBadge(code)+'</small><small>'+safe(altTaste(code))+'</small>'+(pos?'<button type="button" data-alt-open="'+safe(t.id)+':'+i+'">'+(open?"닫기":"교체")+'</button>':"")+(open?'<div class="alt-edit"><input type="search" data-alt-search="'+safe(t.id)+':'+i+'" placeholder="후보 포켓몬 검색"><select data-alt-choice="'+safe(t.id)+':'+i+'"><option value="">교체 후보 선택</option>'+candidates+'</select><small>상위 12개 표시 · 검색하면 다른 후보도 찾을 수 있습니다.</small></div>':"")+'</div>';
+  return '<div class="alt-member">'+window.pkImage(Math.abs(code),name(Math.abs(code)),48)+'<b>'+safe(name(Math.abs(code)))+'</b><small>R5 · '+(code>0?"이로치":"일반색")+'</small><small>'+safe(formById.get(Math.abs(Number(code)))?.formKo||"기본 폼")+'</small><small>'+safe(altTaste(code))+'</small>'+(pos?'<button type="button" data-alt-open="'+safe(t.id)+':'+i+'">'+(open?"닫기":"교체")+'</button>':"")+(open?'<div class="alt-edit"><input type="search" data-alt-search="'+safe(t.id)+':'+i+'" placeholder="후보 포켓몬 검색"><select data-alt-choice="'+safe(t.id)+':'+i+'"><option value="">교체 후보 선택</option>'+candidates+'</select><small>상위 12개 표시 · 검색하면 다른 후보도 찾을 수 있습니다.</small></div>':"")+'</div>';
  }).join("");
  let regularButton="";
  if(editable){
