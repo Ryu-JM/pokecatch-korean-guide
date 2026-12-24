@@ -2,12 +2,14 @@ import {createUndergroundSolver} from "../engine/utils/undergroundBoxSolver.mjs"
 import {boxMembers,parseBox} from "../engine/utils/box.mjs";
 import targets from "../engine/data/win-targets.json" with {type:"json"};
 import dex from "../data/pokedex.json" with {type:"json"};
+import formData from "../data/pokemon-forms.json" with {type:"json"};
 
 const $=s=>document.querySelector(s);
 const labels={flooded:"침수 동굴",ancient:"고대 동굴",crystal:"수정 동굴",dark:"어둠 동굴",volcanic:"화산 동굴",galleries:"갤러리 통로"};
 const names=new Map(dex.list.map(p=>[Number(p.id),p.nameKo||p.name||("#"+p.id)]));
 const themeRows=targets.underground.themes;
-let box=null,solver=null,memberNames=new Map();
+let box=null,solver=null,memberNames=new Map(),memberByKey=new Map();
+const forms=new Map((formData.forms||[]).map(f=>[Number(f.id),f]));
 const fileInput=$("#box-file"),themeBox=$("#themes"),run=$("#run"),cancel=$("#cancel"),BOX_KEY="pokecatch-korean-box-v1";
 function log(s){$("#status").textContent=s;}
 function renderThemes(){
@@ -24,7 +26,7 @@ fileInput.addEventListener("change",async()=>{
  try{
   const parsed=parseBox(await f.text());
   if(!parsed.underground)throw Error("지하 통로 정보가 없는 Box JSON입니다.");
-  box=parsed;memberNames=new Map(boxMembers(parsed).map((m,i)=>["0:"+i,names.get(Number(m.id))||("포켓몬 #"+m.id)]));
+  box=parsed;const members=boxMembers(parsed);memberByKey=new Map(members.map((m,i)=>["0:"+i,m]));memberNames=new Map(members.map((m,i)=>["0:"+i,names.get(Number(m.id))||("포켓몬 #"+m.id)]));
   $("#file-info").textContent=parsed.mons.length+"마리 불러옴 · 슬롯 "+parsed.underground.slots+"개 · 최고 층 F"+parsed.underground.best;
   log("Box 파일을 읽었습니다. 실제 게임의 현재 동굴 테마 "+parsed.underground.slots+"개와 야간 여부를 선택하세요."+(parsed.linkTo==null?" 지역 연결 정보가 없어 지역 제한은 적용하지 않습니다. 실제 게임에서 원정 가능 여부를 확인하세요.":""));
  }catch(e){log("파일 오류: "+(e.message==="Invalid Box file"?"지원하지 않는 Box JSON 형식이거나 필수 정보가 누락되었습니다.":e.message));}
@@ -56,7 +58,7 @@ function showPlan(result){
   ["수령 횟수",plan.visits+"회"],
   ["검증 표본",result.coverage.verifyPerTeam.toLocaleString("ko-KR")+"회 / 팀"]
  ].map(([k,v])=>'<div class="metric"><span>'+k+'</span><b>'+v+'</b></div>').join("");
- $("#trip-list").innerHTML=plan.trips.map((t,i)=>'<article class="trip"><h3>원정 '+(i+1)+' · '+(labels[t.theme]||t.theme)+'</h3><p>시작 F'+t.fromFloor+' · 예상 평균 도달 F'+(t.meanFloor??"-")+' · 예상 시간 '+Math.ceil(t.minutes)+'분</p><p>예상 샤드 등가 '+fmt(t.eq)+' · 평균 탈출 '+(t.exits??"-")+'</p><div class="mons">'+t.order.map(k=>{return '<span>'+(memberNames.get(k)||("Box "+k))+'</span>';}).join("")+'</div><small>팀 ID는 아래에서 Box 순번으로 표시됩니다. 원정 간 포켓몬 중복은 엔진에서 제외합니다.</small></article>').join("");
+ $("#trip-list").innerHTML=plan.trips.map((t,i)=>'<article class="trip"><h3>원정 '+(i+1)+' · '+(labels[t.theme]||t.theme)+'</h3><p>시작 F'+t.fromFloor+' · 예상 평균 도달 F'+(t.meanFloor??"-")+' · 예상 시간 '+Math.ceil(t.minutes)+'분</p><p>예상 샤드 등가 '+fmt(t.eq)+' · 평균 탈출 '+(t.exits??"-")+'</p><div class="mons">'+t.order.map(k=>{const m=memberByKey.get(k);if(!m)return '<span>'+(memberNames.get(k)||("Box "+k))+'</span>';const form=forms.get(Number(m.id));const shiny=m.shiny?"이로치":"일반색";const formLabel=form?.formKo||"기본 폼";return '<span class="trip-member">'+window.pkImage(Number(m.id),names.get(Number(m.id))||("포켓몬 #"+m.id),44)+'<b>'+(memberNames.get(k)||("포켓몬 #"+k))+'</b><small>R'+m.rank+' · '+shiny+'</small><small>'+formLabel+'</small></span>';}).join("")+'</div><small>팀 ID는 아래에서 Box 순번으로 표시됩니다. 원정 간 포켓몬 중복은 엔진에서 제외합니다.</small></article>').join("");
  $("#quality-note").textContent="품질: "+result.quality+" · 후보 "+result.coverage.screened+" · 최종 검증 팀 "+result.coverage.finalists+" · 계산 샘플 "+result.computed.toLocaleString("ko-KR")+" · lootVerified="+result.lootVerified+" (전리품 실측 검증 아님)";
 }
 run.addEventListener("click",async()=>{
