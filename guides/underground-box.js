@@ -60,7 +60,7 @@ function showPlan(result){
   ["수령 횟수",plan.visits+"회"],
   ["검증 표본",result.coverage.verifyPerTeam.toLocaleString("ko-KR")+"회 / 팀"]
  ].map(([k,v])=>'<div class="metric"><span>'+k+'</span><b>'+v+'</b></div>').join("");
- $("#trip-list").innerHTML=plan.trips.map((t,i)=>'<article class="trip"><h3>원정 '+(i+1)+' · '+(labels[t.theme]||t.theme)+'</h3><p>시작 F'+t.fromFloor+' · 예상 평균 도달 F'+(t.meanFloor??"-")+' · 예상 시간 '+Math.ceil(t.minutes)+'분</p><p>예상 샤드 등가 '+fmt(t.eq)+' · 평균 탈출 '+(t.exits??"-")+'</p><div class="mons">'+t.order.map(k=>{const m=memberByKey.get(k);if(!m)return '<span>'+(memberNames.get(k)||("Box "+k))+'</span>';const form=forms.get(Number(m.id));const shiny=m.shiny?"이로치":"일반색";const formLabel=form?.formKo||"기본 폼";return '<span class="trip-member">'+window.pkImage(Number(m.id),names.get(Number(m.id))||("포켓몬 #"+m.id),44)+'<b>'+(memberNames.get(k)||("포켓몬 #"+k))+'</b><small>R'+m.rank+' · '+shiny+'</small><small>'+formLabel+'</small></span>';}).join("")+'</div><small>팀 ID는 아래에서 Box 순번으로 표시됩니다. 원정 간 포켓몬 중복은 엔진에서 제외합니다.</small></article>').join("");
+ $("#trip-list").innerHTML=plan.trips.map((t,i)=>'<article class="trip"><h3>원정 '+(i+1)+' · '+(labels[t.theme]||t.theme)+'</h3><p>시작 F'+t.fromFloor+' · 예상 평균 도달 F'+(t.meanFloor??"-")+' · 예상 시간 '+Math.ceil(t.minutes)+'분</p><p>예상 샤드 등가 '+fmt(t.eq)+' · 평균 탈출 '+(t.exits??"-")+'</p><div class="mons">'+t.order.map(k=>{const m=memberByKey.get(k);if(!m)return '<span>'+(memberNames.get(k)||("Box "+k))+'</span>';const form=forms.get(Number(m.id));const shiny=m.shiny?"이로치":"일반색";const formLabel=form?.formKo||"기본 폼";return '<span class="trip-member"><b>'+(memberNames.get(k)||("포켓몬 #"+k))+'</b><small>R'+m.rank+' · '+shiny+'</small><small>'+formLabel+' · #'+m.id+'</small></span>';}).join("")+'</div><small>팀 ID는 아래에서 Box 순번으로 표시됩니다. 원정 간 포켓몬 중복은 엔진에서 제외합니다.</small></article>').join("");
  $("#quality-note").textContent="품질: "+result.quality+" · 후보 "+result.coverage.screened+" · 최종 검증 팀 "+result.coverage.finalists+" · 계산 샘플 "+result.computed.toLocaleString("ko-KR")+" · lootVerified="+result.lootVerified+" (전리품 실측 검증 아님)";
 }
 run.addEventListener("click",async()=>{
@@ -75,14 +75,14 @@ run.addEventListener("click",async()=>{
   context:{unlocked:true,snapshot:"new-day",returnedBeforeStart:true,factoryRunning:false},
   mode:"underground",night,quality:$("#quality").value,windowMinutes:1440,themeSeed:7027,
   seeds:{screen:13001,verify:23001},profile:{}};
- run.disabled=true;cancel.disabled=false;$("#result").hidden=true;
+ run.disabled=true;cancel.disabled=false;$("#result").hidden=true;$("#trip-list").innerHTML="";$("#summary").innerHTML="";$("#quality-note").textContent="";
  solver=createUndergroundSolver({workerFactory:()=>new Worker(new URL("../engine/utils/boxTeam/compute.worker.mjs",import.meta.url),{type:"module"}),events:null});
  const job=solver.start(input,p=>log(p.phase==="shortlist"?"후보 시뮬레이션 중 · "+p.computed.toLocaleString("ko-KR")+"회 계산":p.phase==="plan"?"원정 조합 최적화 중 · 후보 "+p.rows+"개":"최종 검증 중"));
  try{
   const result=await job.result;
-  if(result.status==="complete"||result.status==="partial")showPlan(result);
-  else log("계산 결과: "+result.status+" / "+result.reason+(result.missing?" · 누락: "+result.missing.join(", "):""));
- }catch(e){log("계산 실패: "+e.message);}
+  if(result.status==="complete"||result.status==="partial"){showPlan(result);log("계산 완료 · 추천 결과를 확인하세요.");}
+  else {$("#result").hidden=true;log("계산 결과: "+result.status+" / "+result.reason+(result.missing?" · 누락: "+result.missing.join(", "):""));}
+ }catch(e){$("#result").hidden=true;$("#trip-list").innerHTML="";$("#summary").innerHTML="";log("계산 실패: "+e.message);}
  finally{solver?.dispose();solver=null;run.disabled=false;cancel.disabled=true;}
 });
 cancel.addEventListener("click",()=>{solver?.cancel();log("계산 취소 요청을 보냈습니다.");});
