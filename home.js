@@ -85,7 +85,7 @@ async function drawRaids(){
 }
 
 /* ---------- 로드맵 ---------- */
-const story=(await load("story-chapters")).chapters;
+const story=(await load("story-chapters")).chapters,PLAN=await load("growth-plan");
 const FILES={kalos:["progression-kalos-a","progression-kalos-b"]};
 const regionChapters=async key=>(await Promise.all((FILES[key]||["progression-"+key]).map(load))).flatMap(d=>d.chapters);
 const todoItem=(id,title,why,go="",shiny=false)=>'<li>'+window.pkImage(id,dex.name(id),72,shiny)+'<div><b>'+title+'</b><div class="why">'+why+'</div></div>'+(go?'<div class="go">'+go+'</div>':"<span></span>")+'</li>';
@@ -110,7 +110,7 @@ function saveSimTeam(members){
   try{localStorage.setItem(SIM_KEY,JSON.stringify(team))}catch{}
 }
 const unlockHtml=cleared=>{
-  const open=g.UNLOCKS.filter(u=>u.after<=cleared),next=g.UNLOCKS.find(u=>u.after>cleared);
+  const open=PLAN.unlocks.filter(u=>u.after<=cleared),next=PLAN.unlocks.find(u=>u.after>cleared);
   return '<div class="unlock">'+(open.length?'<p>함께 하면 좋은 콘텐츠: '+open.map(u=>'<b>'+u.name+'</b>').join(", ")+'</p>':"")+(next?'<p>다음에 열리는 콘텐츠: <b>'+next.name+'</b> (Ch.'+next.after+' 클리어) · '+next.note+'</p>':"")+'</div>';
 };
 const boxHint=()=>box?"":'<p class="notice">내 Box가 없어서 처음 시작하는 기준으로 보여드려요. '+link("./tools/box.html","Box를 불러오면")+' 가진 포켓몬에 맞춰 바뀝니다.</p>';
@@ -169,12 +169,12 @@ async function rateElites(rows){
   return g.pickElite(rows);
 }
 async function drawPost(turn){
-  const [snowball,legend,rank,taste,shiny,places]=await Promise.all(["snowball","legend-challenges-v2-lite","rank-priority","taste-priority","shiny-priority","legendaries"].map(load));
+  const [snowball,legend,rank,taste,shiny,places,caves]=await Promise.all(["snowball","legend-challenges-v2-lite","rank-priority","taste-priority","shiny-priority","legendaries","underground-growth-sim"].map(load));
   if(turn!==drawing)return null;
   $("#starter-field").hidden=true;
   const manual=state.caught.filter(id=>dex.byId.has(id)).map(id=>({id,level:100,rank:0,shiny:false,up:{},manual:true})),owned=g.indexBox([...(box?.mons||[]),...manual.filter(m=>!box?.mons.some(x=>x.id===m.id))]);
-  const L=g.legendPlan({snowball,bosses:legend.bosses,owned,dex}),R=g.rankPlan(rank,owned,dex),T=g.tastePlan(taste,owned,dex),S=g.shinyPlan(shiny,box,dex),E=g.elitePlan(snowball,legend.bosses,owned,dex);
-  const stages=[{name:"전설 확보",...L},{name:"핵심 랭크 육성",...R},{name:"정예 폼 해금",...E}].map(({name,done,total})=>({name,done,total}));
+  const C=g.cavePlan(caves,owned,dex,PLAN.cave.goalRank),L=g.legendPlan({snowball,bosses:legend.bosses,owned,dex,firstTeam:PLAN.firstLegendTeam}),R=g.rankPlan(rank,owned,dex,{...PLAN.rank,skip:new Set(C.members.map(m=>m.id))}),T=g.tastePlan(taste,owned,dex),S=g.shinyPlan(shiny,box,dex),E=g.elitePlan(snowball,legend.bosses,owned,dex);
+  const stages=[{name:"전설 확보",...L},{name:"지하 통로 팀",...C},{name:"핵심 랭크 육성",...R},{name:"정예 폼 해금",...E}].map(({name,done,total})=>({name,done,total}));
   const at=stages.findIndex(s=>s.done<s.total);if(at>=0)stages[at].now=true;
   const where=id=>{const p=dex.byId.get(id),x=places.find(l=>l.num===id)||places.find(l=>l.num===p?.num);return x?x.region+" "+x.locationKo+(x.weather&&x.weather!=="무관"?" · "+x.weather:"")+(x.unlock?" · "+x.unlock.replace(/ · $/,""):""):"배회 전설 · 지역을 돌아다니며 만나요"};
   const e=await rateElites(E.next),goal=L.next[0],allReady=goal?.members.every(m=>m.state==="ready")&&!NO_SIM.has(goal.foeId);
@@ -183,7 +183,7 @@ async function drawPost(turn){
   const need=goal?.members.filter(m=>m.state!=="ready")||[];
   const grow=[];
   const r=R.next[0];
-  if(r)grow.push(todoItem(r.id,esc(dex.name(r.id))+" 랭크 "+r.now+" → "+r.target,"같은 타입 보석 "+r.gems+"개가 필요해요. 조각으로 사면 "+r.shards.toLocaleString("ko-KR")+"개. 랭크업하면 레벨이 "+rank.mechanics.resetLevel+"로 돌아가요."));
+  if(r)grow.push(todoItem(r.id,esc(dex.name(r.id))+" 랭크 "+r.now+" → "+r.target,"같은 타입 보석 "+r.gems+"개가 필요해요. 조각으로 사면 "+r.shards.toLocaleString("ko-KR")+"개. 랭크업하면 레벨이 "+rank.mechanics.resetLevel+"로 돌아가요."+(r.megaFirst?" 랭크를 올리면 메가진화할 수 없으니, 메가로 쓸 개체라면 메가진화부터 하세요.":"")));
   if(T[0])grow.push(todoItem(T[0].id,esc(dex.name(T[0].id))+" "+statKo[T[0].stat]+" 맛 보정 "+T[0].have+" → "+T[0].need,"포록을 먹여 "+statKo[T[0].stat]+"을 최대 20% 올려요."));
   if(!r&&R.missing[0])grow.push(todoItem(R.missing[0].id,esc(dex.name(R.missing[0].id))+" 영입","정예와 지하 통로에서 가장 많이 쓰이는 핵심 포켓몬이에요.",link(dexLink(R.missing[0].id),"획득 정보")));
   const s=S.next[0];
@@ -198,9 +198,11 @@ async function drawPost(turn){
   const notices=boxHint()+early;
   const party=goal?'<section><h2>'+esc(dex.name(goal.foeId))+' 파티</h2><p class="muted">'+(!box?"Lv.100 기준":need.length?goal.ready+"/"+goal.members.length+"마리 준비됨":"모두 준비됐어요")+'</p>'+partyHtml(goal.members,legendLabel)+'</section>':"";
   const elite=e?'<section><div class="party-head"><div><h2>'+esc(eliteName)+'</h2><p>'+(e.hasBoss||!box?"":"먼저 "+esc(josa(dex.name(e.id),"을/를"))+" 잡아야 해요. ")+"이기면 "+esc(dex.name(e.form))+" 폼을 얻어요. "+(e.now!=null?"지금 승률은 "+e.now+"%":box?"아직 없는 포켓몬이 있어요":"")+(e.now>=80?"예요. 바로 도전하세요.":e.goal!=null?(e.now!=null?"이고, ":box?". ":"")+"전원 Lv.100, 맛 보정, 랭크 1이면 "+e.goal+"%예요.":"")+'</p></div><button type="button" class="btn" data-sim="mode=elite&target='+e.id+'&tier='+e.elite+'" data-team="elite">시뮬레이션</button></div>'+partyHtml(e.members.map(m=>eliteLabel(m)==="준비됨"?m:{...m,state:m.state==="ready"?"train":m.state}),eliteLabel).replace('class="party"','class="party six"')+'</section>':"";
-  return (notices?'<div>'+notices+'</div>':"")+'<div class="two">'+party+'<section id="grow"><h2>같이 키우면 좋아요</h2><ol class="todo">'+(grow.join("")||'<li><span></span><div>추천할 육성이 남아 있지 않아요.</div></li>')+'</ol></section></div>'+
+  const caveLabel=m=>m.done?"랭크 "+m.rank+" 완성":m.state==="catch"?(box?"미보유 · ":"")+"랭크 "+PLAN.cave.goalRank:m.state==="evolve"?(dex.byId.get(m.id).category==="mega"?"메가진화 후 랭크 ":"진화 후 랭크 ")+PLAN.cave.goalRank:"랭크 "+m.rank+" → "+PLAN.cave.goalRank;
+  const cave='<section><h2>지하 통로 팀 하나에 보석 몰아주기</h2><p class="muted">'+(C.done===C.total?"첫 팀을 완성했어요. 이 팀이 버는 보석으로 두 번째 팀을 키우세요.":"전설을 모으면서 이 세 마리를 먼저 랭크 "+PLAN.cave.goalRank+"까지 올리세요. 모두 랭크 "+C.rank+"면 "+PLAN.cave.names[C.theme]+"에서 평균 "+C.floor+"층까지 가요.")+'</p>'+partyHtml(C.members.map(m=>({...m,state:m.done?"ready":"train"})),m=>caveLabel(C.members.find(x=>x.id===m.id)))+'</section>';
+  return (notices?'<div>'+notices+'</div>':"")+'<div class="two">'+party+'<section id="grow"><h2>같이 키우면 좋아요</h2><ol class="todo">'+(grow.join("")||'<li><span></span><div>추천할 육성이 남아 있지 않아요.</div></li>')+'</ol></section></div>'+cave+
     (L.next.length>1?'<section><h2>그다음 전설</h2>'+strip(L.next.slice(1,11).map(s=>({id:s.foeId,name:dex.name(s.foeId)})))+(state.caught.length?'<button type="button" class="quiet" data-uncatch>직접 체크한 '+state.caught.length+'마리 되돌리기</button>':"")+'</section>':state.caught.length?'<p><button type="button" class="quiet" data-uncatch>직접 체크한 '+state.caught.length+'마리 되돌리기</button></p>':"")+elite+track(stages)+
-    '<p class="unlock">매일 함께 할 콘텐츠: '+link("./strategies.html?view=content","사탕 공장, 포록 보스, 지하 통로 파티 보기")+'</p><p class="source">전설 순서는 게임 v0.6.1, 육성 순위는 v0.6.01과 v0.5.21 자료 기준이에요. 최신 버전과 다를 수 있어요.</p>';
+    '<p class="unlock">매일 할 일: <b>'+PLAN.daily.join(", ")+'</b>. '+link("./strategies.html?view=content","콘텐츠 파티 보기")+'</p><p class="source">전설 순서는 게임 v0.6.1, 랭크와 이로치 순위는 v0.6.01, 맛 순위는 v0.5.21, 지하 통로는 v0.6.292 자료예요. 성장 순서는 여러 공략을 종합한 판단이고, 최신 버전과 다를 수 있어요.</p>';
 }
 async function draw(){
   const turn=++drawing;
