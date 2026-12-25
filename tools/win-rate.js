@@ -1,9 +1,11 @@
 import {available,defaultMember,tastePenalty,modeLimit} from "../engine/utils/winModes.mjs";
 import index from "../engine/data/pokemon-index.json" with {type:"json"};
 import dex from "../data/pokedex.json" with {type:"json"};
+import forms from "../data/pokemon-forms.json" with {type:"json"};
+import {formNames} from "../engine/utils/pokemonNames.mjs";
 
 const $=s=>document.querySelector(s);
-const ko=new Map(dex.list.map(p=>[p.id,p.nameKo||p.name]));
+const ko=formNames(dex.list,forms.forms);
 const byId=new Map(dex.list.map(p=>[p.id,p.num]));
 const mons=Object.keys(index).map(Number).map(id=>({id,name:ko.get(id)||index[id].nameEn||("No."+id),en:index[id].nameEn||""}))
  .sort((a,b)=>(byId.get(a.id)??a.id)-(byId.get(b.id)??b.id)||a.id-b.id);

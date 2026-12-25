@@ -3,8 +3,10 @@ import {track} from "./progress.mjs";
 import {available,defaultMember,tastePenalty,modeLimit} from "./engine/utils/winModes.mjs";
 import index from "./engine/data/pokemon-index.json" with {type:"json"};
 import dex from "./data/pokedex.json" with {type:"json"};
+import forms from "./data/pokemon-forms.json" with {type:"json"};
+import {formNames} from "./engine/utils/pokemonNames.mjs";
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),typeKo={normal:'노말',fire:'불꽃',water:'물',electric:'전기',grass:'풀',ice:'얼음',fighting:'격투',poison:'독',ground:'땅',flying:'비행',psychic:'에스퍼',bug:'벌레',rock:'바위',ghost:'고스트',dragon:'드래곤',dark:'악',steel:'강철',fairy:'페어리'};
-const ko=new Map(dex.list.map(p=>[p.id,p.nameKo||p.name])),byId=new Map(dex.list.map(p=>[p.id,p.num]));
+const ko=formNames(dex.list,forms.forms),byId=new Map(dex.list.map(p=>[p.id,p.num]));
 const mons=Object.keys(index).map(Number).map(id=>({id,name:ko.get(id)||index[id].nameEn||("No."+id),en:index[id].nameEn||""})).sort((a,b)=>(byId.get(a.id)??a.id)-(byId.get(b.id)??b.id)||a.id-b.id);
 const defaults=[248,94,212,47,442,130,409,483,486,64601];
 function label(row,mode){const regions={kanto:'관동',johto:'성도',hoenn:'호연',sinnoh:'신오',unova:'하나',kalos:'칼로스'};if(mode==='candy')return typeKo[row.id]||row.id;if(mode==='underground')return (row.types||[]).map(x=>typeKo[x]||x).join(' · ')+' 테마';if(mode==='worldboss')return '아르세우스';if(mode==='worldCatch')return '아르세우스 월드 포획';if(mode==='tower')return '일반 배틀타워';if(mode==='league')return (regions[row.id]||row.id)+' 리그';if(mode==='gym')return '체육관 #'+row.id;if(mode==='chapter')return (regions[row.region]||row.region)+' 챕터 '+row.id;if(mode==='event')return '이벤트 전투 #'+row.id;if(mode==='bloc'||mode==='raid'||mode==='duel')return ko.get(Number(row.id))||index[row.id]?.nameEn||('No.'+row.id);return ko.get(Number(row.id))||index[row.id]?.nameEn||row.nameKo||row.name||('No.'+row.id)}
