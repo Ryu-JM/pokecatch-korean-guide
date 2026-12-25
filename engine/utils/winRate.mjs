@@ -44,7 +44,8 @@ function createModel(input,variant=0){
     // League, legendary Mega, shiny captures and Elite keep the Elite limits.
     const partyMode=input.mode==='elite'&&['zone','roam','chapterRaid'].includes(input.encounter)
       ?input.encounter:input.mode;
-    const conflict=boxModes.includes(input.mode)?partyIssue(partyMode,team):new Set(team.map(m=>m.id)).size!==team.length;
+    // 이로치 레이드의 함께하는 포켓몬은 내 포켓몬과 같은 종이어도 된다.
+    const conflict=input.mode==='raid'?partyIssue('raid',team.filter((m,i)=>!m.ally&&i<2)):boxModes.includes(input.mode)?partyIssue(partyMode,team):new Set(team.map(m=>m.id)).size!==team.length;
     if(incomplete||team.length>limit||conflict)throw new RangeError('Invalid party');
   }
   const model=battlePlan(input.mode==='underground'
@@ -101,7 +102,7 @@ function recordSteps(stats,result){
 export function simulateBatch(input,onProgress=()=>{}){
   const {mode,runs,seed}=input;
   if(mode==='underground'&&input.team?.length!==modeLimit(mode))throw new RangeError('Invalid party');
-  if(!boxModes.includes(mode)||!Number.isInteger(runs)||runs<1||runs>100||
+  if(!boxModes.includes(mode)&&mode!=='raid'||!Number.isInteger(runs)||runs<1||runs>100||
     !Number.isInteger(seed)||seed<1||seed+runs-1>2147483647)throw new RangeError('Invalid sample');
   const model=createModel(input);
   const climb=model.floors?climbGroups(model):null;

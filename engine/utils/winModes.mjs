@@ -1,3 +1,4 @@
+import raidParty from '../data/raid-allies.json' with {type:'json'};
 import {floorLimit,floorPlan} from './winFloors.mjs';
 import {isGenesectDrive} from './challengeForms.mjs';
 import rules from '../data/win-rules.json' with {type:'json'};
@@ -33,7 +34,7 @@ export const available={
   duel:Object.values(dex).map(p=>({id:p.id})),
   tower:[{id:'normal'}],candy:data.types.map(id=>({id})),underground:data.underground.themes.map(t=>({...t,id:t.key}))
 };
-export function modeLimit(mode){return ({bloc:data.bloc.size,raid:data.raid.size,underground:data.underground.size,tower:data.tower.teamSize})[mode]??6;}
+export function modeLimit(mode){return ({bloc:data.bloc.size,raid:raidParty.own+raidParty.allies,underground:data.underground.size,tower:data.tower.teamSize})[mode]??6;}
 const int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi;
 const pct=(x,hi)=>Number.isFinite(x)&&x>=0&&x<=hi;
 export function validMember(m){
@@ -91,6 +92,8 @@ export function battlePlan(q,variant=0){
       const aura=(team.reduce((sum,m)=>sum+(m.shiny?1:Math.max(1,m.level/rules.cap*rules.rank**m.rank)),0)/team.length)**rules.aura;
       hp*=aura;power*=aura**2;
     }
+    // 이로치 레이드는 v0.6.311부터 내 포켓몬의 랭크만큼 보스 체력이 는다. 함께하는 포켓몬(3번째부터)은 1로 센다.
+    if(mode==='raid')hp*=(team.reduce((sum,m,i)=>sum+(m.shiny||m.ally||i>=raidParty.own?1:Math.max(1,m.level/rules.cap*rules.rank**m.rank)),0)/team.length);
     if(!tier&&mode==='zone')plan.catchRate=data.normalCatch;
     if(mode==='chroma'||mode==='mega')plan.catchRate=data.catchRate;
     if(mode==='roam')plan.catchRate=q.masterBall?1:data.roamCatch;
