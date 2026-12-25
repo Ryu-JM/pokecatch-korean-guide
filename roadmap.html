@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="PokeCatch Online 비공식 한국어 가이드. 내 Box에 맞춘 성장 로드맵을 보여줍니다.">
-<title>성장 로드맵 · PokeCatch 전략 연구소</title>
+<title>성장 로드맵 · PokeCatch 로드맵</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&amp;display=swap">
 <link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./roadmap.css">
 </head>
 <body class="roadmap">
-<header class="topbar"><a class="brand" href="./">PokeCatch 전략 연구소</a><nav aria-label="주요 메뉴"><a href="./">홈</a><a href="./roadmap.html" aria-current="page">로드맵</a><a href="./shiny.html">이로치</a><a href="./strategies.html">파티</a><a href="./farming.html">방치</a><a href="./dex.html">도감</a><a href="./simulator.html">시뮬레이터</a></nav><a class="mybox" href="./tools/box.html" id="box-link">내 Box</a></header>
+<header class="topbar"><a class="brand" href="./">PokeCatch 로드맵</a><nav aria-label="주요 메뉴"><a href="./">홈</a><a href="./roadmap.html" aria-current="page">로드맵</a><a href="./shiny.html">이로치</a><a href="./strategies.html">파티</a><a href="./farming.html">방치</a><a href="./dex.html">도감</a><a href="./simulator.html">시뮬레이터</a></nav><a class="mybox" href="./tools/box.html" id="box-link">내 Box</a></header>
 <main id="roadmap">
   <div class="setup">
     <div class="seg" role="tablist" aria-label="로드맵 구간">
       <button type="button" role="tab" id="tab-story" data-phase="story" aria-controls="plan">스토리</button>
       <button type="button" role="tab" id="tab-post" data-phase="post" aria-controls="plan">스토리 이후</button>
-      <button type="button" role="tab" id="tab-target" data-phase="target" aria-controls="plan">목표 포켓몬</button>
+      <button type="button" role="tab" id="tab-target" data-phase="target" aria-controls="plan">목표 레이드</button>
     </div>
     <label id="cleared-field"><span>깬 챕터</span><select id="cleared"></select></label>
     <label id="starter-field" hidden><span>스타터</span><select id="starter"></select></label>
-    <label class="target-field" hidden><span>목표</span><input id="target" type="search" list="target-list" autocomplete="off" placeholder="포켓몬 이름"></label>
-    <label class="target-field" hidden><span>목표 랭크</span><select id="target-rank"></select></label><datalist id="target-list"></datalist>
+    <label class="target-field" hidden><span>레이드</span><select id="raid-kind"></select></label>
+    <label class="target-field" hidden><span>보스</span><select id="raid-boss"></select></label>
+    <label class="target-field" hidden><span>난이도</span><select id="raid-stage"></select></label>
   </div>
     <section id="hero" class="hero hue" aria-label="지금 할 일" aria-live="polite"><h1>성장 로드맵</h1><p>내 Box에 맞는 다음 목표를 찾는 중이에요.</p></section>
   <div id="plan" role="tabpanel"></div>

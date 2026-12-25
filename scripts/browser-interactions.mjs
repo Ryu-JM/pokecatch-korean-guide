@@ -90,7 +90,7 @@ try {
   const expandedBudget = await page.locator("#box-resource-advisor").innerText();
   assert.match(expandedBudget, /전설 2,000개/, "The advisor should show the unspent balance after allocating three upgrades");
 
-  // Box import → backup → target route.
+  // Box import → backup → raid plan → farming.
   await page.goto(base + "tools/box.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
   const boxIds = [248, 94, 212, 47, 442, 130];
   const boxFixture = {
@@ -109,13 +109,16 @@ try {
   const boxBackup = page.waitForEvent("download");
   await page.locator("#export").click();
   assert.equal((await boxBackup).suggestedFilename(), "pokecatch-box-local.json", "Box backup should export");
-  await page.goto(base + "roadmap.html?target=72481&rank=2&interaction-smoke=1", { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#plan .route", { timeout: 20000 });
-  const rankTwo = await page.locator("#plan .route").innerText();
-  assert.match(rankTwo, /메가진화/, "An owned Tyranitar should lead to Mega evolution");
-  assert.match(rankTwo, /랭크 0 → 2/, "The route should use the selected goal rank");
-  await page.locator("#target-rank").selectOption("4");
-  await page.waitForFunction(() => document.querySelector("#plan .route")?.innerText.includes("랭크 0 → 4"));
+  // Raid goal: the plan is simulated from the imported Box and follows the chosen difficulty.
+  await page.goto(base + "roadmap.html?raid=zone-150-1&interaction-smoke=1", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#plan .source", { timeout: 90000 });
+  assert.equal(await page.locator("#raid-stage").inputValue(), "1");
+  assert.match(await page.locator("#plan .route").innerText(), /끝내면\s*\d+%/, "Each step should show the win rate after it");
+  await page.locator("#raid-stage").selectOption("normal");
+  await page.waitForFunction(() => document.querySelector("#hero h1")?.innerText.includes("일반") && document.querySelector("#plan .source"), null, { timeout: 90000 });
+  // Farming: the Box is simulated in a worker.
+  await page.goto(base + "farming.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#plan .source")?.innerText.includes("내 Box를"), null, { timeout: 90000 });
 
   assert.deepEqual(errors, [], "No uncaught browser errors: " + JSON.stringify(errors));
   console.log("Browser interaction smoke passed: Pokédex search/detail/reset and simulator party/duel controls.");
