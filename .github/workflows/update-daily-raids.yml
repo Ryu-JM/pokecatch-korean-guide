@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: write
   contents: write
 
 jobs:
@@ -30,6 +31,8 @@ jobs:
       - name: Fetch and validate today's raid calendar
         run: node scripts/update-daily-raids.mjs
       - name: Commit archive update
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- data/daily-raids.json; then
             echo "No raid archive change."
@@ -40,3 +43,5 @@ jobs:
           git add data/daily-raids.json
           git commit -m "data: update daily shiny raid calendar"
           git push
+          # A push made with GITHUB_TOKEN does not start other workflows, so deploy explicitly.
+          gh workflow run deploy-pages.yml --ref main

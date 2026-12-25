@@ -1,0 +1,42 @@
+// 메인 화면의 레이드 일정 계산. 게임 하루는 파리 시간 자정에 바뀌고, 화면에는 한국 시간으로 보여준다.
+const DAY=86400000,HOUR=3600000,KST=9*HOUR;
+const paris=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'});
+export const parisDate=now=>paris.format(new Date(now));
+const toDay=date=>Date.parse(date+'T00:00:00Z')/DAY;
+const toDate=day=>new Date(day*DAY).toISOString().slice(0,10);
+// 파리는 UTC+1 또는 +2이므로 전날 22시와 23시 중 날짜가 바뀌는 쪽이 자정이다.
+export function parisMidnight(date){
+  const base=toDay(date)*DAY;
+  return parisDate(base-2*HOUR)===date?base-2*HOUR:base-HOUR;
+}
+export function legendaryWindow(now){
+  const date=parisDate(now),day=toDay(date),wait=(2-new Date(day*DAY).getUTCDay()+7)%7,week=toDate(day+wait);
+  const opens=parisMidnight(week),closes=parisMidnight(toDate(day+wait+1));
+  return {day:date,week,active:wait===0,opens,closes,resetAt:parisMidnight(toDate(day+1))};
+}
+// 공개 일정에 적힌 보스만 쓴다. 날짜나 주차가 다르면 추측하지 않고 null.
+export function legendaryBoss(file,period,knownIds){
+  if(file?.v!==1||file.day!==period.day)return null;
+  const entry=period.active?file.mega:file.megaNext;
+  if(entry?.week!==period.week)return null;
+  const id=typeof entry.boss==='string'&&/^[1-9]\d*$/.test(entry.boss)?Number(entry.boss):entry.boss;
+  return Number.isSafeInteger(id)&&knownIds.includes(id)?id:null;
+}
+export const REGION_KEYS=['kanto','johto','hoenn','sinnoh','unova','kalos'];
+export function dailyRow(row,isKnown){return row&&REGION_KEYS.every(k=>Number.isSafeInteger(row[k])&&isKnown(row[k]))?row:null;}
+
+function roll(key,slot){
+  let h=0x811c9dc5;
+  for(const ch of 'mraid:'+key+'|'+slot)h=Math.imul(h^ch.charCodeAt(0),0x01000193);
+  h=Math.imul(h^(h>>>16),0x85ebca6b);h=Math.imul(h^(h>>>13),0xc2b2ae35);
+  return ((h^(h>>>16))>>>0)/0x100000000;
+}
+export function isRaidOpen(key,slot,threshold){let hits=0;while(hits<16&&roll(key,slot-hits)<threshold)hits++;return hits%2===1;}
+// 지금 시각부터 한국 시간 자정까지. 오늘 남은 것이 없으면 다음 출현 하나를 함께 돌려준다.
+export function chapterRaidsToday(raids,threshold,now){
+  const slot=Math.floor(now/HOUR),end=(Math.floor((now+KST)/DAY)+1)*DAY-KST,at=s=>raids.filter(r=>isRaidOpen(r.key,s,threshold)),rows=[];
+  for(let s=slot;s*HOUR<end;s++){const open=at(s);if(open.length)rows.push({time:s*HOUR,active:s===slot,raids:open});}
+  let next=null;
+  for(let s=Math.ceil(end/HOUR);!rows.length&&!next&&s<slot+240;s++){const open=at(s);if(open.length)next={time:s*HOUR,active:false,raids:open};}
+  return {rows,next};
+}

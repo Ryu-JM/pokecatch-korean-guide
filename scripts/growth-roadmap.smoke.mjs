@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import * as g from '../engine/utils/growthRoadmap.mjs';
+import * as r from '../engine/utils/raidSchedule.mjs';
+const load=async f=>JSON.parse(await readFile(new URL('../data/'+f+'.json',import.meta.url)));
+const files={kanto:['progression-kanto'],johto:['progression-johto'],hoenn:['progression-hoenn'],sinnoh:['progression-sinnoh'],unova:['progression-unova'],kalos:['progression-kalos-a','progression-kalos-b']};
+const [pokedex,setup,story,rank,taste,shiny,snowball,legend,chapterRaids,megaRaids]=await Promise.all(['pokedex','progression-setup','story-chapters','rank-priority','taste-priority','shiny-priority','snowball','legend-challenges-v2-lite','chapter-raids','mega-raid-challenges-lite'].map(load));
+const dex=g.createDex(pokedex.list),mon=(id,level=100,x={})=>({id,level,rank:0,shiny:false,source:'box',away:false,up:{},h:'',ban:[],...x}),box=(...mons)=>({format:'pc-box-1',mons,shinyDex:[],linkTo:null});
+
+// 모든 챕터에서 Box가 비어 있어도 파티와 할 일이 나온다.
+assert.equal(story.chapters.length,g.LAST_CHAPTER);
+for(const region of g.REGIONS){
+  const chapters=(await Promise.all(files[region.key].map(load))).flatMap(d=>d.chapters),starters=setup.regionMeta[region.key].starters.map(s=>s.id);
+  assert.deepEqual(chapters.map(c=>c.chapterNo),Array.from({length:region.last-region.first+1},(_,i)=>region.first+i));
+  for(const chapter of chapters)for(const starter of [null,...starters]){
+    const p=g.storyPlan({chapter,refs:setup.branchRef[chapter.chapterNo],starter,starters,box:box(),dex});
+    assert.equal(p.todo.length,p.members.length,'empty Box: every member is still to do');
+    assert.ok(p.todo.every(m=>m.state==='catch'));
+    for(const m of p.todo)if(m.where)assert.ok(m.where.spots.every(s=>s.chapter<=chapter.chapterNo&&s.chapter>=region.first),'never send the player past the current chapter');
+  }
+  if(region.key==='kanto'){
+    const ch1=chapters[0],refs=setup.branchRef[1],plan=b=>g.storyPlan({chapter:ch1,refs,starters,box:b,dex});
+    const target=plan(box()),full=plan(box(...target.members.map(m=>mon(m.id,m.level))));
+    assert.equal(full.todo.length,0,'a complete team leaves nothing to do');
+    assert.equal(plan(box(mon(8,18))).starter,7,'starter is detected from an evolved form');
+    const low=plan(box(...target.members.map(m=>mon(m.id,Math.max(1,m.level-3)))));
+    assert.ok(low.todo.length&&low.todo.every(m=>m.state==='train'));
+    const other=plan(box(...target.members.map(m=>mon(m.id,100,{region:'johto'}))));
+    assert.equal(other.ready,0,'Pokemon from another region do not count before the League');
+  }
+}
+assert.equal(g.memberPlan(3,20,g.indexBox([mon(1,20)]),dex).state,'evolve');
+assert.equal(g.indexBox([mon(1,100),mon(1,5,{rank:2})]).get(1).rank,2,'highest rank wins');
+
+// 스토리 이후: 선행 포켓몬이 없으면 막힌 목표로 분류하고, 잡으면 다음 목표로 넘어간다.
+const L=(...m)=>g.legendPlan({snowball,bosses:legend.bosses,owned:g.indexBox(m),dex});
+const start=L();
+assert.equal(start.done,0);assert.ok(start.next.every(s=>s.blockedBy.length===0));assert.ok(start.blocked.some(s=>s.foeId===484));
+const lakes=L(mon(480),mon(481),mon(482));
+assert.equal(lakes.done,3);assert.ok(lakes.next.some(s=>s.foeId===484));
+assert.equal(L(...snowball.mainSteps.map(s=>mon(s.foeId))).next.length,0);
+const ranks=g.rankPlan(rank,g.indexBox([mon(589),mon(248,100,{rank:5})]));
+assert.deepEqual([ranks.next[0].id,ranks.next[0].target,ranks.next[0].gems,ranks.next[0].shards],[589,2,3,510]);
+assert.ok(!ranks.next.some(i=>i.id===248),'a finished rank is not recommended again');
+assert.equal(g.tastePlan(taste,g.indexBox([mon(589,100,{up:{atk:16}})])).length,0);
+assert.equal(g.tastePlan(taste,g.indexBox([mon(589)]))[0].stat,'atk');
+const sh=g.shinyPlan(shiny,box(mon(588,20,{shiny:true})),dex).next[0];
+assert.deepEqual([sh.id,sh.base,sh.near],[589,588,588]);
+const elite=g.elitePlan(snowball,g.indexBox([mon(48701)]),dex);
+assert.equal(elite.done,1);assert.equal(elite.total,8);
+
+// 레이드 일정: 파리 자정과 서머타임, 화요일 창, 잘못된 자료 거부.
+const at=s=>Date.parse(s);
+assert.equal(r.parisMidnight('2026-12-29'),at('2026-12-28T23:00:00Z'));assert.equal(r.parisMidnight('2026-07-07'),at('2026-07-06T22:00:00Z'));
+const fri=r.legendaryWindow(at('2026-12-25T12:00:00Z')),tue=r.legendaryWindow(at('2026-12-29T12:00:00Z'));
+assert.deepEqual([fri.week,fri.active,tue.week,tue.active],['2026-12-29',false,'2026-12-29',true]);
+const ids=megaRaids.bosses.map(b=>b.foeId),file={v:1,day:'2026-12-25',megaNext:{week:'2026-12-29',boss:String(ids[0])}};
+assert.equal(r.legendaryBoss(file,fri,ids),ids[0]);
+assert.equal(r.legendaryBoss({...file,day:'2026-12-24'},fri,ids),null);assert.equal(r.legendaryBoss({...file,megaNext:{week:'2026-12-22',boss:ids[0]}},fri,ids),null);
+assert.equal(r.legendaryBoss({...file,megaNext:{week:'2026-12-29',boss:25}},fri,ids),null);assert.equal(r.legendaryBoss(null,fri,ids),null);
+const now=at('2026-12-25T12:30:00Z'),today=r.chapterRaidsToday(chapterRaids.raids,chapterRaids.threshold,now);
+assert.ok(today.rows.length||today.next);assert.ok(today.rows.every(x=>x.time<at('2026-12-25T15:00:00Z')&&x.time>now-3600000));
+console.log('growth roadmap smoke passed: 102 chapters, Box-aware story and post-story plans, raid schedule.');

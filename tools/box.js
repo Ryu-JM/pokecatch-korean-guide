@@ -7,7 +7,7 @@ function pickBox(s){
  const mons=[],stats=["atk","spa","def","spd","spe"],run=s.candy?.run;
  const factoryUids=new Set(run?.mons?.map(entry=>entry.src)??[]),factoryIndices=[];
  const rawLink=s.link?.to,linkTo=typeof rawLink==="string"&&Object.hasOwn(boxRules.pools,rawLink)?rawLink:null;
- function add(m,source){if(!m||m.lent)return;const reg=m.reg==="kanto2"?"johto":m.reg||"kanto",up={};for(const k of stats)if(m.taste?.up?.[k])up[k]=Number(m.taste.up[k]);const index=mons.length;mons.push({id:Number(m.id),level:Number(m.level),rank:Number(m.rank??0),shiny:!!m.shiny,source,away:!!linkTo&&reg===linkTo,up,h:stats.includes(m.taste?.h)?m.taste.h:"",ban:(m.ban??[]).filter(k=>typeof k==="string"&&Object.hasOwn(db.moves,k))});if(source==="box"&&m.uid!=null&&factoryUids.has(m.uid))factoryIndices.push(index)}
+ function add(m,source){if(!m||m.lent)return;const reg=m.reg==="kanto2"?"johto":m.reg||"kanto",up={};for(const k of stats)if(m.taste?.up?.[k])up[k]=Number(m.taste.up[k]);const index=mons.length;mons.push({id:Number(m.id),level:Number(m.level),rank:Number(m.rank??0),shiny:!!m.shiny,source,region:reg,away:!!linkTo&&reg===linkTo,up,h:stats.includes(m.taste?.h)?m.taste.h:"",ban:(m.ban??[]).filter(k=>typeof k==="string"&&Object.hasOwn(db.moves,k))});if(source==="box"&&m.uid!=null&&factoryUids.has(m.uid))factoryIndices.push(index)}
  for(const m of s.mons??[])add(m,"box");
  for(const slot of s.under?.slots??[])for(const m of slot.mons??[])add(m,"under");
  for(const item of s.pension?.mons??[])add(item.mon,"daycare");
@@ -36,7 +36,7 @@ function normalize(input){
   if(Object.keys(up).length>boxRules.taste.raised||Object.entries(up).some(([k,v])=>!stats.includes(k)||k===h||!Number.isFinite(v)||v<=0||v>boxRules.taste.max))throw Error((i+1)+"번째 포켓몬의 맛 보정 정보가 올바르지 않습니다.");
   const ban=Array.isArray(m.ban)?[...new Set(m.ban)]:[];
   if(ban.some(k=>typeof k!=="string"||!Object.hasOwn(db.moves,k)))throw Error((i+1)+"번째 포켓몬의 기술 비활성화 정보가 올바르지 않습니다.");
-  return{id,level,rank,shiny:m.shiny,source:m.source,away:m.away,up:{...up},h,ban};
+  return{id,level,rank,shiny:m.shiny,source:m.source,...Object.hasOwn(boxRules.pools,m.region)&&{region:m.region},away:m.away,up:{...up},h,ban};
  });
  if(data.shinyDex.some(id=>!Number.isSafeInteger(id)||!db.stats[id]))throw Error("이로치 도감 ID가 올바르지 않습니다.");
  const linkTo=typeof data.linkTo==="string"&&Object.hasOwn(boxRules.pools,data.linkTo)?data.linkTo:null;
