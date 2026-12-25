@@ -1,6 +1,6 @@
 import * as g from "./engine/utils/growthRoadmap.mjs";
 import * as raid from "./engine/utils/raidSchedule.mjs";
-import {$,BOX_KEY,dayFile,dex,dexLink,esc,img,load,partyHtml,readBox,tone,typeKo} from "./site-common.mjs";
+import {$,BOX_KEY,PATCH_KEY,dayFile,dex,dexLink,esc,img,load,partyHtml,read,readBox,tone,typeKo} from "./site-common.mjs";
 
 let box=readBox();
 const ownLabel=m=>m.state==="ready"||m.state==="train"?"보유 Lv."+m.mine.level:m.state==="evolve"?"진화 필요":box?"미보유":"";
@@ -59,6 +59,11 @@ function drawBox(){
 }
 drawBox();
 drawRaids();
+// 아직 안 본 패치노트가 있으면 아이콘에 점을 찍는다.
+load("patch-notes").then(({notes})=>{
+  if(read(PATCH_KEY,null)===notes[0].id)return;
+  const link=$("#patch-link");link.classList.add("new");link.setAttribute("aria-label","패치노트, 새 소식 있음");
+}).catch(()=>{});
 addEventListener("storage",e=>{if(e.key===BOX_KEY){box=readBox();drawBox();drawRaids()}});
 setInterval(()=>{if(!document.hidden)drawRaids()},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)drawRaids()});
