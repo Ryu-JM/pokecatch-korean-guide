@@ -20,7 +20,7 @@ const big=n=>{ // 1억 2,040만처럼 읽기 쉽게
 const amount=v=>kind==="soul"?Math.round(v)+"개":big(v);
 const LABEL={exp:"시간당 파티 경험치",gold:"시간당 버는 돈",soul:"시간당 영혼"};
 const place=r=>r.end>r.chapter?regionName(r.region)+" 리그":regionName(r.region)+" "+story[r.chapter-1].label;
-const chapter=r=>"Ch."+r.chapter+(r.end>r.chapter?"~"+r.end:"");
+const chapter=r=>window.pkChapter(r.chapter,r.end);
 const night=r=>r.daytime==="night"?"밤":"낮";
 const spotText=r=>chapter(r)+(kind==="exp"&&r.end>r.chapter?"":" · "+night(r));
 const needText=m=>{
@@ -117,7 +117,7 @@ function render(p,upTo,owned,wanted,rows){
   $("#plan").innerHTML=working+(notices?'<div>'+notices+'</div>':"")+(train?'<div class="two">'+party+train+'</div>':party.replace('class="party"','class="party six"'))+goal+list+
     '<p class="source">'+(rows?"내 Box를 게임 v0.6.292 전투 규칙으로 돌려 계산했어요. 경험치와 이동 시간은 원본 가이드의 v0.6.29 자료에 맞췄고, 그 자료와 평균 "+Math.round(calibration.error[kind].mean*100)+"% 차이가 나요.":"원본 가이드의 게임 v0.6.29 시뮬레이션 평균이에요. 랭크 1~4는 자료가 없어서 랭크 0 기준으로 계산했어요.")+(kind==="gold"&&upTo<g.LAST_CHAPTER?" 돈은 스토리를 모두 깬 기준이라 지금은 다를 수 있어요.":"")+'</p>';
 }
-$("#cleared").innerHTML='<option value="" disabled>골라 주세요</option><option value="0">이제 시작해요</option>'+g.REGIONS.map(r=>'<optgroup label="'+r.name+'">'+story.slice(r.first-1,r.last).map(c=>'<option value="'+c.no+'">Ch.'+c.no+' '+esc(c.label)+'</option>').join("")+'</optgroup>').join("");
+$("#cleared").innerHTML='<option value="" disabled>골라 주세요</option><option value="0">이제 시작해요</option>'+g.REGIONS.map(r=>'<optgroup label="'+r.name+'">'+story.slice(r.first-1,r.last).map(c=>'<option value="'+c.no+'">'+window.pkChapter(c.no)+' · '+esc(c.label)+'</option>').join("")+'</optgroup>').join("");
 $("#cleared").addEventListener("change",e=>{cleared=Number(e.target.value);saveCleared();draw()});
 $("#mode").addEventListener("change",e=>{mode=e.target.value;save();draw()});
 document.querySelector(".setup .seg").addEventListener("click",e=>{const b=e.target.closest("[data-kind]");if(b){kind=b.dataset.kind;save();draw()}});

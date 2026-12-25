@@ -26,7 +26,7 @@ function render(){
  const b=branches()[+$("#branch").value],ch=currentChapter();
  if(!b||!ch)return;
  const teams=(b.teams||[]).filter(x=>!$("#easyOnly").checked||x.isEasyObtain);
- $("#title").textContent=regions[ch.region]+" · Ch."+ch.chapterNo+" · "+(leaders[b.leader]||b.leader||"체육관 관장");
+ $("#title").textContent=window.pkChapter(ch.chapterNo)+" · "+(leaders[b.leader]||b.leader||"체육관 관장");
  const weak=(b.weaknesses||[]).map(w=>(types[w.type]||w.type)+(w.quad?" · "+w.quad+"배 약점":""));
  $("#summary").innerHTML=[
   ["관장 타입",types[b.type]||b.type],["상대 최고 레벨",b.enemyMaxLv],
@@ -53,7 +53,7 @@ async function load(){
    data=await fetch("../data/progression-"+region+".json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()});
   }
   const chs=data.chapters.map(x=>x.chapterNo);
-  $("#chapter").innerHTML=chs.map(x=>'<option value="'+x+'">Ch.'+x+'</option>').join("");
+  $("#chapter").innerHTML=chs.map(x=>'<option value="'+x+'">챕터 '+window.pkChapterNo(x)+'</option>').join("");
   fillBranches();render();
  }catch(e){$("#title").textContent="지역 데이터를 불러오지 못했습니다: "+e.message}
 }

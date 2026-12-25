@@ -15,7 +15,7 @@ function renderBest(list,speed,kind,sort){
   const val=kind==="soul"?fmt(mean(s.souls))+"개":kind==="berry"?fmt(mean(s.berryExpected))+"개":kind==="gold"&&sort==="money"?fmt(mean(s.total)):fmt(mainMetric(x,speed,kind));
   const unit=kind==="exp"?"파티 경험치/시간":kind==="gold"?(sort==="money"?"골드 총가치/시간":"직접 획득 골드/시간"):kind==="berry"?"벨루열매 기대/시간":"영혼/시간";
   const goldDetail=kind==="gold"?'<small>직접 획득 '+fmt(mean(s.direct))+' · 판매 가치 포함 '+fmt(mean(s.total))+'</small>':"";
-  return `<article class="best-card"><small>${i===0?"현재 조건 1위":"추천 "+(i+1)} · ${reg[x.region]} · Ch.${x.chapter}${x.end!==x.chapter?"–"+x.end:""} · ${tierLabel(x)}</small><b>${esc(loc)} · ${x.daytime==="night"?"밤":"낮"}</b><strong>${val}</strong><small>${unit} · 승률 ${x.winRate==null?"미측정":(x.winRate*100).toFixed(1)+"%"}</small>${goldDetail}<div class="pk-inline">${x.ids.map(id=>window.pkImage(id,nm(id),38)).join("")}</div><small>${x.ids.map(nm).join(", ")}</small></article>`;
+  return `<article class="best-card"><small>${i===0?"현재 조건 1위":"추천 "+(i+1)} · ${window.pkChapter(x.chapter,x.end)} · ${tierLabel(x)}</small><b>${esc(loc)} · ${x.daytime==="night"?"밤":"낮"}</b><strong>${val}</strong><small>${unit} · 승률 ${x.winRate==null?"미측정":(x.winRate*100).toFixed(1)+"%"}</small>${goldDetail}<div class="pk-inline">${x.ids.map(id=>window.pkImage(id,nm(id),38)).join("")}</div><small>${x.ids.map(nm).join(", ")}</small></article>`;
  }).join(""):'<div class="muted">선택한 조건에 맞는 경로가 없습니다.</div>';
 }
 function sortValue(x,s,sort,kind){if(sort==="money")return mean(x[s].total);if(sort==="win")return x[s].winRate||0;return mainMetric(x,s,kind)}
@@ -28,7 +28,7 @@ function render(){
   const best=candidates[0];if(!best)return '<article class="best-card"><small>'+modeNames[mode]+'</small><p>조건에 맞는 경로가 없습니다.</p></article>';
   const value=kind==="soul"?fmt(mean(best[mode].souls))+"개":kind==="berry"?fmt(mean(best[mode].berryExpected))+"개":kind==="gold"&&sort==="money"?fmt(mean(best[mode].total))+"골드":fmt(mainMetric(best,mode,kind));
   const label=kind==="exp"?"파티 경험치/시간":kind==="gold"?(sort==="money"?"골드 총가치/시간":"직접 획득 골드/시간"):kind==="berry"?"벨루열매 기대/시간":"영혼/시간";
-  return '<article class="best-card"><small>'+modeNames[mode]+' 1위 · '+reg[best.region]+' Ch.'+best.chapter+(best.end!==best.chapter?"–"+best.end:"")+' · '+tierLabel(best)+'</small><b>'+esc(best.label?.[1]||best.label?.[0]||"")+'</b><strong>'+value+'</strong><small>'+label+' · 승률 '+(best.winRate==null?"미측정":(best.winRate*100).toFixed(1)+"%")+'</small></article>';
+  return '<article class="best-card"><small>'+modeNames[mode]+' 1위 · '+window.pkChapter(best.chapter,best.end)+' · '+tierLabel(best)+'</small><b>'+esc(best.label?.[1]||best.label?.[0]||"")+'</b><strong>'+value+'</strong><small>'+label+' · 승률 '+(best.winRate==null?"미측정":(best.winRate*100).toFixed(1)+"%")+'</small></article>';
  }).join("");
  $("#mainYieldHead").textContent=metricLabel(kind);$("#moneyHead").textContent=kind==="gold"?"골드 총가치":"골드 수익";
  renderBest(list,speed,kind,sort);
@@ -36,7 +36,7 @@ function render(){
   const s=x[speed],day=x.daytime==="night"?"밤":"낮",location=x.label?.[1]||x.label?.[0]||"";
   const yieldValue=kind==="soul"?fmt(mean(s.souls))+"개 (기대 "+fmt(mean(s.soulExpected))+"개)":kind==="berry"?fmt(mean(s.berry))+"개 (기대 "+fmt(mean(s.berryExpected))+"개)":fmt(mainMetric(x,speed,kind));
   const gold=kind==="gold"?fmt(mean(s.total)):fmt(mean(s.direct)),win=s.winRate==null?"-":(s.winRate*100).toFixed(1)+"%";
-  return '<tr><td>'+reg[x.region]+' Ch.'+x.chapter+(x.end!==x.chapter?"–"+x.end:"")+'<div class="muted">'+location+' · '+day+' · '+tierLabel(x)+'</div></td>'+
+  return '<tr><td>'+window.pkChapter(x.chapter,x.end)+'<div class="muted">'+location+' · '+day+' · '+tierLabel(x)+'</div></td>'+
    '<td><div class="pk-inline">'+x.ids.map(id=>window.pkImage(id,nm(id),40)).join("")+'</div><div class="muted">'+x.ids.map(nm).join(", ")+'</div></td>'+
    '<td><div class="pk-inline">'+x.trainees.map(id=>window.pkImage(id,nm(id),34)).join("")+'</div><div class="muted">'+(x.trainees.length?x.trainees.map(nm).join(", "):"육성 대상 없음")+'</div></td>'+
    '<td><b>'+yieldValue+'</b></td><td>'+gold+'</td><td>'+win+'</td></tr>';

@@ -45,7 +45,7 @@ function saveSimTeam(members){
 }
 const unlockHtml=cleared=>{
   const next=PLAN.unlocks.find(u=>u.after>cleared);
-  return next?'<p class="unlock">다음에 열리는 콘텐츠: <b>'+next.name+'</b> (Ch.'+next.after+' 클리어)</p>':"";
+  return next?'<p class="unlock">다음에 열리는 콘텐츠: <b>'+next.name+'</b> ('+window.pkChapter(next.after)+' 클리어)</p>':"";
 };
 const boxHint=()=>box?"":'<p class="notice">내 Box가 없어서 처음 시작하는 기준으로 보여드려요. '+link("./tools/box.html","Box를 불러오면")+' 가진 포켓몬에 맞춰 바뀝니다.</p>';
 
@@ -65,10 +65,10 @@ async function drawStory(turn){
   const todo=plan.todo.length?plan.todo.map(memberTodo).join(""):todoItem(plan.members[0].id,"파티 준비 완료","추천 파티 6마리가 모두 목표 레벨이에요. 바로 도전하세요.");
   const shaky=box&&!plan.regionSure&&!info.postLeague&&region.key!=="kanto"?'<p class="notice">리그를 깨기 전에는 '+region.name+'에서 얻은 포켓몬만 쓸 수 있어요. 지금 Box 파일에는 얻은 지역이 없어서 다른 지역 포켓몬도 보유로 계산될 수 있어요.</p>':"";
   const ace=plan.branch.enemy.reduce((a,b)=>b.level>=a.level?b:a);
-  hero({id:ace.id,title:"다음은<br>"+esc(info.label),text:region.name+" 챕터 "+no+". 상대는 최고 Lv."+plan.branch.enemyMaxLv+(weak?"이고 "+weak+"에 약해요.":"이에요."),rate:t.winRate,rateLabel:"추천 파티로 싸우면",buttons:'<button type="button" class="btn main" data-clear="'+no+'">깼어요</button><button type="button" class="btn" data-sim="mode=chapter&target='+no+'">시뮬레이션</button>'});
+  hero({id:ace.id,title:"다음은<br>"+esc(info.label),text:window.pkChapter(no)+". 상대는 최고 Lv."+plan.branch.enemyMaxLv+(weak?"이고 "+weak+"에 약해요.":"이에요."),rate:t.winRate,rateLabel:"추천 파티로 싸우면",buttons:'<button type="button" class="btn main" data-clear="'+no+'">깼어요</button><button type="button" class="btn" data-sim="mode=chapter&target='+no+'">시뮬레이션</button>'});
   const notices=(state.cleared===null?'<p class="notice">어디까지 깼는지 위에서 골라 주세요. 지금은 처음부터 시작하는 기준이에요.</p>':"")+boxHint()+shaky;
   return (notices?'<div>'+notices+'</div>':"")+'<div class="two"><section><h2>이 파티로 싸우세요</h2><p class="muted">'+(box?plan.ready+"/6마리 준비됨 · ":"")+'평균 '+Number(t.avgTurns).toFixed(1)+'턴</p>'+partyHtml(plan.members,m=>"Lv."+m.level+(m.state==="ready"?" 준비됨":m.state==="train"?" 육성":m.state==="evolve"?" 진화":""))+'</section><section><h2>싸우기 전에 할 일</h2><ol class="todo">'+todo+'</ol></section></div>'+
-    '<section><h2>'+region.name+' 지방</h2>'+strip(story.slice(region.first-1,region.last).map(c=>({no:c.no,name:c.label,done:c.no<=cleared,now:c.no===no})))+unlockHtml(cleared)+'</section>'+
+    '<section><h2>'+region.name+' 지방</h2>'+strip(story.slice(region.first-1,region.last).map(c=>({no:window.pkChapterNo(c.no),name:c.label,done:c.no<=cleared,now:c.no===no})))+unlockHtml(cleared)+'</section>'+
     '<p class="source">게임 v0.6.21 시뮬레이션 자료예요. 실제와 다를 수 있어요.</p>';
 }
 const strip=stops=>'<ol class="strip'+(stops[0].id?"":" steps")+'" tabindex="0">'+stops.map(s=>s.id?'<li><a href="'+dexLink(s.id)+'" style="--c:'+tone(s.id)+'">'+img(s.id,104)+esc(s.name)+'</a></li>':'<li class="'+(s.now?"at":s.done?"done":"")+'"'+(s.now?' aria-current="step"':"")+'><b>'+s.no+'</b>'+esc(s.name)+(s.done?" 완료":"")+'</li>').join("")+'</ol>';
@@ -350,7 +350,7 @@ async function draw(){
   }
 }
 function setCleared(n){state.cleared=n;save();if(n>=g.LAST_CHAPTER)phase="post";draw()}
-$("#cleared").innerHTML='<option value="" disabled>골라 주세요</option><option value="0">이제 시작해요</option>'+g.REGIONS.map(r=>'<optgroup label="'+r.name+'">'+story.slice(r.first-1,r.last).map(c=>'<option value="'+c.no+'">Ch.'+c.no+' '+esc(c.label)+'</option>').join("")+'</optgroup>').join("");
+$("#cleared").innerHTML='<option value="" disabled>골라 주세요</option><option value="0">이제 시작해요</option>'+g.REGIONS.map(r=>'<optgroup label="'+r.name+'">'+story.slice(r.first-1,r.last).map(c=>'<option value="'+c.no+'">'+window.pkChapter(c.no)+' · '+esc(c.label)+'</option>').join("")+'</optgroup>').join("");
 $("#cleared").addEventListener("change",e=>{phase="story";setCleared(Number(e.target.value))});
 $("#starter").addEventListener("change",e=>{const key=g.regionOf(Math.min(g.LAST_CHAPTER,(state.cleared??0)+1)).key;if(e.target.value)state.starters[key]=Number(e.target.value);else delete state.starters[key];save();draw()});
 document.querySelector(".setup .seg").addEventListener("click",e=>{const b=e.target.closest("[data-phase]");if(b){phase=b.dataset.phase;draw()}});
