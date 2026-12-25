@@ -5,7 +5,7 @@ const weatherKo={storm:'폭풍',snow:'눈',ash:'화산재','clear(动态)':'변�
 const whenKo={全天:'하루 종일',day:'낮',night:'밤',白天:'낮',夜晚:'밤'};
 const tierLabelKo={'裸面板 R0':'기본 능력치 R0','口味·R0':'맛 설정 R0',R1:'R1',R2:'R2',R3:'R3',R4:'R4',R5:'R5'};
 
-let dex=[],byId=new Map(),bossData,candyData,blocData,ugData,worldData,chapterData,megaData,chapterTeams;
+let dex=[],byId=new Map(),bossData,candyData,blocData,ugData,worldData,chapterData,megaData,chapterTeams,shinyTargets=[];
 function name(id){return byId.get(Number(id))?.nameKo||byId.get(Number(id))?.name||('No.'+id)}
 const formNameKo={"Attack Forme":"어택폼","Defense Forme":"디펜스폼","Speed Forme":"스피드폼","Origin Forme":"오리진폼","Sky Forme":"스카이폼","Therian Forme":"영물폼","Pirouette Forme":"스텝폼","Douse Drive":"아쿠아카세트","Shock Drive":"번개카세트","Burn Drive":"블레이즈카세트","Chill Drive":"프리즈카세트","Black Kyurem":"블랙큐레무","White Kyurem":"화이트큐레무","Hoopa Unbound":"굴레를 벗어난 후파","Mega Mewtwo X":"메가진화 X","Mega Mewtwo Y":"메가진화 Y","Mega Latias":"메가진화","Mega Latios":"메가진화","Primal Kyogre":"원시회귀","Primal Groudon":"원시회귀","Mega Rayquaza":"메가진화","Mega Diancie":"메가진화"};
 function bossFormLabel(id){const p=byId.get(Number(id));if(!p)return"";const same=dex.filter(x=>Number(x.num)===Number(p.num));if(same.length<2)return"";if(Number(p.id)===Number(p.num))return"기본폼";const raw=String(p.name||"").replace(/^.*\((.*)\)$/,"$1");return formNameKo[p.name]||formNameKo[raw]||raw||"특수 폼"}
@@ -23,12 +23,13 @@ const num=v=>Number(v||0).toLocaleString('ko-KR');
 
 // 보스 종류마다 다른 자료를 같은 모양으로 맞춘다. tiers는 [값, 이름, 추천 자료, 시뮬레이터 조건] 목록이다.
 const elites=(b,mode)=>Object.entries(b.elites||{}).map(([n,e])=>[n,'정예 '+['','I','II','III','IV','V'][n],e,'mode='+mode+'&target='+b.foeId+'&tier='+n]);
+const shinyTier=b=>shinyTargets.includes(b.foeId)?[['shiny','이로치',null,'mode=chroma&target='+b.foeId]]:[];
 const bossName=b=>$('#boss-kind').value==='mega'?name(b.foeId)+(b.nameEn.match(/ [XY]$/)?.[0]||''):$('#boss-kind').value==='chapter'?name(b.foeId):bossDisplayName(b.foeId);
 const kinds={
-  zone:()=>bossData.bosses.filter(b=>b.kind==='zone').map(b=>({...b,tiers:[['normal','일반',b.normal,'mode=zone&target='+b.foeId+'&tier=0'],...elites(b,'elite')]})),
-  roam:()=>bossData.bosses.filter(b=>b.kind==='roam').map(b=>({...b,tiers:[['normal','일반',b.normal,'mode=roam&target='+b.foeId+'&tier=0'],...elites(b,'elite')]})),
-  mega:()=>megaData.bosses.map(b=>({...b,tiers:[['normal','포획전',b.capture,'mode=mega&target='+b.foeId+'&tier=1'],...elites(b,'mega').map((t,i)=>i?[...t.slice(0,3),'']:t)]})),
-  chapter:()=>chapterTeams.bosses.map(b=>{const r=chapterData.raids.find(x=>x.megaId===b.foeId),sim='mode=chapterRaid&target='+b.foeId;return{...b,weatherText:r?.weatherKo,tiers:[['normal','일반',b.encounters.normal,sim],['shiny','이로치',b.encounters.shiny,sim]].filter(t=>t[2])}})
+  zone:()=>bossData.bosses.filter(b=>b.kind==='zone').map(b=>({...b,tiers:[['normal','일반',b.normal,'mode=zone&target='+b.foeId+'&tier=0'],...elites(b,'elite'),...shinyTier(b)]})),
+  roam:()=>bossData.bosses.filter(b=>b.kind==='roam').map(b=>({...b,tiers:[['normal','일반',b.normal,'mode=roam&target='+b.foeId+'&tier=0'],...elites(b,'elite'),...shinyTier(b)]})),
+  mega:()=>megaData.bosses.map(b=>({...b,tiers:[['normal','포획전',b.capture,'mode=mega&target='+b.foeId+'&tier=1'],...elites(b,'mega').map((t,i)=>i?[...t.slice(0,3),'']:t),...shinyTier(b)]})),
+  chapter:()=>chapterTeams.bosses.map(b=>{const r=chapterData.raids.find(x=>x.megaId===b.foeId),sim='mode=chapterRaid&target='+b.foeId;return{...b,weatherText:r?.weatherKo,tiers:[['normal','일반',b.encounters.normal,sim],['shiny','이로치',b.encounters.shiny,sim+'&shinyFoe=true']].filter(t=>t[2])}})
 };
 let bosses=[];
 function renderBoss(){
@@ -48,7 +49,7 @@ function renderBossDetail(){
   const facts=[b.weatherText||weatherKo[b.weather]||b.weather,b.when&&whenKo[b.when]!=='하루 종일'?whenKo[b.when]||b.when:''].filter(Boolean);
   $('#boss-detail').innerHTML='<section class="boss-hero hue" style="--c:'+window.pkTone(byId.get(Number(b.foeId))?.types)+'"><div><h3>'+esc(bossName(b))+'</h3><div class="boss-meta">'+facts.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+(tier[3]?simLink(tier[3]):'')+(kind==='zone'||kind==='roam'?bossFormsPanel(b.foeId):'')+'</div>'+window.pkBig(b.foeId,name(b.foeId),tier[0]==='shiny')+'</section>'
     +(Number(tier[0])?'<p class="elite-note">정예 승률은 원본 자료의 숫자예요. 육성이 덜 된 파티는 훨씬 낮을 수 있으니 시뮬레이션으로 확인하세요.</p>':'')
-    +(teams.length?'<div class="team-ranking">'+teams.map((t,i)=>teamCard(t.ids,'추천 파티 '+(i+1),[['승률',t.winRate+'%'],['평균 턴',Number(t.avgTurns||0).toFixed(1)],['육성',tierLabelKo[t.tierLabel||entry.minTierLabel]||t.tierLabel||entry.minTierLabel||'—']])).join('')+'</div>':'<div class="empty">이 난이도의 추천 파티 데이터가 없습니다.</div>');
+    +(teams.length?'<div class="team-ranking">'+teams.map((t,i)=>teamCard(t.ids,'추천 파티 '+(i+1),[['승률',t.winRate+'%'],['평균 턴',Number(t.avgTurns||0).toFixed(1)],['육성',tierLabelKo[t.tierLabel||entry.minTierLabel]||t.tierLabel||entry.minTierLabel||'—']])).join('')+'</div>':'<div class="empty">'+(tier[0]==='shiny'?'이로치전은 정해진 추천 파티가 없어요. <a class="text-link" href="./roadmap.html?raid='+kind+'-'+b.foeId+'-shiny">내 Box로 이길 파티 찾기</a>':'이 난이도의 추천 파티 데이터가 없습니다.')+'</div>');
 }
 function renderWorld(){
   const teams=worldData.shield.pools[$('#world-pool').value]?.[$('#world-tier').value]?.teams||[];
@@ -69,7 +70,7 @@ function renderUnderground(){
   const r=team.r5||team;
   $('#ug-detail').innerHTML=teamCard(team.ids||[],'',[['평균 도달 층',team.avgFloor??r.avgFloor??'—'],['보석 환산',team.shardEq??r.shardEq??'—'],['소요 시간',((team.durationMin??r.durationMin)??'—')+'분']],team.flavors||[])+simLink('mode=underground&target='+t.key+'&fromFloor=1');
 }
-async function init(){try{const paths=['./data/pokedex.json','./data/legend-challenges-lite.json','./data/candy-factory.json','./data/bloc-boss.json','./data/underground-full.json','./data/world-boss.json','./data/chapter-raids.json','./data/mega-raid-challenges-lite.json','./data/chapter-mega-raids-lite.json'];const [d,b,c,bl,u,w,ch,mg,ct]=await Promise.all(paths.map(p=>fetch(p).then(r=>{if(!r.ok)throw Error(p+' '+r.status);return r.json()})));dex=d.list;for(const p of dex)byId.set(Number(p.id),p);bossData=b;candyData=c;blocData=bl;ugData=u;worldData=w;chapterData=ch;megaData=mg;chapterTeams=ct;renderBoss();renderWorld();$('#candy-type').innerHTML=c.types.map(x=>'<option value="'+x.type+'">'+esc(typeKo[x.type]||x.type)+'</option>').join('');renderCandy();$('#bloc-boss').innerHTML=bl.bosses.map(x=>'<option value="'+x.bossId+'">'+esc(name(x.bossId))+'</option>').join('');renderBloc();$('#ug-theme').innerHTML=u.themes.map(x=>'<option value="'+x.key+'">'+esc(themeName(x))+'</option>').join('');renderUnderground()}catch(e){document.querySelectorAll('.boss-detail,.content-detail').forEach(el=>el.innerHTML='<div class="empty">전략 데이터를 불러오지 못했습니다: '+esc(e.message)+'</div>')}}
+async function init(){try{const paths=['./data/pokedex.json','./data/legend-challenges-lite.json','./data/candy-factory.json','./data/bloc-boss.json','./data/underground-full.json','./data/world-boss.json','./data/chapter-raids.json','./data/mega-raid-challenges-lite.json','./data/chapter-mega-raids-lite.json','./data/win-targets.json'];const [d,b,c,bl,u,w,ch,mg,ct,wt]=await Promise.all(paths.map(p=>fetch(p).then(r=>{if(!r.ok)throw Error(p+' '+r.status);return r.json()})));dex=d.list;shinyTargets=wt.shinyTargets;for(const p of dex)byId.set(Number(p.id),p);bossData=b;candyData=c;blocData=bl;ugData=u;worldData=w;chapterData=ch;megaData=mg;chapterTeams=ct;renderBoss();renderWorld();$('#candy-type').innerHTML=c.types.map(x=>'<option value="'+x.type+'">'+esc(typeKo[x.type]||x.type)+'</option>').join('');renderCandy();$('#bloc-boss').innerHTML=bl.bosses.map(x=>'<option value="'+x.bossId+'">'+esc(name(x.bossId))+'</option>').join('');renderBloc();$('#ug-theme').innerHTML=u.themes.map(x=>'<option value="'+x.key+'">'+esc(themeName(x))+'</option>').join('');renderUnderground()}catch(e){document.querySelectorAll('.boss-detail,.content-detail').forEach(el=>el.innerHTML='<div class="empty">전략 데이터를 불러오지 못했습니다: '+esc(e.message)+'</div>')}}
 function showTitle(tab){const content=tab==='content',title=content?'콘텐츠별 최적 파티':'보스별 최적 파티';
   $('.head h1').textContent=title;document.title=title+' · PokeCatch 로드맵';}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('#boss-panel').hidden=b.dataset.tab!=='boss';$('#content-panel').hidden=b.dataset.tab!=='content';showTitle(b.dataset.tab)}));
