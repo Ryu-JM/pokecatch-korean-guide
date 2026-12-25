@@ -1,0 +1,13 @@
+/* 방치 효율 */
+.farming .setup .seg{grid-template-columns:repeat(3,1fr)}
+.farming .hero{min-height:480px}
+.slot.free{align-content:center;border:2px dashed #c5c9d1;background:none;min-height:150px}
+.spots{list-style:none;padding:0;margin-top:14px!important}
+.spots li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 24px;align-items:center;padding:14px 0}
+.spots li+li{border-top:1px solid var(--line)}
+.spots b{display:block;font-size:18px}
+.spots .value{font-size:20px;font-weight:800;text-align:right;min-width:7em}
+.spots .mons{display:flex;gap:2px}.spots .mons .pk-image{width:52px;height:52px}
+@media(max-width:620px){
+  .spots li{grid-template-columns:minmax(0,1fr) auto}.spots .mons{grid-column:1/-1;grid-row:2}.spots .mons .pk-image{width:44px;height:44px}.spots .value{font-size:18px;min-width:0}
+}

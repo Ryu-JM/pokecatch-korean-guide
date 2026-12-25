@@ -85,8 +85,13 @@ const ids=megaRaids.bosses.map(b=>b.foeId),file={v:1,day:'2026-12-25',megaNext:{
 assert.equal(r.legendaryBoss(file,fri,ids),ids[0]);
 assert.equal(r.legendaryBoss({...file,day:'2026-12-24'},fri,ids),null);assert.equal(r.legendaryBoss({...file,megaNext:{week:'2026-12-22',boss:ids[0]}},fri,ids),null);
 assert.equal(r.legendaryBoss({...file,megaNext:{week:'2026-12-29',boss:25}},fri,ids),null);assert.equal(r.legendaryBoss(null,fri,ids),null);
-const now=at('2026-12-25T12:30:00Z'),today=r.chapterRaidsToday(chapterRaids.raids,chapterRaids.threshold,now);
-assert.ok(today.rows.length||today.next);assert.ok(today.rows.every(x=>x.time<at('2026-12-25T15:00:00Z')&&x.time>now-3600000));
+// 하루 일정은 지난 시간까지 포함해 한국 시간 0시부터 24시까지 모두 보여준다.
+{
+  const now=at('2026-12-25T12:30:00Z'),day=r.kstDay(now),rows=r.chapterRaidsOn(chapterRaids.raids,chapterRaids.threshold,day,now),start=at('2026-12-24T15:00:00Z'),hours=new Set(rows.map(x=>x.time));
+  for(let h=0;h<24;h++){const t=start+h*3600000;assert.equal(hours.has(t),chapterRaids.raids.some(x=>r.isRaidOpen(x.key,t/3600000,chapterRaids.threshold)));}
+  assert.ok(rows.every(x=>x.time>=start&&x.time<start+86400000&&x.state===(x.time+3600000<=now?'past':x.time<=now?'active':'later')));
+  assert.ok(r.chapterRaidsOn(chapterRaids.raids,chapterRaids.threshold,day+1,now).every(x=>x.state==='later'&&x.time>=start+86400000));
+}
 // 목표 포켓몬 루트: 목표 랭크와 내 Box에 따라 단계가 달라져야 한다.
 {
   const {targetRoute,dexNeed}=await import('../engine/utils/targetRoute.mjs');
@@ -106,3 +111,20 @@ assert.ok(today.rows.length||today.next);assert.ok(today.rows.every(x=>x.time<at
   for(const p of list)assert.ok(route([],p.id,1).steps.length>1,'route for '+p.id);
 }
 console.log('growth roadmap smoke passed: 102 chapters, Box-aware story and post-story plans, raid schedule.');
+// 방치 효율: 깬 챕터와 내 Box에 따라 추천이 달라져야 한다.
+{
+  const {farmPlan,canFarm,farmTrainees}=await import('../engine/utils/farmPlan.mjs');
+  const d=g.createDex((await load('pokedex')).list),{routes}=await load('farming-0.6.29'),mon=(id,o={})=>({id,rank:0,level:100,shiny:false,up:{},...o});
+  const plan=(mons,cleared=102,kind='exp',mode='fast')=>farmPlan({routes,kind,mode,cleared,owned:g.indexBox(mons),dex:d}),top=routes.filter(r=>r.kind==='exp').sort((a,b)=>b.fast.partyXp.mean-a.fast.partyXp.mean)[0];
+  assert.equal(plan([]).main.route.id,top.id,'without a Box the best route leads');
+  const r0=plan([mon(150)]);
+  assert.ok(r0.main.ready&&r0.main.route.tier==='r0'&&r0.main.route.ids.join()==='150','a rank 0 Mewtwo runs its own route');
+  assert.equal(r0.goal.route.id,top.id);assert.ok(r0.goal.value>r0.main.value);
+  const full=plan([mon(64602,{rank:5,up:{spa:25}})]);assert.ok(full.main.ready&&full.main.route.id===top.id&&full.goal===null);
+  assert.ok(!plan([mon(64602,{rank:4,up:{spa:25}})]).main.ready||plan([mon(64602,{rank:4,up:{spa:25}})]).main.route.tier==='r0','rank 4 does not count as fully trained');
+  assert.equal(plan([],0).main,null);assert.ok(plan([],20).places.every(p=>p.route.region==='kanto'));
+  assert.ok(routes.filter(r=>canFarm(r,9)).every(r=>r.preClear&&r.region==='kanto'&&r.end<=9));assert.equal(plan([],48,'soul').main,null);
+  for(const kind of ['exp','gold','soul'])for(const mode of ['fast','standard','offline'])assert.ok(plan([],102,kind,mode).main,kind+mode);
+  const mons=[mon(1,{level:51,rank:1}),mon(4,{level:60}),mon(7)];
+  assert.deepEqual(farmTrainees({wanted:[7,4],owned:g.indexBox(mons),mons,carry:[150],slots:5}).map(m=>m.id),[4,1]);
+}

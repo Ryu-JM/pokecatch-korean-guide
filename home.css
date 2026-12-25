@@ -5,7 +5,6 @@
 .daily a{display:grid;justify-items:center;text-align:center;text-decoration:none;font-weight:800;font-size:18px;line-height:1.35;background:var(--c);border-radius:22px;padding:22px 8px 18px}
 .daily .pk-image{width:min(100%,150px);height:auto;aspect-ratio:1;margin-bottom:14px}
 .daily small{font-size:14px;font-weight:700}
-.week{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
 .raid{padding:16px 0}.raid+.raid{border-top:1px solid var(--line)}
 .boss{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;line-height:1.4}
 .boss .pk-image{width:96px;height:96px}
@@ -14,8 +13,25 @@
 .raid details{margin:6px 0 0 114px;font-size:15px}.raid summary{min-height:32px;color:var(--soft)}
 .raid details .party{gap:8px;margin-top:8px}
 .raid.none .boss{grid-template-columns:minmax(0,1fr) auto}
+/* 메가 레이드 하루 일정 */
+.day-nav{display:flex;align-items:center;gap:8px}
+.day-nav b{min-width:9.5em;text-align:center;font-size:17px}
+.day-nav button{width:44px;height:44px;border:0;border-radius:14px;background:var(--gray);font-size:24px;line-height:1;cursor:pointer}
+.day-nav button:hover{background:var(--gray2)}.day-nav button:disabled{opacity:.35;cursor:default}
+.day{list-style:none;padding:0;margin:16px 0 0!important;columns:3 320px;column-gap:36px}
+.day li{break-inside:avoid;border-bottom:1px solid var(--line);padding:6px 0}
+.day .boss{grid-template-columns:58px 60px minmax(0,1fr) auto;gap:12px;font-weight:500;padding:4px 0}
+.day .boss .pk-image{width:60px;height:60px}
+.day .boss b{font-size:18px}.day .boss time{text-align:left;font-size:18px}
+.day summary{list-style:none;border-radius:14px}.day summary::-webkit-details-marker{display:none}
+.day summary:after{content:"";width:9px;height:9px;margin:0 4px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}.day [open]>summary:after{transform:rotate(225deg)}
+.day details{padding-bottom:2px}.day .party{gap:8px;margin:8px 0}
+.day .past .boss :is(time,b,.pk-image){opacity:.5}
+.day .active{background:var(--note);border-radius:18px;padding-inline:12px;border-color:transparent}
+.day .active time small{color:var(--ink);font-weight:700}
+.day-note{margin-top:14px}
 .to-roadmap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;background:var(--gray);border-radius:26px;padding:30px 34px}
-@media(max-width:900px){.week{grid-template-columns:minmax(0,1fr);gap:44px}.daily{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.daily{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){
   .home main{padding:14px 16px 48px;gap:44px}
   .daily{gap:8px;margin-top:16px}.daily a{font-size:15px;padding:14px 4px 12px;border-radius:18px}.daily .pk-image{margin-bottom:8px;width:84px}

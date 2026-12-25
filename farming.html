@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="PokeCatch Online 비공식 한국어 가이드. 어디에 어떤 파티로 방치하면 경험치와 돈이 잘 모이는지 내 Box에 맞춰 보여줍니다.">
+<title>방치 효율 · PokeCatch 전략 연구소</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./roadmap.css">
+<link rel="stylesheet" href="./farming.css">
+</head>
+<body class="roadmap farming">
+<header class="topbar"><a class="brand" href="./">PokeCatch 전략 연구소</a><nav aria-label="주요 메뉴"><a href="./">홈</a><a href="./roadmap.html">로드맵</a><a href="./shiny.html">이로치</a><a href="./strategies.html">파티</a><a href="./farming.html" aria-current="page">방치</a><a href="./dex.html">도감</a><a href="./simulator.html">시뮬레이터</a></nav><a class="mybox" href="./tools/box.html" id="box-link">내 Box</a></header>
+<main id="farming">
+  <div class="setup">
+    <div class="seg" role="tablist" aria-label="모을 것">
+      <button type="button" role="tab" id="tab-exp" data-kind="exp" aria-controls="plan">경험치</button>
+      <button type="button" role="tab" id="tab-gold" data-kind="gold" aria-controls="plan">돈</button>
+      <button type="button" role="tab" id="tab-soul" data-kind="soul" aria-controls="plan">영혼</button>
+    </div>
+    <label><span>방치 방식</span><select id="mode"><option value="fast">켜 두기 · 빠른 모드</option><option value="standard">켜 두기 · 표준 모드</option><option value="offline">꺼 두기 · 오프라인</option></select></label>
+    <label><span>깬 챕터</span><select id="cleared"></select></label>
+  </div>
+  <section id="hero" class="hero hue" aria-label="가장 좋은 장소" aria-live="polite"><h1>방치 효율</h1><p>내 Box에 맞는 장소를 찾는 중이에요.</p></section>
+  <div id="plan" role="tabpanel"></div>
+</main>
+<footer class="band"><span>비공식 팬 사이트 · 자료 <a href="https://github.com/EEEEEEEEdison/pokecatch-online-guide" target="_blank" rel="noreferrer">원본 공개 가이드</a></span><a href="./guides/index.html">그 외 자료</a></footer>
+<noscript>이 페이지는 JavaScript가 필요합니다.</noscript>
+<script src="./pokemon-images.js"></script>
+<script type="module" src="./farming.js"></script>
+</body>
+</html>

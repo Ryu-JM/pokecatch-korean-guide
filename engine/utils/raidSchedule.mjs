@@ -32,11 +32,13 @@ function roll(key,slot){
   return ((h^(h>>>16))>>>0)/0x100000000;
 }
 export function isRaidOpen(key,slot,threshold){let hits=0;while(hits<16&&roll(key,slot-hits)<threshold)hits++;return hits%2===1;}
-// 지금 시각부터 한국 시간 자정까지. 오늘 남은 것이 없으면 다음 출현 하나를 함께 돌려준다.
-export function chapterRaidsToday(raids,threshold,now){
-  const slot=Math.floor(now/HOUR),end=(Math.floor((now+KST)/DAY)+1)*DAY-KST,at=s=>raids.filter(r=>isRaidOpen(r.key,s,threshold)),rows=[];
-  for(let s=slot;s*HOUR<end;s++){const open=at(s);if(open.length)rows.push({time:s*HOUR,active:s===slot,raids:open});}
-  let next=null;
-  for(let s=Math.ceil(end/HOUR);!rows.length&&!next&&s<slot+240;s++){const open=at(s);if(open.length)next={time:s*HOUR,active:false,raids:open};}
-  return {rows,next};
+export const kstDay=now=>Math.floor((now+KST)/DAY);
+// 한국 시간 하루(0시~24시)에 열리는 챕터 메가 레이드 전체. day는 kstDay 값.
+export function chapterRaidsOn(raids,threshold,day,now){
+  const first=Math.round((day*DAY-KST)/HOUR),current=Math.floor(now/HOUR),rows=[];
+  for(let s=first;s<first+24;s++){
+    const open=raids.filter(r=>isRaidOpen(r.key,s,threshold));
+    if(open.length)rows.push({time:s*HOUR,state:s<current?'past':s===current?'active':'later',raids:open});
+  }
+  return rows;
 }
