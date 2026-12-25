@@ -1,63 +1,66 @@
-.tabs{display:none}
-.content-tabs{display:flex;flex-wrap:wrap;gap:26px;margin-bottom:20px}
-.content-tab{font:400 22px/1 Jua,sans-serif;min-height:48px;padding:0 2px;border:0;border-bottom:5px solid transparent;background:none;color:var(--soft);cursor:pointer}
-.content-tab.active{color:var(--ink);border-color:var(--red)}
-.selector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tabs,.content-tabs{display:inline-flex;background:var(--gray);border-radius:16px;padding:5px;margin-bottom:22px;max-width:100%}
+.tab,.content-tab{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:none;font-weight:800;color:var(--soft);cursor:pointer;white-space:nowrap}
+:is(.tab,.content-tab).active{background:#fff;color:var(--ink);box-shadow:0 1px 5px #15171c22}
+.content-tabs{display:flex;gap:26px;background:none;padding:0;border-radius:0;border-bottom:1px solid var(--line)}
+.content-tab{padding:0;border-radius:0;font-size:18px}
+.content-tab.active{box-shadow:inset 0 -3px var(--ink)}
+.selector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .boss-selectors{grid-template-columns:repeat(4,minmax(0,1fr))}
-.selector-grid label{display:grid;gap:5px;font-size:15px;font-weight:600}
-.selector-grid select{font-weight:400;width:100%}
-.compact{margin:16px 0;grid-template-columns:repeat(2,minmax(0,260px))}
-.boss-detail,.content-detail{margin-top:30px}
-.boss-detail>h3,.content-detail>h3{font-size:34px}
-.boss-detail>h3 small{font:600 16px/1 "IBM Plex Sans KR",sans-serif;color:var(--soft)}
-.boss-meta{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;font-size:15px;color:var(--soft)}
-.simulator-link{display:inline-grid;place-items:center;min-height:44px;font-weight:600;font-size:15px}
-.boss-forms{margin:10px 0 16px}
+.selector-grid label{display:grid;gap:6px;font-size:15px;font-weight:700;color:var(--soft)}
+.selector-grid select{width:100%}
+.compact{margin:18px 0;grid-template-columns:repeat(2,minmax(0,260px))}
+.boss-detail,.content-detail{margin-top:22px}
+.content-detail>h3{font-size:30px;margin-top:34px}
+.boss-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;padding:36px 40px;min-height:340px;margin-bottom:28px}
+.boss-hero>div{display:grid;align-content:center;justify-items:start;gap:14px}
+.boss-hero h3{font-size:clamp(32px,4.4vw,50px);line-height:1.12;letter-spacing:-.035em}
+.boss-hero h3 small{display:block;font-size:17px;letter-spacing:0;font-weight:700;margin-bottom:6px}
+.boss-hero .pk-big{width:100%;height:290px}
+.boss-hero .simulator-link{background:var(--ink);color:#fff;border-radius:15px;min-height:52px;padding:0 24px;text-decoration:none}
+.boss-meta{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;color:var(--soft)}
+.content-detail .boss-meta{margin:8px 0 18px}
+.boss-hero .boss-meta{color:var(--ink);font-weight:700}
+.simulator-link{display:inline-grid;place-items:center;min-height:44px;font-weight:800;font-size:15px;color:var(--ink)!important}
+.boss-hero .simulator-link{color:#fff!important}
 .boss-forms>b{display:block;font-size:15px}
-.boss-form-list{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:4px}
-.boss-form-pill{display:inline-flex;align-items:center;gap:6px;font-size:15px}
-.boss-form-pill .pk-image{width:52px;height:52px}
-.team-ranking{display:grid;gap:14px}
-.team-card{background:var(--panel);border-radius:18px;padding:clamp(16px,2vw,26px)}
+.boss-form-list{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px}
+.boss-form-pill{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700}
+.boss-form-pill .pk-image{width:44px;height:44px}
+.team-ranking{display:grid;gap:36px}
 .team-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
-.team-card-head b{font:400 22px/1.2 Jua,sans-serif}
+.team-card-head b{font-size:22px;letter-spacing:-.025em}
 .team-card-head small{color:var(--soft);font-size:14px}
-.team-members{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 8px;margin:14px 0 18px}
-.team-member{text-align:center}
-.team-member>a{position:relative;display:grid;place-items:end center}
-.team-member>a:before{content:"";position:absolute;bottom:3px;width:min(88%,104px);height:22px;border-radius:50%;background:#1b234020}
-.team-member .pk-image{position:relative;width:min(100%,112px);height:auto;aspect-ratio:1}
-.team-member>a:hover .pk-image{translate:0 -5px}
-.team-member b{display:block;font-size:16px;line-height:1.35;margin-top:5px}
+.team-members{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.team-member{text-align:center;background:var(--gray);border-radius:18px;padding:14px 8px}
+.team-member>a{display:block}
+.team-member .pk-image{width:min(100%,112px);height:auto;aspect-ratio:1}
+.team-member b{display:block;font-size:16px;line-height:1.35;margin-top:8px}
 .team-member small{font-size:14px;color:var(--soft)}
-.team-metrics{display:flex;flex-wrap:wrap;gap:10px 34px}
+.team-metrics{display:flex;flex-wrap:wrap;gap:12px 40px}
 .team-metrics span{font-size:14px;color:var(--soft)}
-.team-metrics strong{display:block;font:400 26px/1.1 Jua,sans-serif;color:var(--ink)}
-.team-metrics span:first-child strong{color:var(--red)}
-.boss-detail .team-metrics span:first-child strong{color:var(--ink)}
-.boss-detail .team-metrics span:nth-child(2) strong{color:var(--red)}
-.team-ranking .team-card:nth-child(n+2){background:none;border:2px solid var(--panel2)}
-.pokemon-rank{margin-top:30px}
-.pokemon-rank h4{font:400 22px/1.2 Jua,sans-serif;margin:0 0 12px}
-.pokemon-rank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px}
-.pokemon-rank-item{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.35}
-.pokemon-rank-no{font:400 22px/1 Jua,sans-serif;width:22px;text-align:center}
-.pokemon-rank-item .pk-image{width:68px;height:68px}
+.team-metrics strong{display:block;font-size:24px;line-height:1.2;letter-spacing:-.03em;color:var(--ink)}
+.pokemon-rank{margin-top:48px}
+.pokemon-rank h4{font-size:22px;margin:0 0 14px}
+.pokemon-rank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 20px}
+.pokemon-rank-item{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.35}
+.pokemon-rank-no{font-weight:800;font-size:18px;width:20px;text-align:center}
+.pokemon-rank-item .pk-image{width:64px;height:64px}
 .pokemon-rank-item small{display:block;color:var(--soft);font-size:14px}
-.special-boss-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:56px}
-.special-panel h3{font-size:28px}
+.special-boss-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:72px}
+.special-panel h3{font-size:26px}
+.special-panel>p{color:var(--soft)}
 .special-list{margin-top:14px}
-.special-row,.raid-detail{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.special-row,.raid-detail{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
 .special-row span:last-child{color:var(--soft);text-align:right}
 .special-row b,.raid-detail b{font-size:17px}
 .raid-detail small{display:block;font-size:14px;color:var(--soft)}
 .raid-detail p{font-size:14px;margin-top:2px}
 .raid-detail .simulator-link{flex:none}
-.world-panel{margin-top:56px}
+.world-panel{margin-top:72px}
 .detail-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}
-.detail-summary b{display:block;font:400 26px/1.2 Jua,sans-serif}
+.detail-summary b{display:block;font-size:24px;letter-spacing:-.03em}
 .detail-summary small,.source-note{font-size:14px;color:var(--soft)}
+.elite-note{background:var(--note);border-radius:16px;padding:14px 20px;margin-bottom:24px;font-weight:700}
 .loading,.empty{padding:40px;text-align:center;color:var(--soft)}
 @media(max-width:820px){.selector-grid,.boss-selectors{grid-template-columns:repeat(2,minmax(0,1fr))}.special-boss-grid{grid-template-columns:minmax(0,1fr)}.pokemon-rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-summary{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.team-members{grid-template-columns:repeat(3,minmax(0,1fr))}.content-tabs{gap:18px}.content-tab{font-size:20px}.pokemon-rank-item{gap:4px;font-size:14px}.pokemon-rank-item .pk-image{width:52px;height:52px}}
-@media(max-width:430px){.team-metrics{gap:10px 22px}}
+@media(max-width:620px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:0 8px}.team-members{grid-template-columns:repeat(3,minmax(0,1fr))}.team-metrics{gap:12px 26px}.boss-hero{grid-template-columns:minmax(0,1fr);padding:24px 22px;gap:8px}.boss-hero .pk-big{order:-1;height:240px}.boss-hero .simulator-link{width:100%}.pokemon-rank-grid{gap:14px 10px}.pokemon-rank-item{gap:6px;font-size:14px}.pokemon-rank-item .pk-image{width:52px;height:52px}.content-tabs{gap:20px}.content-tab{font-size:17px}}

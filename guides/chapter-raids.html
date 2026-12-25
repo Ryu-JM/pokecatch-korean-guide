@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="PokeCatch Online 챕터 메가 레이드의 현지 시간표와 보스 출현 정보를 확인합니다.">
-<title>챕터 메가 레이드 시간표 | PokeCatch 한국어 가이드</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&amp;family=Jua&amp;display=swap"><link rel="stylesheet" href="../style.css">
+<title>챕터 메가 레이드 시간표 | PokeCatch 한국어 가이드</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&amp;display=swap"><link rel="stylesheet" href="../style.css">
 <style>
 .raid-page{max-width:1100px;margin:auto;padding:28px 22px}.raid-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
 .raid-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.raid-toolbar button,.raid-toggle{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:var(--bg);color:var(--text);cursor:pointer}.raid-toolbar button[aria-pressed=true]{background:var(--panel2);border-color:var(--accent)}
@@ -9,8 +9,8 @@
 .raid-day{margin:18px 0}.raid-day h3{font-size:16px;border-bottom:1px solid var(--line);padding-bottom:8px}.raid-row{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.raid-time{font-weight:800;font-variant-numeric:tabular-nums}.raid-time small{display:block;color:var(--muted);font-size:13px}.raid-bosses{display:flex;flex-wrap:wrap;gap:9px}.raid-boss{display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px}.raid-boss img{width:42px;height:42px;object-fit:contain}.raid-boss b{font-size:14px}.raid-boss small{display:block;color:var(--muted);font-size:13px}.raid-empty{padding:18px;color:var(--muted);text-align:center}.raid-warning{background:var(--note);border-radius:10px;background:var(--bg);padding:12px 14px;color:var(--muted);font-size:14px}
 @media(max-width:600px){.raid-page{padding:18px 12px}.raid-row{grid-template-columns:54px minmax(0,1fr);gap:8px}.raid-card img{width:58px;height:58px}}
 </style></head><body>
-<header class="topbar"><a class="brand" href="../"><span class="ball"></span><span>PokeCatch 전략 연구소</span></a><nav aria-label="주요 메뉴"><a href="../">로드맵</a><a href="../shiny.html">이로치 순위</a><a href="../strategies.html">보스 파티</a><a href="../strategies.html?view=content">콘텐츠 파티</a><a href="../dex.html">도감</a><a href="../simulator.html">시뮬레이터</a><a href="../tools/box.html">내 Box</a></nav></header>
-<section class="scene"><div class="band"><div><h1>챕터 메가 레이드 시간표</h1><p>브라우저의 현지 시간대를 기준으로 오늘 또는 향후 7일의 챕터 메가 레이드 출현 시간을 계산합니다.</p></div></div></section>
+<header class="topbar"><a class="brand" href="../">PokeCatch 전략 연구소</a><nav aria-label="주요 메뉴"><a href="../">로드맵</a><a href="../shiny.html">이로치</a><a href="../strategies.html">파티</a><a href="../dex.html">도감</a><a href="../simulator.html">시뮬레이터</a></nav><a class="mybox" href="../tools/box.html">내 Box</a></header>
+<section class="head band"><h1>챕터 메가 레이드 시간표</h1><p>브라우저의 현지 시간대를 기준으로 오늘 또는 향후 7일의 챕터 메가 레이드 출현 시간을 계산합니다.</p></section>
 <main class="raid-page">
 <section class="raid-panel"><div id="status" class="raid-meta">시간표를 계산하는 중입니다.</div><div class="raid-toolbar" role="group" aria-label="표시 기간"><button id="today" aria-pressed="true">오늘</button><button id="week" aria-pressed="false">향후 7일</button></div><div id="spotlight" class="raid-feature"></div><div id="schedule"></div></section>
 <section class="raid-panel"><h2>출현 대상 및 보상</h2><div id="boss-list" class="raid-feature"></div></section>

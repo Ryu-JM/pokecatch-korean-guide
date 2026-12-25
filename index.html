@@ -4,47 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="PokeCatch Online 비공식 한국어 가이드. 오늘의 레이드와 내 Box에 맞춘 성장 로드맵을 보여줍니다.">
-<meta name="theme-color" content="#58b5ea">
 <title>성장 로드맵 · PokeCatch 전략 연구소</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&amp;family=Jua&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&amp;display=swap">
 <link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./home.css">
 </head>
 <body class="home">
-<header class="topbar">
-  <a class="brand" href="./"><span class="ball"></span><span>PokeCatch 전략 연구소</span></a>
-  <nav aria-label="주요 메뉴"><a href="./" aria-current="page">로드맵</a><a href="./shiny.html">이로치 순위</a><a href="./strategies.html">보스 파티</a><a href="./strategies.html?view=content">콘텐츠 파티</a><a href="./dex.html">도감</a><a href="./simulator.html">시뮬레이터</a><a href="./tools/box.html">내 Box</a></nav>
-</header>
-<main>
-  <section class="day" aria-labelledby="raids-title">
-    <div class="band day-head"><div><h1 id="raids-title">오늘의 이로치 레이드</h1><p id="raid-day"></p></div><p id="daily-status" role="status">확인 중</p></div>
-    <svg class="hills" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="#fff" opacity=".8" d="M140 46c10-22 44-24 56-6 20-10 44 2 44 20H110c0-10 14-18 30-14ZM1010 34c12-24 50-26 64-6 24-10 50 2 52 22H978c0-12 16-20 32-16Z"/>
-      <path fill="#a5d3ea" d="M0 128 150 52l110 62 150-84 170 96 130-60 160 72 180-98 150 88 100-46 140 62v66H0Z"/>
-      <path fill="#8cc3df" d="m410 30 170 96 40 50H470ZM1050 40l150 88 60 48h-150ZM150 52l110 62 30 62h-90Z"/>
-      <path fill="#9ed79a" d="M0 150c180-52 330-40 520-8s330 14 480-14 320-20 440 14v68H0Z"/>
-      <path fill="#86cd5c" d="M0 184c240-44 470-30 720-12s500-22 720 4v34H0Z"/>
-    </svg>
-    <div class="field"><div id="daily" class="band daily"></div></div>
-  </section>
-  <section class="raids2" aria-label="메가 레이드">
-    <div class="mega"><h2>오늘의 메가 레이드</h2><p>한국 시간 · 칼로스 리그 클리어 후</p><div id="mega"><p>시간표를 계산하는 중</p></div></div>
-    <div class="legend"><h2>이번 주 전설 메가 레이드</h2><p id="legend-when"></p><div id="legend"><p>확인 중</p></div></div>
-  </section>
-  <section class="roadmap band" id="roadmap" aria-labelledby="roadmap-title">
-    <div class="road-head"><div><h2 class="title" id="roadmap-title">내 성장 로드맵</h2></div>
-      <div class="phase" role="tablist" aria-label="로드맵 구간">
-        <button type="button" role="tab" id="tab-story" data-phase="story" aria-controls="plan">스토리 진행</button>
-        <button type="button" role="tab" id="tab-post" data-phase="post" aria-controls="plan">스토리 이후 진행</button>
-      </div></div>
-    <div class="setup">
-      <div class="setup-item"><span class="setup-label">내 Box</span><b id="box-summary"></b><a class="text-link" id="box-link" href="./tools/box.html">Box 불러오기</a></div>
-      <label class="setup-item"><span class="setup-label">어디까지 깼나요?</span><select id="cleared"></select></label>
-      <label class="setup-item" id="starter-field" hidden><span class="setup-label">스타터</span><select id="starter"></select></label>
+<header class="topbar"><a class="brand" href="./">PokeCatch 전략 연구소</a><nav aria-label="주요 메뉴"><a href="./" aria-current="page">로드맵</a><a href="./shiny.html">이로치</a><a href="./strategies.html">파티</a><a href="./dex.html">도감</a><a href="./simulator.html">시뮬레이터</a></nav><a class="mybox" href="./tools/box.html" id="box-link">내 Box</a></header>
+<main id="roadmap">
+  <div class="setup">
+    <div class="seg" role="tablist" aria-label="로드맵 구간">
+      <button type="button" role="tab" id="tab-story" data-phase="story" aria-controls="plan">스토리</button>
+      <button type="button" role="tab" id="tab-post" data-phase="post" aria-controls="plan">스토리 이후</button>
     </div>
-    <div id="plan" role="tabpanel"><p class="muted">로드맵을 준비하는 중</p></div>
-  </section>
+    <label><span>깬 챕터</span><select id="cleared"></select></label>
+    <label id="starter-field" hidden><span>스타터</span><select id="starter"></select></label>
+  </div>
+  <div class="now">
+    <section id="hero" class="hero hue" aria-label="지금 할 일" aria-live="polite"><h1>성장 로드맵</h1><p>내 Box에 맞는 다음 목표를 찾는 중이에요.</p></section>
+    <aside class="raids" aria-label="오늘의 레이드">
+      <section><h2>오늘의 이로치 레이드</h2><p class="muted"><span id="raid-day"></span> · <span id="daily-status" role="status">확인 중</span></p><div id="daily" class="daily"></div></section>
+      <section><h2 id="mega-title">오늘의 메가 레이드</h2><div id="mega"><p class="muted">시간표를 계산하는 중이에요.</p></div></section>
+      <section><h2>이번 주 전설 메가 레이드</h2><div id="legend"><p class="muted">확인 중이에요.</p></div></section>
+    </aside>
+  </div>
+  <div id="plan" role="tabpanel"></div>
 </main>
 <footer class="band"><span>비공식 팬 사이트 · 자료 <a href="https://github.com/EEEEEEEEdison/pokecatch-online-guide" target="_blank" rel="noreferrer">원본 공개 가이드</a></span><a href="./guides/index.html">그 외 자료</a></footer>
 <noscript>이 페이지는 JavaScript가 필요합니다.</noscript>
