@@ -8,6 +8,10 @@
 .under .setup{justify-content:flex-end}
 .under #plan>*{margin-top:44px}
 .under #plan>.source{margin-top:36px}
+.lanes{list-style:none;display:grid;gap:12px;padding:0;margin-top:16px!important}
+.lanes li{display:grid;grid-template-columns:64px minmax(0,1fr) 84px;gap:14px;align-items:center}
+.lanes b{font-size:18px}.lanes .calc-bar{margin:0}.lanes small{font-size:15px;font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums}
+.lanes li:not(.now) .calc-bar:after{display:none}.lanes li:not(.now,.done) i{visibility:hidden}.lanes .done small{color:var(--ink)}
 .floor-table{margin-top:16px}
 .floor-head,.floor-table button{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1fr 1fr;gap:12px;align-items:center;width:100%;padding:0 16px;text-align:right}
 .floor-head{color:var(--soft);font-size:14px;font-weight:700;padding-bottom:8px}

@@ -20,7 +20,7 @@ function options(m){
   return out;
 }
 
-/* 사탕 공장: 여섯 마리로 열여덟 타입을 모두 상대한다. */
+/* 사탕공장: 여섯 마리로 열여덟 타입을 모두 상대한다. */
 export const CANDY_GOALS=[50,70,90]; // 이상한사탕이 나오는 마지막 구간들
 const types=available.candy.map(t=>t.id);
 function candyDepth(team,runs,over=types){
@@ -34,39 +34,48 @@ const mean=list=>total(list)/list.length,worst=list=>Math.min(...list),blend=d=>
 const rough=m=>{const s=rules.stats[m.id].base,r=rules.rank**m.rank*m.level/100*(m.shiny?1+(m.shinyBonus||0)/100:1);return (Math.max(s.atk,s.spa)*(m.taste?1.2:1)*1.5+s.hp+(s.def+s.spd)/2+s.spe/2)*r;};
 export function* candyPlan({roster,shared=new Set(),steps:max=6}){
   if(roster.length<6)return null;
-  const some=types.filter((_,i)=>i%2===0),pool=[...roster].sort((a,b)=>rough(b)-rough(a)).slice(0,30).map(m=>({m,s:blend(candyDepth([m],1,some))})).sort((a,b)=>b.s-a.s).slice(0,12).map(x=>x.m);yield .15;
+  const some=types.filter((_,i)=>i%2===0);
+  let pool=[];
+  const solo=[...roster].sort((a,b)=>rough(b)-rough(a)).slice(0,30);
+  for(const [i,m] of solo.entries()){pool.push({m,s:blend(candyDepth([m],1,some))});yield .15*(i+1)/solo.length;}
+  pool=pool.sort((a,b)=>b.s-a.s).slice(0,12).map(x=>x.m);
   let team=[];
   for(const m of pool)if(team.length<6&&legal('candy',[...team,m]))team.push(m);
   if(team.length<6)return null;
   const quick=t=>blend(candyDepth(t,2,some));let score=quick(team);
   for(let i=0;i<6;i++){
-    for(const m of pool){
+    for(const [n,m] of pool.entries()){
       if(team.includes(m))continue;
       const next=team.map((x,j)=>j===i?m:x);if(!legal('candy',next))continue;
       const s=quick(next);if(s>score+.2){team=next;score=s;}
+      yield .15+.4*(i+(n+1)/pool.length)/6;
     }
-    yield .15+.4*(i+1)/6;
   }
   const first=team,now=candyDepth(team,40),goal=CANDY_GOALS.find(f=>worst(now)<f)??null,steps=[];let at=now;
   while(goal&&steps.length<max&&worst(at)<goal+.7){
     // 가장 약한 타입들에서 얼마나 좋아지는지 본다.
     const hard=types.map((t,i)=>[t,at[i]]).sort((a,b)=>a[1]-b[1]).slice(0,4).map(x=>x[0]),try6=t=>blend(candyDepth(t,4,hard)),base=try6(team);
     let best=null;
-    for(const [i,m] of team.entries())for(const to of options(m)){
-      const next=team.map((x,j)=>j===i?to:x),gain=(try6(next)-base)/cost(m,to,shared);
-      if(!best||gain>best.gain)best={gain,next,m,to};
+    for(const [i,m] of team.entries()){
+      for(const to of options(m)){
+        const next=team.map((x,j)=>j===i?to:x),gain=(try6(next)-base)/cost(m,to,shared);
+        if(!best||gain>best.gain)best={gain,next,m,to};
+      }
+      yield .55+.25*Math.min(1,(steps.length+(i+1)/6)/max);
     }
     if(!best||best.gain<=0)break;
     team=best.next;at=candyDepth(team,10);
     const same=steps.find(s=>s.key===best.m.key);
     if(same)same.to=best.to;else steps.push({key:best.m.key,id:best.m.id,from:best.m,to:best.to});
-    yield .55+.45*Math.min(1,steps.length/max);
   }
   const build=list=>first.map(m=>list.find(s=>s.key===m.key)?.to??m),line=d=>({worst:worst(d),mean:mean(d),hard:types[d.indexOf(worst(d))]});
   // 빼도 목표를 넘는 일은 뺀다.
-  let keep=steps,end=candyDepth(build(keep),40);
-  if(worst(end)>=goal)for(const s of [...steps].reverse()){const less=keep.filter(x=>x!==s),d=candyDepth(build(less),40);if(less.length&&worst(d)>=goal){keep=less;end=d;}}
-  return {team:build(keep),first,goal,now:line(now),after:line(end),steps:keep.map((s,i)=>({...s,value:i===keep.length-1?worst(end):worst(candyDepth(build(keep.slice(0,i+1)),40))}))};
+  yield .8;
+  let keep=steps,end=candyDepth(build(keep),40);yield .82;
+  if(worst(end)>=goal)for(const [i,s] of [...steps].reverse().entries()){const less=keep.filter(x=>x!==s),d=candyDepth(build(less),40);if(less.length&&worst(d)>=goal){keep=less;end=d;}yield .82+.1*(i+1)/steps.length;}
+  const values=[];
+  for(const i of keep.keys()){values.push(i===keep.length-1?worst(end):worst(candyDepth(build(keep.slice(0,i+1)),40)));yield .92+.08*(i+1)/keep.length;}
+  return {team:build(keep),first,goal,now:line(now),after:line(end),steps:keep.map((s,i)=>({...s,value:values[i]}))};
 }
 
 /* 포록 보스: 열 마리로 150초 동안 피해를 준다. 보스 열여섯 마리가 돌아가며 나온다. */
@@ -88,17 +97,20 @@ const lineup=(list,boss)=>{
   for(const m of list.map(m=>({m,p:power(m,boss)})).sort((a,b)=>b.p-a.p))if(team.length<10&&legal('bloc',[...team.map(x=>x.m),m.m]))team.push(m);
   return team;
 };
-function blocRun(list){
-  return bosses.map(boss=>{
+function* blocRun(list,from,to){
+  const rows=[];
+  for(const [i,boss] of bosses.entries()){
     const team=lineup(list,boss).map(x=>x.m),r=simulate({mode:'bloc',target:boss,flavor:'def',tier:0,night:false,team:team.map(plain),runs:100,seed:SEED});
-    return {boss,team:team.map(m=>m.key),stage:r.bloc.rows.reduce((s,x)=>s+x.stage*x.ended,0)/r.n,blocks:r.bloc.blocks,rainbow:r.bloc.rainbow};
-  });
+    rows.push({boss,team:team.map(m=>m.key),stage:r.bloc.rows.reduce((s,x)=>s+x.stage*x.ended,0)/r.n,blocks:r.bloc.blocks,rainbow:r.bloc.rainbow});
+    yield from+(to-from)*(i+1)/bosses.length;
+  }
+  return rows;
 }
 const ROUNDS=14;
 const summary=rows=>({blocks:total(rows.map(r=>r.blocks))/rows.length,rainbow:rows.filter(r=>r.rainbow>=2.4).length,of:rows.length});
 export function* blocPlan({roster,shared=new Set(),steps:max=6}){
   if(roster.length<10)return null;
-  const rows=blocRun(roster);yield .3;
+  const rows=yield* blocRun(roster,0,.3);
   const force=list=>total(bosses.map(b=>total(lineup(list,b).map(x=>x.p))));
   // 상위권에 드는 포켓몬만 후보로 둔다.
   const reach=new Map();
@@ -120,7 +132,7 @@ export function* blocPlan({roster,shared=new Set(),steps:max=6}){
     yield .3+.5*round/ROUNDS;
   }
   const rest=roster.filter(m=>!pool.includes(m));
-  const after=blocRun([...list,...rest]),use=new Map();
+  const after=yield* blocRun([...list,...rest],.8,1),use=new Map();
   for(const r of after)for(const id of r.team)use.set(id,(use.get(id)??0)+1);
   return {now:summary(rows),after:summary(after),rows,use:[...use].sort((a,b)=>b[1]-a[1]),steps:steps.map(s=>({...s,use:use.get(s.key)??0}))};
 }

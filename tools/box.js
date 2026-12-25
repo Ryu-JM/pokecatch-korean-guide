@@ -19,7 +19,7 @@ function downloadBox(select){if(location.origin!=="https://pokecatch-online.app"
 const bookmark="javascript:(()=>{const s=document.createElement('script');s.src='https://ryu-jm.github.io/pokecatch-korean-guide/tools/box-export.js';document.head.appendChild(s)})()";
 const $=s=>document.querySelector(s),KEY="pokecatch-korean-box-v1",PLAN_KEY="pokecatch-korean-box-plans-v1",SIM_KEY="pokecatch-box-simulator-team-v1",SIM_META_KEY="pokecatch-box-simulator-meta-v1";
 let dex=[],box=null;
-const sourceName={box:"박스",under:"지하 통로",daycare:"돌봄·보육"},stats=["atk","spa","def","spd","spe"];
+const sourceName={box:"박스",under:"지하통로",daycare:"돌봄·보육"},stats=["atk","spa","def","spd","spe"];
 const statKo={atk:"공격",spa:"특수공격",def:"방어",spd:"특수방어",spe:"스피드"};
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function normalize(input){
@@ -40,9 +40,9 @@ function normalize(input){
  if(data.shinyDex.some(id=>!Number.isSafeInteger(id)))throw Error("이로치 도감 ID가 올바르지 않습니다.");
  const linkTo=typeof data.linkTo==="string"&&Object.hasOwn(boxRules.pools,data.linkTo)?data.linkTo:null;
  let underground;
- if(data.underground!==undefined){const u=data.underground;if(!u||!Number.isInteger(u.extra)||u.extra<0||u.extra>3||!Number.isInteger(u.slots)||u.slots<1+u.extra||u.slots>4||!Number.isInteger(u.best)||u.best<0||u.best>targets.underground.cap)throw Error("지하 통로 진행 정보가 올바르지 않습니다.");underground={extra:u.extra,slots:u.slots,best:u.best}}
+ if(data.underground!==undefined){const u=data.underground;if(!u||!Number.isInteger(u.extra)||u.extra<0||u.extra>3||!Number.isInteger(u.slots)||u.slots<1+u.extra||u.slots>4||!Number.isInteger(u.best)||u.best<0||u.best>targets.underground.cap)throw Error("지하통로 진행 정보가 올바르지 않습니다.");underground={extra:u.extra,slots:u.slots,best:u.best}}
  const factoryIndices=data.factoryIndices??[];
- if(!Array.isArray(factoryIndices)||factoryIndices.some(i=>!Number.isInteger(i)||!mons[i]||mons[i].source!=="box"))throw Error("사탕 공장 점유 정보가 올바르지 않습니다.");
+ if(!Array.isArray(factoryIndices)||factoryIndices.some(i=>!Number.isInteger(i)||!mons[i]||mons[i].source!=="box"))throw Error("사탕공장 점유 정보가 올바르지 않습니다.");
  return{format:"pc-box-1",mons,shinyDex:[...new Set(data.shinyDex)],autoSwitch:data.autoSwitch,...underground&&{underground},linkTo,factoryIndices:[...new Set(factoryIndices)]};
 }
 function render(){$("#undo").hidden=!localStorage.getItem(PREV_KEY);const mons=box?.mons||[],shiny=mons.filter(m=>m.shiny).length;$("#total").textContent=mons.length;$("#shiny").textContent=shiny;const q=$("#q").value.trim().toLowerCase(),f=$("#filter").value;const list=mons.map((m,i)=>({m,i,p:dex.find(x=>x.id===m.id)})).filter(({m,p})=>(!q||[p?.nameKo,p?.name,m.id,p?.num].join(" ").toLowerCase().includes(q))&&(f==="all"||(f==="shiny"?m.shiny:m.source===f)));$("#rows").innerHTML=list.map(({m,i,p})=>'<tr><td><div class="cell">'+window.pkImage(m.id,"",56,m.shiny)+'<div><b>'+esc(p?.nameKo||p?.name||("ID "+m.id))+'</b></div></div></td><td>'+m.level+'</td><td>R'+m.rank+'</td><td>'+(m.shiny?"★ 이로치":"일반")+'</td><td>'+esc(sourceName[m.source]||m.source)+'</td></tr>').join("")||'<tr><td colspan="5">검색 결과가 없습니다.</td></tr>';}

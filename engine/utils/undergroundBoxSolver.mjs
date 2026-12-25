@@ -145,6 +145,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
     if(draft.provedEmpty&&!initial.trips.length)return fail('impossible','NO_LEGAL_TEAM',{pool,coverage:draft.coverage});
     let computed=0,reused=0,lastYield=performance.now();
     const parts=ranges(quality,'screen',seeds);
+    let phase='shortlist',count=0,total=Math.min(draft.rows.length,cap??Infinity);
     async function screen(row){
       const r=orderedTeam(scope,row);
       if(r.status!=='ready')return null;
@@ -162,7 +163,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
         }
         batches.push(cache.get(k));
         if(performance.now()-lastYield>=24){
-          progress({phase:'shortlist',computed,reused,jobId:job.id});
+          progress({phase,done:count,total,computed,reused,jobId:job.id});
           await tick();lastYield=performance.now();
         }
       }
@@ -172,6 +173,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
     for(const row of draft.rows){
       if(rows.length===cap)break;
       const result=await screen(row);
+      count++;
       if(job.cancelled)return cancelled();
       if(result)rows.push({...row,...result,changes:[]});
     }
@@ -187,6 +189,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
     if(!finalists.length&&!initial.trips.length)
       return fail('not-found','BUDGET_EXHAUSTED',{pool,coverage:draft.coverage,computed,reused});
     let edits=0;
+    phase='edits';count=0;total=finalists.length;
     for(const row of finalists){
       const original=candidate(row);
       const team=orderedTeam(scope,original).baseline;
@@ -199,7 +202,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
         edits++;
         if(val.eq>best+minGain){best=val.eq;chosen=edited;}
       }
-      candidates.push(chosen);
+      candidates.push(chosen);count++;
     }
     let verified=[];
     if(finalists.length){

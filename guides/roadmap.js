@@ -85,7 +85,7 @@ function renderChapter(ch,regionKey,meta,panel){
  const label=chapterLabel(ch);
  const route=ch.route||"";
  const obtainable=availableAt(ch.chapterNo);
- const unlockNote={2:"이슬의 블루체육관 클리어 · 보육원 해금",48:"호연 리그 챔피언 클리어 · 사탕 공장 1회/일 해금",65:"신오 리그 챔피언 클리어 · 월드 보스 해금",83:"하나 리그 챔피언 클리어 · 포록 보스 해금",101:"칼로스 리그 챔피언 클리어 · 사탕 공장 2회/일 이용 및 챕터 메가 레이드 해금"}[ch.chapterNo];
+ const unlockNote={2:"이슬의 블루체육관 클리어 · 보육원 해금",48:"호연 리그 챔피언 클리어 · 사탕공장 1회/일 해금",65:"신오 리그 챔피언 클리어 · 월드보스 해금",83:"하나 리그 챔피언 클리어 · 포록 보스 해금",101:"칼로스 리그 챔피언 클리어 · 사탕공장 2회/일 이용 및 챕터 메가 레이드 해금"}[ch.chapterNo];
  const entryRequirement=ch.chapterNo===1?"스타터 선택 후 첫 챕터 진입":"Ch."+(ch.chapterNo-1)+" 클리어";
  const nextMilestone=ch.chapterNo===102?"메인 스토리 6개 지방 완료":([14,31,48,66,84].includes(ch.chapterNo)?"다음 지방 Ch."+(ch.chapterNo+1)+" 진입":"다음 챕터 Ch."+(ch.chapterNo+1)+" 진행");
  const clearRequirement=ch.isPostLeague?"표시된 리그 이후 스토리 전투 격파":ch.isLeague?(ch.badge?"해당 지역 리그 챔피언 격파":"표시된 리그 상대 격파"):"표시된 챕터 보스 파티 전원 격파";
@@ -202,7 +202,7 @@ function renderUnderground(data,dexData,sim){
  const verified=sim?.schema==="pokecatch-underground-conquest-v4";
  const simRuns=sim?.assumptions?.runsPerScenario||1000,screenRuns=sim?.assumptions?.candidateScreeningRuns||100;
  const selection=verified?"동굴·랭크별 비전설 후보를 예비 선별한 뒤 최고 중앙값 주력 파티와 같은 날 사용 가능한 0중복 대체 파티를 선정":"검증된 동일일 출발 파티 데이터가 아직 준비되지 않음";
- root.innerHTML='<p>동굴마다 최소 2개의 추천 파티를 제공하며, 2회차는 1회차와 겹치지 않는 별도 개체로 구성합니다. 랭크와 출발 층수를 바꾸면 각 조합의 층수 분포가 갱신됩니다. R0부터 R5까지는 성장 단계별 비교 기준이며, 아래 수치는 해당 조건의 시뮬레이션 결과이지 게임 내 보장 층수가 아닙니다.</p><div class="rm-grid"><div class="rm-tile"><b>진입·일일 진행</b><span class="muted">지하 통로가 개방된 뒤 이용합니다. 일일 출발 횟수는 빈 슬롯 1~4개 기준 8 / 9 / 10 / 10회이며, 추가 슬롯 비용은 150 / 500 / 1,000 샤드입니다. 한 번 출발할 때 서로 다른 포켓몬 3마리를 사용하고, 같은 개체는 하루 한 번만 출발할 수 있습니다.</span></div><div class="rm-tile"><b>고층 일일 파견 기준</b><span class="muted">원본 v0.6.292 가이드의 고수익 10회 파견 계획은 빈 슬롯 4개, 당일 출발 10회, Lv.100 R5 파티, 150F 출발을 전제로 합니다. 이 조건은 일반 입장 해금 조건이 아니라 해당 고층 파견 계획의 전제입니다.</span></div><div class="rm-tile"><b>랭크별 권장 목표</b><span class="muted">R0: 100F 첫 돌파 시도 · R1–R2: 100F 이후 안정화와 150F 접근 · R3: 150F 중앙값 돌파 · R4: 200F 중앙값 돌파 · R5: 주력 파티의 10백분위 200F 이상을 노리는 심층 단계</span></div></div><div class="branch-tools"><label>동굴<select id="rm-cave">'+data.themes.map(t=>'<option value="'+t.key+'">'+names[t.key]+'</option>').join("")+'</select></label><label>랭크<select id="rm-rank">'+ranks.map(r=>'<option value="r'+r+'">R'+r+(r===0?" · 첫 돌파":r===5?" · 심층 도전":" · 성장 단계")+'</option>').join("")+'</select></label><label>출발 층수<select id="rm-start-floor">'+starts.map(f=>'<option value="'+f+'">'+f+'F에서 출발</option>').join("")+'</select></label></div><div id="rm-cave-teams"></div><p class="muted">파티 시뮬레이션 v'+(sim?.gameVersion||"자료 없음")+' · 후보 원천 v0.6.21 · '+screenRuns+'회 예비 선별 후 파티·출발 층 조합별 '+simRuns+'회 재검증. 조건: 3마리, Lv.100, 동일 랭크, 비이로치, 맛 보정 없음, 낮 시간. '+esc(selection)+'.</p><div class="rm-note">2회차 파티는 1회차와 포켓몬 ID 중복 0마리로 구성해 같은 날 연속 출발해도 같은 개체를 재사용하지 않습니다. 주력 중앙값의 80% 이상을 우선하며, 80% 미만인 대체 파티는 그 비율을 카드에 표시합니다. 후보 풀은 과거 v0.6.21 비전설 파티에서 가져왔고, 모든 결과는 현재 엔진 v0.6.292로 다시 시뮬레이션했습니다. 고대 동굴은 현재 페어리 타입이 추가됐지만, 후보 풀 자체는 과거 스냅샷입니다. 원본 가이드 v1.6.1의 최종 고수익 파견 예시는 침수 2팀·화산 2팀·수정 3팀·어둠 1팀·갤러리 2팀(총 10회·서로 다른 포켓몬 30마리)이며, 고대 동굴은 해당 편성에서 제외됩니다. 이 화면은 각 동굴의 비전설 진행용 2파티 비교이며, 그 10팀 최종 편성을 그대로 재현한 것은 아닙니다.</div>';
+ root.innerHTML='<p>동굴마다 최소 2개의 추천 파티를 제공하며, 2회차는 1회차와 겹치지 않는 별도 개체로 구성합니다. 랭크와 출발 층수를 바꾸면 각 조합의 층수 분포가 갱신됩니다. R0부터 R5까지는 성장 단계별 비교 기준이며, 아래 수치는 해당 조건의 시뮬레이션 결과이지 게임 내 보장 층수가 아닙니다.</p><div class="rm-grid"><div class="rm-tile"><b>진입·일일 진행</b><span class="muted">지하통로가 개방된 뒤 이용합니다. 일일 출발 횟수는 빈 슬롯 1~4개 기준 8 / 9 / 10 / 10회이며, 추가 슬롯 비용은 150 / 500 / 1,000 샤드입니다. 한 번 출발할 때 서로 다른 포켓몬 3마리를 사용하고, 같은 개체는 하루 한 번만 출발할 수 있습니다.</span></div><div class="rm-tile"><b>고층 일일 파견 기준</b><span class="muted">원본 v0.6.292 가이드의 고수익 10회 파견 계획은 빈 슬롯 4개, 당일 출발 10회, Lv.100 R5 파티, 150F 출발을 전제로 합니다. 이 조건은 일반 입장 해금 조건이 아니라 해당 고층 파견 계획의 전제입니다.</span></div><div class="rm-tile"><b>랭크별 권장 목표</b><span class="muted">R0: 100F 첫 돌파 시도 · R1–R2: 100F 이후 안정화와 150F 접근 · R3: 150F 중앙값 돌파 · R4: 200F 중앙값 돌파 · R5: 주력 파티의 10백분위 200F 이상을 노리는 심층 단계</span></div></div><div class="branch-tools"><label>동굴<select id="rm-cave">'+data.themes.map(t=>'<option value="'+t.key+'">'+names[t.key]+'</option>').join("")+'</select></label><label>랭크<select id="rm-rank">'+ranks.map(r=>'<option value="r'+r+'">R'+r+(r===0?" · 첫 돌파":r===5?" · 심층 도전":" · 성장 단계")+'</option>').join("")+'</select></label><label>출발 층수<select id="rm-start-floor">'+starts.map(f=>'<option value="'+f+'">'+f+'F에서 출발</option>').join("")+'</select></label></div><div id="rm-cave-teams"></div><p class="muted">파티 시뮬레이션 v'+(sim?.gameVersion||"자료 없음")+' · 후보 원천 v0.6.21 · '+screenRuns+'회 예비 선별 후 파티·출발 층 조합별 '+simRuns+'회 재검증. 조건: 3마리, Lv.100, 동일 랭크, 비이로치, 맛 보정 없음, 낮 시간. '+esc(selection)+'.</p><div class="rm-note">2회차 파티는 1회차와 포켓몬 ID 중복 0마리로 구성해 같은 날 연속 출발해도 같은 개체를 재사용하지 않습니다. 주력 중앙값의 80% 이상을 우선하며, 80% 미만인 대체 파티는 그 비율을 카드에 표시합니다. 후보 풀은 과거 v0.6.21 비전설 파티에서 가져왔고, 모든 결과는 현재 엔진 v0.6.292로 다시 시뮬레이션했습니다. 고대 동굴은 현재 페어리 타입이 추가됐지만, 후보 풀 자체는 과거 스냅샷입니다. 원본 가이드 v1.6.1의 최종 고수익 파견 예시는 침수 2팀·화산 2팀·수정 3팀·어둠 1팀·갤러리 2팀(총 10회·서로 다른 포켓몬 30마리)이며, 고대 동굴은 해당 편성에서 제외됩니다. 이 화면은 각 동굴의 비전설 진행용 2파티 비교이며, 그 10팀 최종 편성을 그대로 재현한 것은 아닙니다.</div>';
  const render=()=>{
   const t=data.themes.find(x=>x.key===$("#rm-cave").value),rank=Number($("#rm-rank").value.slice(1)),start=Number($("#rm-start-floor").value);
   const pool=rank===0?(t.pushNonLegendTeams||[]):(t.maxPushNonLegendTeams||[]);
@@ -232,18 +232,18 @@ function renderCandy(data){
 }
 function renderCore(data){
  const m=data.pension||data.pensionMechanics,root=$("#core-roadmap");
- const labels=["이로치","맛 보정","지하 보석 R1","지하 보석 R2","지하 보석 R3","지하 보석 R4","지하 보석 R5"];
+ const labels=["이로치","맛 보정","지하 주얼 R1","지하 주얼 R2","지하 주얼 R3","지하 주얼 R4","지하 주얼 R5"];
  const statKo=["전체 능력치 ×1.10(+10%)","주력 공격 또는 스피드 단일 능력치 최대 ×1.20(+20%)","전체 능력치 ×1.15(+15%)","전체 능력치 ×1.32(+32.3%)","전체 능력치 ×1.52(+52.1%)","전체 능력치 ×1.75(+74.9%)","전체 능력치 ×2.01(+101.1%)"];
  const extraKo=[
   "보육원 사탕 생산 효율 ×10 · 일반 포켓몬은 알 부화로 획득 가능",
   "배틀타워 상점에서 20 BP로 맛 사탕 교환 · 효율이 높은 투자",
-  "정예 I 기라티나·제크로무 공략의 핵심 성장 단계",
-  "정예 III·IV 게노세크트 공략의 핵심 조건 · 모든 카세트 해금",
+  "엘리트 I 기라티나·제크로무 공략의 핵심 성장 단계",
+  "엘리트 III·IV 게노세크트 공략의 핵심 조건 · 모든 카세트 해금",
   "최종 단계 배틀타워 고층 및 지하 대동굴 심층 도전",
-  "고난도 정예 IV·V 반복 공략 및 월드 보스 점수 경쟁",
+  "고난도 엘리트 IV·V 반복 공략 및 월드보스 점수 경쟁",
   "전체 능력치 2배 · 랭크 단계마다 레벨업 경험치 요구량 ×1.5"
  ];
- root.innerHTML='<p>성장 우선순위는 이로치와 맛 보정으로 기본 능력치를 강화하고, 지하 보석 랭크를 올려 정예와 엔드게임의 요구 전력을 맞추는 순서로 잡습니다.</p><div class="rm-grid">'+data.growthTable.map((x,i)=>'<div class="rm-tile"><b>'+labels[i]+'</b><span>'+statKo[i]+'</span><p class="muted">'+extraKo[i]+'</p></div>').join("")+'</div><div class="rm-grid" style="margin-top:10px"><div class="rm-tile"><b>보육원 해금</b><span class="muted">관동 블루체육관(이슬) 클리어</span></div><div class="rm-tile"><b>알 생성·부화</b><span class="muted">생성 '+m.eggTimeHours+'시간 · 부화 '+m.hatchTimeHours+'시간</span></div><div class="rm-tile"><b>이로치 알 확률</b><span class="muted">기본 1/512 · 이로치 부모 1/16 · 이로치 부모 + 벨루열매 1/8</span></div><div class="rm-tile"><b>벨루열매 획득</b><span class="muted">배틀타워 75층 이상 상점에서 250 BP로 교환. 메타몽은 최대 4개까지 보관할 수 있습니다.</span></div></div><p class="muted">성장 자료 v'+esc(data.gameVersion)+' · 야생 이로치 '+esc(m.wildShinyRate)+' · 알 생성·부화 시간은 해당 데이터 스냅샷 기준</p>';
+ root.innerHTML='<p>성장 우선순위는 이로치와 맛 보정으로 기본 능력치를 강화하고, 지하 주얼 랭크를 올려 엘리트와 엔드게임의 요구 전력을 맞추는 순서로 잡습니다.</p><div class="rm-grid">'+data.growthTable.map((x,i)=>'<div class="rm-tile"><b>'+labels[i]+'</b><span>'+statKo[i]+'</span><p class="muted">'+extraKo[i]+'</p></div>').join("")+'</div><div class="rm-grid" style="margin-top:10px"><div class="rm-tile"><b>보육원 해금</b><span class="muted">관동 블루체육관(이슬) 클리어</span></div><div class="rm-tile"><b>알 생성·부화</b><span class="muted">생성 '+m.eggTimeHours+'시간 · 부화 '+m.hatchTimeHours+'시간</span></div><div class="rm-tile"><b>이로치 알 확률</b><span class="muted">기본 1/512 · 이로치 부모 1/16 · 이로치 부모 + 벨루열매 1/8</span></div><div class="rm-tile"><b>벨루열매 획득</b><span class="muted">배틀타워 75층 이상 상점에서 250 BP로 교환. 메타몽은 최대 4개까지 보관할 수 있습니다.</span></div></div><p class="muted">성장 자료 v'+esc(data.gameVersion)+' · 야생 이로치 '+esc(m.wildShinyRate)+' · 알 생성·부화 시간은 해당 데이터 스냅샷 기준</p>';
 }
 async function loadGrowth(){
  try{

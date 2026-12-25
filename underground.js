@@ -1,5 +1,6 @@
 import {parseBox} from "./engine/utils/box.mjs";
 import targets from "./engine/data/win-targets.json" with {type:"json"};
+import {track} from "./progress.mjs";
 import {$,BOX_KEY,dex,dexLink,esc,readBox,tone} from "./site-common.mjs";
 
 const STATE_KEY="pokecatch-underground-v1";
@@ -11,7 +12,7 @@ const saved=(()=>{try{return JSON.parse(localStorage.getItem(STATE_KEY))||{}}cat
 const state={caves:Array.isArray(saved.caves)?saved.caves.filter(k=>CAVES[k]):[],goal:GOALS[saved.goal]?saved.goal:"eq",by:["hour","day"].includes(saved.by)?saved.by:"mix"};
 const save=()=>{try{localStorage.setItem(STATE_KEY,JSON.stringify(state))}catch{}};
 
-let raw=readBox(),box=null,rows=[],picked=null,run=0,workers=[];
+let raw=readBox(),box=null,rows=[],picked=null,run=0,workers=[],busy=false;
 try{if(raw)box=parseBox(JSON.stringify(raw))}catch(e){console.error(e)}
 const cave=box?.underground,slots=cave?.slots??4,trips=[0,8,9,10,10][slots];
 const starts=targets.underground.starts.filter(f=>f<=Math.max(1,cave?.best??1));
@@ -35,7 +36,7 @@ function drawCaves(){
   $("#cave-count").textContent=state.caves.length+"/"+slots;
 }
 function draw(){
-  if(!rows.length)return;
+  if(busy||!rows.length)return;
   const top=recommend(),shown=rows.find(r=>r.start===picked)||top,plan=shown.plan,day=mostDay(),hour=mostHour();
   const lead=[...plan.trips].sort((a,b)=>b.eq-a.eq)[0],id=box.mons[Number(lead.order[0].split(":")[1])].id;
   const against=state.by==="mix"&&shown===top&&day!==shown?" 하루 최대량("+day.start+"층부터 "+num(of(day.plan))+"개)보다 적지만 훨씬 빨리 끝나요.":state.by==="hour"&&day!==shown?" 하루에 버는 양은 "+day.start+"층부터가 "+num(of(day.plan))+"개로 가장 많아요.":state.by==="day"&&hour!==shown?" 시간당으로는 "+hour.start+"층부터가 가장 많아요.":"";
@@ -50,28 +51,44 @@ function draw(){
   const order='<section><h2>오늘 보낼 순서</h2><p class="muted">'+shown.start+"층에서 시작해요. 한 번에 보낸 팀이 모두 돌아오면 다음 팀들을 보내세요. 같은 포켓몬은 하루에 한 번만 써요.</p>"+waves.filter(Boolean).map((w,i)=>'<div class="wave"><h3>'+(i+1)+"번째 <small>"+(i?"시작하고 약 "+span(w[0].start)+" 뒤":"지금")+'</small></h3><div class="trips">'+w.map(t=>'<article class="trip" style="--c:'+window.pkTone([CAVES[t.theme][1]])+'"><h4>'+CAVES[t.theme][0]+"</h4><p>약 "+Math.round(t.meanFloor)+"층까지 · "+span(t.minutes)+'</p><div class="party three">'+t.order.map(member).join("")+"</div></article>").join("")+"</div></div>").join("")+"</section>";
   $("#plan").innerHTML=(plan.count<trips?'<p class="notice">보낼 수 있는 포켓몬이 모자라 하루 '+trips+"번 중 "+plan.count+"번만 짰어요.</p>":"")+table+order+'<p class="source">게임 v'+targets.version+" 규칙과 보상 확률로 내 Box의 팀을 싸워 보게 한 결과예요. 걸리는 시간은 어림값이고, 주얼은 같은 등급 지오드 하나를 하나로 셌어요. 게임에서 직접 재 본 값은 아니에요.</p>";
 }
-function stop(){for(const w of workers)w.terminate();workers=[]}
+function stop(){for(const w of workers)w.terminate();workers=[];busy=false}
 function compute(){
   stop();rows=[];picked=null;const turn=++run;
   if(!cave)return;
   $("#plan").innerHTML="";
   if(state.caves.length!==slots)return hero(462,"동굴을<br>골라 주세요","게임의 지하통로에 지금 보이는 동굴 "+slots+"개를 위에서 누르세요.");
-  hero(462,"시작 층을<br>비교하는 중","내 Box로 "+starts.length+"개 층을 하나씩 계산해요.");
-  $("#plan").innerHTML='<p class="work" role="status">계산 중 <span id="done">0</span>/'+starts.length+"</p>";
-  const queue=[...starts].reverse();let left=starts.length;
+  hero(462,"시작 층을<br>비교하는 중","내 Box로 시작할 수 있는 "+starts.length+"개 층에서 하루 원정을 미리 돌려 봐요.");
+  // 얕은 층에서 시작할수록 싸우는 층이 많아 오래 걸린다. 그만큼 크게 쳐서 전체 진행률을 낸다.
+  const work=start=>Math.max(20,cave.best+40-start),all=starts.reduce((n,s)=>n+work(s),0),lanes=new Map(starts.map(s=>[s,0]));
+  const foot=$("#hero").appendChild(Object.assign(document.createElement("div"),{className:"foot"})),set=track(foot,[[1,"팀을 싸워 보게 하는 중"]]);
+  $("#plan").innerHTML='<section><h2>층마다 계산 상황</h2><ul class="lanes">'+starts.map(s=>'<li data-lane="'+s+'"><b>'+s+'층</b><span class="calc-bar"><i style="width:0"></i></span><small>기다리는 중</small></li>').join("")+"</ul></section>";
+  const paint=(start,value,text)=>{
+    lanes.set(start,value);
+    const li=$('[data-lane="'+start+'"]');
+    if(li){li.className=value>=1?"done":value>0||text?"now":"";li.querySelector("i").style.width=value*100+"%";li.querySelector("small").textContent=text||Math.floor(value*100)+"%"}
+    const now=starts.filter(s=>li&&$('[data-lane="'+s+'"]').className==="now");
+    set([...lanes].reduce((n,[s,v])=>n+v*work(s),0)/all,now.length?now.join("층, ")+"층에서 시작하는 팀을 싸워 보게 하는 중":"");
+  };
+  const queue=[...starts].reverse();let left=starts.length;busy=true;
   const next=w=>{
     const start=queue.shift();if(start===undefined)return;
+    paint(start,0,"시작");
     w.postMessage({id:start,input:{box,target:{slots,maxTrips:trips,starts:[start],themes:state.caves},context:{unlocked:true,snapshot:"new-day",returnedBeforeStart:true,factoryRunning:false},mode:"underground",night:$("#night").value==="true",quality:"quick",windowMinutes:1440,themeSeed:7027,seeds:{screen:13001,verify:23001},profile:{}}});
   };
   const finish=()=>{
-    if(--left){$("#done").textContent=starts.length-left;return}
+    if(--left)return;
     stop();rows.sort((a,b)=>a.start-b.start);
     if(rows.length)draw();else{hero(462,"보낼 팀이<br>없어요","포켓몬을 더 모은 뒤 Box를 다시 가져오세요.");$("#plan").innerHTML=""}
   };
   for(let i=0;i<Math.min(starts.length,3,Math.max(1,(navigator.hardwareConcurrency||2)-1));i++){
     const w=new Worker(new URL("./underground-plan.worker.mjs",import.meta.url),{type:"module"});workers.push(w);
-    w.onmessage=({data})=>{if(turn!==run)return;if(data.plan?.count)rows.push({start:data.id,plan:data.plan});next(w);finish()};
-    w.onerror=()=>{if(turn!==run)return;stop();run++;$("#plan").innerHTML='<p class="notice">계산하지 못했어요. 새로고침해 주세요.</p>'};
+    w.onmessage=({data})=>{
+      if(turn!==run)return;
+      if(data.progress!==undefined)return paint(data.id,Math.min(.99,data.progress));
+      const ok=data.plan?.count;if(ok)rows.push({start:data.id,plan:data.plan});
+      paint(data.id,1,ok?"끝":"팀 없음");next(w);finish();
+    };
+    w.onerror=()=>{if(turn!==run)return;stop();run++;hero(462,"계산하지<br>못했어요","새로고침해 주세요.");$("#plan").innerHTML='<p class="notice">계산하지 못했어요. 새로고침해 주세요.</p>'};
     next(w);
   }
 }

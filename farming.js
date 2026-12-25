@@ -1,5 +1,6 @@
 import * as g from "./engine/utils/growthRoadmap.mjs";
 import {canFarm,farmMember,farmPlan,farmTrainees,farmYield,regionName} from "./engine/utils/farmPlan.mjs";
+import {track} from "./progress.mjs";
 import {$,BOX_KEY,dex,esc,img,load,partyHtml,read,readBox,tone} from "./site-common.mjs";
 
 const ROADMAP_KEY="pokecatch-roadmap-v1",STATE_KEY="pokecatch-farming-v1",KINDS=["exp","gold","soul"],MODES=["fast","standard","offline"];
@@ -68,6 +69,7 @@ function simInput(upTo,owned,trainees){
   return spots.length&&mons.length?{kind,mode,spots:spots.slice(0,6),mons,trainees:trainees.map(m=>fighter(m.id,owned)),calibration,exp}:null;
 }
 
+const FARM_STEPS=[[.5,"내 포켓몬을 한 마리씩 싸워 보게 하는 중"],[.75,"여러 마리를 묶어 보는 중"],[.9,"장소마다 비교하는 중"],[1,"좋은 파티를 길게 돌려 확인하는 중"]];
 let drawing=0;
 async function draw(){
   const turn=++drawing;
@@ -82,7 +84,8 @@ async function draw(){
   const helpers=kind==="exp"&&box?farmTrainees({wanted,owned,mons:box.mons,carry:[],slots:5}):[],input=simInput(upTo,owned,helpers);
   if(!input){$("#sim-note")?.remove();return}
   const key=[kind,mode,upTo,input.mons.map(m=>[m.id,m.rank,m.taste,m.shiny]).join(),input.trainees.map(m=>[m.id,m.level]).join()].join("|");
-  const rows=await simulateBox(key,input,v=>{const bar=turn===drawing&&$("#sim-note progress");if(bar)bar.value=v});
+  const note=$("#sim-note"),set=note&&track(note,FARM_STEPS,{note:"끝나면 아래 추천이 내 Box에 맞게 바뀌어요"});
+  const rows=await simulateBox(key,input,v=>{if(turn===drawing)set?.(v)});
   if(turn!==drawing)return;
   if(rows)render(p,upTo,owned,wanted,rows);else $("#sim-note")?.remove();
 }
@@ -110,7 +113,7 @@ function render(p,upTo,owned,wanted,rows){
   const party='<section><h2>싸우는 포켓몬 '+members.length+'마리</h2><p class="muted">'+(kind==="exp"?"이 포켓몬이 전투를 맡고, 나머지 자리가 경험치를 받아요.":kind==="gold"?"얻은 도구를 판 값까지 더한 돈이에요."+(members.length<6?" 남는 자리에는 키우고 싶은 포켓몬을 넣으세요.":""):"영혼 "+farming.rules.soul.need+"개를 모으면 "+esc(dex.name(farming.rules.soul.id))+"을 만날 수 있어요."+(owned.has(farming.rules.soul.id)?" 이미 내 Box에 있어요.":""))+'</p>'+partyHtml(members,needText)+'</section>';
   const goal=p.goal&&p.goal.value>=value*1.05?section("키우면 "+(p.goal.value/value).toFixed(1)+"배 빨라져요",esc(place(p.goal.route))+" · "+spotText(p.goal.route)+"에서 시간당 "+amount(p.goal.value)+(kind==="exp"?", 키우는 자리 "+(6-p.goal.members.length)+"칸이에요.":"이에요."),partyHtml(p.goal.members,needText).replace('class="party"','class="party six"')):"";
   const list=p.places.length>1?section("장소별 비교",p.main.ready?"지금 내 Box로 돌릴 수 있는 파티끼리 비교했어요.":"장소마다 가장 좋은 파티끼리 비교했어요.",'<ol class="spots">'+p.places.slice(0,6).map(x=>'<li><div><b>'+esc(place(x.route))+'</b><span class="muted">'+spotText(x.route)+(kind==="exp"?" · 키우는 자리 "+(6-x.members.length)+"칸":"")+'</span></div><div class="mons">'+x.route.ids.map(id=>img(id,52)).join("")+'</div><div class="value">'+amount(x.value)+'</div></li>').join("")+'</ol>'):"";
-  const working=rows||!box||kind==="soul"?"":'<div id="sim-note" class="working" role="status"><p>내 Box로 직접 돌려 보며 더 좋은 파티를 찾고 있어요.</p><progress max="1" value="0"></progress></div>';
+  const working=rows||!box||kind==="soul"?"":'<div id="sim-note" class="working"></div>';
   $("#plan").innerHTML=working+(notices?'<div>'+notices+'</div>':"")+(train?'<div class="two">'+party+train+'</div>':party.replace('class="party"','class="party six"'))+goal+list+
     '<p class="source">'+(rows?"내 Box를 게임 v0.6.292 전투 규칙으로 돌려 계산했어요. 경험치와 이동 시간은 원본 가이드의 v0.6.29 자료에 맞췄고, 그 자료와 평균 "+Math.round(calibration.error[kind].mean*100)+"% 차이가 나요.":"원본 가이드의 게임 v0.6.29 시뮬레이션 평균이에요. 랭크 1~4는 자료가 없어서 랭크 0 기준으로 계산했어요.")+(kind==="gold"&&upTo<g.LAST_CHAPTER?" 돈은 스토리를 모두 깬 기준이라 지금은 다를 수 있어요.":"")+'</p>';
 }

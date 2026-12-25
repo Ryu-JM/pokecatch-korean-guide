@@ -3,7 +3,7 @@
   "build": "c3fc96bd86",
   "generatedAt": "2026-12-15T23:29:22.057Z",
   "totalBosses": 8,
-  "rules": "전설 메가 레이드 8종. 포획전과 정예 I~V의 추천 파티는 원본 스냅샷에서 추출.",
+  "rules": "전설 메가 레이드 8종. 포획전과 엘리트 I~V의 추천 파티는 원본 스냅샷에서 추출.",
   "bosses": [
     {
       "rotationOrder": 1,
