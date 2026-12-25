@@ -61,7 +61,7 @@ drawBox();
 drawRaids();
 // 아직 안 본 패치노트가 있으면 아이콘에 점을 찍는다.
 load("patch-notes").then(({notes})=>{
-  if(!notes.length||read(PATCH_KEY,null)===notes[0].id)return;
+  if(read(PATCH_KEY,null)===notes[0].id)return;
   const link=$("#patch-link");link.classList.add("new");link.setAttribute("aria-label","패치노트, 새 소식 있음");
 }).catch(()=>{});
 addEventListener("storage",e=>{if(e.key===BOX_KEY){box=readBox();drawBox();drawRaids()}});

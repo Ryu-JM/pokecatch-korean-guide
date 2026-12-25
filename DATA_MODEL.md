@@ -71,3 +71,9 @@
 4. 전투 엔진 최소 모드 이식 및 골든 테스트
 5. 보스/콘텐츠별 최적화와 파티 순위
 6. 전체 회귀 테스트 및 실제 배포 검증
+
+## 번역 패치노트 (`data/patch-notes.json`)
+
+최신순 `notes[]`: `id`(버전), `title`(`v버전 · 종류`), `date`, 선택 `intro`, `sections[]`(`title`, `items[]`). 글은 모두 일반 텍스트다.
+
+`node scripts/fetch-patch-notes.mjs`(프록시를 쓰는 환경에서는 앞에 `NODE_USE_ENV_PROXY=1`)는 게임에 있지만 아직 번역하지 않은 노트의 영어 원문과, 거기 나온 말의 게임 속 한국어 표기를 출력한다. `official`에 값이 있으면 게임이 한국어 노트를 직접 제공한 것이다. 번역은 `notes` 맨 앞에 넣고 `node scripts/patch-notes.smoke.mjs`로 확인한다. 말투는 해요체, 색이 다른 포켓몬은 사이트에 맞춰 "이로치"로 쓰고, 원문의 스포일러 표시(`||`)와 제목의 이모지는 뺀다.

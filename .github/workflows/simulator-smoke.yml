@@ -17,6 +17,7 @@ on:
       - 'underground-plan.worker.mjs'
       - 'farm-sim.worker.mjs'
       - 'home.css'
+      - 'patch-notes.*'
       - 'habitat-ko.js'
       - 'simulator-v2.js'
       - 'dex-v2.js'
@@ -65,7 +66,7 @@ jobs:
           node-version: 22
       - name: Check browser module syntax
         run: |
-          for file in home.js habitat-ko.js dex-v2.js shiny-v2.js strategies-v2.js simulator-v2.js; do
+          for file in home.js patch-notes.js habitat-ko.js dex-v2.js shiny-v2.js strategies-v2.js simulator-v2.js; do
             node --check --input-type=module < "$file"
           done
           node --check --input-type=module < engine/utils/teamOptimizer.mjs
@@ -88,6 +89,8 @@ jobs:
         run: node scripts/growth-roadmap.smoke.mjs
       - name: Check daily raid archive
         run: node scripts/daily-raids.smoke.mjs
+      - name: Check translated patch notes
+        run: node scripts/patch-notes.smoke.mjs
       - name: Check site links and simulator modes
         run: node scripts/site-links.smoke.mjs
       - name: Run team optimizer smoke tests
