@@ -33,7 +33,7 @@ async function drawMega(now){
   const line=row=>row.raids.map(x=>{
     const t=teams.bosses.find(b=>b.foeId===x.megaId)?.encounters,e=x.shinyOnly?t?.shiny:t?.normal||t?.shiny;
     const head='<time>'+clock.format(row.time)+(row.state==="active"?'<small>진행 중</small>':row.state==="past"?'<small>지남</small>':"")+'</time>'+img(x.megaId,64)+'<span><b>'+esc(dex.name(x.megaId))+'</b><span class="muted">'+esc(x.placeKo)+' · '+esc(x.weatherKo)+(x.shinyOnly?" · 이로치만":"")+'</span></span>';
-    return '<li class="'+row.state+'" data-key="'+row.time+x.key+'">'+(e?.top3?.length?'<details><summary class="boss">'+head+'</summary>'+raidParty(e.top3,'chapter-'+x.megaId+'-normal')+'</details>':'<div class="boss">'+head+'</div>')+'</li>';
+    return '<li class="'+row.state+'" data-key="'+row.time+x.key+'">'+(e?.top3?.length?'<details><summary class="boss">'+head+'</summary>'+raidParty(e.top3,'chapter-'+x.megaId+'-'+(x.shinyOnly?'shiny':'normal'))+'</details>':'<div class="boss">'+head+'</div>')+'</li>';
   }).join("");
   put($("#mega"),rows.length?'<ol class="day">'+rows.map(line).join("")+'</ol>':'<p class="muted">이날은 열리는 메가 레이드가 없어요.</p>');
 }

@@ -1,6 +1,7 @@
 import * as g from "./engine/utils/growthRoadmap.mjs";
 import {megaMethod} from "./engine/utils/megaMethod.mjs";
 import * as raid from "./engine/utils/raidSchedule.mjs";
+import {boxMembers,parseBox} from "./engine/utils/box.mjs";
 import {$,BOX_KEY,dayFile,dex,dexLink,esc,img,load,partyHtml,pokedex,read,readBox,tone,typeKo} from "./site-common.mjs";
 
 const STATE_KEY="pokecatch-roadmap-v1",SIM_KEY="pokecatch-box-simulator-team-v1";
@@ -148,10 +149,11 @@ const RAID_KINDS={mega:"전설 메가 레이드",zone:"일반 전설",roam:"배�
 // 종류마다 다른 자료를 {id, stages:[난이도, 이름, 전투 조건, 추천 파티]} 하나로 맞춘다.
 async function raidList(kind){
   const elites=(b,skip)=>Object.entries(b.elites||{}).filter(([n])=>n!==skip).map(([n,e])=>[n,"정예 "+roman[n],{mode:"elite",target:b.foeId,tier:Number(n)},e?.top5||e?.top3]);
-  if(kind==="mega")return (await load("mega-raid-challenges-lite")).bosses.map(b=>({id:b.foeId,info:"화요일에 하루 동안 열려요. 어떤 보스가 나오는지는 홈에서 확인하세요.",stages:[["normal","포획전",{mode:"mega",target:b.foeId,tier:1},b.capture?.top3],...elites(b)]}));
+  const shinyStage=(b,has)=>has?[["shiny","이로치",{mode:"chroma",target:b.foeId},[]]]:[];
+  if(kind==="mega"){const [{bosses},targets]=await Promise.all([load("mega-raid-challenges-lite"),load("win-targets")]);return bosses.map(b=>({id:b.foeId,info:"화요일에 하루 동안 열려요. 어떤 보스가 나오는지는 홈에서 확인하세요.",stages:[["normal","포획전",{mode:"mega",target:b.foeId,tier:1},b.capture?.top3],...elites(b),...shinyStage(b,targets.shinyTargets.includes(b.foeId))]}))}
   if(kind==="chapter"){
     const [{bosses},{raids}]=await Promise.all([load("chapter-mega-raids-lite"),load("chapter-raids")]);
-    return bosses.map(b=>{const r=raids.find(x=>x.megaId===b.foeId),e=b.encounters.normal||b.encounters.shiny;return {id:b.foeId,info:r?r.placeKo+" · "+r.weatherKo+". 열리는 시간은 홈의 하루 일정에서 확인하세요.":"",stages:[["normal",b.encounters.normal?"일반":"이로치",{mode:"chapterRaid",target:b.foeId},e?.top3]]}});
+    return bosses.map(b=>{const r=raids.find(x=>x.megaId===b.foeId);return {id:b.foeId,info:r?r.placeKo+" · "+r.weatherKo+". 열리는 시간은 홈의 하루 일정에서 확인하세요.":"",stages:[["normal","일반",{mode:"chapterRaid",target:b.foeId},b.encounters.normal?.top3],["shiny","이로치",{mode:"chapterRaid",target:b.foeId,shinyFoe:true},b.encounters.shiny?.top3]].filter(s=>s[3])}});
   }
   if(kind==="daily"){
     const period=raid.legendaryWindow(Date.now()),known=id=>dex.byId.has(id),file=await dayFile(period.day,Date.now());
@@ -159,12 +161,14 @@ async function raidList(kind){
     return row?raid.REGION_KEYS.map((key,i)=>({id:row[key],shiny:true,info:g.REGIONS[i].name+" 이로치 레이드. 내 포켓몬은 2마리만 나가요.",stages:[["normal","일반",{mode:"raid",target:row[key]},[]]]})):[];
   }
   const [{bosses},targets,places]=await Promise.all([load("legend-challenges-lite"),load("win-targets"),load("legendaries")]);
-  return bosses.filter(b=>b.kind===kind).map(b=>({id:b.foeId,info:whereIn(places,b.foeId),stages:[["normal","일반",{mode:kind,target:b.foeId},b.normal?.top5],...(b.hasElite?elites(b):[]),...(targets.shinyTargets.includes(b.foeId)?[["shiny","이로치",{mode:"chroma",target:b.foeId},[]]]:[])]}));
+  return bosses.filter(b=>b.kind===kind).map(b=>({id:b.foeId,info:whereIn(places,b.foeId),stages:[["normal","일반",{mode:kind,target:b.foeId},b.normal?.top5],...(b.hasElite?elites(b):[]),...shinyStage(b,targets.shinyTargets.includes(b.foeId))]}));
 }
 const legend=id=>dex.byId.get(id)?.rarity==="legendary";
-function raidMember(id,owned){
+// 이로치는 이로치 도감을 채운 만큼 능력치가 더 오른다.
+const shinyBonuses=()=>{try{return new Map(boxMembers(parseBox(JSON.stringify(box))).filter(m=>m.shiny).map(m=>[m.id,m.shinyBonus]))}catch{return new Map()}};
+function raidMember(id,owned,bonus){
   const m=g.eliteMember(id,owned,dex),have=m.state==="ready"||m.state==="train"?"box":m.state,s=dex.byId.get(id).stats;
-  return {...g.simMember(m),level:have==="box"?m.mine.level:100,best:s.atk>=s.spa?"atk":"spa",legend:legend(id),have,start:have==="box"?m.mine.rank:0,shiny:have==="box"&&!!m.mine.shiny,...(have==="evolve"?{from:m.from}:{})};
+  return {...g.simMember(m),level:have==="box"?m.mine.level:100,best:s.atk>=s.spa?"atk":"spa",legend:legend(id),have,start:have==="box"?m.mine.rank:0,shiny:have==="box"&&!!m.mine.shiny,shinyBonus:have==="box"&&m.mine.shiny?bonus.get(id)??0:0,...(have==="evolve"?{from:m.from}:{})};
 }
 let raidWorker,raidJob=0;const raidCache=new Map();
 function planRaid(key,input,onProgress){
@@ -199,11 +203,11 @@ async function drawTarget(turn){
   $("#raid-stage").innerHTML=boss.stages.map(s=>'<option value="'+s[0]+'">'+s[1]+'</option>').join("");$("#raid-stage").value=stage[0];$("#raid-stage").parentElement.hidden=boss.stages.length<2;
   const [,stageName,quest,top]=stage,owned=g.indexBox((box?.mons||[]).filter(m=>dex.byId.has(m.id))),teams=(top||[]).slice(0,5).map(t=>t.ids),shiny=!!boss.shiny||stage[0]==="shiny";
   const head={id:boss.id,shiny,title:esc(dex.name(boss.id))+"<br>"+(boss.stages.length>1?stageName+" ":"")+"깨기",text:esc(boss.info)};
-  const sim='mode='+quest.mode+'&target='+quest.target+(quest.tier?'&tier='+quest.tier:'');
+  const sim='mode='+quest.mode+'&target='+quest.target+(quest.tier?'&tier='+quest.tier:'')+(quest.shinyFoe?'&shinyFoe=true':'');
   if(!box&&!teams.length){hero({...head,text:"이 레이드는 내 Box가 있어야 파티를 계산할 수 있어요.",buttons:'<a class="btn main" href="./tools/box.html">Box 불러오기</a>'});return ""}
   hero({...head,big:"계산 중",rateLabel:"승률",buttons:""});
   $("#plan").innerHTML='<div class="working" role="status"><p>내 Box로 수천 번 싸워 보며 순서를 찾고 있어요.</p><progress max="1" value="0"></progress></div>';
-  const roster=[...owned.keys()].filter(id=>owned.get(id).level>=30).map(id=>raidMember(id,owned)),extra=[...new Set(teams.flat())].filter(id=>dex.byId.has(id)&&!roster.some(m=>m.id===id)).map(id=>raidMember(id,owned));
+  const bonus=shinyBonuses(),roster=[...owned.keys()].filter(id=>owned.get(id).level>=30).map(id=>raidMember(id,owned,bonus)),extra=[...new Set(teams.flat())].filter(id=>dex.byId.has(id)&&!roster.some(m=>m.id===id)).map(id=>raidMember(id,owned,bonus));
   const key=[kind,boss.id,stage[0],box?.mons.length,roster.map(m=>[m.id,m.level,m.rank,m.taste,m.shiny]).join()].join("|");
   let r;
   try{r=await planRaid(key,{quest,foe:boss.id,roster,extra,teams},v=>{const bar=turn===drawing&&$("#plan progress");if(bar)bar.value=v})}
@@ -234,7 +238,7 @@ async function drawTarget(turn){
     return '<li class="'+(i?"":"at")+'"><b class="no">'+(i+1)+'</b>'+window.pkImage(s.id,dex.name(s.id),96,b.shiny)+'<div>'+(i?"":'<span class="tag">지금 할 일</span>')+'<h3>'+title+'</h3>'+(why?'<p class="why">'+why+'</p>':"")+(todo.length?'<ul class="work">'+todo.map(t=>'<li>'+t+'</li>').join("")+'</ul>':"")+'</div>'+(s.rate!=null?'<div class="after"><span>끝내면</span><strong>'+s.rate+'%</strong></div>':"")+'</li>';
   }).join("");
   const goal=m=>{const w=plan.steps.find(s=>s.id===m.id);return w?"Lv.100"+(m.rank?" · 랭크 "+m.rank:""):"준비됨"};
-  return boxHint()+(steps?'<section><h2>'+(plan.rate>=80?"이 순서로 키우면 깰 수 있어요":"여기까지 키워도 아직 어려워요")+'</h2><p class="muted">'+(r.team.length?"승률이 "+r.now+"%에서 "+plan.rate+"%로 올라가요. ":"")+"들인 노력에 비해 승률이 많이 오르는 일부터 적었어요.</p><ol class=\"route\">"+steps+'</ol></section>':"")+
+  return boxHint()+(plan.rate<5?'<section><h2>아직은 이기기 어려워요</h2><p class="muted">지금 가진 포켓몬으로는 아래 파티를 모두 랭크 5까지 올려도 승률이 '+plan.rate+'%예요. 정예부터 깨면서 다른 포켓몬을 더 모으세요.</p></section>':steps?'<section><h2>'+(plan.rate>=80?"이 순서로 키우면 깰 수 있어요":"여기까지 키워도 아직 어려워요")+'</h2><p class="muted">'+(r.team.length?"승률이 "+r.now+"%에서 "+plan.rate+"%로 올라가요. ":"")+"들인 노력에 비해 승률이 많이 오르는 일부터 적었어요.</p><ol class=\"route\">"+steps+'</ol></section>':"")+
     '<section><h2>목표 파티</h2><p class="muted">'+(plan.rate>=80?"":"모두 랭크 5까지 올려도 ")+"승률 "+plan.rate+'%</p>'+card(final,goal)+'</section>'+(r.team.length&&r.now>0?'<section><h2>지금 가장 강한 파티</h2><p class="muted">승률 '+r.now+'%</p>'+card(r.team,now)+'</section>':"")+
     '<p class="source">게임 v0.6.292 규칙으로 단계마다 1,000번 싸운 결과예요. 승률 80%가 넘으면 깰 수 있다고 봤어요.</p>';
 }

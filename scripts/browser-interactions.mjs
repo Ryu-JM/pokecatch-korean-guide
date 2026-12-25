@@ -152,6 +152,16 @@ try {
   assert.match(await page.locator("#plan .route").innerText(), /끝내면\s*\d+%/, "Each step should show the win rate after it");
   await page.locator("#raid-stage").selectOption("normal");
   await page.waitForFunction(() => document.querySelector("#hero h1")?.innerText.includes("일반") && document.querySelector("#plan .source"), null, { timeout: 90000 });
+  // Every raid family that has a shiny battle offers it.
+  await page.goto(base + "roadmap.html?raid=mega-71501-shiny&interaction-smoke=1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#raid-stage")?.value === "shiny", null, { timeout: 20000 });
+  await page.goto(base + "roadmap.html?raid=chapter-70181-shiny&interaction-smoke=1", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#plan .source", { timeout: 90000 });
+  assert.equal(await page.locator("#raid-stage").inputValue(), "shiny");
+  await page.goto(base + "strategies.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
+  await page.locator("#boss-kind").selectOption("mega");
+  await page.locator("#boss-tier").selectOption("shiny");
+  assert.equal(await page.locator('#boss-detail a[href*="-shiny"]').count(), 1);
   // Farming: the Box is simulated in a worker.
   await page.goto(base + "farming.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelector("#plan .source")?.innerText.includes("내 Box를"), null, { timeout: 90000 });
