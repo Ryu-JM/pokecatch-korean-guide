@@ -37,7 +37,7 @@ function normalize(input){
   if(ban.some(k=>typeof k!=="string"||!Object.hasOwn(db.moves,k)))throw Error((i+1)+"번째 포켓몬의 기술 비활성화 정보가 올바르지 않습니다.");
   return{id,level,rank,shiny:m.shiny,source:m.source,...Object.hasOwn(boxRules.pools,m.region)&&{region:m.region},away:m.away,up:{...up},h,ban};
  });
- if(data.shinyDex.some(id=>!Number.isSafeInteger(id)||!db.stats[id]))throw Error("이로치 도감 ID가 올바르지 않습니다.");
+ if(data.shinyDex.some(id=>!Number.isSafeInteger(id)))throw Error("이로치 도감 ID가 올바르지 않습니다.");
  const linkTo=typeof data.linkTo==="string"&&Object.hasOwn(boxRules.pools,data.linkTo)?data.linkTo:null;
  let underground;
  if(data.underground!==undefined){const u=data.underground;if(!u||!Number.isInteger(u.extra)||u.extra<0||u.extra>3||!Number.isInteger(u.slots)||u.slots<1+u.extra||u.slots>4||!Number.isInteger(u.best)||u.best<0||u.best>targets.underground.cap)throw Error("지하 통로 진행 정보가 올바르지 않습니다.");underground={extra:u.extra,slots:u.slots,best:u.best}}

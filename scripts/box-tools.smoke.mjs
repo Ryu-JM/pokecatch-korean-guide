@@ -23,6 +23,8 @@ const boxFixture={format:"pc-box-1",autoSwitch:true,shinyDex:[],mons:[{id:6,leve
 assert.equal(parseBox(JSON.stringify({...boxFixture,linkTo:"legacy-region-token"})).linkTo,null,"unknown region-link metadata should not block a valid Box");
 assert.equal(parseBox(JSON.stringify(boxFixture)).linkTo,null,"missing region-link metadata should be optional");
 assert.equal(parseBox(JSON.stringify({...boxFixture,linkTo:"sinnoh"})).linkTo,"sinnoh","recognized region-link metadata should be preserved");
+const newer=parseBox(JSON.stringify({...boxFixture,mons:[{...boxFixture.mons[0],id:99999999},boxFixture.mons[0]],factoryIndices:[0,1]}));
+assert.deepEqual([newer.mons.map(m=>m.id),newer.factoryIndices],[[6],[0]],"a species missing from the engine data is skipped, not fatal");
 const unownBox={...boxFixture,mons:[{...boxFixture.mons[0],id:201}]};
 const letterCoverage=boxMembers({...unownBox,shinyDex:[20101]})[0].shinyBonus;
 const baseCoverage=boxMembers({...unownBox,shinyDex:[201]})[0].shinyBonus;

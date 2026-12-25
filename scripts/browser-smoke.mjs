@@ -12,7 +12,7 @@ const pages = [
   "guides/type-tier-list.html", "guides/shiny-trade.html",
   "guides/legendary-challenges.html", "guides/legendary-route.html",
   "guides/bloc-boss.html", "guides/candy-factory.html", "guides/chapter-raids.html",
-  "guides/underground.html", "guides/underground-box.html",
+  "guides/underground.html", "underground.html",
   "guides/world-boss.html", "guides/idle-farming.html", "guides/daily-raids.html",
   "tools/box.html", "tools/win-rate.html",
   "reference/legendary-obtaining.html", "reference/mega.html",
