@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {simulate} from '../engine/utils/winRate.mjs';
 import {readFile} from 'node:fs/promises';
 import * as g from '../engine/utils/growthRoadmap.mjs';
 import * as r from '../engine/utils/raidSchedule.mjs';
@@ -46,8 +47,34 @@ assert.equal(g.tastePlan(taste,g.indexBox([mon(589,100,{up:{atk:16}})])).length,
 assert.equal(g.tastePlan(taste,g.indexBox([mon(589)]))[0].stat,'atk');
 const sh=g.shinyPlan(shiny,box(mon(588,20,{shiny:true})),dex).next[0];
 assert.deepEqual([sh.id,sh.base,sh.near],[589,588,588]);
-const elite=g.elitePlan(snowball,g.indexBox([mon(48701)]),dex);
+assert.ok(g.rankPlan(rank,g.indexBox([mon(72481,100,{rank:5})]),dex).next.every(i=>i.id!==248),'a ranked Mega counts for its species');
+assert.equal(g.memberPlan(72481,100,g.indexBox([mon(248)]),dex).state,'evolve','a Mega is reached from its species');
+const elite=g.elitePlan(snowball,legend.bosses,g.indexBox([mon(48701)]),dex);
 assert.equal(elite.done,1);assert.equal(elite.total,8);
+assert.equal(new Set(elite.next.map(e=>e.id)).size,elite.next.length,'one tier per boss');
+const strong=g.elitePlan(snowball,legend.bosses,g.indexBox([487,483,72481,471,675,289,248].map(id=>mon(id,100,{rank:1,up:{atk:16}}))),dex);
+assert.deepEqual([strong.next[0].id,strong.next[0].work],[487,0],'the elite the Box is ready for comes first');
+assert.ok(simulate({mode:'elite',target:487,tier:1,night:false,runs:1000,seed:1,team:strong.next[0].options[0].members.map(m=>g.simMember(m))}).rate>.8,'the goal state wins on the current engine');
+// 성장 계획 설정: 첫 전설 파티, 지하 통로 팀, 랭크 추천 규칙.
+const [conf,caves]=await Promise.all(['growth-plan','underground-growth-sim'].map(load)),first=conf.firstLegendTeam;
+for(const [foe,rate] of Object.entries(first.winRate)){
+  const kind=snowball.mainSteps.find(s=>s.foeId===Number(foe)).kind,now=simulate({mode:kind==='roam'?'roam':'zone',target:Number(foe),tier:0,night:false,runs:1000,seed:9,team:first.ids.map(id=>g.simMember(g.memberPlan(id,100,g.indexBox([mon(id)]),dex)))}).rate*100;
+  assert.ok(Math.abs(now-rate)<6,'first legendary team vs '+foe+': '+now);
+}
+const withFirst=m=>g.legendPlan({snowball,bosses:legend.bosses,owned:g.indexBox(m),dex,firstTeam:first}).next.find(s=>s.foeId===481);
+assert.deepEqual(withFirst([]).team.ids,first.ids);
+assert.ok(withFirst([589,625,376].map(id=>mon(id))).team.ids.includes(589),'a Box that already has the older team keeps it');
+const cave=g.cavePlan(caves,g.indexBox([mon(289),mon(55501,100,{rank:2}),mon(72481,100,{rank:4})]),dex);
+assert.deepEqual([cave.theme,cave.done,cave.total],['galleries',1,3]);
+assert.equal(g.memberPlan(72481,100,g.indexBox([mon(248,100,{rank:2})]),dex).state,'catch','a ranked species cannot Mega Evolve');
+const pick=(m,o)=>g.rankPlan(rank,g.indexBox(m),dex,{...conf.rank,...o}).next;
+assert.equal(pick([mon(250),mon(64602)])[0].id,64602);
+assert.ok(pick([mon(248)])[0].megaFirst);assert.equal(pick([mon(248)],{skip:new Set([248])}).length,0);
+assert.equal(pick([mon(589,100,{rank:2})]).length,0,'no rank 3 for a non-shiny');
+assert.equal(pick([mon(589,100,{rank:2,shiny:true})])[0].target,3);
+const row={id:1,elite:1,hasBoss:true};
+assert.equal(g.pickElite([{...row,options:[{work:1,now:10,goal:99}]},{...row,id:2,options:[{work:9,now:90,goal:99}]}]).id,2,'a fight won today beats a cheaper plan');
+assert.equal(g.pickElite([{...row,options:[{work:1,now:10,goal:40}]},{...row,id:2,options:[{work:5,now:null,goal:95}]}]).id,2);
 
 // 레이드 일정: 파리 자정과 서머타임, 화요일 창, 잘못된 자료 거부.
 const at=s=>Date.parse(s);

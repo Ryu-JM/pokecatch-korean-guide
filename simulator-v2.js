@@ -35,7 +35,7 @@ function renderTargetCostPlan(){
  const currentParty=normal?.top5?.[0];
  const hasBox=!!box;
  const rankInfo=(rankDataPlaceholder=>rankDataPlaceholder)(null);
- panel.innerHTML='<div class="panel-title"><span>05</span><h2>'+esc(mon.name)+' 획득 성장 루트</h2></div><p class="panel-help">목표는 시뮬레이터에서 선택한 포켓몬입니다. 현재 Box '+(hasBox?'('+best.size+'종 확인)':'미등록')+'을 대조해 선행 목표와 추천 파티의 보유 여부를 표시합니다.</p>'+
+ panel.innerHTML='<div class="panel-title"><h2>'+esc(mon.name)+' 획득 성장 루트</h2></div><p class="panel-help">목표는 시뮬레이터에서 선택한 포켓몬입니다. 현재 Box '+(hasBox?'('+best.size+'종 확인)':'미등록')+'을 대조해 선행 목표와 추천 파티의 보유 여부를 표시합니다.</p>'+
  '<div class="result-grid"><div><span>선행 획득 단계</span><b>'+chain.length+'단계</b></div><div><span>선행 미보유 목표</span><b>'+missing.length+'종</b></div><div><span>목표 Box 보유</span><b>'+(best.has(id)?'보유':'미보유')+'</b></div><div><span>경로 데이터</span><b>v'+(snowball.gameVersion||"미상")+'</b></div></div>'+
  '<div class="target-route-list">'+stageHtml+'</div>'+
  (normal?'<h3>목표 보스 공략 기준</h3><p class="panel-help">일반 포획전 추천 파티 · '+esc(normal.minCostSummary||normal.minTierLabel||"비용 조건 자료 없음")+'</p>'+teamCard(currentParty?.ids||[],"추천 파티 · 승률 "+(currentParty?.winRate??"—")+"%"):'<p class="panel-help">이 대상의 일반 포획전 파티 자료는 별도 데이터에서 찾지 못했습니다.</p>')+

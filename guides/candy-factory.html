@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>사탕 공장 | PokeCatch 한국어 가이드</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&amp;display=swap"><link rel="stylesheet" href="../style.css">
 <style>
 .page{max-width:1180px;margin:auto;padding:28px 22px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
-.field{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:13px}
+.field{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:14px}
 .field select{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);width:100%}
 .metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:12px 0}
 .metric{padding:12px;background:var(--bg);border-radius:9px;min-width:0}
 .metric strong{display:block;font-size:21px;margin-top:3px;overflow-wrap:anywhere}
-.muted{font-size:12px;color:var(--muted)}
+.muted{font-size:14px;color:var(--muted)}
 .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .mon{padding:10px;background:var(--bg);border-radius:8px;min-width:0}
 .mon img{max-width:100%}
 .mon b{display:block;margin-top:4px}
 .mon .muted{line-height:1.5}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.pill{display:inline-flex;padding:4px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted)}
+.pill{display:inline-flex;padding:4px 8px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted)}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-table{width:100%;border-collapse:collapse;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--muted);font-weight:600}
 .wrap{overflow:auto}
@@ -31,20 +31,19 @@ th{color:var(--muted);font-weight:600}
 .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .enemy-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .enemy{padding:8px;background:var(--bg);border-radius:8px;min-width:0}
-.enemy b{display:block;font-size:13px}
+.enemy b{display:block;font-size:14px}
 .copy-btn{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);padding:8px 12px;cursor:pointer}
 details{margin-top:10px}
 details summary{cursor:pointer;font-weight:600;padding:5px 0}
-.note{padding:11px;border-radius:8px;background:var(--bg);color:var(--muted);font-size:12px;line-height:1.65}
+.note{padding:11px;border-radius:8px;background:var(--bg);color:var(--muted);font-size:14px;line-height:1.65}
 @media(max-width:650px){.page{padding:18px 12px}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.enemy-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="../">PokeCatch <span>한국어 가이드</span></a><a class="source" href="https://eeeeeeeedison.github.io/pokecatch-online-guide/en/" target="_blank" rel="noreferrer">원본 출처 ↗</a></header>
+<header class="topbar"><a class="brand" href="../">PokeCatch 전략 연구소</a><nav aria-label="주요 메뉴"><a href="../">로드맵</a><a href="../shiny.html">이로치</a><a href="../strategies.html">파티</a><a href="../dex.html">도감</a><a href="../simulator.html">시뮬레이터</a></nav><a class="mybox" href="../tools/box.html">내 Box</a></header>
+<section class="head band"><h1>사탕 공장</h1><p>상대 타입별 추천 파티와 성장 단계별 성과를 비교하고, 대체 포켓몬과 보상 효율까지 확인합니다.</p></section>
 <main class="page">
-<p class="eyebrow">GUIDE · CANDY FACTORY</p>
-<h1>사탕 공장</h1>
-<p class="lead">상대 타입별 추천 파티와 성장 단계별 성과를 비교하고, 대체 포켓몬과 보상 효율까지 확인합니다.</p><p class="note" role="note"><strong>데이터 버전 주의:</strong> 타입별 추천 파티와 보상 시뮬레이션은 게임 v0.6.2 기준 2026-12-09 생성본입니다. 원본 사이트의 현행 게임 버전 v0.6.292(2026-12-21 기준)와 차이가 있으므로, 최신 버전의 보상·밸런스에서 동일한 결과가 재현된다고 보장할 수 없습니다.</p>
+<p class="note" role="note"><strong>데이터 버전 주의:</strong> 타입별 추천 파티와 보상 시뮬레이션은 게임 v0.6.2 기준 2026-12-09 생성본입니다. 원본 사이트의 현행 게임 버전 v0.6.292(2026-12-21 기준)와 차이가 있으므로, 최신 버전의 보상·밸런스에서 동일한 결과가 재현된다고 보장할 수 없습니다.</p>
 <section class="panel">
  <div class="grid">
   <label class="field">상대 타입<select id="type"></select></label>
@@ -102,5 +101,6 @@ details summary{cursor:pointer;font-weight:600;padding:5px 0}
 </section>
 <p class="note">데이터 스냅샷: 게임 v0.6.2 · 빌드 cf7808a773 · 2026-12-09 생성. 타입별 파티는 원본 시뮬레이션 데이터이며 실제 계정의 보유 포켓몬·맛·랭크·메가진화 해금 상황에 따라 달라질 수 있습니다. 이 페이지는 과거 스냅샷을 조회하며 실시간 게임 상태를 반영하지 않습니다.</p>
 </main>
+<footer class="band"><span>비공식 팬 사이트 · 자료 <a href="https://eeeeeeeedison.github.io/pokecatch-online-guide/en/" target="_blank" rel="noreferrer">원본 공개 가이드</a></span><a href="../guides/index.html">그 외 자료</a></footer>
 <script src="../pokemon-images.js"></script><script src="candy-factory.js"></script>
 </body></html>
