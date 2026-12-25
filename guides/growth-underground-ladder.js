@@ -1,4 +1,4 @@
-const caveNames={flooded:"침수 동굴",volcanic:"화산 동굴",crystal:"수정 동굴",dark:"어둠 동굴",ancient:"고대 동굴",galleries:"갤러리 통로"};
+const caveNames={flooded:"침수 동굴",volcanic:"화산 동굴",crystal:"수정 동굴",dark:"어둠 동굴",ancient:"고대 동굴",galleries:"갱도"};
 const rankNames=["기초 파티","초기 강화","중급 강화","상급 강화","고급 강화","최종 강화"];
 const escL=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 (async()=>{

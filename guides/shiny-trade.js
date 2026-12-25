@@ -1,7 +1,7 @@
 (() => {
  const $=s=>document.querySelector(s);
  const TIERS=["common","uncommon","rare"];
- const TIER_NAMES={common:"일반",uncommon:"희귀",rare:"레어"};
+ const TIER_NAMES={common:"흔함",uncommon:"조금 드묾",rare:"드묾"};
  const REGION_NAMES={kanto:"관동",johto:"성도",hoenn:"호연",sinnoh:"신오",unova:"하나",kalos:"칼로스"};
  const QUEST_IDS=new Set([442,479,610,611,612,636,637]);
  const DAY_ITEMS=new Set([113,196,315,448]);

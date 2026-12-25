@@ -142,6 +142,51 @@ export function shinyPlan(shiny,box,dex){
   return {next:items.filter(i=>!i.have),done:items.filter(i=>i.have).length,total:items.length};
 }
 
+// 교환으로 영입할 이로치. 하루 교환 한도만큼 등급별로 고른다. 진화 전 단계는 등급이 낮을 때가 많아 한도가 넉넉한 등급으로 받는다.
+export const TRADE_LIMITS={rare:1,uncommon:2,common:5};
+export function tradePlan({shiny,market,grid,box,dex,limits=TRADE_LIMITS}){
+  const byName=new Map([...dex.byId.values()].filter(p=>p.category==='regular').map(p=>[p.name,p]));
+  const mine=new Set((box?.mons||[]).filter(m=>m.shiny).flatMap(m=>[m.id,grid.baseById[m.id]??m.id])),known=new Set([...mine,...(box?.shinyDex||[])].map(id=>grid.baseById[id]??id));
+  const banned=new Set([...market.noShiny,...market.quest]),tradable=p=>p?.category==='regular'&&p.rarity in limits&&!banned.has(p.id);
+  const regions=grid.regions.map(r=>({key:r.key,ids:new Set(r.baseIds.filter(id=>dex.byId.get(id)?.rarity in limits&&!market.quest.includes(id)))})),regionOf=id=>regions.find(r=>r.ids.has(id));
+  const count=r=>[...r.ids].filter(id=>known.has(id)).length,step=(r,n)=>Math.floor(n*10/r.ids.size);
+  // 통신교환 진화는 받는 순간 일어나서 진화 전 모습은 도감에 남지 않는다.
+  const paths=(p,arrival=true)=>[[p.id],...(p.evolvesTo||[]).flatMap(e=>{const to=byName.get(e.name);return to&&tradable(to)?paths(to,false).map(rest=>arrival&&/Link Cable/i.test(e.condition)?rest:[p.id,...rest]):[];})];
+  const priority=new Map(shiny.items.map(i=>[i.id,i])),roots=[...dex.byId.values()].filter(tradable),picks=[],left={...limits};
+  const family=id=>dex.earlier(id).at(-1)??id,used=new Set();
+  const add=(p,path,item)=>{
+    const added=path.filter(id=>regionOf(id)&&!known.has(id));
+    left[p.rarity]--;used.add(family(p.id));
+    const r=regionOf(added[0]??p.id),before=r?step(r,count(r)):0;
+    for(const id of added)known.add(id);
+    const now=r?count(r):0,after=r?step(r,now):0;
+    picks.push({id:p.id,rarity:p.rarity,goal:path.at(-1),added,item:item??null,region:r?.key??null,bonus:after*2,up:(after-before)*2,need:r&&after<10?Math.ceil((after+1)*r.ids.size/10)-now:0});
+  };
+  // 1) 여러 콘텐츠에 쓰이는 이로치부터. 이미 같은 계열 이로치가 있으면 진화시키면 되니 넘어간다.
+  const order=['common','uncommon','rare'];
+  for(const item of [...priority.values()].sort((a,b)=>b.score-a.score)){
+    if(mine.has(item.id)||dex.earlier(item.id).some(id=>mine.has(id))||used.has(family(item.id)))continue;
+    const ways=roots.filter(p=>left[p.rarity]>0).map(p=>({p,path:paths(p).find(x=>x.at(-1)===item.id)})).filter(w=>w.path)
+      .sort((a,b)=>order.indexOf(a.p.rarity)-order.indexOf(b.p.rarity)||b.path.length-a.path.length);
+    if(ways[0])add(ways[0].p,ways[0].path,item);
+  }
+  // 2) 남은 자리는 이로치 도감을 가장 많이 채우는 포켓몬으로. 같으면 다음 보너스가 가까운 지방부터.
+  for(const rarity of ['rare','uncommon','common'])while(left[rarity]>0){
+    let best=null;
+    for(const p of roots){
+      if(p.rarity!==rarity||used.has(family(p.id)))continue;
+      for(const path of paths(p)){
+        const gain=path.filter(id=>regionOf(id)&&!known.has(id)).length;if(!gain)continue;
+        const r=regionOf(path.find(id=>regionOf(id)&&!known.has(id))),n=count(r),s=step(r,n),need=s>=10?999:Math.ceil((s+1)*r.ids.size/10)-n;
+        if(!best||gain>best.gain||gain===best.gain&&(need<best.need||need===best.need&&path.length<best.path.length))best={p,path,gain,need};
+      }
+    }
+    if(!best)break;
+    add(best.p,best.path,null);
+  }
+  return ['common','uncommon','rare'].map(rarity=>({rarity,limit:limits[rarity],picks:picks.filter(p=>p.rarity===rarity)}));
+}
+
 export function legendPlan({snowball,bosses,owned,dex,firstTeam=null}){
   const plans=[snowball.mainSteps,...snowball.plans.map(p=>p.mainSteps)],normal=new Map(bosses.map(b=>[b.foeId,b.normal?.top5||[]]));
   const steps=snowball.mainSteps.map(s=>({...s,owned:owned.has(s.foeId),blockedBy:s.prereqs.map(p=>p.id).filter(id=>!owned.has(id))}));
@@ -171,7 +216,7 @@ export function eliteMember(id,owned,dex){
   const fed=Object.entries(mine?.up||{}).sort((a,b)=>b[1]-a[1])[0];
   return {...m,stat:fed&&fed[1]>=FULL_TASTE?fed[0]:stat,need:{level:m.state!=='ready',taste:!(fed&&fed[1]>=FULL_TASTE),rank:(mine?.rank??0)<ELITE_GOAL_RANK}};
 }
-// 시뮬레이터 입력. goal이면 Lv.100, 맛 보정, 랭크 1까지 키운 상태로 만든다.
+// 시뮬레이터 입력. goal이면 Lv.100, 맛 취향, 랭크 1까지 키운 상태로 만든다.
 export function simMember(m,goal=false){
   const mine=m.state==='evolve'?null:m.mine,taste=m.need?.taste===false||goal?m.stat:'',penalty=mine?.h&&mine.h!==taste?mine.h:taste==='spa'?'atk':'spa';
   return {id:m.id,level:goal?100:mine?.level??100,rank:goal?Math.max(ELITE_GOAL_RANK,mine?.rank??0):mine?.rank??0,shiny:!!mine?.shiny,shinyBonus:0,

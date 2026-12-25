@@ -32,7 +32,7 @@ function normalize(input){
   if(!Number.isSafeInteger(id)||id<=0||!Number.isInteger(level)||level<1||level>100||!Number.isInteger(rank)||rank<0||rank>db.maxRank||typeof m.shiny!=="boolean"||typeof m.away!=="boolean"||!["box","under","daycare"].includes(m.source))throw Error((i+1)+"번째 포켓몬의 ID·레벨·랭크·보관 정보가 올바르지 않습니다.");
   const up=m.up&&typeof m.up==="object"&&!Array.isArray(m.up)?m.up:{},h=m.h||"";
   if(h!==""&&!stats.includes(h))throw Error((i+1)+"번째 포켓몬의 싫어하는 맛 능력치가 올바르지 않습니다.");
-  if(Object.keys(up).length>boxRules.taste.raised||Object.entries(up).some(([k,v])=>!stats.includes(k)||k===h||!Number.isFinite(v)||v<=0||v>boxRules.taste.max))throw Error((i+1)+"번째 포켓몬의 맛 보정 정보가 올바르지 않습니다.");
+  if(Object.keys(up).length>boxRules.taste.raised||Object.entries(up).some(([k,v])=>!stats.includes(k)||k===h||!Number.isFinite(v)||v<=0||v>boxRules.taste.max))throw Error((i+1)+"번째 포켓몬의 맛 취향 정보가 올바르지 않습니다.");
   const ban=Array.isArray(m.ban)?[...new Set(m.ban)]:[];
   if(ban.some(k=>typeof k!=="string"||!Object.hasOwn(db.moves,k)))throw Error((i+1)+"번째 포켓몬의 기술 비활성화 정보가 올바르지 않습니다.");
   return{id,level,rank,shiny:m.shiny,source:m.source,...Object.hasOwn(boxRules.pools,m.region)&&{region:m.region},away:m.away,up:{...up},h,ban};
@@ -42,7 +42,7 @@ function normalize(input){
  let underground;
  if(data.underground!==undefined){const u=data.underground;if(!u||!Number.isInteger(u.extra)||u.extra<0||u.extra>3||!Number.isInteger(u.slots)||u.slots<1+u.extra||u.slots>4||!Number.isInteger(u.best)||u.best<0||u.best>targets.underground.cap)throw Error("지하통로 진행 정보가 올바르지 않습니다.");underground={extra:u.extra,slots:u.slots,best:u.best}}
  const factoryIndices=data.factoryIndices??[];
- if(!Array.isArray(factoryIndices)||factoryIndices.some(i=>!Number.isInteger(i)||!mons[i]||mons[i].source!=="box"))throw Error("사탕공장 점유 정보가 올바르지 않습니다.");
+ if(!Array.isArray(factoryIndices)||factoryIndices.some(i=>!Number.isInteger(i)||!mons[i]||mons[i].source!=="box"))throw Error("사탕 공장 점유 정보가 올바르지 않습니다.");
  return{format:"pc-box-1",mons,shinyDex:[...new Set(data.shinyDex)],autoSwitch:data.autoSwitch,...underground&&{underground},linkTo,factoryIndices:[...new Set(factoryIndices)]};
 }
 function render(){$("#undo").hidden=!localStorage.getItem(PREV_KEY);const mons=box?.mons||[],shiny=mons.filter(m=>m.shiny).length;$("#total").textContent=mons.length;$("#shiny").textContent=shiny;const q=$("#q").value.trim().toLowerCase(),f=$("#filter").value;const list=mons.map((m,i)=>({m,i,p:dex.find(x=>x.id===m.id)})).filter(({m,p})=>(!q||[p?.nameKo,p?.name,m.id,p?.num].join(" ").toLowerCase().includes(q))&&(f==="all"||(f==="shiny"?m.shiny:m.source===f)));$("#rows").innerHTML=list.map(({m,i,p})=>'<tr><td><div class="cell">'+window.pkImage(m.id,"",56,m.shiny)+'<div><b>'+esc(p?.nameKo||p?.name||("ID "+m.id))+'</b></div></div></td><td>'+m.level+'</td><td>R'+m.rank+'</td><td>'+(m.shiny?"★ 이로치":"일반")+'</td><td>'+esc(sourceName[m.source]||m.source)+'</td></tr>').join("")||'<tr><td colspan="5">검색 결과가 없습니다.</td></tr>';}

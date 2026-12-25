@@ -4,10 +4,10 @@ import {track} from "./progress.mjs";
 import {$,BOX_KEY,dex,dexLink,esc,readBox,tone} from "./site-common.mjs";
 
 const STATE_KEY="pokecatch-underground-v1";
-const CAVES={flooded:["침수 동굴","water"],volcanic:["화산 동굴","fire"],crystal:["수정 동굴","ice"],dark:["어둠 동굴","ghost"],ancient:["고대 동굴","dragon"],galleries:["갤러리 통로","normal"]};
-// 재화. 주얼은 같은 등급 지오드 하나를 하나로 센다. 가격은 조각으로 살 때 값이다.
+const CAVES={flooded:["침수 동굴","water"],volcanic:["화산 동굴","fire"],crystal:["수정 동굴","ice"],dark:["어둠 동굴","ghost"],ancient:["고대 동굴","dragon"],galleries:["갱도","normal"]};
+// 재화. 주얼은 같은 등급 원석 하나를 하나로 센다. 가격은 조각으로 살 때 값이다.
 const amount=i=>plan=>plan.geodes[i];
-const GOALS={eq:["전체 (조각으로 환산)","조각",p=>p.eq],g2:["희귀 주얼 (조각 340개)","희귀 주얼",amount(2)],g1:["고급 주얼 (조각 170개)","고급 주얼",amount(1)],g0:["일반 주얼 (조각 100개)","일반 주얼",amount(0)],g3:["전설 주얼 (조각 1,000개)","전설 주얼",amount(3)],g4:["최상급 주얼 (조각 5,000개)","최상급 주얼",amount(4)],shards:["조각","조각",p=>p.shards]};
+const GOALS={eq:["전체 (조각으로 환산)","조각",p=>p.eq],g2:["드문 주얼 (조각 340개)","드문 주얼",amount(2)],g1:["조금 드문 주얼 (조각 170개)","조금 드문 주얼",amount(1)],g0:["흔한 주얼 (조각 100개)","흔한 주얼",amount(0)],g3:["전설의 주얼 (조각 1,000개)","전설의 주얼",amount(3)],g4:["지존의 주얼 (조각 5,000개)","지존의 주얼",amount(4)],shards:["조각","조각",p=>p.shards]};
 const saved=(()=>{try{return JSON.parse(localStorage.getItem(STATE_KEY))||{}}catch{return {}}})();
 const state={caves:Array.isArray(saved.caves)?saved.caves.filter(k=>CAVES[k]):[],goal:GOALS[saved.goal]?saved.goal:"eq",by:["hour","day"].includes(saved.by)?saved.by:"mix"};
 const save=()=>{try{localStorage.setItem(STATE_KEY,JSON.stringify(state))}catch{}};
@@ -49,7 +49,7 @@ function draw(){
   const waves=[];for(const t of plan.trips)(waves[t.wave]??=[]).push(t);
   const member=k=>{const m=box.mons[Number(k.split(":")[1])];return '<a class="slot" href="'+dexLink(m.id)+'">'+window.pkImage(m.id,dex.name(m.id),84,m.shiny)+"<b>"+esc(dex.name(m.id))+"</b><small>Lv."+m.level+" · 랭크 "+m.rank+"</small></a>"};
   const order='<section><h2>오늘 보낼 순서</h2><p class="muted">'+shown.start+"층에서 시작해요. 한 번에 보낸 팀이 모두 돌아오면 다음 팀들을 보내세요. 같은 포켓몬은 하루에 한 번만 써요.</p>"+waves.filter(Boolean).map((w,i)=>'<div class="wave"><h3>'+(i+1)+"번째 <small>"+(i?"시작하고 약 "+span(w[0].start)+" 뒤":"지금")+'</small></h3><div class="trips">'+w.map(t=>'<article class="trip" style="--c:'+window.pkTone([CAVES[t.theme][1]])+'"><h4>'+CAVES[t.theme][0]+"</h4><p>약 "+Math.round(t.meanFloor)+"층까지 · "+span(t.minutes)+'</p><div class="party three">'+t.order.map(member).join("")+"</div></article>").join("")+"</div></div>").join("")+"</section>";
-  $("#plan").innerHTML=(plan.count<trips?'<p class="notice">보낼 수 있는 포켓몬이 모자라 하루 '+trips+"번 중 "+plan.count+"번만 짰어요.</p>":"")+table+order+'<p class="source">게임 v'+targets.version+" 규칙과 보상 확률로 내 Box의 팀을 싸워 보게 한 결과예요. 걸리는 시간은 어림값이고, 주얼은 같은 등급 지오드 하나를 하나로 셌어요. 게임에서 직접 재 본 값은 아니에요.</p>";
+  $("#plan").innerHTML=(plan.count<trips?'<p class="notice">보낼 수 있는 포켓몬이 모자라 하루 '+trips+"번 중 "+plan.count+"번만 짰어요.</p>":"")+table+order+'<p class="source">게임 v'+targets.version+" 규칙과 보상 확률로 내 Box의 팀을 싸워 보게 한 결과예요. 걸리는 시간은 어림값이고, 주얼은 같은 등급 원석 하나를 하나로 셌어요. 게임에서 직접 재 본 값은 아니에요.</p>";
 }
 function stop(){for(const w of workers)w.terminate();workers=[];busy=false}
 function compute(){

@@ -11,7 +11,7 @@ function name(id){return dex.find(p=>p.id===id)?.nameKo||"ID "+id;}
 function render(){
  const q=$("#q").value.trim().toLowerCase(),r=$("#region").value;
  const a=data.filter(x=>(!r||x.region===r)&&(!q||[x.nameKo,x.nameEn,x.location,x.region,x.weather,x.unlock,x.unlockEn,x.num].join(" ").toLowerCase().includes(q)));
- $("#count").textContent=a.length+" / "+data.length+"개 전설 구역";
+ $("#count").textContent=a.length+" / "+data.length+"개 전설의 구역";
  $("#rows").innerHTML=a.map(x=>'<tr><td>'+esc(x.region)+'</td><td>'+window.pkImage(x.num,x.nameKo,58)+'<b>'+esc(x.nameKo)+'</b><small>'+esc(x.nameEn)+' · #'+x.num+'</small></td><td>'+esc(x.locationKo||x.location)+'</td><td>'+esc(x.weather)+'<small>'+esc(x.weatherEn)+'</small></td><td>'+esc(x.unlock)+'<details><summary>원문 조건</summary><small>'+esc(x.unlockEn)+'</small></details></td></tr>').join("")||'<tr><td colspan="5">검색 결과가 없습니다.</td></tr>';
 }
 function renderExtras(){

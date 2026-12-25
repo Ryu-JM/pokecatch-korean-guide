@@ -11,7 +11,7 @@ export function canFarm(route,cleared){
   const now=regionOf(Math.min(LAST_CHAPTER,cleared+1));
   return now.key===route.region&&cleared>=route.end&&cleared<LEAGUE_END[route.region];
 }
-// 자료는 랭크 0과 완전히 키운 상태(랭크 5, 맛 보정 최대) 두 가지뿐이라, 그 사이는 랭크 0 기준으로 본다.
+// 자료는 랭크 0과 완전히 키운 상태(랭크 5, 맛 취향 최대) 두 가지뿐이라, 그 사이는 랭크 0 기준으로 본다.
 export function farmMember(id,route,owned,dex){
   const m=eliteMember(id,owned,dex),full=route.tier==='full',mine=m.state==='evolve'?null:m.mine;
   const fed=Math.max(0,...Object.values(mine?.up||{}));

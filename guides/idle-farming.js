@@ -4,7 +4,7 @@ const reg={kanto:"관동",johto:"성도",hoenn:"호연",sinnoh:"신오",unova:"�
 function nm(id){return dex.find(p=>p.id===id)?.nameKo||"ID "+id}
 function mean(x){return x?.mean??0}
 function fmt(x){return Math.round(x||0).toLocaleString("ko-KR")}
-function tierLabel(x){return x.tier==="full"?"R5 · 맛 보정 최대":(String(x.tier||"").toUpperCase()||"랭크 정보 없음")}
+function tierLabel(x){return x.tier==="full"?"R5 · 맛 취향 최대":(String(x.tier||"").toUpperCase()||"랭크 정보 없음")}
 function esc(x){return String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function mainMetric(x,s,kind){if(kind==="exp")return mean(x[s].partyXp);if(kind==="gold")return mean(x[s].direct);if(kind==="berry")return mean(x[s].berryExpected);return mean(x[s].souls)}
 function metricLabel(kind){return kind==="exp"?"파티 경험치":kind==="gold"?"시간당 골드 수익":kind==="berry"?"시간당 벨루열매":"시간당 영혼 획득"}

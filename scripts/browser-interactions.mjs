@@ -178,7 +178,7 @@ try {
   assert.equal(await page.locator("[data-start]").count(), 3, "Only unlocked start floors should be compared");
   await page.locator("#goal").selectOption("g2");
   await page.locator("#by").selectOption("day");
-  assert.match(await page.locator("#hero").innerText(), /층부터[\s\S]*희귀 주얼/, "The recommendation should name the floor and the resource");
+  assert.match(await page.locator("#hero").innerText(), /층부터[\s\S]*드문 주얼/, "The recommendation should name the floor and the resource");
   // Daily teams: the candy factory and the bloc boss fill in after the page is shown.
   await page.addInitScript(() => localStorage.setItem("pokecatch-roadmap-v1", JSON.stringify({ cleared: 102 })));
   await page.goto(base + "roadmap.html?interaction-smoke=2", { waitUntil: "domcontentloaded" });

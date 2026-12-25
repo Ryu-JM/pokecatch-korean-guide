@@ -5,7 +5,7 @@ const D={version:"0.6.01",rankTable:[
 {rank:4,totalGems:10,statPct:"+74.9%",xpMult:"×5.06"},
 {rank:5,totalGems:15,statPct:"+101.1%",xpMult:"×7.59"}],
 pools:[
-{name:"전설 주얼",rarity:"전설",items:[
+{name:"전설의 주얼",rarity:"전설",items:[
 {rank:1,tier:"S",id:250,name:"칠색조",score:100,plan:"초기 R2(주얼 3개) → 최종 R5(누적 15개)",tip:"두 타입 모두 활용 가능. 보유 주얼 수에 맞춰 투자"},
 {rank:2,tier:"S",id:64602,name:"큐레무",score:82,plan:"초기 R2(주얼 3개) → 최종 R5(누적 15개)",tip:"얼음 주얼을 우선 사용하고 부족한 드래곤 주얼은 아끼기"},
 {rank:3,tier:"S",id:643,name:"레시라무",score:67,plan:"초기 R2(주얼 3개) → 최종 R5(누적 15개)",tip:"불꽃 주얼을 우선 사용하고 드래곤 주얼은 아끼기"},
@@ -18,7 +18,7 @@ pools:[
 {rank:10,tier:"A",id:483,name:"디아루가",score:45,plan:"초기 R2(주얼 3개) → 최종 R4(누적 10개)",tip:"강철 주얼을 우선 사용하고 드래곤 주얼은 아끼기"},
 {rank:11,tier:"A",id:486,name:"레지기가스",score:42,plan:"초기 R2(주얼 3개) → 최종 R4(누적 10개)",tip:""},
 {rank:12,tier:"A",id:647,name:"케르디오",score:40,plan:"초기 R2(주얼 3개) → 최종 R4(누적 10개)",tip:"격투 주얼을 우선 사용하고 물 주얼은 아끼기"}]},
-{name:"희귀 주얼",rarity:"희귀",items:[
+{name:"드문 주얼",rarity:"드묾",items:[
 {rank:1,tier:"S",id:289,name:"게을킹",score:100,plan:"초기 R2(주얼 3개) → 최종 R5(누적 15개)",tip:""},
 {rank:2,tier:"S",id:248,name:"마기라스",score:100,plan:"초기 R2(주얼 3개) → 최종 R5(누적 15개)",tip:"악 주얼을 우선 사용하고 바위 주얼은 아끼기"},
 {rank:3,tier:"S",id:409,name:"램펄드",score:97,plan:"초기 R2(주얼 3개) → 최종 R5(누적 15개)",tip:""},
@@ -31,7 +31,7 @@ pools:[
 {rank:10,tier:"A",id:442,name:"화강돌",score:55,plan:"초기 R2(주얼 3개) → 최종 R3(누적 6개)",tip:"두 타입 모두 활용 가능. 보유 주얼 수에 맞춰 투자"},
 {rank:11,tier:"A",id:376,name:"메타그로스",score:52,plan:"초기 R2(주얼 3개) → 최종 R5(누적 15개)",tip:"두 타입 모두 활용 가능. 보유 주얼 수에 맞춰 투자"},
 {rank:12,tier:"A",id:468,name:"토게키스",score:49,plan:"초기 R2(주얼 3개) → 최종 R5(누적 15개)",tip:""}]},
-{name:"일반 주얼",rarity:"일반",items:[
+{name:"조금 드문 주얼",rarity:"조금 드묾",items:[
 {rank:1,tier:"S",id:589,name:"슈바르고",score:100,plan:"초기 R2(주얼 3개) → 최종 R5(누적 15개)",tip:"벌레 주얼을 우선 사용하고 강철 주얼은 아끼기"},
 {rank:2,tier:"S",id:464,name:"거대코뿌리",score:71,plan:"초기 R2(주얼 3개) → 최종 R5(누적 15개)",tip:"땅 주얼을 우선 사용하고 바위 주얼은 아끼기"},
 {rank:3,tier:"S",id:609,name:"샹델라",score:55,plan:"초기 R2(주얼 3개) → 최종 R5(누적 15개)",tip:""},
