@@ -49,12 +49,13 @@ export function* searchParty({kind,mode,spots,mons,trainees,baseExp,calibration}
   // 능력치와 랭크로 먼저 추리고, 한 마리로 돌린 결과가 좋은 순서로 조합한다.
   const power=m=>m.power*1.15**m.rank*(m.taste?1.1:1),picked=[...mons].sort((a,b)=>power(b)-power(a)).slice(0,48);
   const width=kind==='exp'?6:4,found=[],ones=[];
-  for(const [i,m] of picked.entries()){ones.push(run([m],spots[0],3));if(i%8===7)yield .5*(i+1)/picked.length;}
+  for(const [i,m] of picked.entries()){ones.push(run([m],spots[0],3));if(i%2)yield .5*(i+1)/picked.length;}
   const solo=top(ones,16),pool=solo.map(r=>r.team[0]);
   let layer=solo.slice(0,width);found.push(...solo.slice(0,8));
   for(let n=2;n<=slots;n++){
     const seen=new Set(),rows=[];
-    for(const r of layer)for(const m of pool){
+    for(const [i,r] of layer.entries())for(const [j,m] of pool.entries()){
+      if(j%6===5)yield .5+.25*(n-2+(i+j/pool.length)/layer.length)/(slots-1);
       if(r.team.some(x=>x.num===m.num))continue;
       const team=[...r.team,m],key=team.map(x=>x.id).sort((a,b)=>a-b).join();
       if(!seen.has(key)){seen.add(key);rows.push(run(team,spots[0],3));}
@@ -64,6 +65,8 @@ export function* searchParty({kind,mode,spots,mons,trainees,baseExp,calibration}
   // 후보를 모든 장소에서 다시 계산한 뒤, 상위 조합만 길게 돌려 확정한다.
   const short=top(found,8),all=[];
   for(const [i,s] of spots.entries()){all.push(...top(short.map(r=>run(r.team,s,12)),2));yield .75+.15*(i+1)/spots.length;}
-  const sure=top(top(all,12).map(r=>run(r.team,r.spot,96)),12),seen=new Set();
+  const last=top(all,12),long=[];
+  for(const [i,r] of last.entries()){long.push(run(r.team,r.spot,96));yield .9+.1*(i+1)/last.length;}
+  const sure=top(long,12),seen=new Set();
   return sure.filter(r=>{const k=r.spot.chapter;return !seen.has(k)&&seen.add(k);});
 }

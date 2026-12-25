@@ -105,10 +105,10 @@ try {
   const sinnohChampion=sinnoh.locator('.chapter[data-search*="65"]');
   await sinnohChampion.waitFor({state:"attached"});
   await ensureOpen(sinnohChampion);
-  assert.ok((await sinnohChampion.innerText()).includes("월드 보스 해금"),"Sinnoh League clear at chapter 65 should unlock the World Boss");
+  assert.ok((await sinnohChampion.innerText()).includes("월드보스 해금"),"Sinnoh League clear at chapter 65 should unlock the World Boss");
   const sinnohPost=sinnoh.locator('.chapter[data-search*="66"]');
   await ensureOpen(sinnohPost);
-  assert.ok(!(await sinnohPost.innerText()).includes("월드 보스 해금"),"Stark Mountain chapter 66 must not be labeled as the World Boss unlock");
+  assert.ok(!(await sinnohPost.innerText()).includes("월드보스 해금"),"Stark Mountain chapter 66 must not be labeled as the World Boss unlock");
   await page.locator("#chapter-search").fill("하나");
   const unovaPanel=page.locator("#region-list .region-panel").nth(4);
   await ensureOpen(unovaPanel);
@@ -122,7 +122,7 @@ try {
   const kalosChampion=kalos.locator('.chapter[data-search*="101"]');
   await kalosChampion.waitFor({state:"attached"});
   await ensureOpen(kalosChampion);
-  assert.ok((await kalosChampion.innerText()).includes("사탕 공장 2회/일") && (await kalosChampion.innerText()).includes("챕터 메가 레이드"),"Kalos League clear at chapter 101 should unlock the second Candy Factory run and Chapter Mega Raids");
+  assert.ok((await kalosChampion.innerText()).includes("사탕공장 2회/일") && (await kalosChampion.innerText()).includes("챕터 메가 레이드"),"Kalos League clear at chapter 101 should unlock the second Candy Factory run and Chapter Mega Raids");
   const kalosPost=kalos.locator('.chapter[data-search*="102"]');
   await ensureOpen(kalosPost);
   assert.ok(!(await kalosPost.innerText()).includes("챕터 메가 레이드"),"post-League chapter 102 must not be labeled as the Chapter Mega Raid unlock");
@@ -200,13 +200,13 @@ try {
   assert.ok((await page.locator("#elite-roadmap").innerText()).includes("최신 63종 · 구버전 보완 4종"),"elite panel should disclose mixed source versions");
   await page.locator("#rm-elite-tier").selectOption("1");
   assert.ok(await page.locator("#rm-elite-result .party .mon-card").count()>=6,"elite challenge should render recommended teams");
-  assert.ok((await page.locator("#elite-roadmap").innerText()).includes("정예 I·II·IV·V 첫 승리"),"elite rewards should follow the current four-gem and V-frame rules");
-  assert.ok((await page.locator("#elite-roadmap").innerText()).includes("정예 V 첫 승리"),"shiny legendary challenge should require Elite V across all legendary areas");
+  assert.ok((await page.locator("#elite-roadmap").innerText()).includes("엘리트 I·II·IV·V 첫 승리"),"elite rewards should follow the current four-gem and V-frame rules");
+  assert.ok((await page.locator("#elite-roadmap").innerText()).includes("엘리트 V 첫 승리"),"shiny legendary challenge should require Elite V across all legendary areas");
   await page.locator("#rm-elite-region").selectOption("unova");
   for (const id of ["64901","64902","64903","64904"]) {
     await page.locator("#rm-elite-boss").selectOption(id);
     await page.locator("#rm-elite-tier").selectOption("1");
-    assert.ok((await page.locator("#rm-elite-result").innerText()).includes("기본 게노세크트의 정예 모드를 먼저 클리어"),
+    assert.ok((await page.locator("#rm-elite-result").innerText()).includes("기본 게노세크트의 엘리트 모드를 먼저 클리어"),
       "Genesect cassette form "+id+" should explain that it has no independent Elite mode");
   }
   await page.locator("#rm-elite-tier").selectOption("normal");
@@ -221,7 +221,7 @@ try {
   assert.ok((await page.locator("#rm-mega-raid-panel").innerText()).includes("보스 오라가 적용되지 않습니다"),"Tuesday Legendary Mega Raids should disclose no Boss Aura");
   await ensureOpen(page.locator("#rm-boss-aura-panel"));
   assert.ok((await page.locator("#rm-boss-aura-panel").innerText()).includes("보스 HP 배율 A"),"Boss Aura reference should include its HP formula");
-  assert.ok((await page.locator("#rm-boss-aura-panel").innerText()).includes("월드 보스 실드 단계"),"Boss Aura reference should distinguish shield and capture phases");
+  assert.ok((await page.locator("#rm-boss-aura-panel").innerText()).includes("월드보스 실드 단계"),"Boss Aura reference should distinguish shield and capture phases");
   await page.locator("#rm-mega-raid-boss").selectOption("71501");
   await page.locator("#rm-mega-raid-tier").selectOption("capture");
   assert.equal(await page.locator("#rm-mega-raid-result .party .mon-card").count(),18,"legendary mega raid should render capture teams");
@@ -260,7 +260,7 @@ try {
   assert.ok(!towerText.includes("성장 계획"),"conquest roadmap must not embed the separate growth route plan");
   await ensureOpen(endgameStages.nth(5));
   await page.waitForFunction(()=>document.querySelectorAll("#shiny-endgame-roadmap .rm-tile").length===12,{},{timeout:30000});
-  assert.ok((await page.locator("#shiny-endgame-roadmap").innerText()).includes("각 보스의 정예 V"),"shiny capture should require the final stage of every Legendary Mega Raid");
+  assert.ok((await page.locator("#shiny-endgame-roadmap").innerText()).includes("각 보스의 엘리트 V"),"shiny capture should require the final stage of every Legendary Mega Raid");
   assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
 
   assert.equal(await page.locator('#growth a[href="../underground.html"]').count(),1,"roadmap should link to the daily underground dispatch planner");

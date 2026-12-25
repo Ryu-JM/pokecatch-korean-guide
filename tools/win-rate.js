@@ -144,7 +144,7 @@ $("#start").addEventListener("click",()=>{
   const worker=new Worker(new URL("../engine/utils/winRate.worker.mjs",import.meta.url),{type:"module"});activeWorker=worker;
   worker.onmessage=({data})=>{
    if(activeWorker!==worker)return;
-   if(data.progress){const p=data.progress;$("#bar").style.width=(100*p.done/input.runs)+"%";$("#status").textContent=p.done.toLocaleString()+" / "+input.runs.toLocaleString()+"회 진행";}
+   if(data.progress){const p=data.progress;$("#bar").style.width=(100*p.done/input.runs)+"%";$("#status").textContent=Math.floor(100*p.done/input.runs)+"% · "+p.done.toLocaleString()+" / "+input.runs.toLocaleString()+"회 진행";}
    else if(data.result){
     const r=data.result;$("#output").hidden=false;$("#rate").textContent=(r.rate*100).toFixed(2)+"%";
     $("#damage").textContent=Math.round(r.avgDamage).toLocaleString();$("#stage").textContent=r.avgStage.toFixed(2);$("#turns").textContent=r.avgTurns.toFixed(2);

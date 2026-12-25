@@ -20,14 +20,23 @@ export function unit(m,tier,boost,scale=1,enemy=false){
 }
 
 const factor=(type,types)=>types.reduce((f,t)=>f*(db.chart[type]?.[t]??1),1);
+// Type multipliers per defender typing. The same few typings repeat for every floor.
+const typings=new Map();
+function against(types){
+  const key=types.join();
+  let row=typings.get(key);
+  if(!row)typings.set(key,row=Object.fromEntries(Object.keys(db.chart).map(type=>[type,factor(type,types)])));
+  return row;
+}
 function choices(a,b,weather,night,tower){
   const original=a;
   if(a.transform&&b.id!==a.id)a=a.transform(b.id);
   const damage=[],effects=[];
-  const base=(2*a.level/5+2)/50;
-  for(const move of [...a.moves,fallback]){
+  const base=(2*a.level/5+2)/50,row=against(b.types),gap=db.levelGap**(a.level-b.level);
+  for(let i=0;i<=a.moves.length;i++){
+    const move=a.moves[i]??fallback;
     if(move===fallback&&damage.length)break;
-    const eff=move.typeless?1:factor(move.type,b.types);
+    const eff=move.typeless?1:row[move.type]??factor(move.type,b.types);
     if(!eff)continue;
     if(!move.power){
       if(a===original&&move.effect&&!immunity[move.effect]?.has(b.id))effects.push(move);
@@ -38,7 +47,7 @@ function choices(a,b,weather,night,tower){
     const physical=move.cat==='phys';
     const slope=base*(physical?a.stats.atk/b.stats.def:a.stats.spa/b.stats.spd);
     const score=(slope*move.power+2)*boost*move.accuracy;
-    damage.push({move,eff,stab,slope,physical,score,towerBoost:tower?boost:undefined,mult:boost*db.levelGap**(a.level-b.level)});
+    damage.push({move,eff,stab,slope,physical,score,towerBoost:tower?boost:undefined,mult:boost*gap});
   }
   const main=damage.reduce((a,b)=>b.score>a.score?b:a);
   // At large level gaps even the best incoming attack can round down to zero.
@@ -47,6 +56,22 @@ function choices(a,b,weather,night,tower){
   const expected=(tower?Math.max(1,hit):hit)*main.move.accuracy;
   const turns=Math.max(1,b.max/Math.max(0.001,expected));
   return {damage,effects,main,turns};
+}
+const named=(opts,key)=>opts.damage.find(x=>!x.move.typeless&&x.move.key===key);
+// The middle same-type attack by power, without repeats.
+function middleStab(opts){
+  const stab=[];
+  for(const x of opts.damage)if(x.stab&&!stab.some(v=>v.move.key===x.move.key))stab.push(x);
+  return stab.length<2?stab[0]:stab.sort((a,b)=>a.move.power-b.move.power)[(stab.length-1)>>1];
+}
+// The weakest attack besides the main one, off-type before same-type.
+function weakest(opts){
+  let low;
+  for(const x of opts.damage){
+    if(x===opts.main||x.move.typeless)continue;
+    if(!low||(x.stab===low.stab?x.move.power<low.move.power:!x.stab))low=x;
+  }
+  return low;
 }
 function prepareGroup(group,model,offset,matchups){
   const {allies,tier,zone,boss,condition:q}=model;
@@ -66,12 +91,9 @@ function prepareGroup(group,model,offset,matchups){
     mon.elite=tier;
     const matchup=a=>{
       const out=choices(a,mon,weather,q.night,model.tower),incoming=choices(mon,a,weather,q.night,model.tower);
-      const pool=incoming.damage.filter(x=>!x.move.typeless);
-      const stab=pool.filter((x,i)=>x.stab&&pool.findIndex(v=>v.move.key===x.move.key)===i).sort((a,b)=>a.move.power-b.move.power);
-      const other=pool.filter(x=>x!==incoming.main).sort((a,b)=>Number(a.stab)-Number(b.stab)||a.move.power-b.move.power);
-      const counter=pool.find(x=>x.move.key===model.counter)||
-        (zone&&!model.counter&&stab.length?stab[(stab.length-1)>>1]:other[0]??incoming.main);
-      return {out,incoming,counter,burst:pool.find(x=>x.move.key===model.burst),value:Math.log2(incoming.turns/out.turns)};
+      const counter=(model.counter&&named(incoming,model.counter))||
+        (zone&&!model.counter&&middleStab(incoming))||weakest(incoming)||incoming.main;
+      return {out,incoming,counter,burst:model.burst&&named(incoming,model.burst)||undefined,value:Math.log2(incoming.turns/out.turns)};
     };
     // Only compute pairs that actually enter the rotating six, even with a full Box.
     if(model.tower){

@@ -153,7 +153,7 @@ export function legendPlan({snowball,bosses,owned,dex,firstTeam=null}){
   const free=open.filter(s=>!s.blockedBy.length).sort((a,b)=>b.ready/b.members.length-a.ready/a.members.length||a.step-b.step);
   return {steps,next:free,blocked:open.filter(s=>s.blockedBy.length),done:steps.filter(s=>s.owned).length,total:steps.length};
 }
-// 지하 통로는 한 팀에 보석을 몰아준다. 랭크를 가장 많이 올려 둔 팀을 이어서 키우고, 같으면 더 깊이 가는 팀을 고른다.
+// 지하통로는 한 팀에 주얼을 몰아준다. 랭크를 가장 많이 올려 둔 팀을 이어서 키우고, 같으면 더 깊이 가는 팀을 고른다.
 export function cavePlan(sim,owned,dex,goalRank=4){
   const rows=sim.themes.flatMap(t=>t.stages.filter(s=>s.rank>=goalRank).map(s=>{
     const members=s.teamIds.map(id=>{const m=memberPlan(id,100,owned,dex),rank=m.state==='ready'||m.state==='train'?m.mine.rank:0;return {...m,rank,done:rank>=goalRank};});
@@ -162,7 +162,7 @@ export function cavePlan(sim,owned,dex,goalRank=4){
   }));
   return rows.sort((a,b)=>b.score-a.score||b.floor-a.floor)[0];
 }
-// 정예 승리로 얻는 폼은 보유 여부로 완료를 알 수 있다.
+// 엘리트 승리로 얻는 폼은 보유 여부로 완료를 알 수 있다.
 export const ELITE_FORM={elite_487_1:48701,elite_644_1:64601,elite_643_1:64602,elite_649_1:64903,elite_649_2:64901,elite_649_3:64902,elite_649_4:64904,elite_720_1:72001};
 // 추천 파티 자료는 예전 버전에서 계산한 것이라 승률은 쓰지 않는다. 후보 파티만 가져와 현재 엔진으로 다시 계산한다.
 export const ELITE_GOAL_RANK=1;
@@ -193,7 +193,7 @@ export function elitePlan(snowball,bosses,owned,dex){
   next.sort((a,b)=>Number(b.hasBoss)-Number(a.hasBoss)||a.work-b.work||a.elite-b.elite);
   return {next,all:rows,done:rows.filter(r=>r.done).length,total:rows.length};
 }
-// 계산한 승률로 도전할 정예를 고른다. 지금 이길 수 있으면 그 파티, 아니면 가장 적게 키워서 이길 수 있는 파티.
+// 계산한 승률로 도전할 엘리트를 고른다. 지금 이길 수 있으면 그 파티, 아니면 가장 적게 키워서 이길 수 있는 파티.
 export function pickElite(rows,min=80){
   const all=rows.flatMap(r=>r.options.map(o=>({...r,...o})));
   const rank=o=>o.hasBoss?(o.now??0)>=min?0:o.goal>=min?1:2:3;

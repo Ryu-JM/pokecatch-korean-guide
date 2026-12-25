@@ -55,7 +55,7 @@ assert.equal(new Set(elite.next.map(e=>e.id)).size,elite.next.length,'one tier p
 const strong=g.elitePlan(snowball,legend.bosses,g.indexBox([487,483,72481,471,675,289,248].map(id=>mon(id,100,{rank:1,up:{atk:16}}))),dex);
 assert.deepEqual([strong.next[0].id,strong.next[0].work],[487,0],'the elite the Box is ready for comes first');
 assert.ok(simulate({mode:'elite',target:487,tier:1,night:false,runs:1000,seed:1,team:strong.next[0].options[0].members.map(m=>g.simMember(m))}).rate>.8,'the goal state wins on the current engine');
-// 성장 계획 설정: 첫 전설 파티, 지하 통로 팀, 랭크 추천 규칙.
+// 성장 계획 설정: 첫 전설 파티, 지하통로 팀, 랭크 추천 규칙.
 const [conf,caves]=await Promise.all(['growth-plan','underground-growth-sim'].map(load)),first=conf.firstLegendTeam;
 for(const [foe,rate] of Object.entries(first.winRate)){
   const kind=snowball.mainSteps.find(s=>s.foeId===Number(foe)).kind,now=simulate({mode:kind==='roam'?'roam':'zone',target:Number(foe),tier:0,night:false,runs:1000,seed:9,team:first.ids.map(id=>g.simMember(g.memberPlan(id,100,g.indexBox([mon(id)]),dex)))}).rate*100;

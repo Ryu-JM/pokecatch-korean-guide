@@ -173,6 +173,7 @@ try {
   });
   await page.goto(base + "underground.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
   await page.locator('[data-cave="flooded"]').click();
+  await page.waitForFunction(() => /^[1-9]\d?%$/.test(document.querySelector("#hero .calc strong")?.textContent ?? ""), null, { polling: 20, timeout: 30000 });
   await page.waitForSelector("#plan .source", { timeout: 90000 });
   assert.equal(await page.locator("[data-start]").count(), 3, "Only unlocked start floors should be compared");
   await page.locator("#goal").selectOption("g2");
