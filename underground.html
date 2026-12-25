@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="내 Box로 오늘 지하통로에 보낼 팀과 시작 층을 추천합니다.">
+<title>지하통로 | PokeCatch 로드맵</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./roadmap.css">
+<link rel="stylesheet" href="./underground.css">
+</head>
+<body class="roadmap under">
+<header class="topbar"><a class="brand" href="./">PokeCatch 로드맵</a><nav aria-label="주요 메뉴"><a href="./">홈</a><a href="./roadmap.html">로드맵</a><a href="./shiny.html">이로치</a><a href="./strategies.html">파티</a><a href="./farming.html">방치</a><a href="./dex.html">도감</a><a href="./simulator.html">시뮬레이터</a></nav><a class="mybox" href="./tools/box.html" id="box-link">내 Box</a></header>
+<main id="underground">
+  <div id="cave-field" class="cave-field"><p><span>지금 게임에 보이는 동굴</span><span id="cave-count"></span></p><div id="caves" class="caves"></div></div>
+  <div class="setup">
+    <label><span>얻고 싶은 재화</span><select id="goal"></select></label>
+    <label><span>기준</span><select id="by"><option value="mix">시간당·하루 균형</option><option value="hour">시간당 많이</option><option value="day">하루에 많이</option></select></label>
+    <label><span>시간대</span><select id="night"><option value="false">낮</option><option value="true">밤</option></select></label>
+  </div>
+  <section id="hero" class="hero hue" aria-label="추천 시작 층" aria-live="polite"><h1>지하통로</h1><p>내 Box를 읽는 중이에요.</p></section>
+  <div id="plan"></div>
+</main>
+<footer class="band"><span>비공식 팬 사이트 · 자료 <a href="https://github.com/EEEEEEEEdison/pokecatch-online-guide" target="_blank" rel="noreferrer">원본 공개 가이드</a></span><a href="./guides/index.html">그 외 자료</a></footer>
+<noscript>이 페이지는 JavaScript가 필요합니다.</noscript>
+<script src="./pokemon-images.js"></script>
+<script type="module" src="./underground.js"></script>
+</body>
+</html>

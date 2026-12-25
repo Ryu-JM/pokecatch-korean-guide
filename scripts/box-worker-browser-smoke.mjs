@@ -20,38 +20,20 @@ const fixture = {
 };
 
 try {
-  await page.goto(base + "guides/underground-box.html?worker-smoke=1", { waitUntil: "domcontentloaded" });
-  await page.locator("#box-file").waitFor({ state: "visible" });
+  // Reject malformed imports, then import a real one through the Box page.
+  await page.goto(base + "tools/box.html?worker-smoke=1", { waitUntil: "domcontentloaded" });
+  const pick = (name, data) => page.locator("#file").setInputFiles({ name, mimeType: "application/json", buffer: Buffer.from(JSON.stringify(data)) });
+  await pick("invalid-box.json", { format: "wrong", mons: [] });
+  await page.waitForFunction(() => document.querySelector("#status")?.textContent.includes("가져오기 실패"));
+  page.once("dialog", dialog => dialog.accept());
+  await pick("synthetic-box.json", fixture);
+  await page.waitForFunction(() => document.querySelector("#status")?.textContent.includes("6마리를 가져왔어요"));
 
-  // Reject malformed imports before running the actual Worker.
-  await page.locator("#box-file").setInputFiles({
-    name: "invalid-box.json",
-    mimeType: "application/json",
-    buffer: Buffer.from(JSON.stringify({ format: "wrong", mons: [] }))
-  });
-  await page.waitForFunction(() => document.querySelector("#status")?.textContent.includes("파일 오류"));
-  assert.match(await page.locator("#status").innerText(), /지원하지 않는 Box JSON 형식/);
-
-  await page.locator("#box-file").setInputFiles({
-    name: "synthetic-box.json",
-    mimeType: "application/json",
-    buffer: Buffer.from(JSON.stringify(fixture))
-  });
-  await page.waitForFunction(() => document.querySelector("#file-info")?.textContent.includes("6마리 불러옴"));
-  await page.locator("#themes input").first().check();
-  await page.locator("#run").click();
-
-  await page.waitForFunction(() => {
-    const status = document.querySelector("#status")?.textContent || "";
-    return !document.querySelector("#run")?.disabled ||
-      status.includes("계산 실패") || status.includes("파일 오류");
-  }, null, { timeout: 180000 });
-
-  const status = await page.locator("#status").innerText();
-  const resultVisible = await page.locator("#result").isVisible();
-  assert.ok(resultVisible, "Worker should return a plan and render the result. Status: " + status);
-  assert.ok(await page.locator("#trip-list .trip").count() > 0, "At least one expedition should be rendered");
-  assert.ok((await page.locator("#summary").innerText()).includes("예상"), "Summary metrics should render");
+  await page.goto(base + "underground.html?worker-smoke=1", { waitUntil: "domcontentloaded" });
+  await page.locator("[data-cave]").first().click();
+  await page.waitForSelector("#plan .source", { timeout: 180000 });
+  assert.ok(await page.locator("#plan .trip").count() > 0, "At least one expedition should be rendered");
+  assert.equal(await page.locator("[data-start]").count(), 1, "Only the unlocked start floor should be offered");
   assert.deepEqual(errors, [], "No uncaught browser errors: " + JSON.stringify(errors));
   console.log("Box Worker browser smoke passed: invalid import rejection, synthetic Box import, Worker computation and rendered expedition plan.");
 } finally {

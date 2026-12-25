@@ -140,7 +140,7 @@ try {
     await page.waitForFunction(({index,count})=>document.querySelectorAll("#region-list .region-panel")[index]?.querySelectorAll(".chapter").length===count,{index:i,count:expectedRegionChapters[i]},{timeout:30000});
   }
   assert.equal(await page.locator("#region-list .chapter .stage-gate").count(),102,"all 102 chapters across six regions should expose entry and clear gates");
-  assert.equal(await page.locator('main a[href*="regional-progression"],main a[href*="underground.html"],main a[href*="bloc-boss.html"],main a[href*="candy-factory.html"]').count(),0,"roadmap content should not navigate to separate guide pages");
+  assert.equal(await page.locator('main a[href*="regional-progression"],main a[href="./underground.html"],main a[href*="bloc-boss.html"],main a[href*="candy-factory.html"]').count(),0,"roadmap content should not navigate to separate guide pages");
   assert.equal(await page.locator("#growth .rm-stage").count(),4,"growth content should be contained in collapsible roadmap panels");
   const growthStages=page.locator("#growth .rm-stage");
   await ensureOpen(growthStages.nth(0));
@@ -263,7 +263,7 @@ try {
   assert.ok((await page.locator("#shiny-endgame-roadmap").innerText()).includes("각 보스의 정예 V"),"shiny capture should require the final stage of every Legendary Mega Raid");
   assert.deepEqual(errors,[],"uncaught errors: "+JSON.stringify(errors));
 
-  assert.equal(await page.locator('#growth a[href="./underground-box.html"]').count(),1,"roadmap should link to the daily underground dispatch planner");
+  assert.equal(await page.locator('#growth a[href="../underground.html"]').count(),1,"roadmap should link to the daily underground dispatch planner");
   await page.evaluate(()=>{
     localStorage.setItem("pokecatch-korean-box-v1",JSON.stringify({
       format:"pc-box-1",shinyDex:[],autoSwitch:true,mons:[
@@ -271,17 +271,11 @@ try {
       ],underground:{extra:3,slots:4,best:150}
     }));
   });
-  await page.goto(base+"guides/underground-box.html?regression=1",{waitUntil:"domcontentloaded"});
-  await page.waitForFunction(()=>document.querySelector("#file-info")?.innerText.includes("자동 불러오기 완료"),{},{timeout:30000});
-  assert.ok((await page.locator("#file-info").innerText()).includes("동굴 슬롯 4개"),"underground planner should load saved Box slot capacity");
-  assert.equal(await page.locator("#themes input[type=checkbox]").count(),6,"all six cave themes should be selectable");
-  for(const theme of await page.locator("#themes input[type=checkbox]").all()) {
-    if(await page.locator("#themes input:checked").count()===4)break;
-    await theme.check();
-  }
-  assert.equal(await page.locator("#themes input:checked").count(),4,"four unlocked caves should be selectable");
-  assert.equal((await page.locator("#theme-count").innerText()).trim(),"4/4","cave selector should enforce the four-slot capacity");
-  assert.ok((await page.locator("main").innerText()).includes("하루 최대 10회"),"daily planner should disclose the ten-trip limit");
+  await page.goto(base+"underground.html?regression=1",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.querySelector("#cave-count")?.innerText.trim()==="0/4",{},{timeout:30000});
+  assert.equal(await page.locator("[data-cave]").count(),6,"all six cave themes should be selectable");
+  for(const key of ["flooded","crystal","dark"])await page.locator('[data-cave="'+key+'"]').click();
+  assert.equal((await page.locator("#cave-count").innerText()).trim(),"3/4","cave selector should follow the unlocked slots");
   assert.deepEqual(errors,[],"uncaught errors in underground planner: "+JSON.stringify(errors));
 
   await page.goto(base+"guides/underground.html?regression=alternatives",{waitUntil:"domcontentloaded"});
@@ -424,7 +418,7 @@ try {
     "guides/core-growth.html","guides/growth-route.html","guides/rank-priority.html",
     "guides/shiny-priority.html","guides/taste-priority.html","guides/candy-factory.html",
     "guides/bloc-boss.html","guides/legendary-challenges.html","guides/world-boss.html",
-    "guides/roadmap.html","guides/idle-farming.html","guides/underground-box.html"
+    "guides/roadmap.html","guides/idle-farming.html","underground.html"
   ]){
     await page.goto(base+route+"?korean-audit=1",{waitUntil:"domcontentloaded"});
     await page.waitForTimeout(900);

@@ -156,6 +156,18 @@ try {
   await page.goto(base + "farming.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelector("#plan .source")?.innerText.includes("내 Box를"), null, { timeout: 90000 });
 
+  // Underground: every start floor is simulated and the goal re-ranks them without a new run.
+  await page.addInitScript(() => {
+    const owned = [6, 9, 130, 149, 94, 65, 248, 212, 445, 448, 462, 467, 464, 473, 609, 637].map(id => ({ id, level: 100, rank: 2, shiny: false, source: "box", away: false, up: {}, h: "", ban: [] }));
+    localStorage.setItem("pokecatch-korean-box-v1", JSON.stringify({ format: "pc-box-1", shinyDex: [], autoSwitch: true, mons: owned, underground: { extra: 0, slots: 1, best: 60 } }));
+  });
+  await page.goto(base + "underground.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
+  await page.locator('[data-cave="flooded"]').click();
+  await page.waitForSelector("#plan .source", { timeout: 90000 });
+  assert.equal(await page.locator("[data-start]").count(), 3, "Only unlocked start floors should be compared");
+  await page.locator("#goal").selectOption("g2");
+  await page.locator("#by").selectOption("day");
+  assert.match(await page.locator("#hero").innerText(), /층부터[\s\S]*희귀 주얼/, "The recommendation should name the floor and the resource");
   assert.deepEqual(errors, [], "No uncaught browser errors: " + JSON.stringify(errors));
   console.log("Browser interaction smoke passed: Pokédex search/detail/reset and simulator party/duel controls.");
 } finally {

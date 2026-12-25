@@ -69,7 +69,11 @@ export function parseBox(text){
   check(box.format==='pc-box-1'&&Array.isArray(box.shinyDex)&&box.shinyDex.every(Number.isInteger)&&
     typeof box.autoSwitch==='boolean'&&box.mons.length);
   const shinyDex=[...new Set(box.shinyDex.filter(id=>Object.hasOwn(db.stats,id)))];
-  const mons=box.mons.map(({id,level,rank,shiny,source,away,up,h,ban})=>{
+  // A species newer than the engine data must not make the whole Box unusable.
+  const kept=new Map();
+  box.mons.forEach((m,i)=>{if(!Number.isInteger(m?.id)||Object.hasOwn(db.stats,m.id))kept.set(i,kept.size);});
+  check(kept.size);
+  const mons=[...kept.keys()].map(i=>box.mons[i]).map(({id,level,rank,shiny,source,away,up,h,ban})=>{
     check(Number.isInteger(id)&&Object.hasOwn(db.stats,id)&&int(level,100)&&level>0&&int(rank,db.maxRank)&&
       typeof shiny==='boolean'&&typeof away==='boolean'&&['box','under','daycare'].includes(source)&&
       (h===''||stat(h))&&up&&typeof up==='object'&&!Array.isArray(up)&&
@@ -81,8 +85,8 @@ export function parseBox(text){
   const result={format:box.format,autoSwitch:box.autoSwitch,shinyDex,mons};
   if(box.factoryIndices!==undefined){
     check(Array.isArray(box.factoryIndices)&&box.factoryIndices.every(i=>
-      Number.isInteger(i)&&mons[i]?.source==='box'));
-    result.factoryIndices=[...new Set(box.factoryIndices)];
+      Number.isInteger(i)&&box.mons[i]?.source==='box'));
+    result.factoryIndices=[...new Set(box.factoryIndices)].filter(i=>kept.has(i)).map(i=>kept.get(i));
   }
   // Region-link metadata is optional and can vary between game-save versions.
   // Keep only recognized pool keys; never reject an otherwise valid Box for this field.
