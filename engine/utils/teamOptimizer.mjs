@@ -25,7 +25,8 @@ export function buildCandidatePool(input, limit) {
     .map(p => ({ id: p.id, dps: estimate(p, damage), bulk: (p.stats.hp || 0) + (p.stats.def || 0) + (p.stats.spd || 0) }));
   const dps = rows.slice().sort((a, b) => b.dps - a.dps).slice(0, Math.ceil(limit * 0.75));
   const bulk = rows.slice().sort((a, b) => b.bulk - a.bulk).slice(0, Math.floor(limit * 0.25));
-  const ids = new Set([...dps, ...bulk, ...(input.team || []).map(x => ({ id: x.id }))].map(x => Number(x.id)));
+  const ownedTeam = (input.team || []).filter(x => !allowed || allowed.has(Number(x.id)));
+  const ids = new Set([...dps, ...bulk, ...ownedTeam].map(x => Number(x.id)));
   return [...ids].filter(id => index[id]);
 }
 
