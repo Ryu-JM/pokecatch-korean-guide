@@ -7,6 +7,9 @@ on:
       - 'guides/**'
       - 'reference/**'
       - 'tools/**'
+      - 'home.js'
+      - 'home.css'
+      - 'habitat-ko.js'
       - 'simulator-v2.js'
       - 'dex-v2.js'
       - 'shiny-v2.js'
@@ -53,7 +56,7 @@ jobs:
           node-version: 22
       - name: Check browser module syntax
         run: |
-          for file in dex-v2.js shiny-v2.js strategies-v2.js simulator-v2.js; do
+          for file in home.js habitat-ko.js dex-v2.js shiny-v2.js strategies-v2.js simulator-v2.js; do
             node --check --input-type=module < "$file"
           done
           node --check --input-type=module < engine/utils/teamOptimizer.mjs
@@ -72,6 +75,8 @@ jobs:
         run: node scripts/box-request.smoke.mjs
       - name: Check underground daily party alternatives
         run: node scripts/underground-alternatives.smoke.mjs
+      - name: Check growth roadmap and raid schedule
+        run: node scripts/growth-roadmap.smoke.mjs
       - name: Check daily raid archive
         run: node scripts/daily-raids.smoke.mjs
       - name: Check site links and simulator modes
