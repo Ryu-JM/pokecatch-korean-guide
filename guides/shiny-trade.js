@@ -25,13 +25,13 @@
    const from=byNum.get(edge.fromNum);if(!from)continue;
    const special={
     "아이템: Shed Shell":"아이템: 아름다운껍질",
-    "아이템: Prism Scale (Ch.40 Ice Room drop, 10%)":"아이템: 고운비늘 (챕터 40 얼음 방 드롭, 10%)",
+    "아이템: Prism Scale (Hoenn Ch.9 Ice Room drop, 10%)":"아이템: 고운비늘 (호연 챕터 9 얼음 방 드롭, 10%)",
     "아이템: Reaper Cloth":"아이템: 영계의천",
-    "아이템: Deep Sea Tooth (Ch.34 Abandoned Ship drop, 10%)":"아이템: 심해의이빨 (챕터 34 버려진 배 드롭, 10%)",
-    "아이템: Deep Sea Scale (Ch.41 Underwater drop, 10%)":"아이템: 심해의비늘 (챕터 41 해저 드롭, 10%)",
+    "아이템: Deep Sea Tooth (Hoenn Ch.3 Abandoned Ship drop, 10%)":"아이템: 심해의이빨 (호연 챕터 3 버려진 배 드롭, 10%)",
+    "아이템: Deep Sea Scale (Hoenn Ch.10 Underwater drop, 10%)":"아이템: 심해의비늘 (호연 챕터 10 해저 드롭, 10%)",
     "아이템: Oval Stone":"아이템: 동글동글돌",
-    "아이템: Sachet (Ch.87 drop, 10%, or ₽500,000 in shop)":"아이템: 향기주머니 (챕터 87 드롭 10% 또는 상점 500,000 게임 머니)",
-    "아이템: Whipped Dream (Ch.86 drop, 10%, or ₽500,000 in shop)":"아이템: 휘핑팝 (챕터 86 드롭 10% 또는 상점 500,000 게임 머니)",
+    "아이템: Sachet (Kalos Ch.3 drop, 10%, or ₽500,000 in shop)":"아이템: 향기주머니 (칼로스 챕터 3 드롭 10% 또는 상점 500,000 게임 머니)",
+    "아이템: Whipped Dream (Kalos Ch.2 drop, 10%, or ₽500,000 in shop)":"아이템: 휘핑팝 (칼로스 챕터 2 드롭 10% 또는 상점 500,000 게임 머니)",
     "Level up with Remoraid in party":"총어와 함께 레벨업",
     "Level up with Shelmet in party":"쪼마리와 함께 레벨업",
     "Level up with Karrablast in party":"딱정곤과 함께 레벨업",
