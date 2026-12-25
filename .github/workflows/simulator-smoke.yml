@@ -12,6 +12,8 @@ on:
       - 'farming.js'
       - 'roadmap.js'
       - 'site-common.mjs'
+      - 'raid-plan.worker.mjs'
+      - 'farm-sim.worker.mjs'
       - 'home.css'
       - 'habitat-ko.js'
       - 'simulator-v2.js'

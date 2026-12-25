@@ -1,29 +1,16 @@
 import * as g from "./engine/utils/growthRoadmap.mjs";
 import * as raid from "./engine/utils/raidSchedule.mjs";
-import {$,BOX_KEY,dex,dexLink,esc,img,load,partyHtml,readBox,tone,typeKo} from "./site-common.mjs";
+import {$,BOX_KEY,dayFile,dex,dexLink,esc,img,load,partyHtml,readBox,tone,typeKo} from "./site-common.mjs";
 
 let box=readBox();
 const ownLabel=m=>m.state==="ready"||m.state==="train"?"보유 Lv."+m.mine.level:m.state==="evolve"?"진화 필요":box?"미보유":"";
 const clock=new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 const dayText=new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",month:"long",day:"numeric",weekday:"short"});
-const CALENDAR="https://qglircqqrtgdvxawisoz.supabase.co/storage/v1/object/public/day/";
-let calendar={day:"",file:null,triedAt:0};
-async function dayFile(day,now){
-  if(calendar.day!==day)calendar={day,file:null,triedAt:0};
-  if(now-calendar.triedAt<(calendar.file?900000:60000))return calendar.file;
-  calendar.triedAt=now;
-  try{
-    const r=await fetch(CALENDAR+day+".json",{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(9000)});
-    const file=r.ok?await r.json():null;
-    if(file?.v===1&&file.day===day)calendar.file=file;
-  }catch{}
-  return calendar.file;
-}
-function raidParty(teams){
+function raidParty(teams,goal){
   const pick=g.pickTeam(teams,g.indexBox(box?.mons),dex);
-  return partyHtml(pick.members,ownLabel)+'<p class="muted">승률 '+pick.team.winRate+'% · 평균 '+Number(pick.team.avgTurns).toFixed(1)+'턴</p>';
+  return partyHtml(pick.members,ownLabel)+'<p class="muted">승률 '+pick.team.winRate+'% · 평균 '+Number(pick.team.avgTurns).toFixed(1)+'턴 · <a class="text-link" href="./roadmap.html?raid='+goal+'">이 레이드 깨는 로드맵</a></p>';
 }
-const raidTeam=teams=>teams?.length?'<details><summary>추천 파티 보기</summary>'+raidParty(teams)+'</details>':"";
+const raidTeam=(teams,goal)=>teams?.length?'<details><summary>추천 파티 보기</summary>'+raidParty(teams,goal)+'</details>':"";
 const openTeams=el=>new Set([...el.querySelectorAll("details[open]")].map(d=>d.parentElement.dataset.key));
 function put(el,html){ // 1분마다 다시 그려도 펼친 파티는 유지한다.
   if(el.dataset.html===html)return;
@@ -46,7 +33,7 @@ async function drawMega(now){
   const line=row=>row.raids.map(x=>{
     const t=teams.bosses.find(b=>b.foeId===x.megaId)?.encounters,e=x.shinyOnly?t?.shiny:t?.normal||t?.shiny;
     const head='<time>'+clock.format(row.time)+(row.state==="active"?'<small>진행 중</small>':row.state==="past"?'<small>지남</small>':"")+'</time>'+img(x.megaId,64)+'<span><b>'+esc(dex.name(x.megaId))+'</b><span class="muted">'+esc(x.placeKo)+' · '+esc(x.weatherKo)+(x.shinyOnly?" · 이로치만":"")+'</span></span>';
-    return '<li class="'+row.state+'" data-key="'+row.time+x.key+'">'+(e?.top3?.length?'<details><summary class="boss">'+head+'</summary>'+raidParty(e.top3)+'</details>':'<div class="boss">'+head+'</div>')+'</li>';
+    return '<li class="'+row.state+'" data-key="'+row.time+x.key+'">'+(e?.top3?.length?'<details><summary class="boss">'+head+'</summary>'+raidParty(e.top3,'chapter-'+x.megaId+'-normal')+'</details>':'<div class="boss">'+head+'</div>')+'</li>';
   }).join("");
   put($("#mega"),rows.length?'<ol class="day">'+rows.map(line).join("")+'</ol>':'<p class="muted">이날은 열리는 메가 레이드가 없어요.</p>');
 }
@@ -56,7 +43,7 @@ $("#mega-next").addEventListener("click",()=>{if(megaDay<MEGA_DAYS){megaDay++;sh
 async function drawLegend(period,file,now){
   const {bosses}=await load("mega-raid-challenges-lite"),id=raid.legendaryBoss(file,period,bosses.map(b=>b.foeId)),end=period.active?period.closes:period.opens,left=Math.max(0,Math.ceil((end-now)/3600000));
   const time='<time>'+(period.active?"지금 열림":dayText.format(period.opens))+'<small>'+(period.active?"종료":"시작")+"까지 "+(left>=48?Math.floor(left/24)+"일":left+"시간")+'</small></time>',boss=bosses.find(b=>b.foeId===id);
-  put($("#legend"),boss?'<div class="raid" data-key="legend"><div class="boss">'+img(id,60)+'<div><b>'+esc(dex.name(id))+'</b><span class="muted">'+boss.types.map(t=>typeKo[t]).join(" · ")+'</span></div>'+time+'</div>'+raidTeam(boss.capture?.top3)+'</div>'
+  put($("#legend"),boss?'<div class="raid" data-key="legend"><div class="boss">'+img(id,60)+'<div><b>'+esc(dex.name(id))+'</b><span class="muted">'+boss.types.map(t=>typeKo[t]).join(" · ")+'</span></div>'+time+'</div>'+raidTeam(boss.capture?.top3,'mega-'+id+'-normal')+'</div>'
     :'<div class="raid none"><div class="boss"><div><b>보스 확인 전</b><span class="muted">'+clock.format(period.opens)+'부터 하루 동안</span></div>'+time+'</div></div>');
 }
 async function drawRaids(){

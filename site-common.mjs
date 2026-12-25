@@ -16,3 +16,17 @@ export const tone=id=>window.pkTone(dex.byId.get(id)?.types);
 export const dexLink=id=>"./dex.html?pokemon="+id;
 export function readBox(){const box=read(BOX_KEY,null);return box?.format==="pc-box-1"&&Array.isArray(box.mons)?box:null}
 export const partyHtml=(members,label)=>'<div class="party">'+members.map(m=>'<a class="slot '+m.state+'" href="'+dexLink(m.id)+'">'+img(m.id,92)+'<b>'+esc(dex.name(m.id))+'</b><small>'+esc(label(m))+'</small></a>').join("")+'</div>';
+// 공개 레이드 일정. 15분 동안은 받은 것을 다시 쓴다.
+const CALENDAR="https://qglircqqrtgdvxawisoz.supabase.co/storage/v1/object/public/day/";
+let calendar={day:"",file:null,triedAt:0};
+export async function dayFile(day,now){
+  if(calendar.day!==day)calendar={day,file:null,triedAt:0};
+  if(now-calendar.triedAt<(calendar.file?900000:60000))return calendar.file;
+  calendar.triedAt=now;
+  try{
+    const r=await fetch(CALENDAR+day+".json",{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(9000)});
+    const file=r.ok?await r.json():null;
+    if(file?.v===1&&file.day===day)calendar.file=file;
+  }catch{}
+  return calendar.file;
+}

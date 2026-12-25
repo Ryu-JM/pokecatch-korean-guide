@@ -1,0 +1,118 @@
+// 목표 레이드를 깨기 위한 육성 순서. 전투 엔진으로 승률을 재면서 한 번에 한 가지씩, 들인 노력에 비해 승률이 가장 많이 오르는 일을 고른다.
+import {simulate} from './winRate.mjs';
+import {modeLimit} from './winModes.mjs';
+import {partyIssue} from './boxTeam/party.mjs';
+import rules from '../data/win-rules.json' with {type:'json'};
+
+export const GOAL=.8; // 승률 80%면 깰 수 있다고 본다
+const MAX_STEPS=40,SEED=20261222;
+const legal=(quest,team)=>!partyIssue(quest.mode,team);
+const plain=({have,from,key,...m})=>m;
+export function rateOf(quest,team,runs=100){
+  const r=simulate({night:false,tier:0,...quest,seed:SEED,runs,team:team.map(plain)});
+  return {rate:r.rate,score:r.rate+Math.min(.5,r.avgDamage/2e6)};
+}
+// 한 마리를 키우는 방법과 노력. 랭크를 올리면 레벨이 처음으로 돌아가므로 다시 키우는 몫도 넣는다.
+function upgrades(m){
+  const out=[];
+  if(m.level<100)out.push({type:'level',cost:1,next:{...m,level:100}});
+  if(!m.taste)out.push({type:'taste',cost:1.5,next:{...m,taste:m.best,tastePct:20,penalty:m.best==='spa'?'atk':'spa',penaltyPct:20}});
+  if(m.rank<5&&!m.keep)out.push({type:'rank',cost:1+(m.rank+1)*(m.legend?1.5:1),next:{...m,rank:m.rank+1,level:100}});
+  return out;
+}
+const JOIN={box:0,train:1,evolve:2.5,catch:5};
+
+// roster: 내 Box의 포켓몬. extra: 추천 파티에 나오지만 아직 없는 포켓몬(진화하거나 잡으면 Lv.100으로 쓴다).
+export function* raidPlan({quest,roster,extra=[],teams=[]}){
+  const size=modeLimit(quest.mode),test=(team,runs)=>rateOf(quest,team,runs);
+  const solo=list=>list.map(m=>({m,s:test([m]).score})).sort((a,b)=>b.s-a.s).map(x=>x.m);
+  // 1) 지금 가진 그대로 가장 강한 파티
+  const pool=roster.length?solo(roster).slice(0,20):[];yield .15;
+  let team=[],now={rate:0,score:-1};
+  while(team.length<size){
+    let best=null;
+    for(const m of pool){
+      const next=[...team,m];if(team.includes(m)||!legal(quest,next))continue;
+      const r=test(next);if(!best||r.score>best.r.score)best={m,r};
+    }
+    if(!best)break;
+    team=[...team,best.m];now=best.r;yield .15+.25*team.length/size;
+  }
+  const byId=new Map(roster.map(m=>[m.id,m])),known=teams.map(ids=>ids.map(id=>byId.get(id))).filter(t=>t.length===size&&t.every(Boolean)&&legal(quest,t));
+  for(const t of known){const r=test(t);if(r.score>now.score){team=t;now=r;}}
+  for(let i=0;i<team.length&&now.rate<1;i++)for(const m of pool){
+    if(team.includes(m))continue;
+    const next=team.map((x,j)=>j===i?m:x);if(!legal(quest,next))continue;
+    const r=test(next);if(r.score>now.score+.002){team=next;now=r;}
+  }
+  yield .5;
+  // 2) 모자라면 한 단계씩 키운다. 시작할 수 있는 파티가 둘(내 파티, 추천 파티)이면 더 적은 노력으로 깨는 쪽을 쓴다.
+  const all=[...roster,...extra],find=id=>all.find(m=>m.id===id);
+  const bench=solo(all.map(m=>({...m,level:100}))).slice(0,14).map(m=>find(m.id));yield .52;
+  const strong=(t,r)=>r.rate>=GOAL&&rateOf(quest,t,1000).rate>=GOAL;
+  const climb=function*(start,from,span){
+    let t=start,r=test(t);const steps=[];let cost=0;
+    while(!strong(t,r)&&steps.length<MAX_STEPS){
+      let best=null;
+      const consider=(next,step)=>{
+        if(!legal(quest,next))return;
+        const x=test(next),gain=(x.score-r.score)/step.cost;
+        // 아직 차이가 안 보이는 구간에서는 이미 파티에 있는 포켓몬을 계속 키운다.
+        if(step.type==='join'&&gain<=0)return;
+        if(!best||gain>best.gain)best={next,x,gain,step};
+      };
+      t.forEach((m,i)=>{for(const u of upgrades(m))consider(t.map((o,j)=>j===i?u.next:o),{type:u.type,id:m.id,cost:u.cost,from:m,to:u.next});});
+      for(const m of bench.filter(m=>!t.some(o=>o.id===m.id)).slice(0,6))t.forEach((o,i)=>{if(o.rank===o.start)consider(t.map((q,j)=>j===i?{...m,level:100}:q),{type:'join',id:m.id,out:o.id,cost:.5+JOIN[m.have==='box'&&m.level<100?'train':m.have],from:m,to:{...m,level:100}});});
+      if(!best)break;
+      t=best.next;r=best.x;cost+=best.step.cost;steps.push({...best.step,rate:r.rate});
+      yield from+span*Math.min(1,Math.max(steps.length/12,r.rate));
+    }
+    return {team:t,rate:r.rate,steps,cost,start};
+  };
+  let plan=null;
+  const mine=team.length===size?[team]:[],starts=[...mine,...teams.slice(0,2).map(ids=>ids.map(find)).filter(t=>t.length===size&&t.every(Boolean)&&legal(quest,t))];
+  if(!team.length||!strong(team,now))for(const [i,start] of starts.entries()){
+    const known=i>=mine.length,joined=known?start.filter(m=>m.have!=='box'||m.level<100):[];
+    const c=yield* climb(start.map(m=>known?{...m,level:100}:m),.5+.45*i/starts.length,.45/starts.length);
+    c.cost+=joined.reduce((n,m)=>n+.5+JOIN[m.have==='box'?'train':m.have],0);c.joined=joined;
+    if(!plan||(c.rate>=GOAL)>(plan.rate>=GOAL)||(c.rate>=GOAL)===(plan.rate>=GOAL)&&(c.rate>=GOAL?c.cost<plan.cost:c.rate>plan.rate))plan=c;
+  }
+  const exact=t=>Math.round(rateOf(quest,t,1000).rate*100);
+  return {size,team,now:team.length?exact(team):0,plan:plan&&finish(quest,plan,exact)};
+}
+// 같은 포켓몬에게 하는 일을 한 단계로 묶고, 단계마다 승률을 다시 잰다.
+function finish(quest,{start,joined,steps,team},exact){
+  // 나중에 파티에서 빠지는 포켓몬에게 한 일은 필요 없다.
+  const stay=new Set(team.map(m=>m.id)),work=new Map();
+  const add=(id,part)=>{const w=work.get(id)||{id,parts:[],gain:0};w.parts.push(part);work.set(id,w);};
+  const first=new Map(start.map(m=>[m.id,m]));
+  for(const m of joined||[])if(stay.has(m.id))add(m.id,{type:'join',from:m});
+  let last=0;
+  for(const s of steps){if(stay.has(s.id)){add(s.id,s);work.get(s.id).gain+=s.rate-last;}last=s.rate;}
+  const goalOf=id=>team.find(m=>m.id===id),leaving=start.filter(m=>!stay.has(m.id)),base=start.map(m=>(joined||[]).find(x=>x.id===m.id&&x.have==='box')||m);
+  let rows=[];
+  for(const w of work.values()){
+    const inside=start.some(m=>m.id===w.id),out=inside?null:leaving.shift();
+    if(inside||out)rows.push({id:w.id,before:w.parts[0].from,to:goalOf(w.id),join:w.parts[0].type==='join',out:out?.id??null});
+  }
+  const build=list=>base.map(m=>{const r=list.find(x=>x.id===m.id||x.out===m.id);return r?r.to:m;});
+  // 빼도 깰 수 있는 단계는 뺀다. 아직 없는 포켓몬이 들어 있는 자리는 뺄 수 없다.
+  if(exact(build(rows))>=GOAL*100)for(const r of [...rows].reverse()){
+    if(!r.out&&r.before.have!=='box')continue;
+    const less=rows.filter(x=>x!==r);if(legal(quest,build(less))&&exact(build(less))>=GOAL*100)rows=less;
+  }
+  const ready=t=>t.every(m=>m.have==='box');
+  return {team:build(rows),rate:exact(build(rows)),steps:rows.map((r,i)=>{const t=build(rows.slice(0,i+1)),rest=rows.slice(i+1).filter(x=>!x.out&&x.before.have!=='box').length;return {...r,rate:rest?null:exact(t)};})};
+}
+const factor=(type,types)=>types.reduce((f,t)=>f*(rules.chart[type]?.[t]??1),1);
+// 왜 이 포켓몬인지: 가장 잘 듣는 기술의 타입과, 상대가 자기 타입 기술로 때릴 때의 배율.
+export function matchup(id,foe,level=100){
+  const me=rules.stats[id],you=rules.stats[foe];if(!me||!you)return null;
+  let best=null;
+  for(const [lv,key] of me.learn){
+    const m=rules.moves[key];if(lv>level||!m||m.blacklisted||!m.power)continue;
+    const eff=factor(m.type,you.types),phys=m.cat==='phys',score=eff*(me.types.includes(m.type)?1.5:1)*m.power*m.accuracy*(phys?me.base.atk/you.base.def:me.base.spa/you.base.spd);
+    if(!best||score>best.score)best={type:m.type,eff,score};
+  }
+  return best&&{type:best.type,eff:best.eff,taken:you.types.map(type=>({type,eff:factor(type,me.types)}))};
+}

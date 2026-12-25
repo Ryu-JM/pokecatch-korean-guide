@@ -92,25 +92,31 @@ assert.equal(r.legendaryBoss({...file,megaNext:{week:'2026-12-29',boss:25}},fri,
   assert.ok(rows.every(x=>x.time>=start&&x.time<start+86400000&&x.state===(x.time+3600000<=now?'past':x.time<=now?'active':'later')));
   assert.ok(r.chapterRaidsOn(chapterRaids.raids,chapterRaids.threshold,day+1,now).every(x=>x.state==='later'&&x.time>=start+86400000));
 }
-// 목표 포켓몬 루트: 목표 랭크와 내 Box에 따라 단계가 달라져야 한다.
+// 목표 레이드: 지금 이길 수 있으면 계획이 없고, 아니면 승률이 오르는 순서를 돌려준다.
 {
-  const {targetRoute,dexNeed}=await import('../engine/utils/targetRoute.mjs');
-  const list=(await load('pokedex')).list,d=g.createDex(list),[sb,lc,mr,cr,rk,pl]=await Promise.all(['snowball','legend-challenges-v2-lite','mega-raid-challenges-lite','chapter-raids','rank-priority','legendaries'].map(load));
-  const route=(mons,target,goalRank)=>targetRoute({target,goalRank,owned:g.indexBox(mons),dex:d,snowball:sb,bosses:lc.bosses,megaBosses:mr.bosses,chapterRaids:cr.raids,rankTable:rk.rankTable});
-  const mon=(id,rank=0,level=100)=>({id,rank,level,shiny:false,up:{}}),kinds=r=>r.steps.map(s=>s.type+s.id).join();
-  assert.equal(kinds(route([],382,2)),'legend144,legend245,legend382,rank382,level382,taste382','Kyogre route starts with its prerequisites');
-  assert.equal(kinds(route([mon(144),mon(245)],382,2)),'legend382,rank382,level382,taste382','owned prerequisites leave the route');
-  assert.deepEqual(route([mon(144),mon(245)],382,2).done,[144,245]);
-  assert.equal(kinds(route([mon(382)],382,3)),'rank382,level382,taste382','an owned target needs no capture steps');
-  assert.equal(route([mon(382)],382,3).gems,6);assert.equal(route([mon(382,2)],382,3).gems,3,'the goal rank counts from the owned rank');
-  assert.equal(route([mon(382,3)],382,3).steps.some(s=>s.type==='rank'),false);
-  assert.equal(route([mon(248,2)],72481,1).steps[0].again,true,'a ranked base cannot Mega evolve');
-  assert.equal(route([mon(281,0,40)],475,0).steps[0].type,'evolve');
-  const need=dexNeed(pl.find(l=>l.num===382).unlock,new Map(),d,382);
-  assert.ok(need.ids.has(144)&&need.ids.has(245)&&!need.ids.has(146),'Kyogre asks for Water and Ice entries');
-  for(const p of list)assert.ok(route([],p.id,1).steps.length>1,'route for '+p.id);
+  const {raidPlan,matchup}=await import('../engine/utils/raidPlan.mjs'),run=input=>{const it=raidPlan(input);let s;while(!(s=it.next()).done);return s.value;};
+  const list=(await load('pokedex')).list,d=g.createDex(list),boss=(await load('legend-challenges-lite')).bosses.find(b=>b.foeId===150);
+  const mk=(id,have='box',level=100,rank=0)=>{const s=d.byId.get(id).stats;return {id,level,rank,shiny:false,shinyBonus:0,taste:'',tastePct:20,penalty:'spa',penaltyPct:20,best:s.atk>=s.spa?'atk':'spa',legend:d.byId.get(id).rarity==='legendary',have,start:rank};};
+  const strong=run({quest:{mode:'zone',target:150},roster:[382,589,442,435,103,248,376].map(id=>mk(id)),teams:[]});
+  assert.ok(strong.now>=80&&strong.plan===null&&strong.team.length===6);
+  const teams=boss.elites[1].top5.slice(0,1).map(t=>t.ids),empty=run({quest:{mode:'elite',target:150,tier:1},roster:[],extra:teams[0].map(id=>mk(id,'catch')),teams});
+  assert.ok(empty.plan.rate>=80&&empty.plan.steps.every(s=>s.join)&&empty.plan.steps.at(-1).rate===empty.plan.rate,'an empty Box starts by catching the known party');
+  const weak=run({quest:{mode:'elite',target:150,tier:1},roster:[...teams[0].map(id=>mk(id,'box',60)),mk(143),mk(130)],teams});
+  assert.ok(weak.now<80&&weak.plan.rate>=80&&weak.plan.steps.length>0&&weak.plan.steps.length<=6);
+  assert.ok(weak.plan.steps.every(s=>s.to.level===100));
+  assert.equal(matchup(382,250).eff,2);
 }
-console.log('growth roadmap smoke passed: 102 chapters, Box-aware story and post-story plans, raid schedule.');
+// 방치 시뮬레이션이 원본 자료의 수치를 재현해야 한다.
+{
+  const {estimate}=await import('../engine/utils/farmSim.mjs'),d=g.createDex((await load('pokedex')).list),{routes}=await load('farming-0.6.29'),calibration=await load('farming-calibration');
+  const m=(id,level,rank=0,taste='')=>({id,level,rank,shiny:false,shinyBonus:0,taste,tastePct:20,penalty:'atk',penaltyPct:20});
+  const r=routes.find(r=>r.kind==='exp'&&r.chapter===10&&r.tier==='full'&&r.ids.join()==='64602');
+  for(const mode of ['fast','standard','offline']){
+    const e=estimate({kind:'exp',mode,spot:{chapter:10,end:14},team:[m(64602,100,5,'spa'),...r.trainees.map(id=>m(id,51))],trainees:5,laps:96,baseExp:id=>d.byId.get(id).baseExp,calibration});
+    assert.ok(Math.abs(e.value/r[mode].partyXp.mean-1)<.08,mode+' '+e.value/r[mode].partyXp.mean);
+  }
+  assert.ok(calibration.error.exp.mean<.05&&calibration.error.gold.mean<.08);
+}
 // 방치 효율: 깬 챕터와 내 Box에 따라 추천이 달라져야 한다.
 {
   const {farmPlan,canFarm,farmTrainees}=await import('../engine/utils/farmPlan.mjs');
@@ -128,3 +134,4 @@ console.log('growth roadmap smoke passed: 102 chapters, Box-aware story and post
   const mons=[mon(1,{level:51,rank:1}),mon(4,{level:60}),mon(7)];
   assert.deepEqual(farmTrainees({wanted:[7,4],owned:g.indexBox(mons),mons,carry:[150],slots:5}).map(m=>m.id),[4,1]);
 }
+console.log('growth roadmap smoke passed: story and post-story plans, raid schedule, raid plans, farming.');
