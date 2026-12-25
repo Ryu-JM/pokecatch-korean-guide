@@ -87,4 +87,22 @@ assert.equal(r.legendaryBoss({...file,day:'2026-12-24'},fri,ids),null);assert.eq
 assert.equal(r.legendaryBoss({...file,megaNext:{week:'2026-12-29',boss:25}},fri,ids),null);assert.equal(r.legendaryBoss(null,fri,ids),null);
 const now=at('2026-12-25T12:30:00Z'),today=r.chapterRaidsToday(chapterRaids.raids,chapterRaids.threshold,now);
 assert.ok(today.rows.length||today.next);assert.ok(today.rows.every(x=>x.time<at('2026-12-25T15:00:00Z')&&x.time>now-3600000));
+// 목표 포켓몬 루트: 목표 랭크와 내 Box에 따라 단계가 달라져야 한다.
+{
+  const {targetRoute,dexNeed}=await import('../engine/utils/targetRoute.mjs');
+  const list=(await load('pokedex')).list,d=g.createDex(list),[sb,lc,mr,cr,rk,pl]=await Promise.all(['snowball','legend-challenges-v2-lite','mega-raid-challenges-lite','chapter-raids','rank-priority','legendaries'].map(load));
+  const route=(mons,target,goalRank)=>targetRoute({target,goalRank,owned:g.indexBox(mons),dex:d,snowball:sb,bosses:lc.bosses,megaBosses:mr.bosses,chapterRaids:cr.raids,rankTable:rk.rankTable});
+  const mon=(id,rank=0,level=100)=>({id,rank,level,shiny:false,up:{}}),kinds=r=>r.steps.map(s=>s.type+s.id).join();
+  assert.equal(kinds(route([],382,2)),'legend144,legend245,legend382,rank382,level382,taste382','Kyogre route starts with its prerequisites');
+  assert.equal(kinds(route([mon(144),mon(245)],382,2)),'legend382,rank382,level382,taste382','owned prerequisites leave the route');
+  assert.deepEqual(route([mon(144),mon(245)],382,2).done,[144,245]);
+  assert.equal(kinds(route([mon(382)],382,3)),'rank382,level382,taste382','an owned target needs no capture steps');
+  assert.equal(route([mon(382)],382,3).gems,6);assert.equal(route([mon(382,2)],382,3).gems,3,'the goal rank counts from the owned rank');
+  assert.equal(route([mon(382,3)],382,3).steps.some(s=>s.type==='rank'),false);
+  assert.equal(route([mon(248,2)],72481,1).steps[0].again,true,'a ranked base cannot Mega evolve');
+  assert.equal(route([mon(281,0,40)],475,0).steps[0].type,'evolve');
+  const need=dexNeed(pl.find(l=>l.num===382).unlock,new Map(),d,382);
+  assert.ok(need.ids.has(144)&&need.ids.has(245)&&!need.ids.has(146),'Kyogre asks for Water and Ice entries');
+  for(const p of list)assert.ok(route([],p.id,1).steps.length>1,'route for '+p.id);
+}
 console.log('growth roadmap smoke passed: 102 chapters, Box-aware story and post-story plans, raid schedule.');

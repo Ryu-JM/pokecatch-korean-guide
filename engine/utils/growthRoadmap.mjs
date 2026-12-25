@@ -127,7 +127,7 @@ export function rankPlan(rank,owned,dex,{first=[],normalMax=5,skip=new Set()}={}
     done:core.filter(i=>i.done).length,total:core.length};
 }
 
-const FULL_TASTE=16; // 한 능력치에 포록 16개를 먹이면 +20%
+export const FULL_TASTE=16; // 한 능력치에 포록 16개를 먹이면 +20%
 export function tastePlan(taste,owned,dex){
   return [...taste.nonLegendTop,...taste.legendTop].map(i=>({id:i.id,tier:i.tier,order:i.rank,stat:i.flavorKey,mine:invested(i.id,owned,dex)}))
     .filter(i=>i.mine&&(i.mine.up?.[i.stat]??0)<FULL_TASTE).map(i=>({...i,have:i.mine.up?.[i.stat]??0,need:FULL_TASTE}))
@@ -163,7 +163,7 @@ export function cavePlan(sim,owned,dex,goalRank=4){
   return rows.sort((a,b)=>b.score-a.score||b.floor-a.floor)[0];
 }
 // 정예 승리로 얻는 폼은 보유 여부로 완료를 알 수 있다.
-const ELITE_FORM={elite_487_1:48701,elite_644_1:64601,elite_643_1:64602,elite_649_1:64903,elite_649_2:64901,elite_649_3:64902,elite_649_4:64904,elite_720_1:72001};
+export const ELITE_FORM={elite_487_1:48701,elite_644_1:64601,elite_643_1:64602,elite_649_1:64903,elite_649_2:64901,elite_649_3:64902,elite_649_4:64904,elite_720_1:72001};
 // 추천 파티 자료는 예전 버전에서 계산한 것이라 승률은 쓰지 않는다. 후보 파티만 가져와 현재 엔진으로 다시 계산한다.
 export const ELITE_GOAL_RANK=1;
 export function eliteMember(id,owned,dex){
@@ -191,7 +191,7 @@ export function elitePlan(snowball,bosses,owned,dex){
   // 같은 보스는 낮은 단계부터 도전한다.
   const open=rows.filter(r=>!r.done),next=open.filter(r=>!open.some(x=>x.id===r.id&&x.elite<r.elite));
   next.sort((a,b)=>Number(b.hasBoss)-Number(a.hasBoss)||a.work-b.work||a.elite-b.elite);
-  return {next,done:rows.filter(r=>r.done).length,total:rows.length};
+  return {next,all:rows,done:rows.filter(r=>r.done).length,total:rows.length};
 }
 // 계산한 승률로 도전할 정예를 고른다. 지금 이길 수 있으면 그 파티, 아니면 가장 적게 키워서 이길 수 있는 파티.
 export function pickElite(rows,min=80){

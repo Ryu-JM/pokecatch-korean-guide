@@ -7,7 +7,7 @@
 .dex-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .dex-card{border:0;border-radius:22px;background:linear-gradient(var(--c) 0 152px,var(--gray) 152px);padding:16px;text-align:left;cursor:pointer;line-height:1.4}
 .dex-card:hover{background:linear-gradient(var(--c) 0 152px,var(--gray2) 152px)}
-.dex-card .pk-image{display:block;width:100%;height:120px;margin:0 0 30px;filter:drop-shadow(0 9px 7px #15171c2e)}
+.dex-card .pk-image{display:block;width:100%;height:120px;margin:0 0 30px}
 .dex-num,.dex-card .subname{display:block;color:var(--soft);font-size:13px}
 .dex-card strong{display:block;font-size:19px;letter-spacing:-.025em;margin:2px 0}
 .type-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}

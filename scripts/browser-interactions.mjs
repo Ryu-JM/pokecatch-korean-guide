@@ -90,7 +90,7 @@ try {
   const expandedBudget = await page.locator("#box-resource-advisor").innerText();
   assert.match(expandedBudget, /전설 2,000개/, "The advisor should show the unspent balance after allocating three upgrades");
 
-  // Box import → party validation → saved plan → simulator hand-off.
+  // Box import → backup → target route.
   await page.goto(base + "tools/box.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
   const boxIds = [248, 94, 212, 47, 442, 130];
   const boxFixture = {
@@ -105,24 +105,17 @@ try {
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(boxFixture))
   });
-  await page.waitForFunction(() => document.querySelector("#status")?.textContent.includes("6마리 가져오기 완료"), null, { timeout: 20000 });
-  for (let i = 0; i < boxIds.length; i++) await page.locator("#party-" + i).selectOption(String(i));
-  await page.waitForFunction(() => document.querySelector("#party-check")?.dataset.state === "good");
-  await page.locator("#plan-name").fill("브라우저 회귀 파티");
-  await page.locator("#save-plan").click();
-  assert.equal(await page.locator("#plans option").count(), 2, "A valid Box party should be saved");
-  await page.locator("#clear-party").click();
-  await page.locator("#plans").selectOption("0");
-  await page.locator("#load-plan").click();
-  await page.waitForFunction(() => document.querySelector("#party-check")?.dataset.state === "good");
+  await page.waitForFunction(() => document.querySelector("#status")?.textContent.includes("6마리를 가져왔어요"), null, { timeout: 20000 });
   const boxBackup = page.waitForEvent("download");
   await page.locator("#export").click();
   assert.equal((await boxBackup).suggestedFilename(), "pokecatch-box-local.json", "Box backup should export");
-  await page.locator("#send-sim").click();
-  await page.waitForURL(url => url.pathname.endsWith("/simulator.html") && url.searchParams.get("fromBox") === "1", { timeout: 20000 });
-  await page.waitForFunction(() => document.querySelectorAll('#team input[data-k="id"]').length === 6);
-  const transferredIds = await page.locator('#team input[data-k="id"]').evaluateAll(nodes => nodes.map(node => Number(node.dataset.selectedId)));
-  assert.deepEqual(transferredIds, boxIds, "The validated Box party should transfer to the simulator without changing member order");
+  await page.goto(base + "roadmap.html?target=72481&rank=2&interaction-smoke=1", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#plan .route", { timeout: 20000 });
+  const rankTwo = await page.locator("#plan .route").innerText();
+  assert.match(rankTwo, /메가진화/, "An owned Tyranitar should lead to Mega evolution");
+  assert.match(rankTwo, /랭크 0 → 2/, "The route should use the selected goal rank");
+  await page.locator("#target-rank").selectOption("4");
+  await page.waitForFunction(() => document.querySelector("#plan .route")?.innerText.includes("랭크 0 → 4"));
 
   assert.deepEqual(errors, [], "No uncaught browser errors: " + JSON.stringify(errors));
   console.log("Browser interaction smoke passed: Pokédex search/detail/reset and simulator party/duel controls.");
