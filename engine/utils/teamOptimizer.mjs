@@ -1,4 +1,5 @@
 import { simulate } from './winRate.mjs';
+import { RAID_OWN } from './raidAllies.mjs';
 import { available, defaultMember, modeLimit } from './winModes.mjs';
 import { partyIssue } from './boxTeam/party.mjs';
 import dex from '../../data-v2/pokedex.json' with { type: 'json' };
@@ -48,10 +49,12 @@ export function buildCandidateMember(id, current, profiles = {}) {
 }
 
 export function optimizeTeam(input, onProgress = () => {}, options = {}) {
-  const size = modeLimit(input.mode);
-  if (!Array.isArray(input.team) || input.team.length !== size) {
+  if (!Array.isArray(input.team) || input.team.length !== modeLimit(input.mode)) {
     throw new RangeError('Party size does not match this mode');
   }
+  // 이로치 레이드는 내 포켓몬 2마리만 고르고, 함께하는 포켓몬은 그대로 둔다.
+  const allies = input.mode === 'raid' ? input.team.slice(RAID_OWN).map(m => ({ ...m, ally: true })) : [];
+  const size = input.team.length - allies.length;
   const limit = options.candidateLimit ?? (size >= 10 ? 32 : 64);
   const candidates = buildCandidatePool(input, limit);
   if (!candidates.length) throw new Error('Box에서 전투 데이터가 있는 후보 포켓몬을 찾지 못했습니다. Box를 다시 가져오거나 전투 데이터가 있는 포켓몬을 파티에 넣어 주세요.');
@@ -70,7 +73,7 @@ export function optimizeTeam(input, onProgress = () => {}, options = {}) {
   if (team.length !== size) {
     throw new Error('내 Box에서 해당 보스 모드의 편성 규칙을 만족하는 파티를 만들 수 없습니다. 보유 포켓몬 수와 전설·메가·폼 제한을 확인해 주세요.');
   }
-  const searchInput = { ...input, team, runs: 100 };
+  const searchInput = { ...input, team: [...team, ...allies], runs: 100 };
   const total = candidates.length * size;
   let done = 0;
   let baseline = simulate(searchInput);
@@ -90,7 +93,7 @@ export function optimizeTeam(input, onProgress = () => {}, options = {}) {
       try {
         const replacement = buildCandidateMember(id, team[slot], input.candidateProfiles);
         const trialTeam = team.map((member, i) => i === slot ? replacement : member);
-        const result = simulate({ ...searchInput, team: trialTeam });
+        const result = simulate({ ...searchInput, team: [...trialTeam, ...allies] });
         const score = objective(result, input.mode);
         const previous = candidateScores.get(id);
         if (!previous || score > previous.score) candidateScores.set(id, { id, score, rate: result.rate, avgDamage: result.avgDamage });
@@ -110,12 +113,12 @@ export function optimizeTeam(input, onProgress = () => {}, options = {}) {
     baselineScore = chosenScore;
   }
 
-  const verification = simulate({ ...input, team, runs: input.runs }, progress => onProgress({ ...progress, phase: 'verify', total: input.runs }));
+  const verification = simulate({ ...input, team: [...team, ...allies], runs: input.runs }, progress => onProgress({ ...progress, phase: 'verify', total: input.runs }));
   const rankedCandidates = [...candidateScores.values()]
     .sort((a, b) => b.score - a.score)
     .slice(0, 10);
   return {
-    team,
+    team: [...team, ...allies],
     result: verification,
     candidateCount: candidates.length,
     evaluations: done,

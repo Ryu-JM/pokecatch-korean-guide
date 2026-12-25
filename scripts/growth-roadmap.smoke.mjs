@@ -66,6 +66,17 @@ assert.ok(simulate({mode:'elite',target:487,tier:1,night:false,runs:1000,seed:1,
   for(const t of [step.value.team,step.value.plan?.team??[]])assert.ok(t.filter(m=>[382,644,378].includes(m.id)).length<=1);
 }
 
+// 이로치 레이드: 내 포켓몬 2마리와 함께하는 4마리. 보스 체력은 내 포켓몬의 랭크로만 늘고 이로치는 세지 않는다.
+{
+  const {raidAllies}=await import('../engine/utils/raidAllies.mjs'),{battlePlan}=await import('../engine/utils/winModes.mjs'),{raidPlan}=await import('../engine/utils/raidPlan.mjs');
+  for(const allies of raidAllies(445)){assert.equal(allies.length,4);for(const m of allies)assert.ok(m.level>=97&&m.level<=100&&m.rank>=1&&m.rank<=3&&m.id<=493);}
+  const own=x=>[6,248].map(id=>({id,level:100,rank:0,shiny:false,taste:'',tastePct:20,penalty:'spa',penaltyPct:20,...x})),hp=x=>battlePlan({mode:'raid',target:445,tier:0,night:false,runs:100,seed:1,team:[...own(x),...raidAllies(445)[0]]}).groups[0].team[0].hpPower;
+  assert.ok(hp({rank:5})>hp({}));assert.equal(hp({rank:5,shiny:true}),hp({}));
+  const roster=[6,248,445,382,644].map(id=>({id,level:100,rank:0,shiny:false,shinyBonus:0,taste:'',tastePct:20,penalty:'spa',penaltyPct:20,best:'atk',legend:id===382||id===644,have:'box',start:0}));
+  const job=raidPlan({quest:{mode:'raid',target:445},roster});let step;do step=job.next();while(!step.done);
+  assert.equal(step.value.team.length,2);assert.ok(step.value.team.filter(m=>m.legend).length<=1);
+}
+
 // 교환으로 영입할 이로치: 한도를 지키고, 가진 이로치와 교환할 수 없는 포켓몬은 뺀다.
 {
   const load=name=>readFile(new URL('../data/'+name+'.json',import.meta.url),'utf8').then(JSON.parse);

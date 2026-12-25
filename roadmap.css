@@ -93,3 +93,4 @@
 #cave>p:last-child{margin-top:14px}
 
 .trade{margin-top:28px}.trade h3 small{margin-left:6px;color:var(--soft);font-weight:700}
+#plan .party+details{margin-top:20px}

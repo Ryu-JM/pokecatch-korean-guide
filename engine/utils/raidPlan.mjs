@@ -1,6 +1,7 @@
 // 목표 레이드를 깨기 위한 육성 순서. 전투 엔진으로 승률을 재면서 한 번에 한 가지씩, 들인 노력에 비해 승률이 가장 많이 오르는 일을 고른다.
+import {RAID_OWN,raidAllies} from './raidAllies.mjs';
 import {counterTeam} from './counterTeam.mjs';
-import {simulate} from './winRate.mjs';
+import {simulate,simulateBatch} from './winRate.mjs';
 import {modeLimit} from './winModes.mjs';
 import {partyIssue} from './boxTeam/party.mjs';
 import rules from '../data/win-rules.json' with {type:'json'};
@@ -10,6 +11,13 @@ const MAX_STEPS=40,SEED=20261222;
 const legal=(quest,team)=>!partyIssue(quest.mode,team);
 const plain=({have,from,key,...m})=>m;
 export function rateOf(quest,team,runs=100){
+  if(quest.mode==='raid'){
+    // 함께하는 트레이너가 매번 달라 여러 조합의 평균을 낸다.
+    const groups=raidAllies(quest.target),each=Math.ceil(runs/groups.length);let wins=0,damage=0;
+    for(const [i,allies] of groups.entries()){const r=simulateBatch({night:false,tier:0,...quest,seed:SEED+i*1000,runs:each,team:[...team.map(plain),...allies]});wins+=r.wins;damage+=r.damage;}
+    const n=each*groups.length,rate=wins/n;
+    return {rate,score:rate+Math.min(.5,damage/n/2e6)};
+  }
   const r=simulate({night:false,tier:0,...quest,seed:SEED,runs,team:team.map(plain)});
   return {rate:r.rate,score:r.rate+Math.min(.5,r.avgDamage/2e6)};
 }
@@ -26,7 +34,7 @@ const JOIN={box:0,train:1,evolve:2.5,catch:5};
 // roster: 내 Box의 포켓몬. extra: 추천 파티에 나오지만 아직 없는 포켓몬(진화하거나 잡으면 Lv.100으로 쓴다).
 // 화면의 진행률이 멈춰 보이지 않도록 자주 진행 상황을 내보낸다. 값은 0~1이다.
 export function* raidPlan({quest,roster,extra=[],teams=[]}){
-  const size=modeLimit(quest.mode),test=(team,runs)=>rateOf(quest,team,runs);
+  const size=quest.mode==='raid'?RAID_OWN:modeLimit(quest.mode),test=(team,runs)=>rateOf(quest,team,runs);
   const solo=function*(list,from,to){
     const rows=[];
     for(const [i,m] of list.entries()){rows.push({m,s:test([m]).score});if(i%6===5)yield from+(to-from)*(i+1)/list.length;}

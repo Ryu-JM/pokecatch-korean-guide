@@ -8,7 +8,7 @@ const input = {
   mode: 'raid',
   target: available.raid[0].id,
   tier: 0,
-  team: [defaultMember(248, 100), defaultMember(94, 100)],
+  team: [248, 94, 3, 6, 9, 130].map(id => defaultMember(id, 100)),
   night: false,
   runs: 100,
   seed: 20261222
@@ -23,6 +23,7 @@ assert.deepEqual({ id: ownedProfile.id, level: ownedProfile.level, rank: ownedPr
 const progress = [];
 const result = optimizeTeam(input, p => progress.push(p), { candidateLimit: 2 });
 assert.equal(result.team.length, input.team.length, 'optimized party size');
+assert.deepEqual(result.team.slice(2).map(m => m.id), [3, 6, 9, 130], 'raid allies stay in place');
 assert.equal(result.result.n, 100, 'final verification sample count');
 assert.ok(result.evaluations > 0, 'candidate evaluations');
 assert.ok(progress.length > 0, 'optimizer progress events');
