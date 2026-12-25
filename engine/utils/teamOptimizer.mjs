@@ -55,7 +55,7 @@ export function optimizeTeam(input, onProgress = () => {}, options = {}) {
   const limit = options.candidateLimit ?? (size >= 10 ? 32 : 64);
   const candidates = buildCandidatePool(input, limit);
   if (!candidates.length) throw new Error('Box에서 전투 데이터가 있는 후보 포켓몬을 찾지 못했습니다. Box를 다시 가져오거나 전투 데이터가 있는 포켓몬을 파티에 넣어 주세요.');
-  const encounter = input.mode === 'elite' ? 'elite' : input.mode;
+  const encounter = input.mode === 'elite' ? (input.encounter || 'elite') : input.mode;
   const team = [];
   // Start from owned Box candidates, not the simulator's placeholder party.
   // Build a legal seed party before running the baseline simulation.
