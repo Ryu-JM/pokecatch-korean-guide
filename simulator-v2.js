@@ -2,7 +2,8 @@
 import {available,defaultMember,tastePenalty,modeLimit} from "./engine/utils/winModes.mjs";
 import index from "./engine/data/pokemon-index.json" with {type:"json"};
 import dex from "./data/pokedex.json" with {type:"json"};
-import rankData from "./data/priority-2d.json" with {type:"json"};
+import snowball from "./data/snowball.json" with {type:"json"};
+import bossPlans from "./data/legend-challenges-v2-lite.json" with {type:"json"};
 const $=s=>document.querySelector(s),typeKo={normal:'노말',fire:'불꽃',water:'물',electric:'전기',grass:'풀',ice:'얼음',fighting:'격투',poison:'독',ground:'땅',flying:'비행',psychic:'에스퍼',bug:'벌레',rock:'바위',ghost:'고스트',dragon:'드래곤',dark:'악',steel:'강철',fairy:'페어리'};
 const ko=new Map(dex.list.map(p=>[p.id,p.nameKo||p.name])),byId=new Map(dex.list.map(p=>[p.id,p.num]));
 const mons=Object.keys(index).map(Number).map(id=>({id,name:ko.get(id)||index[id].nameEn||("No."+id),en:index[id].nameEn||""})).sort((a,b)=>(byId.get(a.id)??a.id)-(byId.get(b.id)??b.id)||a.id-b.id);
@@ -10,30 +11,35 @@ const defaults=[248,94,212,47,442,130,409,483,486,64601];
 function label(row,mode){const regions={kanto:'관동',johto:'성도',hoenn:'호연',sinnoh:'신오',unova:'하나',kalos:'칼로스'};if(mode==='candy')return typeKo[row.id]||row.id;if(mode==='underground')return (row.types||[]).map(x=>typeKo[x]||x).join(' · ')+' 테마';if(mode==='worldboss')return '아르세우스';if(mode==='worldCatch')return '아르세우스 월드 포획';if(mode==='tower')return '일반 배틀 타워';if(mode==='league')return (regions[row.id]||row.id)+' 리그';if(mode==='gym')return '체육관 #'+row.id;if(mode==='chapter')return (regions[row.region]||row.region)+' 챕터 '+row.id;if(mode==='event')return '이벤트 전투 #'+row.id;if(mode==='bloc'||mode==='raid'||mode==='duel')return ko.get(Number(row.id))||index[row.id]?.nameEn||('No.'+row.id);return ko.get(Number(row.id))||index[row.id]?.nameEn||row.nameKo||row.name||('No.'+row.id)}
 function opts(){const mode=$("#mode").value,rows=available[mode]||[];$("#target").innerHTML=rows.map(x=>'<option value="'+String(x.id)+'">'+label(x,mode)+'</option>').join("");const tier=$("#tier");if(mode==="elite"){tier.disabled=false;tier.innerHTML=[0,1,2,3,4,5].map(n=>'<option value="'+n+'">'+(n===0?"일반 R0":"정예 "+n+" (R"+n+")")+'</option>').join("");}else if(mode==="mega"){tier.innerHTML='<option value="1">R1 고정</option>';tier.disabled=true;}else if(mode==="league"){tier.innerHTML=[1,2,3,4,5].map(n=>'<option value="'+n+'">리그 R'+n+'</option>').join("");tier.disabled=false;}else{tier.innerHTML='<option value="0">기본 단계</option>';tier.disabled=true;}specialFields(mode);teamUI();enemyUI();renderTargetCostPlan()}
 
+
 function renderTargetCostPlan(){
  const panel=$("#target-cost-plan");if(!panel)return;
  const mode=$("#mode").value,raw=$("#target").value,id=Number(raw),mon=mons.find(x=>x.id===id);
- if(!raw||!mon){panel.hidden=true;return}
+ const supported=["elite","zone","chroma","mega","chapterRaid","roam","bloc","raid"];
+ if(!supported.includes(mode)||!raw||!mon){panel.hidden=true;return}
  panel.hidden=false;
- const item=(rankData.systems?.rank?.items||[]).find(x=>Number(x.id)===id);
  let box=null;try{const value=JSON.parse(localStorage.getItem("pokecatch-korean-box-v1")||"null");if(value?.format==="pc-box-1"&&Array.isArray(value.mons))box=value}catch{}
- const owned=(box?.mons||[]).filter(x=>Number(x.id)===id).sort((a,b)=>(Number(b.rank)||0)-(Number(a.rank)||0)||(Number(b.level)||0)-(Number(a.level)||0))[0];
- const currentRank=Math.max(0,Math.min(5,Number(owned?.rank)||0));
- const typeLabels=(item?.types||[]).map(t=>typeKo[t]||t);
- const tierNames=["일반","고급","희귀","전설"],price=Number(item?.shardPrice);
- const rankCosts=price>0?Array.from({length:5-currentRank},(_,i)=>({rank:currentRank+i+1,cost:price*(currentRank+i+1)})):[];
- const total=rankCosts.reduce((n,x)=>n+x.cost,0);
- const currency=item?((tierNames[Number(item.gemTier)]||"등급 미상")+" 보석 조각"):"보석 등급 자료 미확인";
- const dataVersion=rankData.gameVersion||"미상",isStale=String(dataVersion)!=="0.6.292";
- const eliteRow=(available.elite||[]).find(x=>String(x.id)===String(raw));
- const encounter=mode==="elite"?(Number($("#tier").value)===0?(eliteRow?.mega?"메가 레이드":eliteRow?.roam?"배회 전설":"일반 보스"):"정예 보스 R"+$("#tier").value):({zone:"일반 보스",mega:"메가 레이드",roam:"배회 전설",chroma:"이로치 챌린지",chapterRaid:"챕터 메가 레이드",raid:"이로치 레이드 포획전",worldCatch:"월드 보스 포획"}[mode]||mode);
- const notes=[];
- if(!item)notes.push("이 포켓몬의 희귀도·보석 단가 자료가 없어 랭크업 비용을 계산하지 않았습니다.");
- else if(isStale)notes.push("보석 단가는 기존 v"+dataVersion+" 참고 자료입니다. 현행 게임 버전 비용으로 확정하지 않았습니다.");
- if(!owned)notes.push("현재 Box에서 미보유로 확인되어 R0부터 계산했습니다.");
- panel.innerHTML='<div class="panel-title"><span>05</span><h2>목표 포켓몬 · 최소 재화 경로</h2></div><div class="panel-help"><b>'+mon.name+'</b> · 도감 #'+id+' · '+encounter+'<br>'+(owned?'Box 보유 상태: Lv.'+(owned.level||1)+' · R'+currentRank:'Box 미보유 · R0 기준')+'</div>'+
- (item?'<div class="result-grid"><div><span>보석 등급</span><b>'+currency+'</b></div><div><span>랭크업 목표</span><b>R'+currentRank+' → R5</b></div><div><span>필요 조각 합계</span><b>'+total.toLocaleString("ko-KR")+'개</b></div><div><span>타입</span><b>'+typeLabels.join(" / ")+'</b></div></div><p class="panel-help">단계별 조각: '+(rankCosts.map(x=>'R'+(x.rank-1)+'→R'+x.rank+' '+x.cost.toLocaleString("ko-KR")).join(" · ")||"추가 랭크업 없음")+'</p>':'<p class="panel-help">현재 자료에서 이 포켓몬의 보석 등급을 찾지 못했습니다. 비용을 임의로 추정하지 않습니다.</p>')+
- '<p class="panel-help">'+notes.join(" ")+'</p><p class="panel-help">현재 단계에서는 확인 가능한 랭크업 재화의 절대량을 계산합니다. 포획 선행 해금·전투 횟수·경험치/사탕 비용까지 포함한 전체 획득 경로는 아직 미확정이며, 이 비용을 전체 최적 경로라고 표시하지 않습니다.</p>';
+ const owned=box?.mons||[],best=new Map();
+ for(const m of owned){const prev=best.get(Number(m.id));if(!prev||Number(m.rank)>Number(prev.rank)||Number(m.rank)===Number(prev.rank)&&Number(m.level)>Number(prev.level))best.set(Number(m.id),m)}
+ const steps=snowball.mainSteps||[],byTarget=new Map(steps.map(x=>[Number(x.foeId),x]));
+ const chain=[],seen=new Set();
+ function visit(target){const row=byTarget.get(Number(target));if(!row||seen.has(Number(target)))return;seen.add(Number(target));for(const pre of row.prereqs||[])visit(pre.id);chain.push(row)}
+ visit(id);
+ const current=byTarget.get(id);
+ const missing=chain.filter(x=>!best.has(Number(x.foeId)));
+ const fmt=n=>Number(n||0).toLocaleString("ko-KR");
+ const teamCard=(ids,caption)=>'<div class="panel-help"><b>'+caption+'</b></div><div class="optimizer-candidate-list">'+ids.map(mid=>{const m=best.get(Number(mid)),p=mons.find(x=>x.id===Number(mid));return '<div class="optimizer-candidate"><span class="optimizer-candidate-image">'+window.pkImage(Number(mid),p?.name||("No."+mid),48)+'</span><div><b>'+ (p?.name||("도감 #"+mid))+'</b><small>'+(m?'보유 · Lv.'+m.level+' · R'+m.rank+(m.shiny?' · 이로치':''):'미보유 · 획득 필요')+'</small></div></div>'}).join("")+'</div>';
+ const stageHtml=chain.length?chain.map((x,i)=>'<article class="target-route-step"><div class="target-route-number">'+(i+1)+'</div><div><h3>'+esc(mons.find(m=>m.id===Number(x.foeId))?.name||("도감 #"+x.foeId))+' <small>('+({roam:"배회",zone:"지역 보스"}[x.kind]||x.kind)+')</small></h3><p>지역: '+({kanto:"관동",johto:"성도",hoenn:"호연",sinnoh:"신오",unova:"하나",kalos:"칼로스"}[x.region]||x.region)+' · 검증 승률 '+x.winRate+'% · 평균 '+x.avgTurns+'턴</p><p>'+(best.has(Number(x.foeId))?'Box 보유 확인':'Box 미보유 · 선행 획득 대상')+'</p>'+teamCard(x.teamIds,"이 단계 추천 파티 · 보유 여부")+'</div></article>').join(""):'<p class="panel-help">이 목표는 현재 연결된 선행 획득 그래프(snowball)에서 찾지 못했습니다. 확인되지 않은 선행 조건을 만들어내지 않았습니다.</p>';
+ const boss=bossPlans.bosses?.find(x=>Number(x.foeId)===id);
+ const normal=boss?.normal;
+ const currentParty=normal?.top5?.[0];
+ const hasBox=!!box;
+ const rankInfo=(rankDataPlaceholder=>rankDataPlaceholder)(null);
+ panel.innerHTML='<div class="panel-title"><span>05</span><h2>'+esc(mon.name)+' 획득 성장 루트</h2></div><p class="panel-help">목표는 시뮬레이터에서 선택한 포켓몬입니다. 현재 Box '+(hasBox?'('+best.size+'종 확인)':'미등록')+'을 대조해 선행 목표와 추천 파티의 보유 여부를 표시합니다.</p>'+
+ '<div class="result-grid"><div><span>선행 획득 단계</span><b>'+chain.length+'단계</b></div><div><span>선행 미보유 목표</span><b>'+missing.length+'종</b></div><div><span>목표 Box 보유</span><b>'+(best.has(id)?'보유':'미보유')+'</b></div><div><span>경로 데이터</span><b>v'+(snowball.gameVersion||"미상")+'</b></div></div>'+
+ '<div class="target-route-list">'+stageHtml+'</div>'+
+ (normal?'<h3>목표 보스 공략 기준</h3><p class="panel-help">일반 포획전 추천 파티 · '+esc(normal.minCostSummary||normal.minTierLabel||"비용 조건 자료 없음")+'</p>'+teamCard(currentParty?.ids||[],"추천 파티 · 승률 "+(currentParty?.winRate??"—")+"%"):'<p class="panel-help">이 대상의 일반 포획전 파티 자료는 별도 데이터에서 찾지 못했습니다.</p>')+
+ '<div class="target-route-caveat">주의: 선행 관계 데이터는 snowball '+(snowball.gameVersion||"")+' 스냅샷이며, 현재 게임(v0.6.292)과 버전 차이가 있습니다. 단계 순서와 선행 조건은 참고 경로로 제공하며 현행 해금 조건으로 확정하지 않습니다. 현재 저장된 Box는 보유 포켓몬 대조에만 사용합니다. 재화 인벤토리는 Box 내보내기 형식에 포함되지 않아 총 경험치·사탕·보석 소모량을 계산하지 않으며, 비용이 없는 것처럼 표시하지 않습니다.</div>';
 }
 function specialFields(mode){const floor=['tower','candy','underground'].includes(mode),date=['tower','candy','underground'].includes(mode);$('#target-field').hidden=mode==='duel';$('#tier-field').hidden=!['elite','league'].includes(mode);$('#special-fields').hidden=!(floor||mode==='bloc'||mode==='worldboss'||mode==='chapterRaid'||mode==='roam');$('#from-floor-field').hidden=!floor;$('#to-floor-field').hidden=!floor;$('#flavor-field').hidden=mode!=='bloc';$('#boost-field').hidden=mode!=='worldboss';$('#target-dmg-field').hidden=mode!=='worldboss';$('#date-field').hidden=!date;$('#shiny-foe-field').hidden=mode!=='chapterRaid';$('#master-ball-field').hidden=mode!=='roam'}
 function teamUI(){const mode=$("#mode").value,size=modeLimit(mode),names=Array.from({length:size},(_,i)=>(i+1)+'번 슬롯');$("#team").innerHTML=names.map((n,i)=>{const id=defaults[i%defaults.length],m=mons.find(x=>x.id===id);return '<div class="member"><h3>'+n+'</h3><div class="member-image" id="member-image-'+i+'">'+window.pkImage(id,m?.name||"포켓몬",80)+'</div><label>포켓몬 검색·선택<input data-k="id" data-i="'+i+'" data-selected-id="'+id+'" list="pokemon-options" autocomplete="off" placeholder="이름 또는 번호" value="'+(m?m.name+' · #'+m.id:"")+'"></label><div class="member-fields"><label>레벨<input data-k="level" type="number" min="1" max="100" value="100"></label><label>랭크<select data-k="rank">'+[0,1,2,3,4,5].map(n=>'<option value="'+n+'">R'+n+'</option>').join("")+'</select></label><label>이로치<select data-k="shiny"><option value="false">아니오</option><option value="true">예</option></select></label><label>주 맛<select data-k="taste"><option value="">없음</option><option value="atk">매운맛 · 공격</option><option value="spa">떫은맛 · 특공</option><option value="def">신맛 · 방어</option><option value="spd">쓴맛 · 특방</option><option value="spe">단맛 · 스피드</option></select></label></div></div>'}).join("");const dl=document.createElement("datalist");dl.id="pokemon-options";dl.innerHTML=mons.map(m=>'<option value="'+m.name+' · #'+m.id+'">').join("");$("#team").append(dl);if(new URLSearchParams(location.search).get("fromBox")==="1"){try{const saved=JSON.parse(localStorage.getItem("pokecatch-box-simulator-team-v1")||"[]");saved.slice(0,document.querySelectorAll("#team .member").length).forEach((m,i)=>{const card=document.querySelectorAll("#team .member")[i],mon=mons.find(x=>x.id===Number(m.id));if(!card||!mon)return;const id=card.querySelector('[data-k="id"]');id.value=mon.name+" · #"+mon.id;id.dataset.selectedId=mon.id;card.querySelector('[data-k="level"]').value=String(Math.max(1,Math.min(100,Number(m.level)||1)));card.querySelector('[data-k="rank"]').value=String(Math.max(0,Math.min(5,Number(m.rank)||0)));card.querySelector('[data-k="shiny"]').value=m.shiny?"true":"false";card.querySelector('[data-k="taste"]').value=m.taste||"";$("#member-image-"+i).innerHTML=window.pkImage(mon.id,mon.name,80)})}catch{}}}
