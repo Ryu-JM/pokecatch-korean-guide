@@ -250,7 +250,7 @@
       "nameKo": "메가 뮤츠 · 메가진화 X",
       "formKo": "메가진화 X",
       "nameEn": "Mega Mewtwo X (#71501)",
-      "conditionKo": "칼로스 리그 클리어 및 뮤츠 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 블루시티 동굴의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "conditionKo": "칼로스 리그 클리어 및 뮤츠 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 블루시티 동굴의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
       "location": "블루시티 동굴",
       "conditionEn": "Clear the Kalos League and own Mewtwo. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Cerulean Cave. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
@@ -259,7 +259,7 @@
       "nameKo": "메가 뮤츠 · 메가진화 Y",
       "formKo": "메가진화 Y",
       "nameEn": "Mega Mewtwo Y (#71502)",
-      "conditionKo": "칼로스 리그 클리어 및 뮤츠 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 블루시티 동굴의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "conditionKo": "칼로스 리그 클리어 및 뮤츠 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 블루시티 동굴의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
       "location": "블루시티 동굴",
       "conditionEn": "Clear the Kalos League and own Mewtwo. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Cerulean Cave. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
@@ -268,7 +268,7 @@
       "nameKo": "메가 라티아스 · 메가진화",
       "formKo": "메가진화",
       "nameEn": "Mega Latias (#73801)",
-      "conditionKo": "칼로스 리그 클리어 및 라티아스 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 남쪽의 외딴섬의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "conditionKo": "칼로스 리그 클리어 및 라티아스 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 남쪽의 외딴섬의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
       "location": "남쪽의 외딴섬",
       "conditionEn": "Clear the Kalos League and own Latias. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Southern Island. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
@@ -277,7 +277,7 @@
       "nameKo": "메가 라티오스 · 메가진화",
       "formKo": "메가진화",
       "nameEn": "Mega Latios (#73811)",
-      "conditionKo": "칼로스 리그 클리어 및 라티오스 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 남쪽의 외딴섬의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "conditionKo": "칼로스 리그 클리어 및 라티오스 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 남쪽의 외딴섬의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
       "location": "남쪽의 외딴섬",
       "conditionEn": "Clear the Kalos League and own Latios. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Southern Island. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
@@ -286,7 +286,7 @@
       "nameKo": "원시 가이오가 · 원시회귀",
       "formKo": "원시회귀",
       "nameEn": "Primal Kyogre (#73821)",
-      "conditionKo": "칼로스 리그 클리어 및 가이오가 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 각성의 사당의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "conditionKo": "칼로스 리그 클리어 및 가이오가 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 각성의 사당의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
       "location": "각성의 사당",
       "conditionEn": "Clear the Kalos League and own Kyogre. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Cave of Origin. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
@@ -295,7 +295,7 @@
       "nameKo": "원시 그란돈 · 원시회귀",
       "formKo": "원시회귀",
       "nameEn": "Primal Groudon (#73831)",
-      "conditionKo": "칼로스 리그 클리어 및 그란돈 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 각성의 사당의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "conditionKo": "칼로스 리그 클리어 및 그란돈 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 각성의 사당의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
       "location": "각성의 사당",
       "conditionEn": "Clear the Kalos League and own Groudon. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Cave of Origin. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
@@ -304,7 +304,7 @@
       "nameKo": "메가 레쿠쟈 · 메가진화",
       "formKo": "메가진화",
       "nameEn": "Mega Rayquaza (#73841)",
-      "conditionKo": "칼로스 리그 클리어 및 레쿠쟈 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 하늘기둥의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "conditionKo": "칼로스 리그 클리어 및 레쿠쟈 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 하늘기둥의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
       "location": "하늘기둥",
       "conditionEn": "Clear the Kalos League and own Rayquaza. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Sky Pillar. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
@@ -313,7 +313,7 @@
       "nameKo": "메가 디안시 · 메가진화",
       "formKo": "메가진화",
       "nameEn": "Mega Diancie (#77191)",
-      "conditionKo": "칼로스 리그 클리어 및 디안시 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 반사동굴의 전설 메가 레이드에 참가하세요. 일반 폼 포획전에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획전을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획전이 열립니다.",
+      "conditionKo": "칼로스 리그 클리어 및 디안시 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 반사동굴의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
       "location": "반사동굴",
       "conditionEn": "Clear the Kalos League and own Diancie. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Reflection Cave. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     }

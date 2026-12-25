@@ -81,7 +81,7 @@ function render(){
 }
 async function copyTeam(){
  const {row,tier,lineup}=getSelected();
- const title=(ko[row.type]||row.type)+" 타입 사탕공장 · "+tier.toUpperCase();
+ const title=(ko[row.type]||row.type)+" 타입 사탕 공장 · "+tier.toUpperCase();
  const text=title+"\n"+lineup.ids.map((id,i)=>nm(id)+" ("+taste(lineup.flavors?.[i])+")").join(" / ");
  const button=$("#copyTeam");
  try{await navigator.clipboard.writeText(text);button.textContent="복사 완료";setTimeout(()=>button.textContent="팀 복사",1600)}

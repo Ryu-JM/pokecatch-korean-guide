@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s), typeKo={normal:'노말',fire:'불꽃',water:'물',electric:'전기',grass:'풀',ice:'얼음',fighting:'격투',poison:'독',ground:'땅',flying:'비행',psychic:'에스퍼',bug:'벌레',rock:'바위',ghost:'고스트',dragon:'드래곤',dark:'악',steel:'강철',fairy:'페어리'};
-const rarityKo={common:'일반',uncommon:'흔함',rare:'희귀',legendary:'전설',unique:'고유',supreme:'최상위'};
+const rarityKo={common:'흔함',uncommon:'조금 드묾',rare:'드묾',legendary:'전설',unique:'고유',supreme:'지존'};
 const categoryKo={regular:'일반',legendary:'전설',mythical:'환상',mega:'메가진화',form:'특수 폼',unown:'안농'};
 const statKo={hp:'HP',atk:'공격',def:'방어',spa:'특수공격',spd:'특수방어',spe:'스피드'};
 const regionKo={kanto:'관동',johto:'성도',hoenn:'호연',sinnoh:'신오',unova:'하나',kalos:'칼로스'};

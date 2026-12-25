@@ -2,6 +2,7 @@ import * as g from "./engine/utils/growthRoadmap.mjs";
 import {megaMethod} from "./engine/utils/megaMethod.mjs";
 import * as raid from "./engine/utils/raidSchedule.mjs";
 import {boxMembers,parseBox} from "./engine/utils/box.mjs";
+import {statsOf} from "./engine/utils/winStats.mjs";
 import {track} from "./progress.mjs";
 import {$,BOX_KEY,dayFile,dex,dexLink,esc,img,load,partyHtml,pokedex,read,readBox,tone,typeKo} from "./site-common.mjs";
 
@@ -96,9 +97,17 @@ async function rateElites(rows,onProgress){
   slots.forEach(([o,key],i)=>{o[key]=rates?.[i]??null});
   return g.pickElite(rows);
 }
-const whereIn=(places,id)=>{const p=dex.byId.get(id),x=places.find(l=>l.num===id)||places.find(l=>l.num===p?.num);return x?x.region+" "+x.locationKo+(x.weather&&x.weather!=="무관"?" · "+x.weather:"")+(x.unlock?" · "+x.unlock.replace(/ · $/,""):""):"배회 전설 · 지역을 돌아다니며 만나요"};
+const whereIn=(places,id)=>{const p=dex.byId.get(id),x=places.find(l=>l.num===id)||places.find(l=>l.num===p?.num);return x?x.region+" "+x.locationKo+(x.weather&&x.weather!=="무관"?" · "+x.weather:"")+(x.unlock?" · "+x.unlock.replace(/ · $/,""):""):"배회하는 전설 · 지역을 돌아다니며 만나요"};
+const RARITY={common:"흔함",uncommon:"조금 드묾",rare:"드묾"};
+function tradeItem(p){
+  const m=p.item?.metrics,uses=m?[m.eliteShinyTop1&&"엘리트 추천 파티 "+m.eliteShinyTop1+"개",m.blocHits&&"포록 보스 "+m.blocHits+"마리",m.ugThemes&&"지하통로 "+m.ugThemes+"곳",m.candyFactory&&"사탕 공장"].filter(Boolean):[];
+  const region=g.REGIONS.find(r=>r.key===p.region)?.name,why=[];
+  if(uses.length)why.push((p.goal===p.id?"":"이로치 "+esc(josa(dex.name(p.goal),"으로/로"))+" 진화시키면 ")+uses.join(", ")+"에 써요.");
+  if(p.added.length&&!(uses.length&&!p.up&&p.need>5))why.push((p.added.length>1?(p.item?"진화까지 하면 ":"진화시키면서 ")+region+" 이로치 도감이 "+p.added.length+"칸 차요.":region+" 이로치 도감이 1칸 차요.")+(p.up?" "+region+" 이로치의 능력치 보너스가 "+p.bonus+"%로 올라요.":p.need?" "+p.need+"칸 더 채우면 "+region+" 이로치의 능력치 보너스가 "+(p.bonus+2)+"%가 돼요.":""));
+  return todoItem(p.id,"이로치 "+esc(dex.name(p.id)),why.join(" "),"",true);
+}
 async function drawPost(turn){
-  const [snowball,legend,rank,taste,shiny,places,caves]=await Promise.all(["snowball","legend-challenges-v2-lite","rank-priority","taste-priority","shiny-priority","legendaries","underground-growth-sim"].map(load));
+  const [snowball,legend,rank,taste,shiny,places,caves,market,grid]=await Promise.all(["snowball","legend-challenges-v2-lite","rank-priority","taste-priority","shiny-priority","legendaries","underground-growth-sim","trade-market","pokedex-grid"].map(load));
   if(turn!==drawing)return null;
   $("#starter-field").hidden=true;
   const manual=state.caught.filter(id=>dex.byId.has(id)).map(id=>({id,level:100,rank:0,shiny:false,up:{},manual:true})),owned=g.indexBox([...(box?.mons||[]),...manual.filter(m=>!box?.mons.some(x=>x.id===m.id))]);
@@ -107,7 +116,7 @@ async function drawPost(turn){
   const e=await rateElites(E.next,v=>{if(turn===drawing)set(v)}),goal=L.next[0],allReady=goal?.members.every(m=>m.state==="ready")&&!NO_SIM.has(goal.foeId);
   const mineRate=allReady?(await simulateAll([{mode:goal.kind==="roam"?"roam":"zone",target:goal.foeId,tier:0,team:goal.members.map(m=>g.simMember({...g.eliteMember(m.id,owned,dex)}))}]))?.[0]:null;
   if(turn!==drawing)return null;
-  const path=[["legends","전설 모으기",L.done,L.total],["cave","지하통로 팀 키우기",C.done,C.total],["candy","사탕공장 팀 키우기",0,1,"계산 중"],["bloc","포록 보스 팀 키우기",0,1,"계산 중"],["grow","핵심 포켓몬 키우기",R.done,R.total],["elite","엘리트 이기기",E.done,E.total]];
+  const path=[["legends","전설 모으기",L.done,L.total],["cave","지하통로 팀 키우기",C.done,C.total],["candy","사탕 공장 팀 키우기",0,1,"계산 중"],["bloc","포록 보스 팀 키우기",0,1,"계산 중"],["grow","핵심 포켓몬 키우기",R.done,R.total],["trade","이로치 교환하기",S.done,S.total],["elite","엘리트 이기기",E.done,E.total]];
   const at=path.findIndex(p=>p[2]<p[3]&&!p[4]);
   const pathHtml='<ol class="path">'+path.map(([id,name,done,total,wait],i)=>'<li class="'+(done>=total?"done":i===at?"at":"")+'"><a href="#'+id+'"><b>'+(i+1)+'</b><span>'+name+'<small>'+(wait?box?wait:"Box 필요":done>=total?"완료":done+"/"+total)+'</small></span></a></li>').join("")+'</ol>';
   const head=(n,title,why)=>'<div class="step-head"><b>'+n+'</b><div><h2>'+title+'</h2><p class="muted">'+why+'</p></div></div>';
@@ -115,10 +124,10 @@ async function drawPost(turn){
   const grow=[];
   const r=R.next[0];
   if(r)grow.push(todoItem(r.id,esc(dex.name(r.id))+" 랭크 "+r.now+" → "+r.target,"같은 타입 주얼 "+r.gems+"개가 필요해요. 조각으로 사면 "+r.shards.toLocaleString("ko-KR")+"개. 랭크업하면 레벨이 "+rank.mechanics.resetLevel+"로 돌아가요."+(r.megaFirst?" 랭크를 올리면 메가진화할 수 없으니, 메가로 쓸 개체라면 메가진화부터 하세요.":"")));
-  if(T[0])grow.push(todoItem(T[0].id,esc(dex.name(T[0].id))+" "+statKo[T[0].stat]+" 맛 보정 "+T[0].have+" → "+T[0].need,"포록을 먹여 "+statKo[T[0].stat]+"을 최대 20% 올려요."));
+  if(T[0])grow.push(todoItem(T[0].id,esc(dex.name(T[0].id))+" "+statKo[T[0].stat]+" 맛 취향 "+T[0].have+" → "+T[0].need,"포록을 먹여 "+statKo[T[0].stat]+"을 최대 20% 올려요."));
   if(!r&&R.missing[0])grow.push(todoItem(R.missing[0].id,esc(dex.name(R.missing[0].id))+" 영입","엘리트와 지하통로에서 가장 많이 쓰이는 핵심 포켓몬이에요.",link(dexLink(R.missing[0].id),"획득 정보")));
   const s=S.next[0];
-  if(s)grow.push(todoItem(s.id,"이로치 "+esc(dex.name(s.id))+" 영입",(s.near?"이로치 "+esc(josa(dex.name(s.near),"이/가"))+" 있으니 진화시키면 돼요.":s.kind==="fossil"?"화석에서 되살린 "+esc(josa(dex.name(s.base),"을/를"))+" 보육원에 맡겨 알에서 노려요.":esc(josa(dex.name(s.base),"을/를"))+" 보육원에 맡겨 알에서 노려요."),link("./shiny.html","전체 순위"),true));
+  if(s)grow.push(todoItem(s.id,"이로치 "+esc(dex.name(s.id))+" 영입",(s.near?"이로치 "+esc(josa(dex.name(s.near),"이/가"))+" 있으니 진화시키면 돼요.":s.kind==="fossil"?"화석에서 되살린 "+esc(josa(dex.name(s.base),"을/를"))+" 키우미집에 맡겨 알에서 노려요.":esc(josa(dex.name(s.base),"을/를"))+" 키우미집에 맡겨 알에서 노려요."),link("./shiny.html","전체 순위"),true));
   simMembers=goal?.members||[];eliteMembers=e?.members||[];
   const early=(state.cleared??0)<g.LAST_CHAPTER?'<p class="notice">아직 스토리가 남아 있어요. 스토리를 먼저 끝내면 아래 목표를 모두 진행할 수 있어요.</p>':"";
   const eliteName=e&&"엘리트 "+["","I","II","III","IV","V"][e.elite]+" "+dex.name(e.id),first=R.next[0]?.id||S.next[0]?.id||e?.form||493;
@@ -130,14 +139,15 @@ async function drawPost(turn){
   const strips=L.next.length>1?'<h3>그다음 전설</h3>'+strip(L.next.slice(1,11).map(s=>({id:s.foeId,name:dex.name(s.foeId)}))):"";
   const undo=state.caught.length?'<button type="button" class="quiet" data-uncatch>직접 체크한 '+state.caught.length+'마리 되돌리기</button>':"";
   const party='<section id="legends">'+head(1,"전설 모으기","전설은 뒤에 나올 엘리트 파티의 재료예요. "+L.total+"마리 중 "+L.done+"마리를 모았어요.")+(goal?'<h3>지금은 '+esc(dex.name(goal.foeId))+' <small>'+(!box?"Lv.100 기준 파티":need.length?goal.ready+"/"+goal.members.length+"마리 준비됨":"파티가 모두 준비됐어요")+'</small></h3>'+partyHtml(goal.members,legendLabel).replace('class="party"','class="party six"'):"")+strips+undo+'</section>';
-  const elite=e?'<section id="elite">'+head(6,"엘리트 이기기","이기면 새 폼을 얻어요. 가진 포켓몬으로 가장 적게 키워서 이길 수 있는 상대예요.")+'<div class="party-head"><div><h3>'+esc(eliteName)+'</h3><p>'+(e.hasBoss||!box?"":"먼저 "+esc(josa(dex.name(e.id),"을/를"))+" 잡아야 해요. ")+"이기면 "+esc(dex.name(e.form))+" 폼을 얻어요. "+(e.now!=null?"지금 승률은 "+e.now+"%":box?"아직 없는 포켓몬이 있어요":"")+(e.now>=80?"예요. 바로 도전하세요.":e.goal!=null?(e.now!=null?"이고, ":box?". ":"")+"전원 Lv.100, 맛 보정, 랭크 1이면 "+e.goal+"%예요.":"")+'</p></div><button type="button" class="btn" data-sim="mode=elite&target='+e.id+'&tier='+e.elite+'" data-team="elite">시뮬레이션</button></div>'+partyHtml(e.members.map(m=>eliteLabel(m)==="준비됨"?m:{...m,state:m.state==="ready"?"train":m.state}),eliteLabel).replace('class="party"','class="party six"')+'</section>':"";
+  const elite=e?'<section id="elite">'+head(7,"엘리트 이기기","이기면 새 폼을 얻어요. 가진 포켓몬으로 가장 적게 키워서 이길 수 있는 상대예요.")+'<div class="party-head"><div><h3>'+esc(eliteName)+'</h3><p>'+(e.hasBoss||!box?"":"먼저 "+esc(josa(dex.name(e.id),"을/를"))+" 잡아야 해요. ")+"이기면 "+esc(dex.name(e.form))+" 폼을 얻어요. "+(e.now!=null?"지금 승률은 "+e.now+"%":box?"아직 없는 포켓몬이 있어요":"")+(e.now>=80?"예요. 바로 도전하세요.":e.goal!=null?(e.now!=null?"이고, ":box?". ":"")+"전원 Lv.100, 맛 취향, 랭크 1이면 "+e.goal+"%예요.":"")+'</p></div><button type="button" class="btn" data-sim="mode=elite&target='+e.id+'&tier='+e.elite+'" data-team="elite">시뮬레이션</button></div>'+partyHtml(e.members.map(m=>eliteLabel(m)==="준비됨"?m:{...m,state:m.state==="ready"?"train":m.state}),eliteLabel).replace('class="party"','class="party six"')+'</section>':"";
   const caveLabel=m=>m.done?"랭크 "+m.rank+" 완성":m.state==="catch"?(box?"미보유 · ":"")+"랭크 "+PLAN.cave.goalRank:m.state==="evolve"?(dex.byId.get(m.id).category==="mega"?"메가진화 후 랭크 ":"진화 후 랭크 ")+PLAN.cave.goalRank:"랭크 "+m.rank+" → "+PLAN.cave.goalRank;
   const cave='<section id="cave">'+head(2,"지하통로 팀 키우기",C.done===C.total?"첫 팀을 완성했어요. 이 팀이 버는 주얼로 두 번째 팀을 키우세요.":"랭크업에 쓰는 주얼이 여기서 나와요. 이 세 마리만 먼저 랭크 "+PLAN.cave.goalRank+"까지 올리세요.")+partyHtml(C.members.map(m=>({...m,state:m.done?"ready":"train"})),m=>caveLabel(C.members.find(x=>x.id===m.id)))+'<p><a class="btn main" href="./underground.html">오늘 보낼 팀과 시작 층 보기</a></p></section>';
   const waiting=(id,n,title,why)=>'<section id="'+id+'">'+head(n,title,why)+(box?'<div class="working"></div>':'<p class="notice">'+link("./tools/box.html","Box를 가져오면")+' 누구를 어디까지 키울지 계산해요.</p>')+'</section>';
-  const daily=waiting("candy",3,"사탕공장 팀 키우기","상대 타입이 날마다 바뀌어요. 바꾸지 않고 매일 보낼 수 있는 한 팀을 만들어요.")+waiting("bloc",4,"포록 보스 팀 키우기","맛 보정에 쓰는 포록이 여기서 나와요. 보스 16마리 중 하나가 날마다 나와서, 여러 보스에게 두루 센 포켓몬부터 키워요.");
+  const daily=waiting("candy",3,"사탕 공장 팀 키우기","상대 타입이 날마다 바뀌어요. 바꾸지 않고 매일 보낼 수 있는 한 팀을 만들어요.")+waiting("bloc",4,"포록 보스 팀 키우기","맛 취향에 쓰는 포록이 여기서 나와요. 보스 16마리 중 하나가 날마다 나와서, 여러 보스에게 두루 센 포켓몬부터 키워요.");
   dailyInput=box?{cave:C.members.map(m=>m.id),elite:(e?.members||[]).map(m=>m.id)}:null;
   const growHtml='<section id="grow">'+head(5,"핵심 포켓몬 키우기","여러 콘텐츠에 두루 쓰이는 포켓몬이에요. 주얼이 남으면 위에서부터 키우세요.")+'<ol class="todo">'+(grow.join("")||'<li><span></span><div>추천할 육성이 남아 있지 않아요.</div></li>')+'</ol></section>';
-  return (notices?'<div>'+notices+'</div>':"")+pathHtml+party+cave+daily+growHtml+elite+
+  const trade='<section id="trade">'+head(6,"이로치 교환하기","하루 교환 한도에 맞춰 골랐어요. 이로치는 같은 등급끼리만 바꿀 수 있어요.")+(box?"":'<p class="notice">'+link("./tools/box.html","Box를 가져오면")+" 이미 가진 이로치를 빼고 골라요.</p>")+g.tradePlan({shiny,market,grid,box,dex}).map(t=>'<div class="trade"><h3>'+RARITY[t.rarity]+" <small>"+t.limit+"마리</small></h3>"+(t.picks.length?'<ol class="todo">'+t.picks.map(tradeItem).join("")+"</ol>":'<p class="muted">이 등급에서 새로 영입할 이로치가 없어요.</p>')+"</div>").join("")+"</section>";
+  return (notices?'<div>'+notices+'</div>':"")+pathHtml+party+cave+daily+growHtml+trade+elite+
     '<p class="source">게임 v0.5.21~v0.6.292 자료와 여러 공략을 종합한 추천이에요. 최신 버전과 다를 수 있어요.</p>';
 }
 /* ---------- 목표 레이드 ---------- */
@@ -145,17 +155,17 @@ const megaKo=(id,baseId,chapterRaid)=>{
   const m=megaMethod(dex.byId.get(id)),base=dex.name(baseId),places=(m.places||[]).map(x=>esc(place(x))).join(" 또는 ");
   if(chapterRaid)return esc(chapterRaid.placeKo+" 메가 레이드("+chapterRaid.weatherKo+")에서 이기면 메가스톤이 나와요.");
   return ({wild:"야생 "+esc(base)+" 계열을 쓰러뜨리면 메가스톤이 나와요."+(places?" 장소: "+places+".":""),rank5:"랭크 5인 "+esc(josa(base,"을/를"))+" 한 마리 만들면 메가스톤을 받아요.",
-    tower:"배틀타워 "+m.floor+"층에 도달하면 메가스톤을 받아요.",eggs:esc(josa(base,"을/를"))+" 보육원에 두고 알 25개를 부화시키면 메가스톤을 받아요.",hatch:esc(josa(base,"을/를"))+" 알에서 부화시키면 메가스톤을 받아요.",
-    geode:"지하통로 150층부터 나오는 최고급 지오드에서 메가스톤이 나와요.",coin:"미르게임코너 코인 푸셔 경품으로 메가스톤을 받아요.",battle:places+"에서 "+esc(josa(base,"을/를"))+" 데리고 싸우면 메가스톤이 나와요.",
+    tower:"배틀타워 "+m.floor+"층에 도달하면 메가스톤을 받아요.",eggs:esc(josa(base,"을/를"))+" 키우미집에 두고 알 25개를 부화시키면 메가스톤을 받아요.",hatch:esc(josa(base,"을/를"))+" 알에서 부화시키면 메가스톤을 받아요.",
+    geode:"지하통로 150층부터 나오는 지존의 원석에서 메가스톤이 나와요.",coin:"미르게임코너 코인 푸셔 경품으로 메가스톤을 받아요.",battle:places+"에서 "+esc(josa(base,"을/를"))+" 데리고 싸우면 메가스톤이 나와요.",
     korrina:"마스터타워에서 코르니를 이기면 메가스톤을 받아요."})[m.kind]||"메가스톤 획득 조건은 도감에서 확인하세요.";
 };
 const GEM_PRICE={legendary:1000,rare:340,uncommon:170},roman=["","I","II","III","IV","V"];
-const RAID_KINDS={mega:"전설 메가 레이드",zone:"일반 전설",roam:"배회 전설",chapter:"챕터 메가 레이드",daily:"오늘의 이로치 레이드"};
+const RAID_KINDS={mega:"전설 메가 레이드",zone:"일반 전설",roam:"배회하는 전설",chapter:"챕터 메가 레이드",daily:"오늘의 이로치 레이드"};
 // 종류마다 다른 자료를 {id, stages:[난이도, 이름, 전투 조건, 추천 파티]} 하나로 맞춘다.
 async function raidList(kind){
   const elites=(b,skip)=>Object.entries(b.elites||{}).filter(([n])=>n!==skip).map(([n,e])=>[n,"엘리트 "+roman[n],{mode:"elite",target:b.foeId,tier:Number(n)},e?.top5||e?.top3]);
   const shinyStage=(b,has)=>has?[["shiny","이로치",{mode:"chroma",target:b.foeId},[]]]:[];
-  if(kind==="mega"){const [{bosses},targets]=await Promise.all([load("mega-raid-challenges-lite"),load("win-targets")]);return bosses.map(b=>({id:b.foeId,info:"화요일에 하루 동안 열려요. 어떤 보스가 나오는지는 홈에서 확인하세요.",stages:[["normal","포획전",{mode:"mega",target:b.foeId,tier:1},b.capture?.top3],...elites(b),...shinyStage(b,targets.shinyTargets.includes(b.foeId))]}))}
+  if(kind==="mega"){const [{bosses},targets]=await Promise.all([load("mega-raid-challenges-lite"),load("win-targets")]);return bosses.map(b=>({id:b.foeId,info:"화요일에 하루 동안 열려요. 어떤 보스가 나오는지는 홈에서 확인하세요.",stages:[["normal","포획 단계",{mode:"mega",target:b.foeId,tier:1},b.capture?.top3],...elites(b),...shinyStage(b,targets.shinyTargets.includes(b.foeId))]}))}
   if(kind==="chapter"){
     const [{bosses},{raids}]=await Promise.all([load("chapter-mega-raids-lite"),load("chapter-raids")]);
     return bosses.map(b=>{const r=raids.find(x=>x.megaId===b.foeId);return {id:b.foeId,info:r?r.placeKo+" · "+r.weatherKo+". 열리는 시간은 홈의 하루 일정에서 확인하세요.":"",stages:[["normal","일반",{mode:"chapterRaid",target:b.foeId},b.encounters.normal?.top3],["shiny","이로치",{mode:"chapterRaid",target:b.foeId,shinyFoe:true},b.encounters.shiny?.top3]].filter(s=>s[3])}});
@@ -174,6 +184,16 @@ const shinyBonuses=()=>{try{return new Map(boxMembers(parseBox(JSON.stringify(bo
 function raidMember(id,owned,bonus){
   const m=g.eliteMember(id,owned,dex),have=m.state==="ready"||m.state==="train"?"box":m.state,s=dex.byId.get(id).stats;
   return {...g.simMember(m),level:have==="box"?m.mine.level:100,best:s.atk>=s.spa?"atk":"spa",legend:legend(id),have,start:have==="box"?m.mine.rank:0,shiny:have==="box"&&!!m.mine.shiny,shinyBonus:have==="box"&&m.mine.shiny?bonus.get(id)??0:0,...(have==="evolve"?{from:m.from}:{})};
+}
+// 같은 종은 한 마리만 나갈 수 있는 난이도가 있어, 종마다 능력치 합이 가장 높은 한 마리를 쓴다(이로치 보너스와 맛 취향까지 본다).
+function raidRoster(bonus){
+  const best=new Map();
+  for(const m of box?.mons||[]){
+    if(m.level<30||m.away||!dex.byId.has(m.id))continue;
+    const member=raidMember(m.id,new Map([[m.id,m]]),bonus),sum=Object.values(statsOf(member)).reduce((a,b)=>a+b,0);
+    if(!(best.get(m.id)?.sum>=sum))best.set(m.id,{member,sum});
+  }
+  return [...best.values()].map(b=>b.member);
 }
 let raidWorker,raidJob=0;const raidCache=new Map();
 function planRaid(key,input,onProgress){
@@ -196,7 +216,7 @@ const matchText=w=>{
   const good=w.eff>=2?typeKo[w.type]+" 기술이 "+w.eff+"배로 들어가요.":"",wall=w.taken.filter(t=>t.eff<1),weak=wall.length?"상대의 "+wall.map(t=>typeKo[t.type]).join("·")+" 공격을 "+(wall.every(t=>!t.eff)?"안 받아요.":"적게 받아요."):"";
   return [good,weak].filter(Boolean).join(" ");
 };
-// 사탕공장과 포록 보스. 오래 걸려서 화면을 먼저 보여준 뒤 채우고, 같은 Box면 지난 결과를 쓴다.
+// 사탕 공장과 포록 보스. 오래 걸려서 화면을 먼저 보여준 뒤 채우고, 같은 Box면 지난 결과를 쓴다.
 let dailyInput=null,dailyWorker,candyTeam=[];
 const DAILY_KEY="pokecatch-daily-teams-v1",CANDY_NOTE={50:"하루에 받는 이상한사탕 25개를 모두 챙겨요.",70:"이상한사탕을 5개 더 받아요.",90:"이상한사탕을 5개 더 받아요."};
 function dailyRoster(){
@@ -210,13 +230,13 @@ function dailyRoster(){
 }
 const DAILY_STEPS={bloc:[[.3,"보스 16마리와 하나씩 싸워 보는 중"],[.8,"누구를 키우면 좋은지 찾는 중"],[1,"키운 뒤의 결과를 확인하는 중"]],candy:[[.15,"내 포켓몬을 한 마리씩 싸워 보게 하는 중"],[.55,"지금 낼 수 있는 가장 센 팀을 찾는 중"],[.8,"누구를 어디까지 키우면 좋은지 찾는 중"],[1,"18가지 타입으로 다시 확인하는 중"]]};
 function drawDaily(turn,{cave,elite}){
-  const roster=dailyRoster(),stamp=JSON.stringify([1,cave,roster.map(m=>[m.key,m.level,m.rank,m.taste,m.shinyBonus])]),old=read(DAILY_KEY,null),result=old?.stamp===stamp?old.result:{};
+  const roster=dailyRoster(),stamp=JSON.stringify([2,cave,roster.map(m=>[m.key,m.level,m.rank,m.taste,m.shinyBonus])]),old=read(DAILY_KEY,null),result=old?.stamp===stamp?old.result:{};
   const at=id=>$("#"+id+" .working"),path=(id,text,done)=>{const li=$('.path a[href="#'+id+'"]')?.parentElement;if(li){li.querySelector("small").textContent=text;li.classList.toggle("done",done)}};
-  const uses=id=>[cave.includes(id)&&"지하통로",result.candy?.team.some(m=>m.id===id)&&"사탕공장",result.bloc?.steps.some(m=>m.id===id)&&"포록 보스",elite.includes(id)&&"엘리트"].filter(Boolean);
+  const uses=id=>[cave.includes(id)&&"지하통로",result.candy?.team.some(m=>m.id===id)&&"사탕 공장",result.bloc?.steps.some(m=>m.id===id)&&"포록 보스",elite.includes(id)&&"엘리트"].filter(Boolean);
   const also=(id,here)=>{const u=uses(id).filter(x=>x!==here);return u.length?'<p class="also">'+u.join("·")+"에도 써요</p>":""};
   const step=(s,i,here,why,after)=>{const b=s.from,t=s.to,todo=[];
     if(t.rank>b.rank)todo.push("랭크 "+b.rank+" → "+t.rank,"랭크를 올린 뒤 다시 Lv.100까지 키우기");else if(t.level>b.level)todo.push("Lv."+b.level+" → 100");
-    if(t.taste&&!b.taste)todo.push(statKo[t.taste]+" 맛 보정 최대");
+    if(t.taste&&!b.taste)todo.push(statKo[t.taste]+" 맛 취향 최대");
     return '<li class="'+(i?"":"at")+'"><b class="no">'+(i+1)+"</b>"+window.pkImage(s.id,dex.name(s.id),84,b.shiny)+"<div><h3>"+(b.shiny?"이로치 ":"")+esc(dex.name(s.id))+" 키우기</h3>"+(why?'<p class="why">'+why+"</p>":"")+also(s.id,here)+'<ul class="work">'+todo.map(x=>"<li>"+x+"</li>").join("")+"</ul></div>"+(after?'<div class="after"><span>'+after[0]+"</span><strong>"+after[1]+"</strong></div>":"")+"</li>"};
   const paint=name=>{
     const r=result[name],box=$("#"+name+" .working,#"+name+" .result");if(!box||r===undefined)return;
@@ -226,7 +246,7 @@ function drawDaily(turn,{cave,elite}){
       candyTeam=r.first;const low=Math.floor(r.now.worst),label=m=>"Lv."+m.level+(m.rank?" · 랭크 "+m.rank:"");
       path(name,r.goal?low+"/"+r.goal+"층":"완료",!r.goal);
       html='<div class="party-head"><div><h3>지금 보낼 팀</h3><p>어떤 타입이 나와도 평균 '+low+"층까지 가요. "+(low>=50?"이상한사탕 25개는 이미 매일 받을 수 있어요.":"50층을 넘기면 이상한사탕 25개를 모두 받아요.")+'</p></div><button type="button" class="btn" data-sim="mode=candy&target='+r.now.hard+'&fromFloor=1" data-team="candy">가장 어려운 '+typeKo[r.now.hard]+" 타입 시뮬레이션</button></div>"+partyHtml(r.first.map(m=>({...m,state:"ready"})),label).replace('class="party"','class="party six"')
-        +(r.goal?"<h3>다음 목표는 "+r.goal+'층</h3><p class="muted">'+CANDY_NOTE[r.goal]+(r.after.worst>=r.goal?"":" 아래까지 키우면 "+Math.floor(r.after.worst)+"층이라 조금 더 필요해요.")+'</p><ol class="route small">'+r.steps.map((s,i)=>step(s,i,"사탕공장","",["끝내면",Math.floor(s.value)+"층"])).join("")+"</ol>":'<p class="muted">가장 어려운 타입에서도 90층을 넘어요. 더 키우지 않아도 돼요.</p>');
+        +(r.goal?"<h3>다음 목표는 "+r.goal+'층</h3><p class="muted">'+CANDY_NOTE[r.goal]+(r.after.worst>=r.goal?"":" 아래까지 키우면 "+Math.floor(r.after.worst)+"층이라 조금 더 필요해요.")+'</p><ol class="route small">'+r.steps.map((s,i)=>step(s,i,"사탕 공장","",["끝내면",Math.floor(s.value)+"층"])).join("")+"</ol>":'<p class="muted">가장 어려운 타입에서도 90층을 넘어요. 더 키우지 않아도 돼요.</p>');
     }else{
       path(name,r.now.rainbow+"/"+r.now.of,r.now.rainbow===r.now.of);
       html='<div class="party-head"><div><h3>'+(r.steps.length?"이 "+r.steps.length+"마리부터":"다 키웠어요")+"</h3><p>무지개 포록 3개까지 받는 보스가 지금 "+r.now.of+"마리 중 "+r.now.rainbow+"마리예요. "+(r.steps.length?"모두 키우면 "+r.after.rainbow+"마리, 평일 하루 포록은 평균 "+r.now.blocks.toFixed(1)+"개에서 "+r.after.blocks.toFixed(1)+"개로 늘어요.":"")+'</p></div></div><ol class="route small">'+r.steps.map((s,i)=>step(s,i,"포록 보스","보스 "+r.now.of+"마리 중 "+s.use+"마리에게 써요.")).join("")+'</ol><div class="bloc-pick"><label>오늘 나온 보스 <select id="bloc-boss">'+r.rows.map(x=>'<option value="'+x.boss+'">'+esc(dex.name(x.boss))+'</option>').join("")+'</select></label><div id="bloc-team"></div></div>';
@@ -261,13 +281,13 @@ async function drawTarget(turn){
   state.raid={kind,id:boss.id,stage:stage[0]};save();
   $("#raid-boss").innerHTML=bosses.map(b=>'<option value="'+b.id+'">'+esc(dex.name(b.id))+'</option>').join("");$("#raid-boss").value=String(boss.id);
   $("#raid-stage").innerHTML=boss.stages.map(s=>'<option value="'+s[0]+'">'+s[1]+'</option>').join("");$("#raid-stage").value=stage[0];$("#raid-stage").parentElement.hidden=boss.stages.length<2;
-  const [,stageName,quest,top]=stage,owned=g.indexBox((box?.mons||[]).filter(m=>dex.byId.has(m.id))),teams=(top||[]).slice(0,5).map(t=>t.ids),shiny=!!boss.shiny||stage[0]==="shiny";
+  const [,stageName,quest,top]=stage,oneLegend=["elite","chroma","mega","raid"].includes(quest.mode),harder=boss.stages[boss.stages.indexOf(stage)+1],owned=g.indexBox((box?.mons||[]).filter(m=>dex.byId.has(m.id))),teams=(top||[]).slice(0,5).map(t=>t.ids),shiny=!!boss.shiny||stage[0]==="shiny";
   const head={id:boss.id,shiny,title:esc(dex.name(boss.id))+"<br>"+(boss.stages.length>1?stageName+" ":"")+"깨기",text:esc(boss.info)};
   const sim='mode='+quest.mode+'&target='+quest.target+(quest.tier?'&tier='+quest.tier:'')+(quest.shinyFoe?'&shinyFoe=true':'');
   if(!box&&!teams.length){hero({...head,text:"이 레이드는 내 Box가 있어야 파티를 계산할 수 있어요.",buttons:'<a class="btn main" href="./tools/box.html">Box 불러오기</a>'});return ""}
   hero({...head,buttons:""});$("#plan").innerHTML="";
   const set=track($("#hero .foot"),RAID_STEPS);
-  const bonus=shinyBonuses(),roster=[...owned.keys()].filter(id=>owned.get(id).level>=30).map(id=>raidMember(id,owned,bonus)),extra=[...new Set(teams.flat())].filter(id=>dex.byId.has(id)&&!roster.some(m=>m.id===id)).map(id=>raidMember(id,owned,bonus));
+  const bonus=shinyBonuses(),roster=raidRoster(bonus),extra=[...new Set(teams.flat())].filter(id=>dex.byId.has(id)&&!roster.some(m=>m.id===id)).map(id=>raidMember(id,owned,bonus));
   const key=[kind,boss.id,stage[0],box?.mons.length,roster.map(m=>[m.id,m.level,m.rank,m.taste,m.shiny]).join()].join("|");
   let r;
   try{r=await planRaid(key,{quest,foe:boss.id,roster,extra,teams},v=>{if(turn===drawing)set(v)})}
@@ -276,9 +296,10 @@ async function drawTarget(turn){
   const [rank,raids,places]=await Promise.all([load("rank-priority"),load("chapter-raids"),load("legendaries")]);if(turn!==drawing)return null;
   const plan=r.plan,win=!plan,final=win?r.team:plan.team,gems=(from,to)=>(to?rank.rankTable[to-1].totalGems:0)-(from?rank.rankTable[from-1].totalGems:0);
   simMembers=final.map(m=>({raw:m}));
-  hero({...head,rate:r.team.length?r.now:null,rateLabel:"내 Box로 지금 싸우면",big:r.team.length?null:"승률 "+plan.rate+"%",...(r.team.length?{}:{rateLabel:"아래 파티를 갖추면"}),buttons:'<button type="button" class="btn main" data-sim="'+sim+'" data-team="raid">'+(win?"이 파티로":"목표 파티로")+' 시뮬레이션</button>'});
+  hero({...head,rate:r.team.length?r.now:null,rateLabel:(boss.stages.length>1?stageName+" 난이도, ":"")+"내 Box로 지금 싸우면",big:r.team.length?null:"승률 "+plan.rate+"%",...(r.team.length?{}:{rateLabel:"아래 파티를 갖추면"}),buttons:'<button type="button" class="btn main" data-sim="'+sim+'" data-team="raid">'+(win?"이 파티로":"목표 파티로")+' 시뮬레이션</button>'+(win&&harder?'<button type="button" class="btn" data-stage="'+harder[0]+'">'+harder[1]+" 계산하기</button>":"")});
+  const rule='<p class="muted">'+(oneLegend?"이 난이도에는 전설을 1마리만 넣을 수 있어서, 그 규칙에 맞춰 짰어요.":"이 난이도에는 전설을 여러 마리 넣을 수 있어요."+(boss.stages.some(s=>s[2].mode==="elite")?" 엘리트는 1마리만 돼서 파티가 달라져요.":""))+"</p>";
   const now=m=>'Lv.'+m.level+(m.rank?' · 랭크 '+m.rank:''),card=(list,label)=>partyHtml(list.map(m=>({...m,state:label(m)==="준비됨"||win?"ready":"train"})),label).replace('class="party"',list.length>3?'class="party six"':'class="party"');
-  if(win)return boxHint()+'<section><h2>지금 바로 깰 수 있어요</h2><p class="muted">내 Box의 이 파티로 싸우면 승률이 '+r.now+'%예요.</p>'+card(r.team,now)+'</section><p class="source">게임 v0.6.292 규칙으로 1,000번 싸운 결과예요.</p>';
+  if(win)return boxHint()+'<section><h2>'+(boss.stages.length>1?stageName+" 난이도는 ":"")+'지금 바로 깰 수 있어요</h2><p class="muted">내 Box의 이 파티로 싸우면 승률이 '+r.now+'%예요.</p>'+rule+card(r.team,now)+'</section><p class="source">게임 v0.6.292 규칙으로 1,000번 싸운 결과예요.</p>';
   const obtain=s=>{
     const id=s.id,p=dex.byId.get(id);
     if(s.before.have==="evolve")return p.category==="mega"?"내 Box의 "+esc(josa(dex.name(s.before.from),"을/를"))+" 메가진화하세요. "+megaKo(id,p.num,raids.raids.find(x=>x.megaId===id)):"내 Box의 "+esc(josa(dex.name(s.before.from),"을/를"))+" 진화시키세요. "+link(dexLink(s.before.from),"진화 조건");
@@ -293,18 +314,19 @@ async function drawTarget(turn){
     if(to.rank>b.rank)todo.push("랭크 "+b.rank+" → "+to.rank+" · 주얼 "+n+"개"+(price?"(조각 "+(n*price).toLocaleString("ko-KR")+"개)":""));
     if(have==="box"&&to.rank>b.rank)todo.push("랭크를 올리면 레벨이 "+rank.mechanics.resetLevel+"로 돌아가니 다시 Lv.100까지 키우기");
     else if(have!=="box"||b.level<100)todo.push(have==="box"?"Lv."+b.level+" → 100":"Lv.100까지 키우기");
-    if(to.taste&&!b.taste)todo.push(statKo[to.taste]+" 맛 보정 최대");
+    if(to.taste&&!b.taste)todo.push(statKo[to.taste]+" 맛 취향 최대");
     const why=matchText(r.why[s.id]),title=s.out?esc(josa(dex.name(s.out),"을/를"))+" 빼고 "+esc(josa(dex.name(s.id),"을/를"))+" 넣기":have==="box"?name+" 키우기":name+(have==="evolve"?" 진화시키기":dex.byId.get(s.id).category==="mega"?" 얻기":" 잡기");
     return '<li class="'+(i?"":"at")+'"><b class="no">'+(i+1)+'</b>'+window.pkImage(s.id,dex.name(s.id),96,b.shiny)+'<div>'+(i?"":'<span class="tag">지금 할 일</span>')+'<h3>'+title+'</h3>'+(why?'<p class="why">'+why+'</p>':"")+(todo.length?'<ul class="work">'+todo.map(t=>'<li>'+t+'</li>').join("")+'</ul>':"")+'</div>'+(s.rate!=null?'<div class="after"><span>끝내면</span><strong>'+s.rate+'%</strong></div>':"")+'</li>';
   }).join("");
   const goal=m=>{const w=plan.steps.find(s=>s.id===m.id);return w?"Lv.100"+(m.rank?" · 랭크 "+m.rank:""):"준비됨"};
   return boxHint()+(plan.rate<5?'<section><h2>아직은 이기기 어려워요</h2><p class="muted">지금 가진 포켓몬으로는 아래 파티를 모두 랭크 5까지 올려도 승률이 '+plan.rate+'%예요. 엘리트부터 깨면서 다른 포켓몬을 더 모으세요.</p></section>':steps?'<section><h2>'+(plan.rate>=80?"이 순서로 키우면 깰 수 있어요":"여기까지 키워도 아직 어려워요")+'</h2><p class="muted">'+(r.team.length?"승률이 "+r.now+"%에서 "+plan.rate+"%로 올라가요. ":"")+"들인 노력에 비해 승률이 많이 오르는 일부터 적었어요.</p><ol class=\"route\">"+steps+'</ol></section>':"")+
-    '<section><h2>목표 파티</h2><p class="muted">'+(plan.rate>=80?"":"모두 랭크 5까지 올려도 ")+"승률 "+plan.rate+'%</p>'+card(final,goal)+'</section>'+(r.team.length&&r.now>0?'<section><h2>지금 가장 강한 파티</h2><p class="muted">승률 '+r.now+'%</p>'+card(r.team,now)+'</section>':"")+
+    '<section><h2>목표 파티</h2><p class="muted">'+(plan.rate>=80?"":"모두 랭크 5까지 올려도 ")+"승률 "+plan.rate+'%</p>'+rule+card(final,goal)+'</section>'+(r.team.length&&r.now>0?'<section><h2>지금 가장 강한 파티</h2><p class="muted">승률 '+r.now+'%</p>'+card(r.team,now)+'</section>':"")+
     '<p class="source">게임 v0.6.292 규칙으로 단계마다 1,000번 싸운 결과예요. 승률 80%가 넘으면 깰 수 있다고 봤어요.</p>';
 }
 $("#raid-kind").innerHTML=Object.entries(RAID_KINDS).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join("");
-$("#raid-kind").addEventListener("change",e=>{state.raid={kind:e.target.value};save();draw()});
+$("#raid-kind").addEventListener("change",e=>{state.raid={kind:e.target.value,stage:state.raid.stage};save();draw()});
 $("#raid-boss").addEventListener("change",e=>{state.raid={...state.raid,id:Number(e.target.value)};save();draw()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-stage]");if(!b)return;state.raid={...state.raid,stage:b.dataset.stage};save();draw();scrollTo({top:0})});
 $("#raid-stage").addEventListener("change",e=>{state.raid={...state.raid,stage:e.target.value};save();draw()});
 
 async function draw(){

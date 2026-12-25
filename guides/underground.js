@@ -12,7 +12,7 @@ const formById=new Map((formData.forms||[]).map(f=>[Number(f.id),f]));
 const name=id=>pk.get(Number(id))?.nameKo||pk.get(Number(id))?.name||"포켓몬 #"+id;
 const fmt=n=>Math.round(n).toLocaleString("ko-KR");
 const mins=n=>{const m=Math.ceil(n);return m>=60?Math.floor(m/60)+"시간 "+String(m%60).padStart(2,"0")+"분":m+"분"};
-const themeNames={flooded:"침수 동굴",ancient:"고대 동굴",crystal:"수정 동굴",dark:"어둠 동굴",volcanic:"화산 동굴",galleries:"갤러리 통로"};
+const themeNames={flooded:"침수 동굴",ancient:"고대 동굴",crystal:"수정 동굴",dark:"어둠 동굴",volcanic:"화산 동굴",galleries:"갱도"};
 const types={water:"물",grass:"풀",electric:"전기",fire:"불꽃",dragon:"드래곤",rock:"바위",dark:"악",ghost:"고스트",bug:"벌레",steel:"강철",psychic:"에스퍼",ice:"얼음",ground:"땅",flying:"비행",normal:"노말",poison:"독",fighting:"격투",fairy:"페어리"};
 const safe=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function renderFloorLadder(){
@@ -24,7 +24,7 @@ function renderFloorLadder(){
   const cards=simulated.floors.map(row=>{
    return '<article class="tile"><b>출발 '+row.fromFloor+'F → 평균 '+fmt(row.meanFloor)+'F</b><p class="muted">중앙값 '+fmt(row.medianFloor)+'F · 10–90% 범위 '+fmt(row.lowFloor)+'–'+fmt(row.highFloor)+'F</p><div class="pk-inline">'+simulated.teamIds.map(id=>window.pkImage(id,name(id),52)).join("")+'</div><p>'+simulated.teamIds.map(id=>safe(name(id))).join(" · ")+'</p><p class="muted">'+row.samples+'회 · 최고 '+fmt(row.bestFloor)+'F · 표준편차 '+row.stdDev+'</p></article>';
   }).join("");
-  $("#floor-ladder").innerHTML='<div class="tile" style="grid-column:1/-1"><b>'+themeNames[t.key]+' · R'+rank+' 성장 시뮬레이션</b><p class="muted">현재 전투 엔진 '+growthSim.gameVersion+' / '+growthSim.build+' · 파티 3마리 Lv.100, 동일 R'+rank+', 이로치·맛 보정 없음, 주간 상태 아님. 동굴별·랭크별 후보 파티를 100회 예비검증해 중앙값이 가장 높은 팀을 고른 뒤 각 출발 층을 1,000회 재검증했습니다. 후보 출처: '+(simulated.candidateSources||[]).join(" / ")+'.</p></div>'+cards;
+  $("#floor-ladder").innerHTML='<div class="tile" style="grid-column:1/-1"><b>'+themeNames[t.key]+' · R'+rank+' 성장 시뮬레이션</b><p class="muted">현재 전투 엔진 '+growthSim.gameVersion+' / '+growthSim.build+' · 파티 3마리 Lv.100, 동일 R'+rank+', 이로치·맛 취향 없음, 주간 상태 아님. 동굴별·랭크별 후보 파티를 100회 예비검증해 중앙값이 가장 높은 팀을 고른 뒤 각 출발 층을 1,000회 재검증했습니다. 후보 출처: '+(simulated.candidateSources||[]).join(" / ")+'.</p></div>'+cards;
   return;
  }
  if(growthSim&&current?.status==="no-candidate"){
@@ -84,7 +84,7 @@ function renderReserves(){
   $("#reserve-summary").innerHTML='<div class="tile"><b>'+fmt(plan.eq)+' 샤드 등가 / 하루</b><p>원본 전체 팀 '+fmt(reserveData.eq)+' · 차이 '+signed(plan.delta)+' · 10개 팀 합산</p></div>';
   $("#reserve-result").innerHTML='<div class="reserve-plan-grid">'+reserveTeams.map((team,i)=>'<article class="tile reserve-plan-team"><b>팀 '+safe(team.letter||String(i+1))+' · '+safe(themeNames[team.cave]||team.cave)+'</b><div class="reserve-trio">'+plan.ids[i].map((id,pos)=>reserveMember(id,id!==team.ids[pos])).join("")+'</div><button type="button" data-reserve-sim="full" data-reserve-index="'+i+'">시뮬레이터에서 검증</button></article>').join("")+'</div><p class="muted">색이 강조된 멤버가 원래 파티에서 교체된 자리입니다. 각 시나리오의 10개 팀은 서로 다른 개체를 사용하도록 구성되어 있습니다.</p>';
  }
- $("#reserve-note").textContent='기준: Lv.100 · R5 · 최대 맛 보정 · 150층 시작 · '+reserveData.runs+'회 검증. 게임 내 파견을 자동 실행하지 않는 참고용 대체 파티 데이터입니다.';
+ $("#reserve-note").textContent='기준: Lv.100 · R5 · 최대 맛 취향 · 150층 시작 · '+reserveData.runs+'회 검증. 게임 내 파견을 자동 실행하지 않는 참고용 대체 파티 데이터입니다.';
 }
 function renderStamina(){const s=data.stamina;$("#stamina").innerHTML=[["파티 인원",s.teamSize+"마리"],["기본 슬롯",s.baseSlots+"개"],["최대 슬롯",s.maxSlots+"개"],["기본 일일 원정",s.baseDailyTrips+"회"],["최대 일일 원정",s.maxDailyTrips+"회"],["최대 층수",fmt(s.maxFloors)+"층"],["추가 슬롯 비용",s.slotCosts.map(fmt).join(" / ")],["최대 고유 포켓몬",s.maxUniqueMons+"마리"]].map(x=>'<div class="tile">'+x[0]+'<b>'+x[1]+'</b></div>').join("");$("#schedules").innerHTML=Object.entries(data.pushSchedules).map(([key,v])=>'<div class="tile" style="margin:8px 0"><h3>'+({nonLegendNoFarmMega:"비전설 · 메가 파밍 제외",nonLegend:"비전설",noLegOrFarmMega:"전설 제외 · 메가 파밍 제외",noFarmRegMega:"일반 메가 파밍 제외",noLegMega:"전설 메가 제외",withLegend:"전설 포함"}[key]||key)+'</h3><p>원정 '+v.tripCount+'회 · 샤드 환산 '+fmt(v.totalShardEq)+' · 총 소요 '+mins(v.totalDurationMin)+'</p><p class="muted">최장 단일 원정 '+mins(v.maxSingleMin)+' · 슬롯 최장 '+mins(v.maxSlotMin)+'</p></div>').join("");}
 const frozenDaily=await fetch("../data/underground-daily-batches-0.6.232.json").then(r=>{if(!r.ok)throw Error("daily data HTTP "+r.status);return r.json()});

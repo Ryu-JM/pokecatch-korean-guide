@@ -1,5 +1,5 @@
 // Strategy data explorer. Source versions are shown per content family; no cross-version equivalence is assumed.
-const $=s=>document.querySelector(s),typeKo={normal:'노말',fire:'불꽃',water:'물',electric:'전기',grass:'풀',ice:'얼음',fighting:'격투',poison:'독',ground:'땅',flying:'비행',psychic:'에스퍼',bug:'벌레',rock:'바위',ghost:'고스트',dragon:'드래곤',dark:'악',steel:'강철',fairy:'페어리'},rarityKo={common:'일반',uncommon:'흔함',rare:'희귀',legendary:'전설',unique:'고유',supreme:'최상위'};
+const $=s=>document.querySelector(s),typeKo={normal:'노말',fire:'불꽃',water:'물',electric:'전기',grass:'풀',ice:'얼음',fighting:'격투',poison:'독',ground:'땅',flying:'비행',psychic:'에스퍼',bug:'벌레',rock:'바위',ghost:'고스트',dragon:'드래곤',dark:'악',steel:'강철',fairy:'페어리'},rarityKo={common:'흔함',uncommon:'조금 드묾',rare:'드묾',legendary:'전설',unique:'고유',supreme:'지존'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const weatherKo={storm:'폭풍',snow:'눈',ash:'화산재','clear(动态)':'변화형 맑음',sun:'강한 햇빛',rain:'비',breeze:'산들바람',gale:'강풍',clear:'맑음'};
 const whenKo={全天:'하루 종일',day:'낮',night:'밤',白天:'낮',夜晚:'밤'};
@@ -28,7 +28,7 @@ const bossName=b=>$('#boss-kind').value==='mega'?name(b.foeId)+(b.nameEn.match(/
 const kinds={
   zone:()=>bossData.bosses.filter(b=>b.kind==='zone').map(b=>({...b,tiers:[['normal','일반',b.normal,'mode=zone&target='+b.foeId+'&tier=0'],...elites(b,'elite'),...shinyTier(b)]})),
   roam:()=>bossData.bosses.filter(b=>b.kind==='roam').map(b=>({...b,tiers:[['normal','일반',b.normal,'mode=roam&target='+b.foeId+'&tier=0'],...elites(b,'elite'),...shinyTier(b)]})),
-  mega:()=>megaData.bosses.map(b=>({...b,tiers:[['normal','포획전',b.capture,'mode=mega&target='+b.foeId+'&tier=1'],...elites(b,'mega').map((t,i)=>i?[...t.slice(0,3),'']:t),...shinyTier(b)]})),
+  mega:()=>megaData.bosses.map(b=>({...b,tiers:[['normal','포획 단계',b.capture,'mode=mega&target='+b.foeId+'&tier=1'],...elites(b,'mega').map((t,i)=>i?[...t.slice(0,3),'']:t),...shinyTier(b)]})),
   chapter:()=>chapterTeams.bosses.map(b=>{const r=chapterData.raids.find(x=>x.megaId===b.foeId),sim='mode=chapterRaid&target='+b.foeId;return{...b,weatherText:r?.weatherKo,tiers:[['normal','일반',b.encounters.normal,sim],['shiny','이로치',b.encounters.shiny,sim+'&shinyFoe=true']].filter(t=>t[2])}})
 };
 let bosses=[];

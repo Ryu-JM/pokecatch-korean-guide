@@ -122,7 +122,7 @@ try {
   const kalosChampion=kalos.locator('.chapter[data-search*="101"]');
   await kalosChampion.waitFor({state:"attached"});
   await ensureOpen(kalosChampion);
-  assert.ok((await kalosChampion.innerText()).includes("사탕공장 2회/일") && (await kalosChampion.innerText()).includes("챕터 메가 레이드"),"Kalos League clear at chapter 101 should unlock the second Candy Factory run and Chapter Mega Raids");
+  assert.ok((await kalosChampion.innerText()).includes("사탕 공장 2회/일") && (await kalosChampion.innerText()).includes("챕터 메가 레이드"),"Kalos League clear at chapter 101 should unlock the second Candy Factory run and Chapter Mega Raids");
   const kalosPost=kalos.locator('.chapter[data-search*="102"]');
   await ensureOpen(kalosPost);
   assert.ok(!(await kalosPost.innerText()).includes("챕터 메가 레이드"),"post-League chapter 102 must not be labeled as the Chapter Mega Raid unlock");
@@ -394,7 +394,7 @@ try {
   await page.locator("#speed").selectOption("standard");
   await page.locator("#sort").selectOption("yield");
   const farmingRankText=await page.locator("#rows").innerText();
-  assert.ok(farmingRankText.includes("R5 · 맛 보정 최대") && farmingRankText.includes("R0"),"experience farming table should disclose both maxed R5 and R0 investment tiers");
+  assert.ok(farmingRankText.includes("R5 · 맛 취향 최대") && farmingRankText.includes("R0"),"experience farming table should disclose both maxed R5 and R0 investment tiers");
   const whiteKyuremBus=await page.evaluate(async()=>{
     const data=await fetch("../data/farming-0.6.29.json").then(r=>r.json());
     const rows=data.routes.filter(x=>x.kind==="exp"&&x.ids?.length===1&&x.ids[0]===64602&&x.level===100&&x.tier==="full"&&x.trainees?.length===5);

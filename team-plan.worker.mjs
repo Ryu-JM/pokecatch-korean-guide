@@ -1,4 +1,4 @@
-// 사탕공장 팀과 포록 보스 팀을 차례로 계산한다. 먼저 끝난 쪽부터 돌려준다.
+// 사탕 공장 팀과 포록 보스 팀을 차례로 계산한다. 먼저 끝난 쪽부터 돌려준다.
 import {blocPlan,candyPlan} from './engine/utils/teamPlan.mjs';
 self.onmessage=({data:{roster,shared}})=>{
   const run=(name,job)=>{let step;while(!(step=job.next()).done)self.postMessage({name,progress:step.value});self.postMessage({name,result:step.value});return step.value;};

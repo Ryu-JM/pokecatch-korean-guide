@@ -1,4 +1,5 @@
 // 목표 레이드를 깨기 위한 육성 순서. 전투 엔진으로 승률을 재면서 한 번에 한 가지씩, 들인 노력에 비해 승률이 가장 많이 오르는 일을 고른다.
+import {counterTeam} from './counterTeam.mjs';
 import {simulate} from './winRate.mjs';
 import {modeLimit} from './winModes.mjs';
 import {partyIssue} from './boxTeam/party.mjs';
@@ -45,6 +46,8 @@ export function* raidPlan({quest,roster,extra=[],teams=[]}){
     team=[...team,best.m];now=best.r;yield .15+.25*team.length/size;
   }
   const byId=new Map(roster.map(m=>[m.id,m])),known=teams.map(ids=>ids.map(id=>byId.get(id))).filter(t=>t.length===size&&t.every(Boolean)&&legal(quest,t));
+  // 게임의 '최적화'처럼 고른 팀도 싸워 본다.
+  if(rules.stats[quest.target]){const t=counterTeam(quest.mode,roster,quest.target,size);if(t.length===size&&legal(quest,t))known.push(t);}
   for(const t of known){const r=test(t);if(r.score>now.score){team=t;now=r;}}
   for(let i=0;i<team.length&&now.rate<1;i++)for(const [n,m] of pool.entries()){
     if(n%5===4)yield .4+.1*(i+n/pool.length)/team.length;

@@ -32,7 +32,7 @@ export function partyIssue(mode,team,encounter){
     if(seen.has(key))return key==='mega'?'MEGA_LIMIT':'DUPLICATE_FAMILY';
     seen.add(key);
     if(team.slice(0,i).some(a=>teamApart(a,m)))return 'TEAM_APART';
-    if(elite&&(dex[m.id].legendary||dex[m.id].mythical)&&++legends>1)return 'LEGEND_LIMIT';
+    if((elite||mode==='raid')&&(dex[m.id].legendary||dex[m.id].mythical)&&++legends>1)return 'LEGEND_LIMIT';
   }
   return null;
 }

@@ -27,9 +27,9 @@ const needText=m=>{
   if(m.state==="ready")return m.mine&&m.mine.rank?"준비됨 · 랭크 "+m.mine.rank:"준비됨";
   if(m.state==="catch")return (box?"미보유 · ":"")+goalText(m);
   if(m.state==="evolve")return "진화 필요 · "+goalText(m);
-  return [m.need.level?"Lv."+m.mine.level+" → "+m.level:"",m.need.rank?"랭크 "+m.mine.rank+" → 5":"",m.need.taste?"맛 보정 최대":""].filter(Boolean).join(" · ");
+  return [m.need.level?"Lv."+m.mine.level+" → "+m.level:"",m.need.rank?"랭크 "+m.mine.rank+" → 5":"",m.need.taste?"맛 취향 최대":""].filter(Boolean).join(" · ");
 };
-const goalText=m=>"Lv."+m.level+(m.need.rank?" · 랭크 5":"")+(m.need.taste?" · 맛 보정":"");
+const goalText=m=>"Lv."+m.level+(m.need.rank?" · 랭크 5":"")+(m.need.taste?" · 맛 취향":"");
 
 
 // 성장 로드맵에서 쓰는 포켓몬을 키울 순서로 모은다.

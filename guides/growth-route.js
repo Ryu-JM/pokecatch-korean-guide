@@ -11,7 +11,7 @@ const ko=s=>{let t=String(s||"");const rules=[
 [/全属性直接翻倍；每阶升级经验需求 ×1.5/g,"모든 능력치 직접 2배 · 랭크 단계마다 레벨업 경험치 요구량 ×1.5"],
 [/对战塔 75 层以上商店 250 BP 兑换，百变怪最多存 4 颗（每颗作用于下 1 颗蛋）/g,"배틀타워 75층 이상 상점에서 250 BP로 교환. 메타몽은 최대 4개의 열매 효과를 저장하며 각 효과는 다음 알 1개에 적용됩니다."],
 [/击败华蓝道馆（小霞，蓝色徽章）后解锁/g,"관동 블루체육관(이슬·블루 배지) 클리어 후 해금"],
-[/异色（闪光）/g,"이로치"],[/满口味性格（Taste）/g,"맛 보정 최대"],[/地下宝石 Rank 5（满阶）/g,"지하 주얼 R5(최대 랭크)"],[/地下宝石 Rank /g,"지하 주얼 R"],[/全属性/g,"전체 능력치"],[/培育屋/g,"보육원"],[/产糖果效率/g,"사탕 생산 효율"],[/普通宠孵蛋易获取/g,"일반 포켓몬 알 부화로 획득 용이"],[/换口味糖/g,"맛 사탕 교환"],[/性价比极高/g,"효율이 높음"],[/突破精英/g,"엘리트 도전 돌파"],[/骑拉帝纳/g,"기라티나"],[/捷克罗姆/g,"제크로무"],[/盖诺赛克特/g,"게노세크트"],[/硬门槛/g,"필수 조건"],[/全卡带/g,"모든 카세트"],[/终局高层/g,"최종 단계 고층"],[/地下大洞窟/g,"지하 대동굴"],[/高难精英/g,"고난도 엘리트"],[/野生/g,"야생"],[/亲代含异色/g,"이로치 부모 포함"],[/异色亲代/g,"이로치 부모"],[/百变怪喂/g,"메타몽에게 급여한"],[/百变怪/g,"메타몽"],[/靛莓果/g,"벨루열매"],[/解锁/g,"해금"],[/对战塔/g,"배틀타워"],[/兑换/g,"교환"],[/商店/g,"상점"],[/每阶升级经验需求/g,"랭크별 레벨업 경험치 요구량"],[/直接翻倍/g,"직접 2배"],[/满阶/g,"최대 랭크"],[/颗/g,"개"],[/（/g,"("],[/）/g,")"],[/；/g," · "],[/，/g,", "]
+[/异色（闪光）/g,"이로치"],[/满口味性格（Taste）/g,"맛 취향 최대"],[/地下宝石 Rank 5（满阶）/g,"지하 주얼 R5(최대 랭크)"],[/地下宝石 Rank /g,"지하 주얼 R"],[/全属性/g,"전체 능력치"],[/培育屋/g,"키우미집"],[/产糖果效率/g,"사탕 생산 효율"],[/普通宠孵蛋易获取/g,"일반 포켓몬 알 부화로 획득 용이"],[/换口味糖/g,"맛 사탕 교환"],[/性价比极高/g,"효율이 높음"],[/突破精英/g,"엘리트 도전 돌파"],[/骑拉帝纳/g,"기라티나"],[/捷克罗姆/g,"제크로무"],[/盖诺赛克特/g,"게노세크트"],[/硬门槛/g,"필수 조건"],[/全卡带/g,"모든 카세트"],[/终局高层/g,"최종 단계 고층"],[/地下大洞窟/g,"지하 대동굴"],[/高难精英/g,"고난도 엘리트"],[/野生/g,"야생"],[/亲代含异色/g,"이로치 부모 포함"],[/异色亲代/g,"이로치 부모"],[/百变怪喂/g,"메타몽에게 급여한"],[/百变怪/g,"메타몽"],[/靛莓果/g,"벨루열매"],[/解锁/g,"해금"],[/对战塔/g,"배틀타워"],[/兑换/g,"교환"],[/商店/g,"상점"],[/每阶升级经验需求/g,"랭크별 레벨업 경험치 요구량"],[/直接翻倍/g,"직접 2배"],[/满阶/g,"최대 랭크"],[/颗/g,"개"],[/（/g,"("],[/）/g,")"],[/；/g," · "],[/，/g,", "]
 ];for(const [re,to] of rules)t=t.replace(re,to);return t;};
 const dexById=new Map();
 function mon(id){return dexById.get(Number(id))?.nameKo||"도감 #"+id;}
@@ -34,7 +34,7 @@ function stepCopy(x,s){
  }
  if(x.type==="battle_wave"){
   const phase={pre:"선행 전투",mid:"중간 파밍",post_unlock:"해금 후 파밍",post:"마무리 전투"}[x.phase]||"전투 진행";
-  const parts=[];if(x.leagueBattles)parts.push("엘리트 리그 "+x.leagueBattles+"회");if(x.zoneBattles)parts.push("지역/전설 구역 "+x.zoneBattles+"회");if(x.gems)parts.push("주얼 +"+x.gems);
+  const parts=[];if(x.leagueBattles)parts.push("엘리트 리그 "+x.leagueBattles+"회");if(x.zoneBattles)parts.push("지역/전설의 구역 "+x.zoneBattles+"회");if(x.gems)parts.push("주얼 +"+x.gems);
   return {title:phase,desc:parts.join(" · ")||"전투를 진행합니다."};
  }
  if(x.type==="unlock_battle")return {title:"해금 도전",desc:"단계 상단의 목표 포켓몬을 해금하기 위한 전투입니다. 해금 조건과 추천 파티를 먼저 확인하세요."};
@@ -50,7 +50,7 @@ function renderPriority(data){
 
 }
 function renderTrainingTargets(data){
- const labels={rank:"랭크 강화",level:"레벨 육성",taste:"맛 보정"};
+ const labels={rank:"랭크 강화",level:"레벨 육성",taste:"맛 취향"};
  const groupOrder=["level","rank","taste"];
  $("#training-targets").innerHTML=data.stages.map(s=>{
   const cards=s.investments.map(x=>{
@@ -67,7 +67,7 @@ function renderTrainingTargets(data){
 }
 function renderStages(plan){
  $("#starting").innerHTML=[
- ["필요 포켓몬","54마리 (일반 4 + 전설·환상 50)"],["초기 육성 상태","일반 스타터 4마리 Lv.100 목표"],["이로치·맛 보정","없음"],["지하 슬롯","3개 · 하루 10회"],["경험치 보유량","310.2M"],["이상한사탕","301개"],["배틀 포인트","760 BP"],["시작 주얼 조각","0개"]
+ ["필요 포켓몬","54마리 (일반 4 + 전설·환상 50)"],["초기 육성 상태","일반 스타터 4마리 Lv.100 목표"],["이로치·맛 취향","없음"],["지하 슬롯","3개 · 하루 10회"],["경험치 보유량","310.2M"],["이상한사탕","301개"],["배틀 포인트","760 BP"],["시작 주얼 조각","0개"]
  ].map(([k,v])=>'<div class="start-card"><span class="muted">'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join("");
  $("#overview").innerHTML=[
  ["추천 기간",plan.planWeeks+"주 (시뮬레이션)"],["진행 단계",plan.summary.stages+"단계"],["전체 행동",plan.summary.actions+"회"],["전설 보스 클리어",plan.summary.eliteLegendaryClears+"회"],["엘리트 리그",plan.summary.eliteLeagueClears+"/25"],["획득 주얼",plan.summary.eliteGemsEarned+"개"]
@@ -83,7 +83,7 @@ function renderStages(plan){
   const goals=[];
   if(unlocked.length)goals.push("해금: "+unlocked.map(x=>x.name+(x.id?" (#"+x.id+")":"")).join(", "));
   if(r5.length)goals.push("랭크 5: "+r5.map(x=>x.name).join(", "));
-  if(taste.length)goals.push("맛 보정 최대: "+taste.map(x=>x.name).join(", "));
+  if(taste.length)goals.push("맛 취향 최대: "+taste.map(x=>x.name).join(", "));
   if(m.ugFloors.length)goals.push("지하통로: "+m.ugFloors.join(", ")+"층");
   if(m.towerFloors.length)goals.push("배틀타워: "+m.towerFloors.join(", ")+"층");
   if(m.blocR5Gained)goals.push("포록 보스 R5 "+m.blocR5Gained+"종 추가");

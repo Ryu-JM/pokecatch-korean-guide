@@ -57,7 +57,7 @@
           "stat": null,
           "purpose": [
             "침수 동굴",
-            "steel 타입 사탕공장 효율 보강"
+            "steel 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 4.4,
@@ -195,7 +195,7 @@
           "stat": null,
           "purpose": [
             "어둠 동굴",
-            "bug 타입 사탕공장 효율 보강"
+            "bug 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 64,
@@ -237,7 +237,7 @@
           "stat": null,
           "purpose": [
             "회랑 동굴",
-            "dragon 타입 사탕공장 효율 보강"
+            "dragon 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 14.6,
@@ -425,7 +425,7 @@
           "stat": null,
           "purpose": [
             "회랑 동굴",
-            "dragon 타입 사탕공장 효율 보강"
+            "dragon 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 49.4,
@@ -497,7 +497,7 @@
           "stat": "특수공격",
           "purpose": [
             "화산 동굴",
-            "rock 타입 사탕공장 효율 보강"
+            "rock 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": null,
@@ -599,8 +599,8 @@
           "to": "+20.0%",
           "stat": "특수공격",
           "purpose": [
-            "ground 타입 사탕공장 효율 보강",
-            "water 타입 사탕공장 효율 보강"
+            "ground 타입 사탕 공장 효율 보강",
+            "water 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": null,
@@ -618,7 +618,7 @@
           "stat": null,
           "purpose": [
             "회랑 동굴",
-            "grass 타입 사탕공장 효율 보강"
+            "grass 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 54.5,
@@ -636,7 +636,7 @@
           "stat": null,
           "purpose": [
             "수정 동굴",
-            "rock 타입 사탕공장 효율 보강"
+            "rock 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 11.8,
@@ -654,7 +654,7 @@
           "stat": null,
           "purpose": [
             "화산 동굴",
-            "rock 타입 사탕공장 효율 보강"
+            "rock 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 49.4,
@@ -717,7 +717,7 @@
     },
     {
       "number": 5,
-      "title": "포록 보스 R5 확대와 화이트큐레무 맛 보정",
+      "title": "포록 보스 R5 확대와 화이트큐레무 맛 취향",
       "investments": [
         {
           "sequence": 1,
@@ -731,7 +731,7 @@
           "stat": null,
           "purpose": [
             "화산 동굴",
-            "electric 타입 사탕공장 효율 보강"
+            "electric 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 54.9,
@@ -749,7 +749,7 @@
           "stat": null,
           "purpose": [
             "화산 동굴",
-            "poison 타입 사탕공장 효율 보강"
+            "poison 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 14.6,
@@ -819,7 +819,7 @@
           "stat": "특수공격",
           "purpose": [
             "회랑 동굴",
-            "dragon 타입 사탕공장 효율 보강"
+            "dragon 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": null,
@@ -837,7 +837,7 @@
           "stat": "특수공격",
           "purpose": [
             "회랑 동굴",
-            "ghost 타입 사탕공장 효율 보강"
+            "ghost 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": null,
@@ -873,7 +873,7 @@
           "stat": null,
           "purpose": [
             "고대 동굴",
-            "fighting 타입 사탕공장 효율 보강"
+            "fighting 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 14.6,
@@ -909,7 +909,7 @@
           "stat": null,
           "purpose": [
             "수정 동굴",
-            "ice 타입 사탕공장 효율 보강"
+            "ice 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 38.3,
@@ -962,7 +962,7 @@
           "stat": "특수공격",
           "purpose": [
             "회랑 동굴",
-            "flying 타입 사탕공장 효율 보강"
+            "flying 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": null,
@@ -1048,7 +1048,7 @@
           "stat": null,
           "purpose": [
             "회랑 동굴",
-            "dragon 타입 사탕공장 효율 보강"
+            "dragon 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 14.6,
@@ -1102,7 +1102,7 @@
           "stat": null,
           "purpose": [
             "회랑 동굴",
-            "dragon 타입 사탕공장 효율 보강"
+            "dragon 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 22,
@@ -1138,7 +1138,7 @@
           "stat": null,
           "purpose": [
             "수정 동굴",
-            "poison 타입 사탕공장 효율 보강"
+            "poison 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 14.6,
@@ -1156,7 +1156,7 @@
           "stat": null,
           "purpose": [
             "화산 동굴",
-            "ice 타입 사탕공장 효율 보강"
+            "ice 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 22,
@@ -1191,7 +1191,7 @@
           "stat": "특수공격",
           "purpose": [
             "침수 동굴",
-            "steel 타입 사탕공장 효율 보강"
+            "steel 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": null,
@@ -1209,7 +1209,7 @@
           "stat": null,
           "purpose": [
             "침수 동굴",
-            "ice 타입 사탕공장 효율 보강"
+            "ice 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 32.9,
@@ -1227,7 +1227,7 @@
           "stat": null,
           "purpose": [
             "화산 동굴",
-            "ground 타입 사탕공장 효율 보강"
+            "ground 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 32.9,
@@ -1267,7 +1267,7 @@
           "stat": null,
           "purpose": [
             "회랑 동굴",
-            "dragon 타입 사탕공장 효율 보강"
+            "dragon 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 32.9,
@@ -1285,7 +1285,7 @@
           "stat": null,
           "purpose": [
             "화산 동굴",
-            "ice 타입 사탕공장 효율 보강"
+            "ice 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 32.9,
@@ -1355,7 +1355,7 @@
           "stat": null,
           "purpose": [
             "어둠 동굴",
-            "psychic 타입 사탕공장 효율 보강"
+            "psychic 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 22,
@@ -1373,7 +1373,7 @@
           "stat": null,
           "purpose": [
             "침수 동굴",
-            "steel 타입 사탕공장 효율 보강"
+            "steel 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 8.6,
@@ -1409,7 +1409,7 @@
           "stat": null,
           "purpose": [
             "어둠 동굴",
-            "ghost 타입 사탕공장 효율 보강"
+            "ghost 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 38.3,
@@ -1427,7 +1427,7 @@
           "stat": "특수공격",
           "purpose": [
             "수정 동굴",
-            "dark 타입 사탕공장 효율 보강"
+            "dark 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": null,
@@ -1445,7 +1445,7 @@
           "stat": "특수공격",
           "purpose": [
             "수정 동굴",
-            "water 타입 사탕공장 효율 보강"
+            "water 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": null,
@@ -1480,7 +1480,7 @@
           "stat": null,
           "purpose": [
             "어둠 동굴",
-            "steel 타입 사탕공장 효율 보강"
+            "steel 타입 사탕 공장 효율 보강"
           ],
           "gate": null,
           "expM": 14.6,

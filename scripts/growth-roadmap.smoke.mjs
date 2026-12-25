@@ -55,6 +55,28 @@ assert.equal(new Set(elite.next.map(e=>e.id)).size,elite.next.length,'one tier p
 const strong=g.elitePlan(snowball,legend.bosses,g.indexBox([487,483,72481,471,675,289,248].map(id=>mon(id,100,{rank:1,up:{atk:16}}))),dex);
 assert.deepEqual([strong.next[0].id,strong.next[0].work],[487,0],'the elite the Box is ready for comes first');
 assert.ok(simulate({mode:'elite',target:487,tier:1,night:false,runs:1000,seed:1,team:strong.next[0].options[0].members.map(m=>g.simMember(m))}).rate>.8,'the goal state wins on the current engine');
+// 엘리트와 이로치 레이드는 전설을 한 마리만, 일반 전설은 여러 마리 넣을 수 있다.
+{
+  const {partyIssue}=await import('../engine/utils/boxTeam/party.mjs'),{raidPlan}=await import('../engine/utils/raidPlan.mjs');
+  const team=[382,644,378].map(id=>({id,shiny:false}));
+  for(const mode of ['elite','chroma','mega','raid'])assert.equal(partyIssue(mode,team),'LEGEND_LIMIT');
+  assert.equal(partyIssue('roam',team),null);
+  const roster=[382,644,378,462,181,569,373,248].map(id=>({id,level:100,rank:0,shiny:false,shinyBonus:0,taste:'',tastePct:20,penalty:'spa',penaltyPct:20,best:'atk',legend:[382,644,378].includes(id),have:'box',start:0}));
+  const job=raidPlan({quest:{mode:'elite',target:245,tier:1},roster});let step;do step=job.next();while(!step.done);
+  for(const t of [step.value.team,step.value.plan?.team??[]])assert.ok(t.filter(m=>[382,644,378].includes(m.id)).length<=1);
+}
+
+// 교환으로 영입할 이로치: 한도를 지키고, 가진 이로치와 교환할 수 없는 포켓몬은 뺀다.
+{
+  const load=name=>readFile(new URL('../data/'+name+'.json',import.meta.url),'utf8').then(JSON.parse);
+  const [market,grid]=await Promise.all([load('trade-market'),load('pokedex-grid')]);
+  const plan=mons=>g.tradePlan({shiny,market,grid,box:{mons},dex}),base=plan([]);
+  assert.deepEqual(base.map(t=>[t.rarity,t.picks.length]),[['common',5],['uncommon',2],['rare',1]]);
+  for(const t of base)for(const p of t.picks){assert.equal(dex.byId.get(p.id).rarity,t.rarity);assert.ok(![...market.noShiny,...market.quest].includes(p.id));}
+  const first=base[0].picks[0],again=plan([{id:first.goal,shiny:true,level:100,rank:0}]).flatMap(t=>t.picks);
+  assert.ok(!again.some(p=>p.goal===first.goal),'an owned shiny is not recommended again');
+}
+
 // 성장 계획 설정: 첫 전설 파티, 지하통로 팀, 랭크 추천 규칙.
 const [conf,caves]=await Promise.all(['growth-plan','underground-growth-sim'].map(load)),first=conf.firstLegendTeam;
 for(const [foe,rate] of Object.entries(first.winRate)){
