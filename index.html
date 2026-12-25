@@ -11,13 +11,11 @@
 <link rel="stylesheet" href="./home.css">
 </head>
 <body class="home">
-<header class="topbar"><a class="brand" href="./">PokeCatch 전략 연구소</a><nav aria-label="주요 메뉴"><a href="./" aria-current="page">홈</a><a href="./roadmap.html">로드맵</a><a href="./shiny.html">이로치</a><a href="./strategies.html">파티</a><a href="./dex.html">도감</a><a href="./simulator.html">시뮬레이터</a></nav><a class="mybox" href="./tools/box.html" id="box-link">내 Box</a></header>
+<header class="topbar"><a class="brand" href="./">PokeCatch 전략 연구소</a><nav aria-label="주요 메뉴"><a href="./" aria-current="page">홈</a><a href="./roadmap.html">로드맵</a><a href="./shiny.html">이로치</a><a href="./strategies.html">파티</a><a href="./farming.html">방치</a><a href="./dex.html">도감</a><a href="./simulator.html">시뮬레이터</a></nav><a class="mybox" href="./tools/box.html" id="box-link">내 Box</a></header>
 <main>
   <section><div class="title"><h1>오늘의 이로치 레이드</h1><p class="muted"><span id="raid-day"></span> <span id="daily-status" role="status">확인 중</span></p></div><div id="daily" class="daily"></div></section>
-  <div class="week">
-    <section><h2 id="mega-title">오늘의 메가 레이드</h2><div id="mega"><p class="muted">시간표를 계산하는 중이에요.</p></div></section>
-    <section><h2>이번 주 전설 메가 레이드</h2><div id="legend"><p class="muted">확인 중이에요.</p></div></section>
-  </div>
+  <section><h2>이번 주 전설 메가 레이드</h2><div id="legend"><p class="muted">확인 중이에요.</p></div></section>
+  <section><div class="title"><h2>메가 레이드 하루 일정</h2><div class="day-nav"><button type="button" id="mega-prev" aria-label="이전 날짜" disabled>‹</button><b id="mega-day" aria-live="polite"></b><button type="button" id="mega-next" aria-label="다음 날짜">›</button></div></div><div id="mega"><p class="muted">시간표를 계산하는 중이에요.</p></div><p class="muted day-note">누르면 추천 파티가 나와요.</p></section>
   <section class="to-roadmap"><div><h2>성장 로드맵</h2><p class="muted" id="roadmap-text">내 Box에 맞춘 다음 목표를 확인하세요.</p></div><a class="btn main" href="./roadmap.html">로드맵 보기</a></section>
 </main>
 <footer class="band"><span>비공식 팬 사이트 · 자료 <a href="https://github.com/EEEEEEEEdison/pokecatch-online-guide" target="_blank" rel="noreferrer">원본 공개 가이드</a></span><a href="./guides/index.html">그 외 자료</a></footer>
