@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 const base = "https://ryu-jm.github.io/pokecatch-korean-guide/";
 const pages = [
-  "", "dex.html", "shiny.html", "strategies.html", "simulator.html",
+  "", "roadmap.html", "dex.html", "shiny.html", "strategies.html", "simulator.html",
   "guides/index.html", "guides/core-growth.html", "guides/growth-route.html",
   "guides/regional-progression.html", "guides/core-pokemon-pools.html",
   "guides/rank-priority.html", "guides/rank-up-priority.html",

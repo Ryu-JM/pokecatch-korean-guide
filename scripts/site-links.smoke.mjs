@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, access, readdir } from 'node:fs/promises';
 import { constants } from 'node:fs';
 
-const rootPages = ['index.html', '404.html', 'dex.html', 'shiny.html', 'strategies.html', 'simulator.html', 'tools/box.html'];
+const rootPages = ['index.html', 'roadmap.html', '404.html', 'dex.html', 'shiny.html', 'strategies.html', 'simulator.html', 'tools/box.html'];
 const [guideFiles, referenceFiles] = await Promise.all([
   readdir(new URL('../guides/', import.meta.url)),
   readdir(new URL('../reference/', import.meta.url))
