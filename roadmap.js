@@ -105,9 +105,9 @@ async function drawPost(turn){
   const e=await rateElites(E.next),goal=L.next[0],allReady=goal?.members.every(m=>m.state==="ready")&&!NO_SIM.has(goal.foeId);
   const mineRate=allReady?(await simulateAll([{mode:goal.kind==="roam"?"roam":"zone",target:goal.foeId,tier:0,team:goal.members.map(m=>g.simMember({...g.eliteMember(m.id,owned,dex)}))}]))?.[0]:null;
   if(turn!==drawing)return null;
-  const path=[["legends","전설 모으기",L.done,L.total],["cave","지하 통로 팀 키우기",C.done,C.total],["grow","핵심 포켓몬 키우기",R.done,R.total],["elite","정예 이기기",E.done,E.total]];
-  const at=path.findIndex(p=>p[2]<p[3]);
-  const pathHtml='<ol class="path">'+path.map(([id,name,done,total],i)=>'<li class="'+(done>=total?"done":i===at?"at":"")+'"><a href="#'+id+'"><b>'+(i+1)+'</b><span>'+name+'<small>'+(done>=total?"완료":done+"/"+total)+'</small></span></a></li>').join("")+'</ol>';
+  const path=[["legends","전설 모으기",L.done,L.total],["cave","지하 통로 팀 키우기",C.done,C.total],["candy","사탕 공장 팀 키우기",0,1,"계산 중"],["bloc","포록 보스 팀 키우기",0,1,"계산 중"],["grow","핵심 포켓몬 키우기",R.done,R.total],["elite","정예 이기기",E.done,E.total]];
+  const at=path.findIndex(p=>p[2]<p[3]&&!p[4]);
+  const pathHtml='<ol class="path">'+path.map(([id,name,done,total,wait],i)=>'<li class="'+(done>=total?"done":i===at?"at":"")+'"><a href="#'+id+'"><b>'+(i+1)+'</b><span>'+name+'<small>'+(wait?box?wait:"Box 필요":done>=total?"완료":done+"/"+total)+'</small></span></a></li>').join("")+'</ol>';
   const head=(n,title,why)=>'<div class="step-head"><b>'+n+'</b><div><h2>'+title+'</h2><p class="muted">'+why+'</p></div></div>';
   const need=goal?.members.filter(m=>m.state!=="ready")||[];
   const grow=[];
@@ -128,11 +128,14 @@ async function drawPost(turn){
   const strips=L.next.length>1?'<h3>그다음 전설</h3>'+strip(L.next.slice(1,11).map(s=>({id:s.foeId,name:dex.name(s.foeId)}))):"";
   const undo=state.caught.length?'<button type="button" class="quiet" data-uncatch>직접 체크한 '+state.caught.length+'마리 되돌리기</button>':"";
   const party='<section id="legends">'+head(1,"전설 모으기","전설은 뒤에 나올 정예 파티의 재료예요. "+L.total+"마리 중 "+L.done+"마리를 모았어요.")+(goal?'<h3>지금은 '+esc(dex.name(goal.foeId))+' <small>'+(!box?"Lv.100 기준 파티":need.length?goal.ready+"/"+goal.members.length+"마리 준비됨":"파티가 모두 준비됐어요")+'</small></h3>'+partyHtml(goal.members,legendLabel).replace('class="party"','class="party six"'):"")+strips+undo+'</section>';
-  const elite=e?'<section id="elite">'+head(4,"정예 이기기","이기면 새 폼을 얻어요. 가진 포켓몬으로 가장 적게 키워서 이길 수 있는 상대예요.")+'<div class="party-head"><div><h3>'+esc(eliteName)+'</h3><p>'+(e.hasBoss||!box?"":"먼저 "+esc(josa(dex.name(e.id),"을/를"))+" 잡아야 해요. ")+"이기면 "+esc(dex.name(e.form))+" 폼을 얻어요. "+(e.now!=null?"지금 승률은 "+e.now+"%":box?"아직 없는 포켓몬이 있어요":"")+(e.now>=80?"예요. 바로 도전하세요.":e.goal!=null?(e.now!=null?"이고, ":box?". ":"")+"전원 Lv.100, 맛 보정, 랭크 1이면 "+e.goal+"%예요.":"")+'</p></div><button type="button" class="btn" data-sim="mode=elite&target='+e.id+'&tier='+e.elite+'" data-team="elite">시뮬레이션</button></div>'+partyHtml(e.members.map(m=>eliteLabel(m)==="준비됨"?m:{...m,state:m.state==="ready"?"train":m.state}),eliteLabel).replace('class="party"','class="party six"')+'</section>':"";
+  const elite=e?'<section id="elite">'+head(6,"정예 이기기","이기면 새 폼을 얻어요. 가진 포켓몬으로 가장 적게 키워서 이길 수 있는 상대예요.")+'<div class="party-head"><div><h3>'+esc(eliteName)+'</h3><p>'+(e.hasBoss||!box?"":"먼저 "+esc(josa(dex.name(e.id),"을/를"))+" 잡아야 해요. ")+"이기면 "+esc(dex.name(e.form))+" 폼을 얻어요. "+(e.now!=null?"지금 승률은 "+e.now+"%":box?"아직 없는 포켓몬이 있어요":"")+(e.now>=80?"예요. 바로 도전하세요.":e.goal!=null?(e.now!=null?"이고, ":box?". ":"")+"전원 Lv.100, 맛 보정, 랭크 1이면 "+e.goal+"%예요.":"")+'</p></div><button type="button" class="btn" data-sim="mode=elite&target='+e.id+'&tier='+e.elite+'" data-team="elite">시뮬레이션</button></div>'+partyHtml(e.members.map(m=>eliteLabel(m)==="준비됨"?m:{...m,state:m.state==="ready"?"train":m.state}),eliteLabel).replace('class="party"','class="party six"')+'</section>':"";
   const caveLabel=m=>m.done?"랭크 "+m.rank+" 완성":m.state==="catch"?(box?"미보유 · ":"")+"랭크 "+PLAN.cave.goalRank:m.state==="evolve"?(dex.byId.get(m.id).category==="mega"?"메가진화 후 랭크 ":"진화 후 랭크 ")+PLAN.cave.goalRank:"랭크 "+m.rank+" → "+PLAN.cave.goalRank;
   const cave='<section id="cave">'+head(2,"지하 통로 팀 키우기",C.done===C.total?"첫 팀을 완성했어요. 이 팀이 버는 보석으로 두 번째 팀을 키우세요.":"랭크업에 쓰는 보석이 여기서 나와요. 이 세 마리만 먼저 랭크 "+PLAN.cave.goalRank+"까지 올리세요.")+partyHtml(C.members.map(m=>({...m,state:m.done?"ready":"train"})),m=>caveLabel(C.members.find(x=>x.id===m.id)))+'<p><a class="btn main" href="./underground.html">오늘 보낼 팀과 시작 층 보기</a></p></section>';
-  const growHtml='<section id="grow">'+head(3,"핵심 포켓몬 키우기","여러 콘텐츠에 두루 쓰이는 포켓몬이에요. 보석이 남으면 위에서부터 키우세요.")+'<ol class="todo">'+(grow.join("")||'<li><span></span><div>추천할 육성이 남아 있지 않아요.</div></li>')+'</ol></section>';
-  return (notices?'<div>'+notices+'</div>':"")+pathHtml+party+cave+growHtml+elite+
+  const waiting=(id,n,title,why)=>'<section id="'+id+'">'+head(n,title,why)+(box?'<div class="working" role="status"><p>내 Box로 계산하고 있어요.</p><progress max="1" value="0"></progress></div>':'<p class="notice">'+link("./tools/box.html","Box를 가져오면")+' 누구를 어디까지 키울지 계산해요.</p>')+'</section>';
+  const daily=waiting("candy",3,"사탕 공장 팀 키우기","상대 타입이 날마다 바뀌어요. 바꾸지 않고 매일 보낼 수 있는 한 팀을 만들어요.")+waiting("bloc",4,"포록 보스 팀 키우기","맛 보정에 쓰는 포록이 여기서 나와요. 보스 16마리 중 하나가 날마다 나와서, 여러 보스에게 두루 센 포켓몬부터 키워요.");
+  dailyInput=box?{cave:C.members.map(m=>m.id),elite:(e?.members||[]).map(m=>m.id)}:null;
+  const growHtml='<section id="grow">'+head(5,"핵심 포켓몬 키우기","여러 콘텐츠에 두루 쓰이는 포켓몬이에요. 보석이 남으면 위에서부터 키우세요.")+'<ol class="todo">'+(grow.join("")||'<li><span></span><div>추천할 육성이 남아 있지 않아요.</div></li>')+'</ol></section>';
+  return (notices?'<div>'+notices+'</div>':"")+pathHtml+party+cave+daily+growHtml+elite+
     '<p class="source">게임 v0.5.21~v0.6.292 자료와 여러 공략을 종합한 추천이에요. 최신 버전과 다를 수 있어요.</p>';
 }
 /* ---------- 목표 레이드 ---------- */
@@ -191,6 +194,57 @@ const matchText=w=>{
   const good=w.eff>=2?typeKo[w.type]+" 기술이 "+w.eff+"배로 들어가요.":"",wall=w.taken.filter(t=>t.eff<1),weak=wall.length?"상대의 "+wall.map(t=>typeKo[t.type]).join("·")+" 공격을 "+(wall.every(t=>!t.eff)?"안 받아요.":"적게 받아요."):"";
   return [good,weak].filter(Boolean).join(" ");
 };
+// 사탕 공장과 포록 보스. 오래 걸려서 화면을 먼저 보여준 뒤 채우고, 같은 Box면 지난 결과를 쓴다.
+let dailyInput=null,dailyWorker,candyTeam=[];
+const DAILY_KEY="pokecatch-daily-teams-v1",CANDY_NOTE={50:"하루에 받는 이상한사탕 25개를 모두 챙겨요.",70:"이상한사탕을 5개 더 받아요.",90:"이상한사탕을 5개 더 받아요."};
+function dailyRoster(){
+  const bonus=shinyBonuses(),best=new Map();
+  for(const m of box.mons){
+    if(m.level<30||m.away||!dex.byId.has(m.id))continue;
+    const key=m.id+(m.shiny?"s":""),old=best.get(key);
+    if(!old||m.rank>old.rank||m.rank===old.rank&&m.level>old.level)best.set(key,m);
+  }
+  return [...best].map(([key,m])=>({...raidMember(m.id,new Map([[m.id,m]]),bonus),key}));
+}
+function drawDaily(turn,{cave,elite}){
+  const roster=dailyRoster(),stamp=JSON.stringify([1,cave,roster.map(m=>[m.key,m.level,m.rank,m.taste,m.shinyBonus])]),old=read(DAILY_KEY,null),result=old?.stamp===stamp?old.result:{};
+  const at=id=>$("#"+id+" .working"),path=(id,text,done)=>{const li=$('.path a[href="#'+id+'"]')?.parentElement;if(li){li.querySelector("small").textContent=text;li.classList.toggle("done",done)}};
+  const uses=id=>[cave.includes(id)&&"지하 통로",result.candy?.team.some(m=>m.id===id)&&"사탕 공장",result.bloc?.steps.some(m=>m.id===id)&&"포록 보스",elite.includes(id)&&"정예"].filter(Boolean);
+  const also=(id,here)=>{const u=uses(id).filter(x=>x!==here);return u.length?'<p class="also">'+u.join("·")+"에도 써요</p>":""};
+  const step=(s,i,here,why,after)=>{const b=s.from,t=s.to,todo=[];
+    if(t.rank>b.rank)todo.push("랭크 "+b.rank+" → "+t.rank,"랭크를 올린 뒤 다시 Lv.100까지 키우기");else if(t.level>b.level)todo.push("Lv."+b.level+" → 100");
+    if(t.taste&&!b.taste)todo.push(statKo[t.taste]+" 맛 보정 최대");
+    return '<li class="'+(i?"":"at")+'"><b class="no">'+(i+1)+"</b>"+window.pkImage(s.id,dex.name(s.id),84,b.shiny)+"<div><h3>"+(b.shiny?"이로치 ":"")+esc(dex.name(s.id))+" 키우기</h3>"+(why?'<p class="why">'+why+"</p>":"")+also(s.id,here)+'<ul class="work">'+todo.map(x=>"<li>"+x+"</li>").join("")+"</ul></div>"+(after?'<div class="after"><span>'+after[0]+"</span><strong>"+after[1]+"</strong></div>":"")+"</li>"};
+  const paint=name=>{
+    const r=result[name],box=$("#"+name+" .working,#"+name+" .result");if(!box||r===undefined)return;
+    let html;
+    if(!r){html='<p class="notice">Lv.30이 넘는 포켓몬이 모자라 팀을 짤 수 없어요.</p>';path(name,"포켓몬 부족",false)}
+    else if(name==="candy"){
+      candyTeam=r.first;const low=Math.floor(r.now.worst),label=m=>"Lv."+m.level+(m.rank?" · 랭크 "+m.rank:"");
+      path(name,r.goal?low+"/"+r.goal+"층":"완료",!r.goal);
+      html='<div class="party-head"><div><h3>지금 보낼 팀</h3><p>어떤 타입이 나와도 평균 '+low+"층까지 가요. "+(low>=50?"이상한사탕 25개는 이미 매일 받을 수 있어요.":"50층을 넘기면 이상한사탕 25개를 모두 받아요.")+'</p></div><button type="button" class="btn" data-sim="mode=candy&target='+r.now.hard+'&fromFloor=1" data-team="candy">가장 어려운 '+typeKo[r.now.hard]+" 타입 시뮬레이션</button></div>"+partyHtml(r.first.map(m=>({...m,state:"ready"})),label).replace('class="party"','class="party six"')
+        +(r.goal?"<h3>다음 목표는 "+r.goal+'층</h3><p class="muted">'+CANDY_NOTE[r.goal]+(r.after.worst>=r.goal?"":" 아래까지 키우면 "+Math.floor(r.after.worst)+"층이라 조금 더 필요해요.")+'</p><ol class="route small">'+r.steps.map((s,i)=>step(s,i,"사탕 공장","",["끝내면",Math.floor(s.value)+"층"])).join("")+"</ol>":'<p class="muted">가장 어려운 타입에서도 90층을 넘어요. 더 키우지 않아도 돼요.</p>');
+    }else{
+      path(name,r.now.rainbow+"/"+r.now.of,r.now.rainbow===r.now.of);
+      html='<div class="party-head"><div><h3>'+(r.steps.length?"이 "+r.steps.length+"마리부터":"다 키웠어요")+"</h3><p>무지개 포록 3개까지 받는 보스가 지금 "+r.now.of+"마리 중 "+r.now.rainbow+"마리예요. "+(r.steps.length?"모두 키우면 "+r.after.rainbow+"마리, 평일 하루 포록은 평균 "+r.now.blocks.toFixed(1)+"개에서 "+r.after.blocks.toFixed(1)+"개로 늘어요.":"")+'</p></div></div><ol class="route small">'+r.steps.map((s,i)=>step(s,i,"포록 보스","보스 "+r.now.of+"마리 중 "+s.use+"마리에게 써요.")).join("")+'</ol><div class="bloc-pick"><label>오늘 나온 보스 <select id="bloc-boss">'+r.rows.map(x=>'<option value="'+x.boss+'">'+esc(dex.name(x.boss))+'</option>').join("")+'</select></label><div id="bloc-team"></div></div>';
+    }
+    box.outerHTML='<div class="result">'+html+"</div>";
+    if(name==="bloc"&&r){const show=()=>{const x=r.rows.find(x=>x.boss===Number($("#bloc-boss").value)),by=new Map(roster.map(m=>[m.key,m]));$("#bloc-team").innerHTML='<p class="muted">지금 내 Box에서 가장 센 열 마리예요. 포록 약 '+Math.round(x.blocks)+"개"+(x.rainbow>=.5?", 무지개 포록 약 "+Math.round(x.rainbow)+"개":"")+"를 받아요.</p>"+partyHtml(x.team.map(k=>({...by.get(k),state:"ready"})),m=>"Lv."+m.level+(m.rank?" · 랭크 "+m.rank:"")).replace('class="party"','class="party ten"')};$("#bloc-boss").onchange=show;show()}
+  };
+  const both=()=>{paint("candy");paint("bloc")};
+  if("candy" in result&&"bloc" in result)return both();
+  dailyWorker?.terminate();const worker=dailyWorker=new Worker(new URL("./team-plan.worker.mjs",import.meta.url),{type:"module"});
+  const fail=()=>{for(const id of ["candy","bloc"])if(at(id))at(id).outerHTML='<p class="notice">계산하지 못했어요. 새로고침해 주세요.</p>'};
+  worker.onerror=fail;
+  worker.onmessage=({data})=>{
+    if(turn!==drawing){worker.terminate();return}
+    if(data.error){console.error(data.error);return fail()}
+    if(data.progress){const bar=$("#"+data.name+" progress");if(bar)bar.value=data.progress;return}
+    result[data.name]=data.result;
+    if("candy" in result&&"bloc" in result){worker.terminate();both();try{localStorage.setItem(DAILY_KEY,JSON.stringify({stamp,result}))}catch{}}else paint(data.name);
+  };
+  worker.postMessage({roster,shared:cave});
+}
 async function drawTarget(turn){
   $("#starter-field").hidden=true;
   if(!RAID_KINDS[state.raid.kind])state.raid={kind:"mega"};
@@ -259,6 +313,7 @@ async function draw(){
     const html=await (phase==="story"?drawStory(turn):phase==="target"?drawTarget(turn):drawPost(turn));
     if(html===null||turn!==drawing)return;
     $("#plan").innerHTML=html;
+    if(phase==="post"&&dailyInput)drawDaily(turn,dailyInput);
     const at=$("#plan .steps .at");if(at)at.parentElement.scrollLeft=at.offsetLeft-at.parentElement.offsetLeft-20;
   }catch(e){
     console.error(e);
@@ -276,7 +331,7 @@ $("#roadmap").addEventListener("click",e=>{
   else if(b.dataset.go){phase=b.dataset.go;draw()}
   else if(b.dataset.caught){state.caught=[...new Set([...state.caught,Number(b.dataset.caught)])];save();draw()}
   else if("uncatch" in b.dataset){state.caught=[];save();draw()}
-  else if(b.dataset.sim){saveSimTeam(b.dataset.team==="elite"?eliteMembers:simMembers);location.href="./simulator.html?"+b.dataset.sim+"&fromBox=1"}
+  else if(b.dataset.sim){saveSimTeam(b.dataset.team==="elite"?eliteMembers:b.dataset.team==="candy"?candyTeam.map(raw=>({raw})):simMembers);location.href="./simulator.html?"+b.dataset.sim+"&fromBox=1"}
 });
 addEventListener("storage",e=>{if(e.key===BOX_KEY){box=readBox();draw()}});
 draw();

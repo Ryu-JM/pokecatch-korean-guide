@@ -134,4 +134,18 @@ assert.equal(r.legendaryBoss({...file,megaNext:{week:'2026-12-29',boss:25}},fri,
   const mons=[mon(1,{level:51,rank:1}),mon(4,{level:60}),mon(7)];
   assert.deepEqual(farmTrainees({wanted:[7,4],owned:g.indexBox(mons),mons,carry:[150],slots:5}).map(m=>m.id),[4,1]);
 }
+// 매일 도는 콘텐츠의 팀: 키우면 지금보다 나빠지지 않고, 다른 콘텐츠와 겹치는 포켓몬을 먼저 본다.
+{
+  const {blocPlan,candyPlan}=await import('../engine/utils/teamPlan.mjs');
+  const finish=job=>{let step;while(!(step=job.next()).done);return step.value;};
+  const roster=[130,149,248,445,376,373,462,464,609,534,94,65].map(id=>({key:String(id),id,level:100,rank:0,shiny:false,shinyBonus:0,taste:'',tastePct:20,penalty:'spa',penaltyPct:20,best:[462,609,94,65].includes(id)?'spa':'atk',legend:false}));
+  const bloc=finish(blocPlan({roster}));
+  assert.equal(bloc.now.of,16);
+  assert.ok(bloc.steps.length>0&&bloc.steps.length<=6&&bloc.after.blocks>bloc.now.blocks);
+  assert.ok(bloc.rows.every(r=>r.team.length===10&&new Set(r.team).size===10));
+  const candy=finish(candyPlan({roster:roster.slice(0,7),steps:1}));
+  assert.equal(candy.first.length,6);
+  assert.ok(candy.goal&&candy.steps.length===1&&candy.after.mean>=candy.now.mean);
+  assert.equal(finish(candyPlan({roster:roster.slice(0,5)})),null);
+}
 console.log('growth roadmap smoke passed: story and post-story plans, raid schedule, raid plans, farming.');

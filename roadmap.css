@@ -59,7 +59,7 @@
 
 /* 순서 */
 .setup .target-field input{width:200px}
-.path{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.path{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .path a{display:flex;align-items:center;gap:12px;height:100%;background:var(--gray);border-radius:18px;padding:16px 18px;text-decoration:none;font-weight:800;line-height:1.35}
 .path b{font-size:28px;line-height:1}.path small{display:block;font-weight:700;color:var(--soft);font-size:14px}
 .path .at a{background:var(--ink);color:#fff}.path .at small{color:#d5d8df}
@@ -82,3 +82,12 @@
 @media(max-width:620px){.setup .seg{grid-template-columns:repeat(3,1fr)}.setup .seg button{padding:0 6px}.setup .target-field input{width:100%}.path a{padding:14px;gap:10px;font-size:15px}
   .route>li{grid-template-columns:36px 64px minmax(0,1fr);gap:12px;padding-bottom:30px}.route .no{width:36px;height:36px;font-size:17px}.route>li:not(:last-child):before{left:17px;top:36px}.route>li>.pk-image{width:64px;height:64px}.route h3{font-size:19px}.route .why{font-size:15px}.route .after{grid-column:3;grid-row:2;display:flex;gap:8px;align-items:baseline;text-align:left}.route .after strong{font-size:22px}}
 #updated{margin-bottom:14px}
+.result>h3{margin-top:28px}
+.route.small{margin-top:14px}
+.also{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:99px;background:#dff3e4;color:#17602e;font-size:14px;font-weight:800}
+.party.ten{grid-template-columns:repeat(5,1fr)}
+.bloc-pick{margin-top:32px}.bloc-pick label{display:inline-flex;align-items:center;gap:10px;font-weight:700}.bloc-pick .muted{margin:10px 0}
+@media(max-width:620px){.party.ten{grid-template-columns:repeat(3,1fr)}}
+.route.small .work{display:flex;flex-wrap:wrap;gap:6px}.route.small>li{padding-bottom:26px}
+.result{margin-top:18px}
+#cave>p:last-child{margin-top:14px}
