@@ -1,5 +1,6 @@
 import { simulate } from './winRate.mjs';
 import { available, defaultMember, modeLimit } from './winModes.mjs';
+import { partyIssue } from './boxTeam/party.mjs';
 import dex from '../../data-v2/pokedex.json' with { type: 'json' };
 import index from '../data/pokemon-index.json' with { type: 'json' };
 
@@ -54,7 +55,21 @@ export function optimizeTeam(input, onProgress = () => {}, options = {}) {
   const limit = options.candidateLimit ?? (size >= 10 ? 32 : 64);
   const candidates = buildCandidatePool(input, limit);
   if (!candidates.length) throw new Error('Box에서 전투 데이터가 있는 후보 포켓몬을 찾지 못했습니다. Box를 다시 가져오거나 전투 데이터가 있는 포켓몬을 파티에 넣어 주세요.');
-  const team = input.team.map(member => ({ ...member }));
+  const encounter = input.mode === 'elite' ? 'elite' : input.mode;
+  const team = [];
+  // Start from owned Box candidates, not the simulator's placeholder party.
+  // Build a legal seed party before running the baseline simulation.
+  for (const id of candidates) {
+    const profile = input.candidateProfiles?.[id];
+    const member = profile
+      ? { ...defaultMember(id, Number(profile.level) || 100), ...profile, id }
+      : defaultMember(id, 100);
+    if (!partyIssue(input.mode, [...team, member], encounter)) team.push(member);
+    if (team.length === size) break;
+  }
+  if (team.length !== size) {
+    throw new Error('내 Box에서 해당 보스 모드의 편성 규칙을 만족하는 파티를 만들 수 없습니다. 보유 포켓몬 수와 전설·메가·폼 제한을 확인해 주세요.');
+  }
   const searchInput = { ...input, team, runs: 100 };
   const total = candidates.length * size;
   let done = 0;
