@@ -27,6 +27,7 @@ export function createDex(list){
   function earlier(id){
     const out=[],seen=new Set([id]);
     let p=byId.get(id);
+    if(p?.category==='mega'&&byId.has(p.num)){p=byId.get(p.num);seen.add(p.id);out.push(p.id);}
     while(p?.evolvesFrom){
       p=byName.get(p.evolvesFrom);
       if(!p||seen.has(p.id))break;
@@ -34,7 +35,9 @@ export function createDex(list){
     }
     return out;
   }
-  return {byId,earlier,name:id=>{
+  const megas=new Map();
+  for(const p of list)if(p.category==='mega')megas.set(p.num,[...(megas.get(p.num)||[]),p.id]);
+  return {byId,earlier,megas:id=>megas.get(id)||[],name:id=>{
     const p=byId.get(id),side=p?.category==='mega'&&/ [XY]$/.test(p.name)?p.name.slice(-2):'';
     return FORM_NAME[id]||(p?(p.nameKo||p.name)+side:'도감 #'+id);
   }};
@@ -109,10 +112,12 @@ export function storyPlan({chapter,refs,starter,starters=[],box,dex}){
 
 const S_FIRST={S:0,A:1,B:2,C:3};
 // 랭크업: 표의 "시작 랭크"를 먼저 채우고, 그다음 최종 랭크를 목표로 한다.
-export function rankPlan(rank,owned){
+// 메가진화한 개체에 이미 투자했으면 그 종은 투자한 것으로 본다.
+const invested=(id,owned,dex)=>[id,...(dex?.megas(id)||[])].map(x=>owned.get(x)).filter(Boolean).reduce((a,m)=>better(m,a)?m:a,null);
+export function rankPlan(rank,owned,dex){
   const total=r=>r?rank.rankTable[r-1].totalGems:0,items=[];
   for(const [pool,data] of Object.entries(rank.pools))for(const item of data.items){
-    const mine=owned.get(item.id)||null,now=mine?.rank??0,target=now<item.plan.startRank?item.plan.startRank:item.plan.endRank;
+    const mine=invested(item.id,owned,dex),now=mine?.rank??0,target=now<item.plan.startRank?item.plan.startRank:item.plan.endRank;
     items.push({id:item.id,tier:item.tier,order:item.rank,pool,mine,now,target,done:!!mine&&now>=item.plan.startRank,
       finished:!!mine&&now>=item.plan.endRank,gems:total(target)-total(now),shards:(total(target)-total(now))*item.shardPrice});
   }
@@ -123,8 +128,8 @@ export function rankPlan(rank,owned){
 }
 
 const FULL_TASTE=16; // 한 능력치에 포록 16개를 먹이면 +20%
-export function tastePlan(taste,owned){
-  return [...taste.nonLegendTop,...taste.legendTop].map(i=>({id:i.id,tier:i.tier,order:i.rank,stat:i.flavorKey,mine:owned.get(i.id)||null}))
+export function tastePlan(taste,owned,dex){
+  return [...taste.nonLegendTop,...taste.legendTop].map(i=>({id:i.id,tier:i.tier,order:i.rank,stat:i.flavorKey,mine:invested(i.id,owned,dex)}))
     .filter(i=>i.mine&&(i.mine.up?.[i.stat]??0)<FULL_TASTE).map(i=>({...i,have:i.mine.up?.[i.stat]??0,need:FULL_TASTE}))
     .sort((a,b)=>S_FIRST[a.tier]-S_FIRST[b.tier]||a.order-b.order);
 }
@@ -150,12 +155,38 @@ export function legendPlan({snowball,bosses,owned,dex}){
 }
 // 정예 승리로 얻는 폼은 보유 여부로 완료를 알 수 있다.
 const ELITE_FORM={elite_487_1:48701,elite_644_1:64601,elite_643_1:64602,elite_649_1:64903,elite_649_2:64901,elite_649_3:64902,elite_649_4:64904,elite_720_1:72001};
-export function elitePlan(snowball,owned,dex){
+// 추천 파티 자료는 예전 버전에서 계산한 것이라 승률은 쓰지 않는다. 후보 파티만 가져와 현재 엔진으로 다시 계산한다.
+export const ELITE_GOAL_RANK=1;
+export function eliteMember(id,owned,dex){
+  const m=memberPlan(id,100,owned,dex),stats=dex.byId.get(id)?.stats||{},stat=(stats.atk??0)>=(stats.spa??0)?'atk':'spa',mine=m.state==='evolve'?null:m.mine;
+  const fed=Object.entries(mine?.up||{}).sort((a,b)=>b[1]-a[1])[0];
+  return {...m,stat:fed&&fed[1]>=FULL_TASTE?fed[0]:stat,need:{level:m.state!=='ready',taste:!(fed&&fed[1]>=FULL_TASTE),rank:(mine?.rank??0)<ELITE_GOAL_RANK}};
+}
+// 시뮬레이터 입력. goal이면 Lv.100, 맛 보정, 랭크 1까지 키운 상태로 만든다.
+export function simMember(m,goal=false){
+  const mine=m.state==='evolve'?null:m.mine,taste=m.need?.taste===false||goal?m.stat:'',penalty=mine?.h&&mine.h!==taste?mine.h:taste==='spa'?'atk':'spa';
+  return {id:m.id,level:goal?100:mine?.level??100,rank:goal?Math.max(ELITE_GOAL_RANK,mine?.rank??0):mine?.rank??0,shiny:!!mine?.shiny,shinyBonus:0,
+    taste,tastePct:20,penalty,penaltyPct:20,...(mine?.ban?.length?{ban:mine.ban}:{})};
+}
+export function elitePlan(snowball,bosses,owned,dex){
+  const byId=new Map(bosses.map(b=>[b.foeId,b]));
   const rows=snowball.elitePrereqs.filter(e=>ELITE_FORM[e.key]).map(e=>{
-    const rank=[0,1,2,3,4,5].find(r=>(e.tiers['shiny_taste_R'+r]??0)>=80)??5;
-    const members=e.team.map(id=>({...memberPlan(id,100,owned,dex),needRank:rank}));
-    return {id:e.zid,elite:e.elite,form:ELITE_FORM[e.key],rank,winRate:e.tiers['shiny_taste_R'+rank],members,done:owned.has(ELITE_FORM[e.key]),
-      hasBoss:owned.has(e.zid),ready:members.filter(m=>m.state==='ready'&&m.mine.rank>=rank).length};
+    const teams=[...(byId.get(e.zid)?.elites?.[e.elite]?.top5||[]).map(t=>t.ids),e.team];
+    const options=teams.map(ids=>{
+      const members=ids.map(id=>eliteMember(id,owned,dex));
+      const work=members.reduce((n,m)=>n+(m.state==='catch'?4:m.state==='evolve'?2:0)+Number(m.need.level)+Number(m.need.taste)+Number(m.need.rank),0);
+      return {members,work,owned:members.every(m=>m.state==='ready'||m.state==='train')};
+    }).sort((a,b)=>a.work-b.work).slice(0,2);
+    return {id:e.zid,elite:e.elite,form:ELITE_FORM[e.key],options,work:options[0].work,done:owned.has(ELITE_FORM[e.key]),hasBoss:owned.has(e.zid)};
   });
-  return {rows,next:rows.filter(r=>!r.done).sort((a,b)=>b.ready-a.ready||a.rank-b.rank||a.elite-b.elite),done:rows.filter(r=>r.done).length,total:rows.length};
+  // 같은 보스는 낮은 단계부터 도전한다.
+  const open=rows.filter(r=>!r.done),next=open.filter(r=>!open.some(x=>x.id===r.id&&x.elite<r.elite));
+  next.sort((a,b)=>Number(b.hasBoss)-Number(a.hasBoss)||a.work-b.work||a.elite-b.elite);
+  return {next,done:rows.filter(r=>r.done).length,total:rows.length};
+}
+// 계산한 승률로 도전할 정예를 고른다. 지금 이길 수 있으면 그 파티, 아니면 가장 적게 키워서 이길 수 있는 파티.
+export function pickElite(rows,min=80){
+  const all=rows.flatMap(r=>r.options.map(o=>({...r,...o})));
+  const rank=o=>o.hasBoss?(o.now??0)>=min?0:o.goal>=min?1:2:3;
+  return all.sort((a,b)=>rank(a)-rank(b)||(rank(a)===0?b.now-a.now:rank(a)===2?b.goal-a.goal:0)||a.work-b.work||b.goal-a.goal)[0]||null;
 }

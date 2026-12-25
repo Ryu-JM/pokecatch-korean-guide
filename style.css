@@ -1,4 +1,69 @@
-:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--line:#24314a;--muted:#9aa9c2;--text:#edf3ff;--accent:#8aa8ff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Inter,"Noto Sans KR",system-ui,sans-serif}.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;background:#0b1020ed;backdrop-filter:blur(12px);z-index:5}.brand{font-weight:800;color:white;text-decoration:none;font-size:18px}.brand span{font-weight:500;color:var(--muted);margin-left:8px}.source{color:var(--muted);text-decoration:none;font-size:13px}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1500px;margin:auto}.sidebar{padding:26px 18px;border-right:1px solid var(--line);height:calc(100vh - 66px);position:sticky;top:66px;overflow:auto}.sidebar label{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}.sidebar input{width:100%;padding:10px 12px;background:#0b1020;border:1px solid var(--line);border-radius:8px;color:var(--text);margin-bottom:18px}.sidebar nav a{display:block;color:#b7c4da;text-decoration:none;padding:6px 10px;border-radius:7px;font-size:13px}.sidebar nav a:hover,.sidebar nav a.active{background:#1c2942;color:white}.group{font-size:11px;letter-spacing:.12em;color:#7185a7;margin:20px 0 6px 8px;font-weight:700}main{padding:40px clamp(22px,5vw,76px);max-width:1250px}.hero{padding:48px 0 40px;max-width:760px}.eyebrow,article span{font-size:10px;letter-spacing:.14em;color:#91aaff;font-weight:800}.hero h1{font-size:clamp(38px,5vw,64px);line-height:1.14;letter-spacing:-.045em;margin:12px 0 18px}.hero>p:not(.eyebrow){font-size:16px;color:var(--muted);max-width:610px}.hero-actions{display:flex;gap:10px;margin-top:25px}.hero-actions a{padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}.primary{background:#8aa8ff;color:#10172b}.secondary{border:1px solid var(--line);color:var(--text)}.notice{border:1px solid #344467;background:#111c33;padding:18px 20px;border-radius:12px;margin:14px 0 38px}.notice strong{font-size:14px}.notice p{margin:5px 0 0;color:var(--muted);font-size:13px}h2{font-size:21px;margin:0 0 16px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:13px}.cards article{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-height:170px}.cards article[hidden]{display:none}.cards h3{margin:7px 0;font-size:17px}.cards p{color:var(--muted);font-size:13px;margin:0 0 15px}.cards article a{font-size:12px;color:#a8bcff;text-decoration:none;font-weight:700}footer{border-top:1px solid var(--line);margin-top:50px;padding:20px 0;color:#74839d;font-size:11px}@media(max-width:760px){.topbar{padding:0 16px}.layout{display:block}.sidebar{height:auto;position:relative;top:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}.sidebar nav{display:flex;flex-wrap:wrap;gap:3px}.sidebar nav .group{width:100%;margin:12px 0 2px}.sidebar nav a{padding:5px 8px}main{padding:24px 16px}.hero{padding:24px 0}.hero h1{font-size:42px}}
-.article{max-width:900px;margin:0 auto;padding-top:65px}.article h1{font-size:clamp(36px,5vw,56px);line-height:1.15;margin:12px 0 18px}.article .lead{font-size:18px;color:var(--muted);max-width:720px}.article h2{margin-top:38px}.article>p{color:#c0cbe0}.primary.inline,.secondary.inline{display:inline-block;margin:10px 8px 0 0}.article footer{margin-top:60px}
-/* Shared Pokémon artwork */
-.pk-image{display:inline-block;object-fit:contain;vertical-align:middle;max-width:100%;height:auto;background:rgba(120,140,170,.08);border-radius:10px}.pk-table-cell,.pk-feature{display:flex;align-items:center;gap:10px;min-width:150px}.pk-table-cell .pk-image{flex:none}.pk-feature{margin:8px 0 12px}.pk-feature>div{display:grid;gap:5px}.pk-inline{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin:3px 0}.pk-team{display:flex;gap:8px;flex-wrap:wrap}.pk-team>div{display:grid;justify-items:center;max-width:76px;text-align:center;font-size:12px}.pk-team .pk-image{width:58px;height:58px}.boss-portrait{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.boss-portrait .pk-image{background:rgba(120,140,170,.12)}.mon>.pk-image,.tile>.pk-image{display:block;margin:0 auto 6px}.dex-card>.pk-image{display:block;margin:0 auto 8px;width:112px;height:112px}
+:root{color-scheme:light;--ink:#1b2340;--soft:#566079;--line:#d3dee7;--red:#d42a2f;--bg:#fff;--panel:#eaf5fb;--panel2:#d5e9f4;--text:var(--ink);--muted:var(--soft);--accent:#c2262b;--note:#fff3c4;--note-line:#ecd27a;--deep:#8f1524;--sky:#7ecbf3;--grass:#74bf4e;--leaf:#4f9a37;--sun:#ffd43b;--sand:#f3e2b0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:Jua,"IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.2;margin:0}
+h1,.title{font-size:clamp(32px,4.4vw,48px)}
+p{margin:0}
+small{font-size:max(13px,.85em)}
+a{color:inherit;text-underline-offset:3px}
+img{image-rendering:pixelated;object-fit:contain;max-width:100%}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+.band,.topbar{padding-inline:max(16px,calc((100% - 1200px)/2))}
+.muted{color:var(--soft);font-size:14px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px;background:#fff}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 20px/1 Jua,sans-serif;white-space:nowrap}
+.ball{width:26px;height:26px;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle,#fff 0 3px,var(--ink) 3.5px 5.5px,transparent 6px),linear-gradient(var(--red) 0 42%,var(--ink) 42% 58%,#fff 58%)}
+.topbar nav{display:flex;gap:4px;white-space:nowrap}
+.topbar nav a{flex:none;display:grid;place-items:center;min-height:44px;padding:0 11px;font-size:15px;text-decoration:none;color:var(--soft)}
+.topbar nav a:hover{color:var(--ink)}
+.topbar nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 -4px var(--red)}
+
+select,input,textarea{font:inherit;color:var(--ink);background:#fff}
+select,input:not([type=checkbox]):not([type=radio]),textarea{border:2px solid #8d99ab;border-radius:8px;min-height:44px;padding:0 10px;max-width:100%}
+select:hover,input:hover{border-color:var(--ink)}
+input[type=checkbox],input[type=radio]{accent-color:var(--red);width:20px;height:20px;flex:none}
+button{font:inherit;color:inherit}
+summary{cursor:pointer;font-weight:600}
+.btn,.button,.primary,.secondary{display:inline-grid;place-items:center;font:600 16px/1.2 "IBM Plex Sans KR",sans-serif;min-height:48px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover,.button:hover,.secondary:hover{background:#eef1f6}
+.btn.main,.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.main:hover,.primary:hover{background:#b51f25}
+button:disabled{opacity:.55;cursor:wait}
+
+/* 페이지 제목 */
+.scene{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 210' preserveAspectRatio='none'%3E%3Cpath fill='%23a5d3ea' d='M0 128 150 52l110 62 150-84 170 96 130-60 160 72 180-98 150 88 100-46 140 62v66H0Z'/%3E%3Cpath fill='%238cc3df' d='m410 30 170 96 40 50H470ZM1050 40l150 88 60 48h-150ZM150 52l110 62 30 62h-90Z'/%3E%3Cpath fill='%239ed79a' d='M0 150c180-52 330-40 520-8s330 14 480-14 320-20 440 14v68H0Z'/%3E%3Cpath fill='%2386cd5c' d='M0 184c240-44 470-30 720-12s500-22 720 4v34H0Z'/%3E%3C/svg%3E") center bottom/100% 130px no-repeat,linear-gradient(#58b5ea,#c9ecfb)}
+.scene .band{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;min-height:210px;padding-block:30px 26px}
+.scene .band>div:first-child{align-self:flex-start;max-width:760px}
+.scene h1{margin:0}
+.scene p{margin-top:8px;font-weight:600;font-size:16px;line-height:1.55}
+.cast{display:flex;flex:none;gap:6px}
+.cast img{width:clamp(76px,11vw,150px);height:auto;aspect-ratio:1;filter:drop-shadow(0 7px 0 #3f7f2c55)}
+main{max-width:1232px;margin:0 auto;padding:clamp(22px,3vw,40px) 16px 64px}
+main:is([class]){max-width:1232px!important;padding-inline:16px!important}
+main h2{font-size:26px}
+main h3{font-size:20px}
+main :is(h2,h3)+:is(p,ul,ol){margin-top:6px}
+main section>:is(h2,h3):not(:first-child),.panel>div>h3:not(:first-child){margin-top:22px}
+main a{color:var(--accent)}
+main p+p{margin-top:8px}
+.lead{font-size:17px;color:var(--muted)}
+.panel{border:0!important;border-radius:16px!important}
+table{border-collapse:collapse;font-size:15px}
+th{font-weight:700;background:var(--panel2)!important;color:var(--ink)!important}
+main footer{display:none}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:28px;background:var(--ink);color:#fff;font-size:15px}
+.note{background:var(--note);border-radius:12px;padding:14px 18px;margin:28px 0 0;font-size:15px}
+.note summary{min-height:32px;display:flex;align-items:center}
+.note p{margin-top:6px}
+
+/* 포켓몬 그림 */
+.pk-image{display:inline-block;object-fit:contain;vertical-align:middle;max-width:100%;height:auto}
+.pk-table-cell,.pk-feature{display:flex;align-items:center;gap:10px;min-width:150px}.pk-table-cell .pk-image{flex:none}.pk-feature{margin:8px 0 12px}.pk-feature>div{display:grid;gap:5px}
+.pk-inline{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin:3px 0}
+.pk-team{display:flex;gap:8px;flex-wrap:wrap}.pk-team>div{display:grid;justify-items:center;max-width:84px;text-align:center;font-size:14px}.pk-team .pk-image{width:64px;height:64px}
+.boss-portrait{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.mon>.pk-image,.tile>.pk-image{display:block;margin:0 auto 6px}
+.dex-card>.pk-image{display:block;margin:0 auto 8px;width:112px;height:112px}
+@media(max-width:1000px){.topbar{flex-wrap:wrap;gap:0 24px;padding-top:12px}.topbar nav{overflow-x:auto;margin-inline:-11px;scrollbar-width:none}}
+@media(max-width:620px){.topbar nav{flex-wrap:wrap;margin-inline:-9px}.topbar nav a{padding:0 9px;min-height:40px}.scene .band{flex-direction:column;align-items:flex-start;min-height:0;gap:8px;padding-bottom:18px}.cast{align-self:flex-end;margin-top:-6px}main h2{font-size:23px}}

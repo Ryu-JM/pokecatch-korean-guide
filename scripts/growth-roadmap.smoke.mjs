@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {simulate} from '../engine/utils/winRate.mjs';
 import {readFile} from 'node:fs/promises';
 import * as g from '../engine/utils/growthRoadmap.mjs';
 import * as r from '../engine/utils/raidSchedule.mjs';
@@ -46,8 +47,17 @@ assert.equal(g.tastePlan(taste,g.indexBox([mon(589,100,{up:{atk:16}})])).length,
 assert.equal(g.tastePlan(taste,g.indexBox([mon(589)]))[0].stat,'atk');
 const sh=g.shinyPlan(shiny,box(mon(588,20,{shiny:true})),dex).next[0];
 assert.deepEqual([sh.id,sh.base,sh.near],[589,588,588]);
-const elite=g.elitePlan(snowball,g.indexBox([mon(48701)]),dex);
+assert.ok(g.rankPlan(rank,g.indexBox([mon(72481,100,{rank:5})]),dex).next.every(i=>i.id!==248),'a ranked Mega counts for its species');
+assert.equal(g.memberPlan(72481,100,g.indexBox([mon(248)]),dex).state,'evolve','a Mega is reached from its species');
+const elite=g.elitePlan(snowball,legend.bosses,g.indexBox([mon(48701)]),dex);
 assert.equal(elite.done,1);assert.equal(elite.total,8);
+assert.equal(new Set(elite.next.map(e=>e.id)).size,elite.next.length,'one tier per boss');
+const strong=g.elitePlan(snowball,legend.bosses,g.indexBox([487,483,72481,471,675,289,248].map(id=>mon(id,100,{rank:1,up:{atk:16}}))),dex);
+assert.deepEqual([strong.next[0].id,strong.next[0].work],[487,0],'the elite the Box is ready for comes first');
+assert.ok(simulate({mode:'elite',target:487,tier:1,night:false,runs:1000,seed:1,team:strong.next[0].options[0].members.map(m=>g.simMember(m))}).rate>.8,'the goal state wins on the current engine');
+const row={id:1,elite:1,hasBoss:true};
+assert.equal(g.pickElite([{...row,options:[{work:1,now:10,goal:99}]},{...row,id:2,options:[{work:9,now:90,goal:99}]}]).id,2,'a fight won today beats a cheaper plan');
+assert.equal(g.pickElite([{...row,options:[{work:1,now:10,goal:40}]},{...row,id:2,options:[{work:5,now:null,goal:95}]}]).id,2);
 
 // 레이드 일정: 파리 자정과 서머타임, 화요일 창, 잘못된 자료 거부.
 const at=s=>Date.parse(s);

@@ -8,7 +8,7 @@ const $grid=$('#dex-grid'),$modal=$('#pokemon-modal'),$modalContent=$('#modal-co
 let all=[],filtered=[],shown=0;const PAGE=72;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function image(p){return window.pkImage?window.pkImage(p.id,p.nameKo||p.name,120):'<img class="pk-image" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+p.num+'.png" alt="">'}
-function typeTags(types=[]){return types.map(t=>'<span class="type-pill">'+esc(typeKo[t]||t)+'</span>').join('')}
+function typeTags(types=[]){return types.map(t=>'<span class="type-pill" data-t="'+esc(t)+'">'+esc(typeKo[t]||t)+'</span>').join('')}
 const translateHabitat=value=>window.pkHabitatKo(value,all);
 function card(p){return '<button class="dex-card" type="button" data-id="'+p.id+'">'+image(p)+'<span class="dex-num">No. '+String(p.num).padStart(3,'0')+' · '+esc(categoryKo[p.category]||p.category)+'</span><strong>'+esc(p.nameKo||p.name)+'</strong><div class="subname">'+esc(p.name)+'</div><div class="type-pills">'+typeTags(p.types)+'</div><div class="rarity">'+esc(rarityKo[p.rarity]||p.rarity)+' · 종족값 '+(p.bst??'—')+'</div></button>'}
 function stats(p){return Object.entries(p.stats||{}).map(([k,v])=>'<div class="stat"><span>'+esc(statKo[k]||k)+'</span><b>'+esc(v)+'</b></div>').join('')+'<div class="stat"><span>종족값 합계</span><b>'+esc(p.bst??'—')+'</b></div>'}

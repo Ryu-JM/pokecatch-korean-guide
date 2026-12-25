@@ -56,7 +56,7 @@ assert.ok(missing && missing.status() === 404, "missing route should return HTTP
 assert.ok(await page.getByText("페이지를 찾을 수 없어요.").count(), "404 page should render Korean not-found message");
 const homeLink = page.locator('a[href="/pokecatch-korean-guide/"]').last();
 assert.equal(await homeLink.count(), 1, "404 home link should stay within project path");
-const css = await page.locator('link[rel="stylesheet"]').first().getAttribute("href");
+const css = await page.locator('link[rel="stylesheet"][href$="/style.css"]').getAttribute("href");
 assert.ok(css?.startsWith("/pokecatch-korean-guide/"), "404 stylesheet should use project path");
 
 await browser.close();
