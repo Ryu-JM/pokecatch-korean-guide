@@ -44,6 +44,8 @@ for (const path of pages) {
   const response = await page.goto(base + path + "?browser-smoke=1", { waitUntil: "domcontentloaded", timeout: 45000 });
   assert.ok(response && response.status() < 400, current + " should load (HTTP " + response?.status() + ")");
   await page.waitForTimeout(700);
+  // Leaving while images still download would report them as aborted.
+  await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
   const title = await page.title();
   assert.ok(title.trim().length > 0, current + " should have a document title");
   const bodyText = await page.locator("body").innerText().catch(() => "");

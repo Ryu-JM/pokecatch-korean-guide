@@ -1,11 +1,26 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>내 박스 · PokeCatch 로드맵</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&amp;display=swap"><link rel="stylesheet" href="../style.css"><style>
-.box-steps{list-style:none;counter-reset:s;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.box-steps li{counter-increment:s;background:var(--gray);border-radius:24px;padding:24px;display:grid;gap:14px;align-content:start;justify-items:start}
-.box-steps li:last-child{background:#ffd233}
-.box-steps li:before{content:counter(s);font-weight:800;font-size:40px;line-height:1;letter-spacing:-.04em}
-.box-steps b{font-size:19px;line-height:1.4;letter-spacing:-.02em}
-.box-steps .primary{color:#fff!important;margin-top:auto;cursor:pointer}
+.box-import{display:grid;gap:14px;justify-items:start;background:#ffd233;border-radius:28px;padding:28px}
+.box-import .primary{color:#fff!important;cursor:pointer}
+.box-import .btn{background:#fff}
+.box-import .status{margin:0!important}
+.how{margin-top:44px}
+.how>summary{font-size:24px;font-weight:800;letter-spacing:-.025em;min-height:44px}
+.how .seg{margin:14px 0 4px}
+.box-steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.box-steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:0 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.box-steps li:before{content:counter(s);grid-row:1/9;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800}
+.box-steps li>*{grid-column:2;justify-self:start}
+.box-steps b{font-size:19px;line-height:1.5}
+.box-steps p{margin:0;color:var(--soft)}
+.box-steps .primary,.box-steps .btn{margin-top:8px}
+.box-steps #bookmark{cursor:grab}
+kbd{font:700 14px/1 inherit;font-family:inherit;padding:3px 7px;border-radius:6px;background:var(--gray2);color:var(--ink);white-space:nowrap}
+.how .notice{margin:14px 0 0;padding:14px 18px;border-radius:14px;background:var(--note)}
+.trouble{margin:36px 0 0}
+.trouble dt{font-weight:800;margin-top:18px}
+.trouble dd{margin:2px 0 0;color:var(--soft)}
+#paste{display:block;width:100%;min-height:90px;padding:12px 14px;margin:12px 0}
 .box-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
 .box-note{color:var(--soft);font-size:15px}
 .status{margin:14px 0 0!important;font-weight:700}
@@ -21,13 +36,27 @@
 .box-table .cell{display:flex;align-items:center;gap:14px}
 .box-table .pk-image{width:56px;height:56px}
 .box-table button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--gray);font-weight:700;cursor:pointer;white-space:nowrap}
-@media(max-width:820px){.box-steps{grid-template-columns:1fr}.box-summary{gap:12px;font-size:14px}.box-summary strong{font-size:36px}.box-table table{min-width:0;font-size:15px}.box-table :is(th,td):is(:nth-child(4),:nth-child(5)){display:none}.box-table :is(th,td){padding:8px 4px}.box-table .cell{gap:8px}}
+@media(max-width:820px){.box-import{padding:22px;border-radius:24px}.how .seg{display:grid;grid-template-columns:repeat(3,1fr)}.how .seg button{padding:0 6px}.box-summary{gap:12px;font-size:14px}.box-summary strong{font-size:36px}.box-table table{min-width:0;font-size:15px}.box-table :is(th,td):is(:nth-child(4),:nth-child(5)){display:none}.box-table :is(th,td){padding:8px 4px}.box-table .cell{gap:8px}}
 </style></head><body>
 <header class="topbar"><a class="brand" href="../">PokeCatch 로드맵</a><nav aria-label="주요 메뉴"><a href="../">홈</a><a href="../roadmap.html">로드맵</a><a href="../shiny.html">이로치</a><a href="../strategies.html">파티</a><a href="../farming.html">방치</a><a href="../dex.html">도감</a><a href="../simulator.html">시뮬레이터</a></nav><a class="mybox" href="../tools/box.html" aria-current="page">내 Box</a></header>
 <section class="head band"><h1>내 Box</h1></section>
 <main class="box-page">
-<ol class="box-steps"><li><b>PC에서 아래 버튼을 즐겨찾기 막대로 끌어다 놓기</b><a id="bookmark" class="primary" draggable="true" href="#">Box 추출</a></li><li><b>게임 페이지를 열고 그 즐겨찾기 누르기</b><span>pokecatch-box.json 파일이 저장돼요.</span></li><li><b>저장된 파일 가져오기</b><label class="primary">파일 고르기<input id="file" type="file" accept=".json,application/json" hidden></label></li></ol>
-<p class="box-note">Box는 이 브라우저에만 저장되고 서버로 보내지 않아요.</p><p id="status" class="status" role="status">아직 가져온 Box가 없습니다.</p><div class="box-actions"><a class="btn" href="../roadmap.html">내 로드맵 보기</a><button id="export" class="btn">백업 저장</button><button id="clear" class="btn danger">Box 지우기</button></div>
+<section class="box-import"><p id="status" class="status" role="status">아직 가져온 Box가 없습니다.</p><label class="primary">파일 고르기<input id="file" type="file" accept=".json,application/json" hidden></label><p>Box는 이 브라우저에만 저장되고 서버로 보내지 않아요.</p></section>
+<div class="box-actions"><a class="btn" href="../roadmap.html">내 로드맵 보기</a><button id="export" class="btn">백업 저장</button><button id="clear" class="btn danger">Box 지우기</button></div>
+<details id="how" class="how" open><summary>Box 파일 추출하는 방법</summary>
+<div class="seg" role="tablist" aria-label="기기"><button type="button" role="tab" id="tab-pc" data-device="pc" aria-controls="how-pc">PC</button><button type="button" role="tab" id="tab-android" data-device="android" aria-controls="how-android">안드로이드</button><button type="button" role="tab" id="tab-ios" data-device="ios" aria-controls="how-ios">아이폰</button></div>
+<p id="copied" role="status" class="muted"></p>
+<div id="how-pc" role="tabpanel" aria-labelledby="tab-pc"><ol class="box-steps"><li><b>즐겨찾기 막대 보이게 하기</b><p>크롬과 엣지는 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>를 눌러요. 맥은 <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>예요. 주소창 아래에 줄이 하나 생기면 돼요.</p></li><li><b>아래 버튼을 그 막대로 끌어다 놓기</b><p>누르지 말고, 마우스로 잡은 채 막대 위까지 끌고 가서 놓아요. 막대에 "Box 추출"이 생기면 돼요.</p><a id="bookmark" class="primary" draggable="true" href="#">Box 추출</a></li><li><b>평소 하던 브라우저로 게임 열기</b><p>게임이 다 뜨고 내 포켓몬이 보일 때까지 기다려요.</p><a class="btn" href="https://pokecatch-online.app" target="_blank" rel="noreferrer">게임 열기</a></li><li><b>게임 화면에서 막대의 "Box 추출" 누르기</b><p>"Box JSON 추출을 시작했습니다. 포켓몬 ○마리."라는 창이 뜨고 파일이 다운로드 폴더에 저장돼요.</p></li><li><b>이 페이지로 돌아와 파일 가져오기</b><p>맨 위의 "파일 고르기"를 눌러 방금 저장된 <b style="font-size:inherit">pokecatch-box.json</b>을 골라요. 몇 마리인지 물으면 수를 확인하고 "확인"을 눌러요.</p></li></ol></div>
+<div id="how-android" role="tabpanel" aria-labelledby="tab-android" hidden><ol class="box-steps"><li><b>추출 코드 복사하기</b><p>크롬에서 아래 버튼을 눌러요.</p><button type="button" class="btn copy">추출 코드 복사</button></li><li><b>이 페이지를 북마크에 추가하기</b><p>크롬 오른쪽 위 <kbd>⋮</kbd>을 누르고 별 모양을 눌러요.</p></li><li><b>방금 만든 북마크 고치기</b><p><kbd>⋮</kbd> → "북마크"에서 이 페이지를 찾아 옆의 <kbd>⋮</kbd> → "수정"을 눌러요. 이름은 <b style="font-size:inherit">box추출</b>로 바꾸고, URL은 모두 지운 뒤 복사한 코드를 붙여 넣어요. <b style="font-size:inherit">javascript:</b>로 시작하면 맞아요.</p></li><li><b>크롬으로 게임 열기</b><p>내 포켓몬이 보일 때까지 기다려요.</p><a class="btn" href="https://pokecatch-online.app" target="_blank" rel="noreferrer">게임 열기</a></li><li><b>게임 화면의 주소창에 "box추출" 입력하기</b><p>아래에 뜨는 목록에서 별표가 붙은 북마크를 눌러요. 검색 결과를 누르거나 북마크 메뉴에서 열면 실행되지 않을 수 있어요.</p></li><li><b>이 페이지로 돌아와 파일 가져오기</b><p>맨 위의 "파일 고르기"를 눌러 방금 저장된 <b style="font-size:inherit">pokecatch-box.json</b>을 골라요. 몇 마리인지 물으면 수를 확인하고 "확인"을 눌러요.</p></li></ol></div>
+<div id="how-ios" role="tabpanel" aria-labelledby="tab-ios" hidden><p class="notice">아이폰에서는 아직 되는지 확인하지 못했어요. 안 되면 PC에서 추출한 파일을 메일이나 메신저로 보내 가져오는 쪽이 확실해요.</p><ol class="box-steps"><li><b>추출 코드 복사하기</b><p>사파리에서 아래 버튼을 눌러요.</p><button type="button" class="btn copy">추출 코드 복사</button></li><li><b>이 페이지를 책갈피에 추가하기</b><p>공유 버튼을 누르고 "책갈피 추가"를 골라 저장해요.</p></li><li><b>방금 만든 책갈피 고치기</b><p>책갈피 목록에서 "편집"을 누르고 이 책갈피를 골라요. 이름은 <b style="font-size:inherit">box추출</b>로 바꾸고, 주소는 모두 지운 뒤 복사한 코드를 붙여 넣어요.</p></li><li><b>사파리로 게임 열기</b><p>내 포켓몬이 보일 때까지 기다려요.</p><a class="btn" href="https://pokecatch-online.app" target="_blank" rel="noreferrer">게임 열기</a></li><li><b>게임 화면에서 책갈피의 "box추출" 누르기</b><p>다운로드할지 물으면 "다운로드"를 눌러요. 파일은 "파일" 앱의 다운로드 폴더에 있어요.</p></li><li><b>이 페이지로 돌아와 파일 가져오기</b><p>맨 위의 "파일 고르기"를 눌러 방금 저장된 <b style="font-size:inherit">pokecatch-box.json</b>을 골라요. 몇 마리인지 물으면 수를 확인하고 "확인"을 눌러요.</p></li></ol></div>
+<div class="trouble"><h2>잘 안 될 때</h2><dl>
+<dt>"게임 페이지에서 실행하세요"라고 떠요</dt><dd>게임이 아닌 다른 탭에서 눌렀어요. 게임 탭을 연 채로 다시 눌러요.</dd>
+<dt>"게임 저장 데이터를 찾지 못했습니다"라고 떠요</dt><dd>평소 게임하던 브라우저가 아니에요. 게임 기록은 브라우저마다 따로 저장되니, 내 포켓몬이 보이는 브라우저에서 해요.</dd>
+<dt>눌러도 아무 일이 없어요</dt><dd>게임을 새로고침하고 다시 눌러요. 휴대폰은 북마크 주소가 javascript:로 시작하는지도 확인해요.</dd>
+<dt>PC에서 추출해 휴대폰에서 보고 싶어요</dt><dd>pokecatch-box.json을 휴대폰으로 보낸 뒤, 휴대폰에서 이 페이지를 열고 "파일 고르기"를 눌러요.</dd>
+<dt>포켓몬을 새로 잡거나 키웠어요</dt><dd>자동으로 바뀌지 않아요. 만들어 둔 "Box 추출"을 다시 누르고 새 파일을 가져와요.</dd></dl>
+<details class="note"><summary>PC에서 즐겨찾기 없이 직접 복사하기</summary><p>게임 탭에서 <kbd>F12</kbd> → Application → Local Storage → https://pokecatch-online.app 순서로 열고, gachamon-save-v1의 값을 전부 복사해 아래에 붙여 넣어요. 이 값에는 게임 기록 전체가 들어 있으니 다른 사람에게 보내지 마세요.</p><textarea id="paste" aria-label="복사한 저장 데이터"></textarea><button type="button" id="paste-import" class="btn main">붙여 넣은 내용 가져오기</button></details></div>
+</details>
 <div class="box-summary"><div>보유 포켓몬<strong id="total">0</strong></div><div>이로치<strong id="shiny">0</strong></div></div>
 <div class="box-filters"><input id="q" type="search" placeholder="포켓몬 이름 또는 도감 번호 검색"><select id="filter"><option value="all">전체</option><option value="shiny">이로치만</option><option value="box">박스</option><option value="under">지하 통로</option><option value="daycare">돌봄·보육</option></select></div>
 <div class="box-table"><table><thead><tr><th>포켓몬</th><th>레벨</th><th>랭크</th><th>상태</th><th>위치</th></tr></thead><tbody id="rows"><tr><td colspan="5">JSON 파일을 가져오면 목록이 표시됩니다.</td></tr></tbody></table></div>

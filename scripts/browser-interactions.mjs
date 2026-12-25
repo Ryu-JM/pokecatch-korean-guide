@@ -106,6 +106,15 @@ try {
     buffer: Buffer.from(JSON.stringify(boxFixture))
   });
   await page.waitForFunction(() => document.querySelector("#status")?.textContent.includes("6마리를 가져왔어요"), null, { timeout: 20000 });
+  assert.equal(await page.locator("#how").evaluate(d => d.open), false, "The export guide folds once a Box is imported");
+  await page.locator("#how > summary").click();
+  await page.locator("#tab-android").click();
+  assert.ok(await page.locator("#how-android").isVisible() && !await page.locator("#how-pc").isVisible(), "The guide should switch by device");
+  await page.locator("#how .trouble details summary").click();
+  await page.locator("#paste").fill(JSON.stringify({ mons: [{ id: 6, level: 50 }], dex: {} }));
+  page.once("dialog", dialog => dialog.dismiss());
+  await page.locator("#paste-import").click();
+  assert.match(await page.locator("#status").innerText(), /6마리/, "A declined paste keeps the current Box");
   const boxBackup = page.waitForEvent("download");
   await page.locator("#export").click();
   assert.equal((await boxBackup).suggestedFilename(), "pokecatch-box-local.json", "Box backup should export");
