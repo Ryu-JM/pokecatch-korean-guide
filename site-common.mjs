@@ -1,7 +1,7 @@
 // 메인 화면과 로드맵이 같이 쓰는 자료와 화면 조각
 import * as g from "./engine/utils/growthRoadmap.mjs";
 
-export const $=s=>document.querySelector(s),BOX_KEY="pokecatch-korean-box-v1";
+export const $=s=>document.querySelector(s),BOX_KEY="pokecatch-korean-box-v1",PATCH_KEY="pokecatch-korean-patch-seen-v1";
 export const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cache=new Map();
 export const load=name=>{

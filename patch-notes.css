@@ -1,0 +1,9 @@
+/* 번역한 패치노트 */
+.patches main{max-width:800px}
+.patches .lead{margin-top:10px}
+#patch-status{margin-top:28px}
+.patch{padding:36px 0;border-bottom:1px solid var(--line)}
+.patch header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}
+.patch time{color:var(--soft);font-weight:700}
+.patch h3{margin-top:22px}
+.patch ul{display:grid;gap:8px;padding-left:20px}

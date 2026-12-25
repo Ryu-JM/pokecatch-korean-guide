@@ -1,5 +1,8 @@
 /* 메인 화면: 오늘과 이번 주 레이드 */
 .home main{display:grid;gap:56px;padding-top:20px}
+.patch-link{position:relative;display:grid;place-items:center;width:44px;height:44px;margin:0 -24px 0 auto;border-radius:99px;color:var(--soft)}
+.patch-link:hover{background:var(--gray);color:var(--ink)}
+.patch-link.new:after{content:"";position:absolute;top:7px;right:7px;width:10px;height:10px;border-radius:99px;background:var(--red);box-shadow:0 0 0 2px #fff}
 .title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}
 .daily{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px}
 .daily a{display:grid;justify-items:center;text-align:center;text-decoration:none;font-weight:800;font-size:18px;line-height:1.35;background:var(--c);border-radius:22px;padding:22px 8px 18px}
