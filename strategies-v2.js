@@ -33,6 +33,7 @@ const kinds={
 };
 let bosses=[];
 function renderBoss(){
+  if(!bossData)return; // 자료를 받기 전에 고르면 받은 뒤에 그린다.
   const kind=$('#boss-kind').value,world=kind==='world';
   $('#world-panel').hidden=!world;$('#boss-detail').hidden=$('#boss-field').hidden=$('#tier-field').hidden=world;
   if(world)return;

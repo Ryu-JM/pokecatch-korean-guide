@@ -178,6 +178,13 @@ try {
   await page.locator("#goal").selectOption("g2");
   await page.locator("#by").selectOption("day");
   assert.match(await page.locator("#hero").innerText(), /층부터[\s\S]*희귀 주얼/, "The recommendation should name the floor and the resource");
+  // Daily teams: the candy factory and the bloc boss fill in after the page is shown.
+  await page.addInitScript(() => localStorage.setItem("pokecatch-roadmap-v1", JSON.stringify({ cleared: 102 })));
+  await page.goto(base + "roadmap.html?interaction-smoke=2", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#bloc .result", { timeout: 90000 });
+  assert.equal(await page.locator("#bloc-boss option").count(), 16, "Every bloc boss should have a line-up");
+  assert.equal(await page.locator("#bloc-team .slot").count(), 10);
+  await page.waitForSelector("#candy .result", { timeout: 120000 });
   assert.deepEqual(errors, [], "No uncaught browser errors: " + JSON.stringify(errors));
   console.log("Browser interaction smoke passed: Pokédex search/detail/reset and simulator party/duel controls.");
 } finally {
