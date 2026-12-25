@@ -276,3 +276,8 @@ $("#roadmap").addEventListener("click",e=>{
 });
 addEventListener("storage",e=>{if(e.key===BOX_KEY){box=readBox();draw()}});
 draw();
+// 게임에서 북마크로 막 넘어왔을 때 한 번만 알린다.
+try{
+  const u=JSON.parse(sessionStorage.getItem("pokecatch-box-updated"));sessionStorage.removeItem("pokecatch-box-updated");
+  if(Number.isInteger(u?.count)){const more=u.count-u.before;$("#updated").textContent="내 Box를 "+u.count+"마리로 바꿨어요."+(more>0?" 지난번보다 "+more+"마리 늘었어요.":"")+" 로드맵도 새 Box로 다시 계산해요.";$("#updated").hidden=false}
+}catch{}

@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 
 const base = "https://ryu-jm.github.io/pokecatch-korean-guide/";
 const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
+  const page = await context.newPage();
 const errors = [];
 page.on("pageerror", e => errors.push(e.message));
 
@@ -118,6 +119,32 @@ try {
   const boxBackup = page.waitForEvent("download");
   await page.locator("#export").click();
   assert.equal((await boxBackup).suggestedFilename(), "pokecatch-box-local.json", "Box backup should export");
+  // One tap in the game replaces the Box, with a panel as fallback when the popup is blocked.
+  await context.route("https://pokecatch-online.app/**", route => route.fulfill({ contentType: "text/html; charset=utf-8", body: "<!doctype html><p>game" }));
+  // The game may not reach a local server, so the published address is answered with the site under test.
+  const site = "https://ryu-jm.github.io/pokecatch-korean-guide/";
+  if (base !== site) await context.route(site + "**", async route => route.fulfill({ response: await context.request.get(route.request().url().replace(site, base)) }));
+  const game = await context.newPage();
+  await game.goto("https://pokecatch-online.app/");
+  const gameMons = [...boxIds, 6].map(id => ({ id, level: 100, rank: 0, reg: "kanto" }));
+  await game.evaluate(save => localStorage.setItem("gachamon-save-v1", save), JSON.stringify({ mons: gameMons, dex: {} }));
+  const popup = context.waitForEvent("page");
+  await game.addScriptTag({ url: site + "tools/box-export.js" });
+  const updated = await popup;
+  await updated.waitForURL(/roadmap\.html$/, { timeout: 20000 });
+  await updated.waitForFunction(() => document.querySelector("#updated")?.innerText.includes("7마리로 바꿨어요"));
+  await updated.close();
+  await game.evaluate(() => { window.open = () => null; });
+  await game.addScriptTag({ url: site + "tools/box-export.js" });
+  const sent = context.waitForEvent("page");
+  await game.locator("#pokecatch-roadmap-export a").click();
+  const viaPanel = await sent;
+  await viaPanel.waitForURL(/roadmap\.html$/, { timeout: 20000 });
+  await viaPanel.close();
+  const boxFile = game.waitForEvent("download");
+  await game.locator("#pokecatch-roadmap-export button").first().click();
+  assert.equal((await boxFile).suggestedFilename(), "pokecatch-box.json", "The file export should still work");
+  await game.close();
   // Raid goal: the plan is simulated from the imported Box and follows the chosen difficulty.
   await page.goto(base + "roadmap.html?raid=zone-150-1&interaction-smoke=1", { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#plan .source", { timeout: 90000 });
