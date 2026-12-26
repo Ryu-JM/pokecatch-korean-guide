@@ -1,7 +1,7 @@
 // 획득 장소·조건 문구의 한국어 변환. 도감과 성장 로드맵이 함께 사용한다.
 (()=>{"use strict";
 function translateHabitat(value,all=[]){
-let s=String(value||'');
+let s=window.pkChapterText(value);
 const places=[
 ["Desert Resort","리조트데저트"],["Glitter Lighthouse","담청시티 등대"],["Ice Room","얼음방"],["Connecting Cave","연결의 동굴"],["Vaniville Town","조은마을"],["Blackthorn City","검은먹시티"],["Eterna City","영원시티"],["Violet City","도라지시티"],["Olivine City","담청시티"],["Tower of Mastery","마스터타워"],["Oreburgh Mining Museum","무쇠탄갱박물관"],["Hallowed Tower","혼의탑"],["Celadon Mansion","무지개맨션"],["Pewter Museum","회색시티 박물관"],["Cinnabar Lab","홍련섬 연구소"],["Sycamore Lab","플라타느 박사 연구소"],["Devon Corporation","데봉코퍼레이션"],["Nacrene Museum","칠보시티 박물관"],["Azalea Town","고동마을"],["Ecruteak City","인주시티"],["Cianwood City","진청시티"],["Mahogany Town","황토마을"],["New Bark Town","연두마을"],["Indigo Plateau","석영고원"],["Rustboro City","금탄도시"],["Littleroot Town","미로마을"],["Dewford Town","무로마을"],["Mauville City","보라시티"],["Lavaridge Town","용암마을"],["Mt. Chimney","굴뚝산"],["Petalburg City","등화도시"],["Fortree City","검방울시티"],["Mossdeep City","이끼시티"],["Sootopolis City","루네시티"],["Twinleaf Town","떡잎마을"],["Oreburgh City","무쇠시티"],["Pastoria City","들판시티"],["Canalave City","운하시티"],["Galactic HQ","갤럭시단 본부"],["Distortion World","깨어진 세계"],["Sunyshore City","물가시티"],["Fight Area","파이트에리어"],["Pokémon League","포켓몬리그"],["Nacrene City","칠보시티"],["Castelia City","구름시티"],["Nimbasa City","뇌문시티"],["Driftveil City","물풍경시티"],["Mistralton City","궐수시티"],["Icirrus City","설화시티"],["Opelucid City","쌍용시티"],["Santalune City","백단시티"],["Lumiose City","미르시티"],["Coumarine City","비익시티"],["Anistar City","향전시티"],["Snowbelle City","영전시티"],["Kiloude City","기남시티"],["Team Flare Secret HQ","플레어단 비밀기지"],["Sea Routes","해상 도로"],["Bill's House","이수재의 집"],["Steven's House","성호의 집"],["Cianwood House","진청시티 민가"],["Professor Elm's Aide","공박사의 조수"],
 ["Professor Oak's Lab","오박사 연구소"],["Professor Sycamore's Lab","플라타느 박사 연구소"],["Professor Elm's Lab","공박사 연구소"],["Professor Birch's Lab","털보 박사 연구소"],
@@ -19,7 +19,6 @@ const places=[
 places.sort((a,b)=>b[0].length-a[0].length);
 for(const [a,b] of places)s=s.replaceAll(a,b);
 s=s.replace(/\bDistortion\b/g,'깨어진 세계');
-s=s.replace(/^Ch\.(\d+)/,'챕터 $1');
 s=s.replace(/Sea Route\s+(\d+)/g,'해상 도로 $1번');
 s=s.replace(/\bRoutes?\s+(\d+)(?:\s*[-–]\s*(\d+))?/g,(_,a,b)=>b?a+'~'+b+'번 도로':a+'번 도로');
 const terms=[

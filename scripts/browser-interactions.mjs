@@ -20,6 +20,10 @@ try {
   await page.locator("#dex-grid .dex-card").first().click();
   await page.waitForFunction(() => document.querySelector("#pokemon-modal")?.getAttribute("aria-hidden") === "false");
   assert.ok((await page.locator("#modal-content").innerText()).trim().length > 0, "Pokémon detail should render");
+  // 챕터 번호는 게임처럼 지방마다 1번부터 센다.
+  assert.deepEqual(await page.evaluate(() => [14, 15, 31, 32, 48, 49, 66, 67, 84, 85, 102].map(no => window.pkChapter(no))), ["관동 챕터 14", "성도 챕터 1", "성도 챕터 17", "호연 챕터 1", "호연 챕터 17", "신오 챕터 1", "신오 챕터 18", "하나 챕터 1", "하나 챕터 18", "칼로스 챕터 1", "칼로스 챕터 18"], "Chapter numbers should restart in every region");
+  assert.equal(await page.evaluate(() => window.pkChapterText("Ch.52 Sinnoh · Route 209")), "신오 챕터 4 · Route 209", "Dex chapter text should not repeat the region");
+  assert.ok(!/Ch\.\d/.test(await page.locator("#modal-content").innerText()), "Pokémon detail should show regional chapter numbers");
   await page.locator("#pokemon-modal .modal-close").click();
   await page.locator("#reset-filters").click();
   await page.waitForTimeout(150);

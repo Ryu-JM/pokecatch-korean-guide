@@ -103,8 +103,8 @@
       "types": [
         "bug"
       ],
-      "conditionKo": "신오지방 꿀나무가 챕터 51의 206번도로 또는 챕터 54의 211번도로에 있을 때 등장합니다.",
-      "conditionEn": "Wild Sandy Cloak Burmy appear only when the Sinnoh Honey Tree is on Ch.51 Route 206 or Ch.54 Route 211."
+      "conditionKo": "신오지방 꿀나무가 신오 챕터 3의 206번도로 또는 신오 챕터 6의 211번도로에 있을 때 등장합니다.",
+      "conditionEn": "Wild Sandy Cloak Burmy appear only when the Sinnoh Honey Tree is on Sinnoh Ch.3 Route 206 or Sinnoh Ch.6 Route 211."
     },
     {
       "id": 41202,
@@ -116,8 +116,8 @@
       "types": [
         "bug"
       ],
-      "conditionKo": "신오지방 꿀나무가 챕터 51의 교류광장에 있을 때 등장합니다.",
-      "conditionEn": "Wild Trash Cloak Burmy appear only when the Sinnoh Honey Tree is in Ch.51 Amity Square."
+      "conditionKo": "신오지방 꿀나무가 신오 챕터 3의 교류광장에 있을 때 등장합니다.",
+      "conditionEn": "Wild Trash Cloak Burmy appear only when the Sinnoh Honey Tree is in Sinnoh Ch.3 Amity Square."
     },
     {
       "id": 41301,
@@ -157,8 +157,8 @@
       "types": [
         "grass"
       ],
-      "conditionKo": "챕터 84의 12번도로에서 맑은 날 야생으로 등장합니다. 맑은 날에 교배해도 이 폼으로 부화합니다.",
-      "conditionEn": "Wild at Ch.84 Route 12 in sunny weather. Cherrim eggs also hatch in this form in sunny weather at Day Care."
+      "conditionKo": "하나 챕터 18의 12번도로에서 맑은 날 야생으로 등장합니다. 맑은 날에 교배해도 이 폼으로 부화합니다.",
+      "conditionEn": "Wild at Unova Ch.18 Route 12 in sunny weather. Cherrim eggs also hatch in this form in sunny weather at Day Care."
     },
     {
       "id": 42201,
@@ -544,8 +544,8 @@
         "fire",
         "psychic"
       ],
-      "conditionKo": "모래바람이 부는 챕터 70의 사막 리조트에서 야생으로 등장합니다.",
-      "conditionEn": "Wild at Ch.70 Desert Resort during sandstorms."
+      "conditionKo": "모래바람이 부는 하나 챕터 4의 사막 리조트에서 야생으로 등장합니다.",
+      "conditionEn": "Wild at Unova Ch.4 Desert Resort during sandstorms."
     },
     {
       "id": 58501,
@@ -1088,8 +1088,8 @@
       "types": [
         "fairy"
       ],
-      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
-      "conditionEn": "Matching-color Flabébé is found at Ch.86 Route 4, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+      "conditionKo": "같은 색의 플라베베는 칼로스 챕터 2의 4번도로 또는 칼로스 챕터 3의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Kalos Ch.2 Route 4, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
     },
     {
       "id": 66902,
@@ -1101,8 +1101,8 @@
       "types": [
         "fairy"
       ],
-      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
-      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+      "conditionKo": "같은 색의 플라베베는 칼로스 챕터 2의 4번도로 또는 칼로스 챕터 3의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Kalos Ch.3 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
     },
     {
       "id": 66903,
@@ -1114,8 +1114,8 @@
       "types": [
         "fairy"
       ],
-      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
-      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7 (rain), evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+      "conditionKo": "같은 색의 플라베베는 칼로스 챕터 2의 4번도로 또는 칼로스 챕터 3의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Kalos Ch.3 Route 7 (rain), evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
     },
     {
       "id": 66904,
@@ -1127,8 +1127,8 @@
       "types": [
         "fairy"
       ],
-      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
-      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+      "conditionKo": "같은 색의 플라베베는 칼로스 챕터 2의 4번도로 또는 칼로스 챕터 3의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Kalos Ch.3 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
     },
     {
       "id": 67001,
@@ -1140,8 +1140,8 @@
       "types": [
         "fairy"
       ],
-      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
-      "conditionEn": "Matching-color Flabébé is found at Ch.86 Route 4, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+      "conditionKo": "같은 색의 플라베베는 칼로스 챕터 2의 4번도로 또는 칼로스 챕터 3의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Kalos Ch.2 Route 4, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
     },
     {
       "id": 67002,
@@ -1153,8 +1153,8 @@
       "types": [
         "fairy"
       ],
-      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
-      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+      "conditionKo": "같은 색의 플라베베는 칼로스 챕터 2의 4번도로 또는 칼로스 챕터 3의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Kalos Ch.3 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
     },
     {
       "id": 67003,
@@ -1166,8 +1166,8 @@
       "types": [
         "fairy"
       ],
-      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
-      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7 (rain), evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+      "conditionKo": "같은 색의 플라베베는 칼로스 챕터 2의 4번도로 또는 칼로스 챕터 3의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Kalos Ch.3 Route 7 (rain), evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
     },
     {
       "id": 67004,
@@ -1179,8 +1179,8 @@
       "types": [
         "fairy"
       ],
-      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
-      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+      "conditionKo": "같은 색의 플라베베는 칼로스 챕터 2의 4번도로 또는 칼로스 챕터 3의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Kalos Ch.3 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
     },
     {
       "id": 67101,
@@ -1192,8 +1192,8 @@
       "types": [
         "fairy"
       ],
-      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
-      "conditionEn": "Matching-color Flabébé is found at Ch.86 Route 4, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+      "conditionKo": "같은 색의 플라베베는 칼로스 챕터 2의 4번도로 또는 칼로스 챕터 3의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Kalos Ch.2 Route 4, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
     },
     {
       "id": 67102,
@@ -1205,8 +1205,8 @@
       "types": [
         "fairy"
       ],
-      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
-      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+      "conditionKo": "같은 색의 플라베베는 칼로스 챕터 2의 4번도로 또는 칼로스 챕터 3의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Kalos Ch.3 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
     },
     {
       "id": 67103,
@@ -1218,8 +1218,8 @@
       "types": [
         "fairy"
       ],
-      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
-      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7 (rain), evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+      "conditionKo": "같은 색의 플라베베는 칼로스 챕터 2의 4번도로 또는 칼로스 챕터 3의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Kalos Ch.3 Route 7 (rain), evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
     },
     {
       "id": 67104,
@@ -1231,8 +1231,8 @@
       "types": [
         "fairy"
       ],
-      "conditionKo": "같은 색의 플라베베는 챕터 86의 4번도로 또는 챕터 87의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
-      "conditionEn": "Matching-color Flabébé is found at Ch.87 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
+      "conditionKo": "같은 색의 플라베베는 칼로스 챕터 2의 4번도로 또는 칼로스 챕터 3의 7번도로에서 등장합니다. 레벨 19에 플라엣테로 진화하고 빛의돌을 사용하면 플라제스가 됩니다. 알에서도 꽃 색이 유전됩니다.",
+      "conditionEn": "Matching-color Flabébé is found at Kalos Ch.3 Route 7, evolves at Lv.19 into Floette and with a Shiny Stone into Florges. Eggs inherit the flower color."
     },
     {
       "id": 67601,
@@ -1244,8 +1244,8 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 단맛 / 매운맛 또는 단맛 / 쓴맛로 맞추면 해당 컷으로 바뀝니다.",
-      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is sweet / spicy or sweet / bitter to change to this trim."
+      "conditionKo": "칼로스 챕터 3의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 단맛 / 매운맛 또는 단맛 / 쓴맛로 맞추면 해당 컷으로 바뀝니다.",
+      "conditionEn": "Catch Furfrou on Kalos Ch.3 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is sweet / spicy or sweet / bitter to change to this trim."
     },
     {
       "id": 67602,
@@ -1257,8 +1257,8 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 신맛 / 단맛 또는 신맛 / 떫은맛로 맞추면 해당 컷으로 바뀝니다.",
-      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is sour / sweet or sour / dry to change to this trim."
+      "conditionKo": "칼로스 챕터 3의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 신맛 / 단맛 또는 신맛 / 떫은맛로 맞추면 해당 컷으로 바뀝니다.",
+      "conditionEn": "Catch Furfrou on Kalos Ch.3 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is sour / sweet or sour / dry to change to this trim."
     },
     {
       "id": 67603,
@@ -1270,8 +1270,8 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 떫은맛 / 매운맛 또는 떫은맛 / 쓴맛 또는 신맛 / 매운맛 또는 신맛 / 쓴맛로 맞추면 해당 컷으로 바뀝니다.",
-      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is dry / spicy or dry / bitter or sour / spicy or sour / bitter to change to this trim."
+      "conditionKo": "칼로스 챕터 3의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 떫은맛 / 매운맛 또는 떫은맛 / 쓴맛 또는 신맛 / 매운맛 또는 신맛 / 쓴맛로 맞추면 해당 컷으로 바뀝니다.",
+      "conditionEn": "Catch Furfrou on Kalos Ch.3 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is dry / spicy or dry / bitter or sour / spicy or sour / bitter to change to this trim."
     },
     {
       "id": 67604,
@@ -1283,8 +1283,8 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 단맛 / 신맛 또는 단맛 / 떫은맛로 맞추면 해당 컷으로 바뀝니다.",
-      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is sweet / sour or sweet / dry to change to this trim."
+      "conditionKo": "칼로스 챕터 3의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 단맛 / 신맛 또는 단맛 / 떫은맛로 맞추면 해당 컷으로 바뀝니다.",
+      "conditionEn": "Catch Furfrou on Kalos Ch.3 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is sweet / sour or sweet / dry to change to this trim."
     },
     {
       "id": 67605,
@@ -1296,8 +1296,8 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 쓴맛 / 단맛 또는 쓴맛 / 매운맛로 맞추면 해당 컷으로 바뀝니다.",
-      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is bitter / sweet or bitter / spicy to change to this trim."
+      "conditionKo": "칼로스 챕터 3의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 쓴맛 / 단맛 또는 쓴맛 / 매운맛로 맞추면 해당 컷으로 바뀝니다.",
+      "conditionEn": "Catch Furfrou on Kalos Ch.3 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is bitter / sweet or bitter / spicy to change to this trim."
     },
     {
       "id": 67606,
@@ -1309,8 +1309,8 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 매운맛 / 신맛 또는 매운맛 / 떫은맛로 맞추면 해당 컷으로 바뀝니다.",
-      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is spicy / sour or spicy / dry to change to this trim."
+      "conditionKo": "칼로스 챕터 3의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 매운맛 / 신맛 또는 매운맛 / 떫은맛로 맞추면 해당 컷으로 바뀝니다.",
+      "conditionEn": "Catch Furfrou on Kalos Ch.3 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is spicy / sour or spicy / dry to change to this trim."
     },
     {
       "id": 67607,
@@ -1322,8 +1322,8 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 쓴맛 / 신맛 또는 쓴맛 / 떫은맛로 맞추면 해당 컷으로 바뀝니다.",
-      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is bitter / sour or bitter / dry to change to this trim."
+      "conditionKo": "칼로스 챕터 3의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 쓴맛 / 신맛 또는 쓴맛 / 떫은맛로 맞추면 해당 컷으로 바뀝니다.",
+      "conditionEn": "Catch Furfrou on Kalos Ch.3 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is bitter / sour or bitter / dry to change to this trim."
     },
     {
       "id": 67608,
@@ -1335,8 +1335,8 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 매운맛 / 단맛 또는 매운맛 / 쓴맛로 맞추면 해당 컷으로 바뀝니다.",
-      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is spicy / sweet or spicy / bitter to change to this trim."
+      "conditionKo": "칼로스 챕터 3의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 매운맛 / 단맛 또는 매운맛 / 쓴맛로 맞추면 해당 컷으로 바뀝니다.",
+      "conditionEn": "Catch Furfrou on Kalos Ch.3 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is spicy / sweet or spicy / bitter to change to this trim."
     },
     {
       "id": 67609,
@@ -1348,8 +1348,8 @@
       "types": [
         "normal"
       ],
-      "conditionKo": "챕터 87의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 떫은맛 / 단맛 또는 떫은맛 / 신맛로 맞추면 해당 컷으로 바뀝니다.",
-      "conditionEn": "Catch Furfrou on Ch.87 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is dry / sweet or dry / sour to change to this trim."
+      "conditionKo": "칼로스 챕터 3의 5번도로에서 트리미앙을 잡은 뒤 포켓블록을 먹여 선호 맛/싫어하는 맛 조합을 떫은맛 / 단맛 또는 떫은맛 / 신맛로 맞추면 해당 컷으로 바뀝니다.",
+      "conditionEn": "Catch Furfrou on Kalos Ch.3 Route 5 and feed it Pokéblocks until its dominant liked / disliked flavor pair is dry / sweet or dry / sour to change to this trim."
     },
     {
       "id": 67801,
@@ -1389,8 +1389,8 @@
         "ghost",
         "grass"
       ],
-      "conditionKo": "챕터 93의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
-      "conditionEn": "Catch a matching-size Pumpkaboo on Ch.93 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
+      "conditionKo": "칼로스 챕터 9의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
+      "conditionEn": "Catch a matching-size Pumpkaboo on Kalos Ch.9 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
     },
     {
       "id": 71002,
@@ -1403,8 +1403,8 @@
         "ghost",
         "grass"
       ],
-      "conditionKo": "챕터 93의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
-      "conditionEn": "Catch a matching-size Pumpkaboo on Ch.93 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
+      "conditionKo": "칼로스 챕터 9의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
+      "conditionEn": "Catch a matching-size Pumpkaboo on Kalos Ch.9 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
     },
     {
       "id": 71003,
@@ -1417,8 +1417,8 @@
         "ghost",
         "grass"
       ],
-      "conditionKo": "챕터 93의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
-      "conditionEn": "Catch a matching-size Pumpkaboo on Ch.93 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
+      "conditionKo": "칼로스 챕터 9의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
+      "conditionEn": "Catch a matching-size Pumpkaboo on Kalos Ch.9 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
     },
     {
       "id": 71101,
@@ -1431,8 +1431,8 @@
         "ghost",
         "grass"
       ],
-      "conditionKo": "챕터 93의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
-      "conditionEn": "Catch a matching-size Pumpkaboo on Ch.93 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
+      "conditionKo": "칼로스 챕터 9의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
+      "conditionEn": "Catch a matching-size Pumpkaboo on Kalos Ch.9 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
     },
     {
       "id": 71102,
@@ -1445,8 +1445,8 @@
         "ghost",
         "grass"
       ],
-      "conditionKo": "챕터 93의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
-      "conditionEn": "Catch a matching-size Pumpkaboo on Ch.93 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
+      "conditionKo": "칼로스 챕터 9의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
+      "conditionEn": "Catch a matching-size Pumpkaboo on Kalos Ch.9 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
     },
     {
       "id": 71103,
@@ -1459,8 +1459,8 @@
         "ghost",
         "grass"
       ],
-      "conditionKo": "챕터 93의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
-      "conditionEn": "Catch a matching-size Pumpkaboo on Ch.93 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
+      "conditionKo": "칼로스 챕터 9의 16번도로 밤 시간에 같은 크기의 호바귀를 잡으세요. 통신 케이블로 진화하면 크기가 같은 펌킨인이 됩니다. 알에서도 크기가 유전됩니다.",
+      "conditionEn": "Catch a matching-size Pumpkaboo on Kalos Ch.9 Route 16 at night. Use a Link Cable to evolve it into a Gourgeist of the same size. Eggs inherit the size."
     },
     {
       "id": 72001,
