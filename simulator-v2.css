@@ -1,5 +1,5 @@
 .sim-main .sim-fields :is(select,input){background-color:var(--gray)!important}
-.special-fields[hidden],label[hidden]{display:none}
+.special-fields[hidden],label[hidden],.member label[hidden]{display:none}
 .sim-panel{margin-bottom:52px}
 .panel-title{margin-bottom:14px}
 .sim-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
@@ -38,3 +38,4 @@
 @media(max-width:520px){.team-grid{gap:10px}.member{padding:12px 10px;border-radius:20px}.member-image .pk-image{width:96px;height:96px}.member-fields{gap:8px}.member :is(input,select){padding-inline:10px;font-size:16px}.member select{padding-right:26px!important;background-position:right 9px center!important}.member label{font-size:14px}.run-actions{display:grid;grid-template-columns:1fr 1fr}.run-button,.optimizer-button{white-space:normal;padding:0 8px;line-height:1.25;font-size:15px}.result-main b{font-size:72px}}
 @media(max-width:520px){.team-grid{grid-template-columns:minmax(0,1fr)}.member{display:grid;grid-template-columns:100px minmax(0,1fr);gap:4px 14px;align-items:center;padding:16px}.member h3{grid-column:2}.member-image{grid-row:1/3;margin:0}.member-image .pk-image{width:100px;height:100px}.member>label{font-size:0;gap:0}.member-fields{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}}
 .text-link{font-weight:800}#route-link{display:inline-grid;align-items:center;min-height:44px;margin-top:10px}
+.member .shiny-bonus{grid-column:1/-1}

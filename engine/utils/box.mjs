@@ -100,14 +100,20 @@ export function parseBox(text){
   return result;
 }
 
-export function boxMembers(box){
+// 이로치 도감을 채운 만큼 그 지방 이로치의 능력치가 오른다. 포켓몬 id를 받아 보너스(%)를 돌려준다.
+export function shinyBonusOf(box){
   const got=new Set(box.shinyDex.flatMap(id=>[id,dex[id]?.num===201?201:rules.forms[id]]));
   const bonuses={};
   for(const [region,pool] of Object.entries(rules.pools)){
     const n=pool.filter(id=>got.has(id)).length;
     bonuses[region]=Math.floor(n*targets.dexSteps/pool.length)*(targets.dexMax/targets.dexSteps);
   }
-  return box.mons.map(m=>({...m,taste:'',shinyBonus:m.shiny?bonuses[rules.regions[m.id]]:0}));
+  return id=>bonuses[rules.regions[id]]??0;
+}
+
+export function boxMembers(box){
+  const bonus=shinyBonusOf(box);
+  return box.mons.map(m=>({...m,taste:'',shinyBonus:m.shiny?bonus(m.id):0}));
 }
 
 export function readBox(){

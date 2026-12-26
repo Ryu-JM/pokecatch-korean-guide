@@ -14,6 +14,9 @@ const mega=new Set([70031,70061,70062,70091,70151,70181,70651,70801,70941,71151,
 const fixed=id=>mega.has(id)?'mega':rules.singles[id];
 export const beingOf=m=>fixed(m.id)??(m.shiny?'shiny:':'mon:')+m.id;
 export const speciesOf=m=>fixed(m.id)??'sp:'+m.id;
+// 리그·첫 클리어·포획 단계와 배틀타워를 빼면 같은 종의 이로치와 일반이 함께 나갈 수 있다. 같은 값이 나오면 중복이다.
+const oneColour=['elite','league','chroma','mega','tower'];
+export const pairKey=(mode,m)=>oneColour.includes(mode)||fixed(m.id)!==undefined?m.id:beingOf(m);
 const apart=[[643,64602],[644,64601]];
 export const teamApart=(a,b)=>apart.some(([x,y])=>a.id===x&&b.id===y||a.id===y&&b.id===x);
 

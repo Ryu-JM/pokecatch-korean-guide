@@ -1,5 +1,5 @@
 import {towerRoster} from './winStats.mjs';
-import {partyIssue,boxModes,effectiveSwitch} from './boxTeam/party.mjs';
+import {pairKey,partyIssue,boxModes,effectiveSwitch} from './boxTeam/party.mjs';
 import {climbReport} from './winClimbReport.mjs';
 import {routeReport} from './winRouteReport.mjs';
 import {blocReport} from './winBlocReport.mjs';
@@ -45,7 +45,7 @@ function createModel(input,variant=0){
     const partyMode=input.mode==='elite'&&['zone','roam','chapterRaid'].includes(input.encounter)
       ?input.encounter:input.mode;
     // 이로치 레이드의 함께하는 포켓몬은 내 포켓몬과 같은 종이어도 된다.
-    const conflict=input.mode==='raid'?partyIssue('raid',team.filter((m,i)=>!m.ally&&i<2)):boxModes.includes(input.mode)?partyIssue(partyMode,team):new Set(team.map(m=>m.id)).size!==team.length;
+    const conflict=input.mode==='raid'?partyIssue('raid',team.filter((m,i)=>!m.ally&&i<2)):boxModes.includes(input.mode)?partyIssue(partyMode,team):new Set(team.map(m=>pairKey(input.mode,m))).size!==team.length;
     if(incomplete||team.length>limit||conflict)throw new RangeError('Invalid party');
   }
   const model=battlePlan(input.mode==='underground'
