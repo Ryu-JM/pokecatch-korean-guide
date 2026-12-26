@@ -1,5 +1,5 @@
 // 사탕 공장과 월드보스의 추천 파티를 사이트의 전투 엔진과 게임 규칙으로 다시 찾는다.
-// 실행: node scripts/update-content-teams.mjs candy   사탕 공장 파티, 성과, 보상표 (4코어에서 20~30분)
+// 실행: node scripts/update-content-teams.mjs candy   사탕 공장 파티, 성과, 보상표 (4코어에서 45분쯤)
 //       node scripts/update-content-teams.mjs world   월드보스 방어막 파티
 // 사탕 공장은 끝난 계산을 임시 폴더에 남겨, 중간에 멈춰도 다시 실행하면 이어서 한다.
 // 사탕 공장은 날마다 상대가 바뀌므로 여섯 날의 편성으로 싸워 평균을 낸다.
@@ -25,9 +25,9 @@ const mean=list=>list.reduce((a,b)=>a+b,0)/list.length,round=(x,n=1)=>+x.toFixed
 const DATES=['2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31'];
 // 화면의 네 성장 단계. 이로치는 도감 절반을 채운 보너스(+10%)로 보고, 전설·환상은 이로치로 치지 않는다.
 const TIERS={r0:{rank:0},t20:{rank:0,taste:true},r2:{rank:2,taste:true,shiny:true},r5:{rank:5,taste:true,shiny:true}};
-// 확률에 기대거나 여러 번 싸워야 메가스톤이 나오는 메가진화.
+// 확률에 기대거나 여러 번 싸워야 메가스톤이 나오는 메가진화. 도감의 첫 줄이 스토리에서 받는 방법이면 여기에 넣지 않는다.
 const FARMED=/defeat eligible wild|defeat the normal boss|Supreme Geodes|battle at Ch\.|Lumiose Game/;
-const places=new Map(grown.list.map(p=>[p.id,(p.habitats||[]).join('\n')])),farmed=id=>mega(id)&&FARMED.test(places.get(id)??'');
+const places=new Map(grown.list.map(p=>[p.id,(p.habitats||[]).join('\n')])),farmed=id=>mega(id)&&FARMED.test((places.get(id)??'').split('\n')[0]);
 const VARIANTS={
   legendTeamNoExtraMega:id=>!(mega(id)&&legend(id))&&!farmed(id),
   legendTeamNoLegMega:id=>!(mega(id)&&legend(id)),
@@ -46,11 +46,15 @@ function member(id,tier){
 }
 const legal=team=>!partyIssue('candy',team.map(id=>({id,shiny:false})));
 const key=team=>[...team].sort((a,b)=>a-b).join();
+// 추천 파티는 100층 언저리에서 끝나므로 상대를 그 위까지만 만든다.
+const TOP=160,MEMO_LIMIT=150000,memo=new Map();let calls=0;
 // 날짜마다 runs번씩 싸워 마지막으로 깬 층의 분포를 돌려준다.
 function floors(team,type,tier,runs,{dates=DATES,from=1}={}){
+  // 기억한 상성이 너무 많아지면 비운다.
+  if(++calls%50===0&&[...memo.values()].reduce((n,x)=>n+x.size,0)>MEMO_LIMIT)memo.clear();
   const counts={},members=team.map(id=>member(id,tier));
   dates.forEach((date,i)=>{
-    const b=simulateBatch({mode:'candy',target:type,fromFloor:from,tier:0,night:false,date,team:members,runs,seed:SEED+i*1000});
+    const b=simulateBatch({mode:'candy',target:type,fromFloor:from,toFloor:TOP,tier:0,night:false,date,team:members,runs,seed:SEED+i*1000},undefined,team.length>1?memo:undefined);
     for(const [f,n] of Object.entries(b.counts))counts[f]=(counts[f]??0)+n;
   });
   return counts;
@@ -151,7 +155,15 @@ const stamp=()=>({generatedAt:new Date().toISOString(),gameVersion:targets.versi
 async function candy(){
   const old=await read('candy-factory'),found=new Map();
   await pooled(old.types.map(t=>({kind:'type',name:'type-'+t.type,type:t.type,before:Object.fromEntries(Object.keys(VARIANTS).map(k=>[k,Object.fromEntries(Object.keys(TIERS).map(x=>[x,(t[k]?.byTier?.[x]??t[k])?.ids?.filter(id=>VARIANTS[k](id))]).filter(([,v])=>v?.length===SIZE&&legal(v)))]))})),(job,result)=>{found.set(job.type,result);console.log(found.size+'/18',job.type,Object.entries(result.out).map(([k,v])=>k+' '+Object.keys(TIERS).map(t=>v.byTier[t].tiers[t].avg).join('/')).join(' | '))});
-  const order=t=>{const sum=new Map(entrants.map(id=>[id,0]));for(const {alone} of found.values())for(const [id,d] of alone[t])sum.set(id,sum.get(id)+d);return [...sum].sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
+  // 조건이 더 좁은 구성에서 찾은 파티가 더 깊이 갔으면 넓은 구성에도 그 파티를 쓴다.
+  const INSIDE={legendTeamNoLegMega:['legendTeamNoExtraMega'],legendTeamNoFarmedMega:['legendTeamNoExtraMega'],nonLegendTeam:['nonLegendTeamNoFarmedMega'],legendTeam:['legendTeamNoLegMega','legendTeamNoFarmedMega','nonLegendTeam']};
+  for(const {out} of found.values())for(const [name,inner] of Object.entries(INSIDE))for(const t of Object.keys(TIERS))for(const from of inner){
+    const mine=out[name],other=out[from].byTier[t];
+    if(other.tiers[t].avg<=mine.byTier[t].tiers[t].avg)continue;
+    mine.byTier[t]=other;mine.subsByTier[t]=mine.subsByTier[t].filter(x=>!other.ids.includes(x.id));
+    if(t==='r2'){const {ids,flavors,isLegendFlags,tiers}=out[from];Object.assign(mine,{ids,flavors,isLegendFlags,tiers})}
+  }
+  const order=t=>{const sum=new Map(entrants.map(id=>[id,0]));for(const {type} of old.types)for(const [id,d] of found.get(type).alone[t])sum.set(id,sum.get(id)+d);return [...sum].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(x=>x[0])};
   const universal=Object.fromEntries(Object.keys(VARIANTS).map(k=>[k,{}])),jobs=[];
   const before=['legend','nonLegend'].map(k=>old.universalHigh?.[k]?.ids).concat(Object.values(old.universal??{}).flatMap(v=>Object.values(v).map(x=>x.ids))).filter(Boolean);
   const leg=Object.keys(VARIANTS).filter(k=>!k.startsWith('non')),non=Object.keys(VARIANTS).filter(k=>k.startsWith('non'));

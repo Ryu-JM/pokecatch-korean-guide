@@ -98,14 +98,15 @@ function recordSteps(stats,result){
 }
 
 // Return integer sufficient statistics, not an average of batch percentiles.
-// One call owns one model and one team's matchup cache.
-export function simulateBatch(input,onProgress=()=>{}){
+// One call owns one model and one team's matchup cache. A memo may be shared
+// by calls with the same mode, weather and move settings (no banned moves).
+export function simulateBatch(input,onProgress=()=>{},memo){
   const {mode,runs,seed}=input;
   if(mode==='underground'&&input.team?.length!==modeLimit(mode))throw new RangeError('Invalid party');
   if(!boxModes.includes(mode)&&mode!=='raid'||!Number.isInteger(runs)||runs<1||runs>100||
     !Number.isInteger(seed)||seed<1||seed+runs-1>2147483647)throw new RangeError('Invalid sample');
   const model=createModel(input);
-  const climb=model.floors?climbGroups(model):null;
+  const climb=model.floors?climbGroups(model,memo):null;
   prepareGroups(model);
   const batch={seed,n:runs,wins:0,exits:0,damage:0,turns:0,counts:{}};
   if(mode==='elite'&&!input.tieRule)batch.party=partyTotals(input.team.length);
