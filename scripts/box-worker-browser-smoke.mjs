@@ -31,6 +31,7 @@ try {
 
   await page.goto(base + "underground.html?worker-smoke=1", { waitUntil: "domcontentloaded" });
   await page.locator("[data-cave]").first().click();
+  await page.locator("#calc [data-calc]").click();
   await page.waitForSelector("#plan .source", { timeout: 180000 });
   assert.ok(await page.locator("#plan .trip").count() > 0, "At least one expedition should be rendered");
   assert.equal(await page.locator("[data-start]").count(), 1, "Only the unlocked start floor should be offered");
