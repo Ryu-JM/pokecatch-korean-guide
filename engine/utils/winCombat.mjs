@@ -51,10 +51,9 @@ function choices(a,b,weather,night,tower){
   }
   const main=damage.reduce((a,b)=>b.score>a.score?b:a);
   // At large level gaps even the best incoming attack can round down to zero.
-  // The Tower rates a hit at a minimum of one HP before weighting by accuracy.
-  const hit=Math.floor((main.slope*main.move.power+2)*main.mult*0.925);
-  const expected=(tower?Math.max(1,hit):hit)*main.move.accuracy;
-  const turns=Math.max(1,b.max/Math.max(0.001,expected));
+  // The game rates a hit at a minimum of one HP before weighting by accuracy.
+  const hit=Math.max(1,Math.floor((main.slope*main.move.power+2)*main.mult*0.925));
+  const turns=Math.max(1,b.max/(hit*main.move.accuracy));
   return {damage,effects,main,turns};
 }
 const named=(opts,key)=>opts.damage.find(x=>!x.move.typeless&&x.move.key===key);
@@ -325,6 +324,16 @@ export function turnQueue(field,front,rand,trial){
   }
   return queue;
 }
+// Since 0.6.332 a member facing several opponents is rated by its quickest
+// knockout against their combined damage. An opponent's best move counts
+// against it when it is super effective.
+const weakness=eff=>eff>=4?1.5:eff>=2?0.5:0;
+function matchupScore(options){
+  if(options.length===1)return options[0].value;
+  const fastest=Math.max(...options.map(o=>1/o.out.turns));
+  const taken=options.reduce((sum,o)=>sum+1/o.incoming.turns,0);
+  return Math.log2(fastest/taken)-weakness(Math.max(...options.map(o=>o.incoming.main.eff)));
+}
 function selectTeam(side,enemies,slots,current,model){
   const {tower}=model;
   if(tower){
@@ -341,7 +350,7 @@ function selectTeam(side,enemies,slots,current,model){
     }
   }
   const team=side.filter(alive);
-  const rate=m=>enemies.reduce((s,e)=>s+e.mon.options[m.index].value,0)/enemies.length+(current.includes(m)?0.1:0);
+  const rate=m=>matchupScore(enemies.map(e=>e.mon.options[m.index]))+(current.includes(m)?0.1:0);
   if((tower??model.condition).autoSwitch!==false){
     for(const m of team)m.rating=rate(m);
     team.sort((a,b)=>b.rating-a.rating);
@@ -383,7 +392,9 @@ function groupMove(foe,field){
 }
 function retaliate(foe,field,group,model,rand){
   if(foe.status==='freeze'||foe.status==='sleep'||foe.status==='paralysis'&&rand()<db.bossStatus.PARA_BLOCK)return;
-  const burst=++foe.rage>=db.rage;
+  // A smaller party fills the gauge faster: one point per full round of six.
+  foe.rage+=db.size/model.brought;
+  const burst=foe.rage>=db.rage-1e-9;
   if(burst)foe.rage=0;
   const raw=group.power/(db.enemyDamage[group.kind]??1);
   const victims=burst?field:[pick(field,rand)];
@@ -509,6 +520,7 @@ function battle(group,model,side,rand,review,rotate){
 }
 export function fight(model,rand,groups=model.groups,observe){
   const side=model.allies.map(fresh);
+  model.brought=Math.min(db.size,side.length);
   const rotate=model.tower&&rotation(model,side);
   let exits=0,bossExits=0;
   let turns=0,stage=0,cleared=0,failure,stop,guardId,levelStop;
