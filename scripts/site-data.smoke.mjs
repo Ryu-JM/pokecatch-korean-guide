@@ -209,3 +209,12 @@ const simNames = formNames(pokedexLegacy.list, (await read('../data/pokemon-form
 assert.equal(new Set(simNames.values()).size, pokedexLegacy.list.length, 'simulator Pokémon names unique');
 for (const [id, name] of [[25, '피카츄 - 기본폼'], [38601, '테오키스 - 어택폼'], [64601, '블랙큐레무'], [20101, '안농 - B'], [70061, '메가 리자몽 X'], [678, '냐오닉스 - 수컷'], [248, '마기라스']])
   assert.equal(simNames.get(id), name, 'simulator name of ' + id);
+
+// 시뮬레이터 검색: 모든 포켓몬이 이름으로 맨 앞에 나오고, 한글을 치는 도중에도 목록에서 사라지지 않아야 한다.
+const { createSearch } = await import('../pokemon-picker.mjs');
+const searchSim = createSearch(pokedexLegacy.list.map(p => ({ id: p.id, num: p.num, name: simNames.get(p.id), en: p.name })));
+for (const [id, name] of simNames) assert.equal(searchSim(name)[0]?.id, id, 'simulator search finds ' + name);
+for (const text of ['ㄹ', '로', '롶', '로파', '로팦', '로파파', ' 로파파 ', '로파파'.normalize('NFD'), 'ludicolo', '272', '로파파 · #272'])
+  assert.ok(searchSim(text).some(p => p.id === 272), 'simulator search keeps 로파파 for ' + text);
+assert.equal(searchSim('피카츄')[0].id, 25);
+assert.equal(searchSim('없는포켓몬').length, 0);
