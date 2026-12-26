@@ -1,49 +1,24 @@
-// 게임에 새로 올라온 패치노트 중 아직 번역하지 않은 것을 찾아 원문과 게임의 한국어 용어를 출력한다.
-// 번역은 사람이나 Claude가 하고 data/patch-notes.json 맨 앞에 넣는다. 형식: DATA_MODEL.md
-import {readFile} from 'node:fs/promises';
+// 게임에 새로 올라온 패치노트 중 아직 사이트에 없는 것을 출력한다. 형식: DATA_MODEL.md
+// 게임이 한국어 노트를 주면(official) --write로 그대로 넣을 수 있다. 영어뿐이면 원문과 게임의 한국어 용어를 보고 번역해 넣는다.
+import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 
 const HOME='https://pokecatch-online.app/';
 const get=async url=>{const r=await fetch(url,{signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error(url+' '+r.status);return r.text()};
 
-// 게임 코드를 실행하지 않고 배열, 객체, 문자열만 읽는다.
-export function readLiteral(text,start){
-  let i=start;
-  const string=()=>{
-    const quote=text[i++];let out='';
-    while(text[i]!==quote){
-      if(i>=text.length||quote==='`'&&text.startsWith('${',i))throw Error('예상하지 못한 문자열: '+i);
-      if(text[i]==='\\'){
-        const c=text[++i];
-        if(c==='u'||c==='x'){
-          const m=/^(?:u\{([\da-f]+)\}|u([\da-f]{4})|x([\da-f]{2}))/i.exec(text.slice(i,i+12));
-          if(!m)throw Error('예상하지 못한 문자: '+i);
-          out+=String.fromCodePoint(parseInt(m[1]||m[2]||m[3],16));i+=m[0].length;continue;
-        }
-        out+=({n:'\n',t:'\t',r:'\r','\n':''})[c]??c;i++;
-      }else out+=text[i++];
-    }
-    i++;return out;
-  };
-  const value=()=>{
-    if('"\'`'.includes(text[i]))return string();
-    if(text[i]==='['){const out=[];i++;while(text[i]!==']'){out.push(value());if(text[i]===',')i++}i++;return out}
-    if(text[i]==='{'){
-      const out={};i++;
-      while(text[i]!=='}'){
-        let key;
-        if('"\'`'.includes(text[i]))key=string();
-        else{const m=/^[\w$]+/.exec(text.slice(i,i+40));if(!m)throw Error('예상하지 못한 이름: '+i);key=m[0];i+=key.length}
-        if(text[i++]!==':')throw Error('예상하지 못한 객체: '+i);
-        out[key]=value();if(text[i]===',')i++;
-      }
-      i++;return out;
-    }
-    throw Error('예상하지 못한 값: '+text.slice(i,i+40));
-  };
-  return value();
-}
 export const versionOf=title=>/v(\d+(?:\.\d+)+)/.exec(title)?.[1];
+
+// 게임의 노트 글(md)을 사이트 형식으로 바꾼다. 스포일러 표시와 제목의 이모지는 뺀다.
+const bare=text=>text.replaceAll('||','').trim(),heading=text=>bare(text).replace(/^[^\p{L}\d]+/u,'');
+export function toNote({title,date,md}){
+  const note={id:versionOf(title),title:heading(title),date,sections:[]};
+  for(const line of md.split('\n').map(bare).filter(Boolean)){
+    if(line.startsWith('## '))note.sections.push({title:heading(line.slice(3)),items:[]});
+    else if(note.sections.length)note.sections.at(-1).items.push(line.replace(/^[•-] /,''));
+    else note.intro=note.intro?note.intro+' '+line:line;
+  }
+  return note;
+}
 
 // 언어 파일의 "프랑스어":"번역" 쌍과 포켓몬 이름
 const S=String.raw`"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\x60(?:[^\x60\\]|\\.)*\x60`,plain=s=>s.slice(1,-1).replace(/\\(.)/g,'$1');
@@ -63,15 +38,26 @@ function glossary(en,ko,source){
 }
 
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
-  const boot=await get(HOME+'boot.js');
-  const app=/js:"(https:\/\/pokecatch-online\.app\/bundle\/app\.[\w]+\.js)"/.exec(boot)?.[1];
+  const boot=await get(HOME+'boot.js'),file=new URL('../data/patch-notes.json',import.meta.url);
+  const at=/NOTES_AT="(https:\/\/pokecatch-online\.app\/[\w/-]+)"/.exec(boot)?.[1];
   const lang=code=>new RegExp(`${code}:\\["(https://pokecatch-online\\.app/bundle/lang-${code}\\.\\w+\\.js)"`).exec(boot)?.[1];
-  if(!app||!lang('en')||!lang('ko'))throw Error('게임 파일 주소를 찾지 못했어요.');
-  const [code,en,ko,saved]=await Promise.all([get(app),get(lang('en')).then(language),get(lang('ko')).then(language),readFile(new URL('../data/patch-notes.json',import.meta.url),'utf8').then(JSON.parse)]);
-  const at=/\.CHANGELOG=\[/.exec(code);
-  if(!at)throw Error('게임에서 패치노트를 찾지 못했어요.');
-  const all=readLiteral(code,at.index+at[0].length-1),done=all.findIndex(n=>versionOf(n.title)===saved.notes[0].id);
-  if(done<0)throw Error('마지막으로 번역한 v'+saved.notes[0].id+'을 게임에서 찾지 못했어요.');
-  const fresh=all.slice(0,done).map(n=>({id:versionOf(n.title),date:n.date,official:n.ko||null,title:n.en?.title||n.title,text:n.en?.md||n.md}));
-  console.log(JSON.stringify({count:fresh.length,notes:fresh,glossary:fresh.length?glossary(en,ko,fresh.map(n=>n.title+n.text).join('\n')):{}},null,1));
+  if(!at)throw Error('게임의 패치노트 주소를 찾지 못했어요.');
+  const list=async(code,old='')=>JSON.parse(await get(at+code+old+'.json'));
+  const saved=JSON.parse(await readFile(file,'utf8')),last=saved.notes[0].id,find=notes=>notes.findIndex(n=>versionOf(n.title)===last);
+  let [en,ko]=await Promise.all([list('en'),list('ko')]);
+  if(find(en)<0){en=en.concat(await list('en','-old'));ko=ko.concat(await list('ko','-old'))}
+  if(find(en)<0)throw Error('마지막으로 넣은 v'+last+'을 게임에서 찾지 못했어요.');
+  const fresh=en.slice(0,find(en)).map(n=>{
+    const id=versionOf(n.title),korean=ko.find(k=>versionOf(k.title)===id);
+    return {id,date:n.date,title:n.title,text:n.md,official:korean&&/[가-힣]/.test(korean.title+korean.md)?toNote(korean):null};
+  });
+  const missing=fresh.filter(n=>!n.official);
+  if(process.argv.includes('--write')){
+    if(missing.length)throw Error('한국어 노트가 없어 번역이 필요해요: '+missing.map(n=>n.id).join(', '));
+    if(fresh.length)await writeFile(file,JSON.stringify({notes:[...fresh.map(n=>n.official),...saved.notes]},null,1)+'\n');
+    console.log(fresh.length+'개를 넣었어요: '+fresh.map(n=>n.id).join(', '));
+  }else{
+    const words=missing.length?await Promise.all(['en','ko'].map(code=>get(lang(code)).then(language))):null;
+    console.log(JSON.stringify({count:fresh.length,notes:fresh,glossary:words?glossary(...words,missing.map(n=>n.title+n.text).join('\n')):{}},null,1));
+  }
 }
