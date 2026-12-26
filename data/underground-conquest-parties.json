@@ -1,8 +1,8 @@
 {
   "schema": "pokecatch-underground-conquest-v4",
-  "generatedAt": "2026-12-26T00:17:52.640Z",
-  "gameVersion": "0.6.292",
-  "build": "34d9d7d808",
+  "generatedAt": "2026-12-26T06:24:53.737Z",
+  "gameVersion": "0.6.332",
+  "build": "e2057e16bb",
   "assumptions": {
     "partySize": 3,
     "partyLevel": 100,
@@ -56,7 +56,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 102,
-                "mean": 104.37,
+                "mean": 104.67,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -65,32 +65,32 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 104.7,
+                  "meanFloor": 104.4,
                   "medianFloor": 102,
                   "lowFloor": 99,
                   "highFloor": 112,
-                  "bestFloor": 139,
-                  "stdDev": 6.6,
+                  "bestFloor": 140,
+                  "stdDev": 6.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 104.9,
+                  "meanFloor": 104.8,
                   "medianFloor": 102,
                   "lowFloor": 99,
-                  "highFloor": 115,
+                  "highFloor": 113,
                   "bestFloor": 139,
                   "stdDev": 6.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 104.7,
+                  "meanFloor": 104.6,
                   "medianFloor": 102,
                   "lowFloor": 99,
-                  "highFloor": 114,
-                  "bestFloor": 149,
-                  "stdDev": 7,
+                  "highFloor": 113,
+                  "bestFloor": 141,
+                  "stdDev": 6.8,
                   "samples": 1000
                 },
                 {
@@ -109,8 +109,8 @@
                   "medianFloor": 102,
                   "lowFloor": 99,
                   "highFloor": 111,
-                  "bestFloor": 149,
-                  "stdDev": 6.6,
+                  "bestFloor": 139,
+                  "stdDev": 6.4,
                   "samples": 1000
                 },
                 {
@@ -139,32 +139,32 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 101.5,
-                "mean": 104.04,
+                "median": 101,
+                "mean": 103.17,
                 "low": 99
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 99.5,
+              "retentionPct": 99,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 103.4,
+                  "meanFloor": 103.5,
                   "medianFloor": 100,
                   "lowFloor": 99,
                   "highFloor": 110,
-                  "bestFloor": 133,
-                  "stdDev": 5.8,
+                  "bestFloor": 139,
+                  "stdDev": 6.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 103.4,
-                  "medianFloor": 100.5,
+                  "meanFloor": 103.5,
+                  "medianFloor": 101,
                   "lowFloor": 99,
                   "highFloor": 110,
-                  "bestFloor": 132,
-                  "stdDev": 5.8,
+                  "bestFloor": 139,
+                  "stdDev": 6,
                   "samples": 1000
                 },
                 {
@@ -228,8 +228,8 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 116,
-                "mean": 119.34,
+                "median": 112,
+                "mean": 117.84,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -238,47 +238,47 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 116.6,
+                  "meanFloor": 116.9,
                   "medianFloor": 113,
                   "lowFloor": 99,
                   "highFloor": 139,
                   "bestFloor": 173,
-                  "stdDev": 14.9,
+                  "stdDev": 15.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 116.2,
-                  "medianFloor": 112,
+                  "meanFloor": 115.9,
+                  "medianFloor": 111,
                   "lowFloor": 99,
                   "highFloor": 139,
-                  "bestFloor": 181,
-                  "stdDev": 14.9,
+                  "bestFloor": 173,
+                  "stdDev": 14.7,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 117,
+                  "meanFloor": 116.5,
                   "medianFloor": 112,
                   "lowFloor": 99,
                   "highFloor": 139,
-                  "bestFloor": 172,
-                  "stdDev": 15.4,
+                  "bestFloor": 175,
+                  "stdDev": 15,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 117.5,
+                  "meanFloor": 117.3,
                   "medianFloor": 112,
                   "lowFloor": 99,
-                  "highFloor": 141,
-                  "bestFloor": 169,
-                  "stdDev": 15.6,
+                  "highFloor": 140,
+                  "bestFloor": 170,
+                  "stdDev": 15.7,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 117.4,
+                  "meanFloor": 117.2,
                   "medianFloor": 113,
                   "lowFloor": 99,
                   "highFloor": 139,
@@ -288,7 +288,7 @@
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 153.1,
+                  "meanFloor": 153,
                   "medianFloor": 149,
                   "lowFloor": 149,
                   "highFloor": 161,
@@ -312,32 +312,32 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 110,
-                "mean": 115.38,
+                "median": 109,
+                "mean": 113.28,
                 "low": 99
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 94.8,
+              "retentionPct": 97.3,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 113.6,
+                  "meanFloor": 113.8,
                   "medianFloor": 109,
                   "lowFloor": 99,
                   "highFloor": 134,
-                  "bestFloor": 159,
-                  "stdDev": 13.7,
+                  "bestFloor": 165,
+                  "stdDev": 13.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 114.2,
+                  "meanFloor": 113.9,
                   "medianFloor": 109,
                   "lowFloor": 99,
-                  "highFloor": 138,
-                  "bestFloor": 163,
-                  "stdDev": 14.4,
+                  "highFloor": 137,
+                  "bestFloor": 171,
+                  "stdDev": 14.5,
                   "samples": 1000
                 },
                 {
@@ -401,8 +401,8 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 144.5,
-                "mean": 142.45,
+                "median": 139,
+                "mean": 142.21,
                 "low": 109
               },
               "overlapWithPrimary": 0,
@@ -411,42 +411,42 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 141.1,
+                  "meanFloor": 139.6,
                   "medianFloor": 139,
                   "lowFloor": 109,
-                  "highFloor": 179,
-                  "bestFloor": 221,
-                  "stdDev": 27.2,
+                  "highFloor": 177,
+                  "bestFloor": 222,
+                  "stdDev": 26.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 141.7,
-                  "medianFloor": 144,
+                  "meanFloor": 142.1,
+                  "medianFloor": 143,
                   "lowFloor": 109,
-                  "highFloor": 174,
-                  "bestFloor": 219,
-                  "stdDev": 26,
+                  "highFloor": 176,
+                  "bestFloor": 217,
+                  "stdDev": 26.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 140.2,
-                  "medianFloor": 139,
+                  "meanFloor": 141.2,
+                  "medianFloor": 140.5,
                   "lowFloor": 109,
                   "highFloor": 178,
-                  "bestFloor": 209,
-                  "stdDev": 27,
+                  "bestFloor": 218,
+                  "stdDev": 27.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 142,
+                  "meanFloor": 142.2,
                   "medianFloor": 143,
                   "lowFloor": 109,
                   "highFloor": 179,
-                  "bestFloor": 231,
-                  "stdDev": 27.6,
+                  "bestFloor": 229,
+                  "stdDev": 27.4,
                   "samples": 1000
                 },
                 {
@@ -454,19 +454,19 @@
                   "meanFloor": 140.2,
                   "medianFloor": 139,
                   "lowFloor": 109,
-                  "highFloor": 175,
+                  "highFloor": 177,
                   "bestFloor": 219,
-                  "stdDev": 26,
+                  "stdDev": 26.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 167.1,
+                  "meanFloor": 166.9,
                   "medianFloor": 160,
                   "lowFloor": 149,
-                  "highFloor": 196,
+                  "highFloor": 195,
                   "bestFloor": 234,
-                  "stdDev": 16.8,
+                  "stdDev": 16.7,
                   "samples": 1000
                 }
               ]
@@ -486,31 +486,31 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 129,
-                "mean": 130.33,
+                "mean": 131.94,
                 "low": 102
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 89.3,
+              "retentionPct": 92.8,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 133.7,
+                  "meanFloor": 132.6,
                   "medianFloor": 129,
-                  "lowFloor": 105,
+                  "lowFloor": 104,
                   "highFloor": 169,
                   "bestFloor": 219,
-                  "stdDev": 24.7,
+                  "stdDev": 24.5,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 131.7,
+                  "meanFloor": 131.9,
                   "medianFloor": 129,
-                  "lowFloor": 103,
+                  "lowFloor": 104,
                   "highFloor": 167,
-                  "bestFloor": 209,
-                  "stdDev": 23.9,
+                  "bestFloor": 219,
+                  "stdDev": 24.3,
                   "samples": 1000
                 },
                 {
@@ -574,8 +574,8 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 189,
-                "mean": 184.74,
+                "median": 187.5,
+                "mean": 185.55,
                 "low": 138
               },
               "overlapWithPrimary": 0,
@@ -584,42 +584,42 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 186.5,
-                  "medianFloor": 189,
+                  "meanFloor": 185.2,
+                  "medianFloor": 188,
                   "lowFloor": 149,
                   "highFloor": 226,
-                  "bestFloor": 270,
-                  "stdDev": 31.9,
+                  "bestFloor": 279,
+                  "stdDev": 32.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 184.9,
-                  "medianFloor": 187,
+                  "meanFloor": 184.8,
+                  "medianFloor": 189,
                   "lowFloor": 149,
-                  "highFloor": 225,
-                  "bestFloor": 263,
-                  "stdDev": 31.8,
+                  "highFloor": 222,
+                  "bestFloor": 271,
+                  "stdDev": 31.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 183.7,
+                  "meanFloor": 184.6,
                   "medianFloor": 185,
-                  "lowFloor": 148,
-                  "highFloor": 225,
+                  "lowFloor": 149,
+                  "highFloor": 228,
                   "bestFloor": 269,
-                  "stdDev": 31.5,
+                  "stdDev": 32.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 184.6,
-                  "medianFloor": 183,
+                  "meanFloor": 184.8,
+                  "medianFloor": 182,
                   "lowFloor": 149,
-                  "highFloor": 228,
-                  "bestFloor": 280,
-                  "stdDev": 32.7,
+                  "highFloor": 229,
+                  "bestFloor": 296,
+                  "stdDev": 33.1,
                   "samples": 1000
                 },
                 {
@@ -629,17 +629,17 @@
                   "lowFloor": 149,
                   "highFloor": 222,
                   "bestFloor": 269,
-                  "stdDev": 30.9,
+                  "stdDev": 31.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 190.5,
+                  "meanFloor": 190.8,
                   "medianFloor": 189,
                   "lowFloor": 155,
                   "highFloor": 229,
-                  "bestFloor": 261,
-                  "stdDev": 27.5,
+                  "bestFloor": 279,
+                  "stdDev": 27.9,
                   "samples": 1000
                 }
               ]
@@ -658,32 +658,32 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 177,
-                "mean": 175.67,
-                "low": 131
+                "median": 179,
+                "mean": 178.75,
+                "low": 142
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 93.7,
+              "retentionPct": 95.5,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
                   "meanFloor": 176.2,
-                  "medianFloor": 174,
-                  "lowFloor": 142,
+                  "medianFloor": 173,
+                  "lowFloor": 143,
                   "highFloor": 219,
                   "bestFloor": 269,
-                  "stdDev": 30.9,
+                  "stdDev": 30.5,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 176.3,
-                  "medianFloor": 171,
+                  "meanFloor": 175.9,
+                  "medianFloor": 170,
                   "lowFloor": 149,
-                  "highFloor": 216,
+                  "highFloor": 215,
                   "bestFloor": 269,
-                  "stdDev": 28.8,
+                  "stdDev": 28.9,
                   "samples": 1000
                 },
                 {
@@ -748,8 +748,8 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 239,
-                "mean": 234.3,
-                "low": 193
+                "mean": 232.26,
+                "low": 184
               },
               "overlapWithPrimary": 0,
               "retentionPct": 100,
@@ -757,57 +757,57 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 234.1,
-                  "medianFloor": 237,
-                  "lowFloor": 199,
+                  "meanFloor": 233.1,
+                  "medianFloor": 236,
+                  "lowFloor": 198,
                   "highFloor": 272,
-                  "bestFloor": 311,
-                  "stdDev": 31.3,
+                  "bestFloor": 321,
+                  "stdDev": 31.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
                   "meanFloor": 233.8,
                   "medianFloor": 239,
-                  "lowFloor": 198,
+                  "lowFloor": 197,
                   "highFloor": 275,
-                  "bestFloor": 308,
+                  "bestFloor": 310,
                   "stdDev": 32.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 234,
+                  "meanFloor": 234.3,
                   "medianFloor": 239,
-                  "lowFloor": 196,
+                  "lowFloor": 197,
                   "highFloor": 274,
-                  "bestFloor": 309,
-                  "stdDev": 32.2,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 75,
-                  "meanFloor": 236.1,
-                  "medianFloor": 240.5,
-                  "lowFloor": 196,
-                  "highFloor": 276,
-                  "bestFloor": 309,
+                  "bestFloor": 324,
                   "stdDev": 32.7,
                   "samples": 1000
                 },
                 {
+                  "fromFloor": 75,
+                  "meanFloor": 235.8,
+                  "medianFloor": 239,
+                  "lowFloor": 194,
+                  "highFloor": 275,
+                  "bestFloor": 309,
+                  "stdDev": 32.3,
+                  "samples": 1000
+                },
+                {
                   "fromFloor": 100,
-                  "meanFloor": 235.3,
+                  "meanFloor": 235,
                   "medianFloor": 239,
                   "lowFloor": 199,
                   "highFloor": 276,
-                  "bestFloor": 323,
+                  "bestFloor": 313,
                   "stdDev": 32.5,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 236.8,
+                  "meanFloor": 236.2,
                   "medianFloor": 239,
                   "lowFloor": 199,
                   "highFloor": 274,
@@ -831,30 +831,30 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 219.5,
-                "mean": 226.3,
-                "low": 185
+                "median": 224.5,
+                "mean": 227.91,
+                "low": 196
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 91.8,
+              "retentionPct": 93.9,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 226.6,
-                  "medianFloor": 223,
+                  "meanFloor": 226.3,
+                  "medianFloor": 221.5,
                   "lowFloor": 193,
                   "highFloor": 269,
                   "bestFloor": 304,
-                  "stdDev": 31.1,
+                  "stdDev": 31.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 224.1,
-                  "medianFloor": 220,
-                  "lowFloor": 191,
-                  "highFloor": 263,
+                  "meanFloor": 225.1,
+                  "medianFloor": 220.5,
+                  "lowFloor": 194,
+                  "highFloor": 266,
                   "bestFloor": 311,
                   "stdDev": 30.3,
                   "samples": 1000
@@ -863,7 +863,7 @@
                   "fromFloor": 50,
                   "meanFloor": 225.8,
                   "medianFloor": 223,
-                  "lowFloor": 197,
+                  "lowFloor": 195,
                   "highFloor": 265,
                   "bestFloor": 302,
                   "stdDev": 29.9,
@@ -920,9 +920,9 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 289.5,
-                "mean": 283.63,
-                "low": 249
+                "median": 276.5,
+                "mean": 276.5,
+                "low": 243
               },
               "overlapWithPrimary": 0,
               "retentionPct": 100,
@@ -930,62 +930,62 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 280,
+                  "meanFloor": 280.3,
                   "medianFloor": 281,
                   "lowFloor": 249,
-                  "highFloor": 311,
-                  "bestFloor": 349,
-                  "stdDev": 26.1,
+                  "highFloor": 312,
+                  "bestFloor": 359,
+                  "stdDev": 26.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 278.4,
+                  "meanFloor": 278.1,
                   "medianFloor": 279,
-                  "lowFloor": 247,
-                  "highFloor": 311,
+                  "lowFloor": 246,
+                  "highFloor": 310,
                   "bestFloor": 356,
-                  "stdDev": 27.7,
+                  "stdDev": 27.5,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 280,
+                  "meanFloor": 279.6,
                   "medianFloor": 283,
                   "lowFloor": 249,
-                  "highFloor": 312,
-                  "bestFloor": 347,
-                  "stdDev": 27.4,
+                  "highFloor": 310,
+                  "bestFloor": 349,
+                  "stdDev": 27.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 279.2,
-                  "medianFloor": 281,
+                  "meanFloor": 279.7,
+                  "medianFloor": 282,
                   "lowFloor": 249,
-                  "highFloor": 310,
-                  "bestFloor": 340,
-                  "stdDev": 27.1,
+                  "highFloor": 311,
+                  "bestFloor": 342,
+                  "stdDev": 27,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 280,
-                  "medianFloor": 282,
+                  "meanFloor": 279.8,
+                  "medianFloor": 281,
                   "lowFloor": 249,
-                  "highFloor": 309,
-                  "bestFloor": 340,
-                  "stdDev": 26.8,
+                  "highFloor": 312,
+                  "bestFloor": 346,
+                  "stdDev": 26.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 279.3,
-                  "medianFloor": 279.5,
+                  "meanFloor": 280.9,
+                  "medianFloor": 282.5,
                   "lowFloor": 249,
                   "highFloor": 309,
-                  "bestFloor": 342,
-                  "stdDev": 26.5,
+                  "bestFloor": 352,
+                  "stdDev": 25.9,
                   "samples": 1000
                 }
               ]
@@ -1005,41 +1005,41 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 269,
-                "mean": 271,
-                "low": 224
+                "mean": 273.58,
+                "low": 243
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 92.9,
+              "retentionPct": 97.3,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 272.3,
+                  "meanFloor": 271.3,
                   "medianFloor": 270,
-                  "lowFloor": 249,
-                  "highFloor": 305,
+                  "lowFloor": 246,
+                  "highFloor": 304,
                   "bestFloor": 339,
-                  "stdDev": 25.7,
+                  "stdDev": 26.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 270.9,
+                  "meanFloor": 271.6,
                   "medianFloor": 270,
-                  "lowFloor": 239,
+                  "lowFloor": 240,
                   "highFloor": 306,
                   "bestFloor": 343,
-                  "stdDev": 28,
+                  "stdDev": 27.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 270.8,
-                  "medianFloor": 270,
+                  "meanFloor": 270.7,
+                  "medianFloor": 269,
                   "lowFloor": 236,
                   "highFloor": 306,
                   "bestFloor": 345,
-                  "stdDev": 27.3,
+                  "stdDev": 27.1,
                   "samples": 1000
                 },
                 {
@@ -1100,7 +1100,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 99,
-                "mean": 101.5,
+                "mean": 101.3,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -1109,42 +1109,42 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 101.5,
+                  "meanFloor": 101.7,
                   "medianFloor": 99,
                   "lowFloor": 99,
                   "highFloor": 109,
-                  "bestFloor": 139,
-                  "stdDev": 4.4,
+                  "bestFloor": 130,
+                  "stdDev": 4.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 101.5,
-                  "medianFloor": 99,
-                  "lowFloor": 99,
-                  "highFloor": 109,
-                  "bestFloor": 121,
-                  "stdDev": 4.1,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 50,
-                  "meanFloor": 101.6,
-                  "medianFloor": 99,
-                  "lowFloor": 99,
-                  "highFloor": 109,
-                  "bestFloor": 120,
-                  "stdDev": 4.4,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 75,
                   "meanFloor": 101.4,
                   "medianFloor": 99,
                   "lowFloor": 99,
                   "highFloor": 109,
-                  "bestFloor": 125,
+                  "bestFloor": 121,
                   "stdDev": 4.2,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 50,
+                  "meanFloor": 101.4,
+                  "medianFloor": 99,
+                  "lowFloor": 99,
+                  "highFloor": 109,
+                  "bestFloor": 120,
+                  "stdDev": 4.2,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 75,
+                  "meanFloor": 101.3,
+                  "medianFloor": 99,
+                  "lowFloor": 99,
+                  "highFloor": 109,
+                  "bestFloor": 125,
+                  "stdDev": 4.1,
                   "samples": 1000
                 },
                 {
@@ -1182,7 +1182,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 99,
-                "mean": 100.9,
+                "mean": 100.74,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -1204,7 +1204,7 @@
                   "meanFloor": 100.4,
                   "medianFloor": 99,
                   "lowFloor": 99,
-                  "highFloor": 108,
+                  "highFloor": 107,
                   "bestFloor": 119,
                   "stdDev": 3.9,
                   "samples": 1000
@@ -1270,7 +1270,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 109,
-                "mean": 109,
+                "mean": 109.15,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -1279,52 +1279,52 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 110.4,
+                  "meanFloor": 110.3,
                   "medianFloor": 109,
                   "lowFloor": 99,
                   "highFloor": 124,
                   "bestFloor": 150,
-                  "stdDev": 10.1,
+                  "stdDev": 10,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 110.3,
-                  "medianFloor": 109,
-                  "lowFloor": 99,
-                  "highFloor": 125,
-                  "bestFloor": 169,
-                  "stdDev": 11.1,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 50,
-                  "meanFloor": 111,
-                  "medianFloor": 109,
-                  "lowFloor": 99,
-                  "highFloor": 128,
-                  "bestFloor": 154,
-                  "stdDev": 11,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 75,
-                  "meanFloor": 110.7,
-                  "medianFloor": 109,
-                  "lowFloor": 99,
-                  "highFloor": 124,
-                  "bestFloor": 150,
-                  "stdDev": 10.6,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 100,
-                  "meanFloor": 111.1,
+                  "meanFloor": 110.5,
                   "medianFloor": 109,
                   "lowFloor": 99,
                   "highFloor": 127,
                   "bestFloor": 159,
-                  "stdDev": 10.9,
+                  "stdDev": 11.6,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 50,
+                  "meanFloor": 110.9,
+                  "medianFloor": 109,
+                  "lowFloor": 99,
+                  "highFloor": 127,
+                  "bestFloor": 154,
+                  "stdDev": 10.7,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 75,
+                  "meanFloor": 110.6,
+                  "medianFloor": 109,
+                  "lowFloor": 99,
+                  "highFloor": 124,
+                  "bestFloor": 150,
+                  "stdDev": 10.5,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 100,
+                  "meanFloor": 110.9,
+                  "medianFloor": 109,
+                  "lowFloor": 99,
+                  "highFloor": 127,
+                  "bestFloor": 159,
+                  "stdDev": 11,
                   "samples": 1000
                 },
                 {
@@ -1351,17 +1351,17 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 104.5,
-                "mean": 106.26,
+                "median": 104,
+                "mean": 106.29,
                 "low": 99
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 95.9,
+              "retentionPct": 95.4,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 105.8,
+                  "meanFloor": 105.9,
                   "medianFloor": 103,
                   "lowFloor": 99,
                   "highFloor": 119,
@@ -1371,7 +1371,7 @@
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 105.8,
+                  "meanFloor": 105.7,
                   "medianFloor": 103,
                   "lowFloor": 99,
                   "highFloor": 119,
@@ -1401,22 +1401,22 @@
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 106.1,
+                  "meanFloor": 106,
                   "medianFloor": 103,
                   "lowFloor": 99,
                   "highFloor": 119,
                   "bestFloor": 159,
-                  "stdDev": 8.9,
+                  "stdDev": 8.8,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 150,
+                  "meanFloor": 149.9,
                   "medianFloor": 149,
                   "lowFloor": 149,
                   "highFloor": 152,
                   "bestFloor": 171,
-                  "stdDev": 2.8,
+                  "stdDev": 2.7,
                   "samples": 1000
                 }
               ]
@@ -1439,9 +1439,9 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 128.5,
-                "mean": 128.59,
-                "low": 101
+                "median": 127.5,
+                "mean": 128.83,
+                "low": 99
               },
               "overlapWithPrimary": 0,
               "retentionPct": 100,
@@ -1449,28 +1449,18 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 128.2,
-                  "medianFloor": 127.5,
-                  "lowFloor": 100,
+                  "meanFloor": 127.4,
+                  "medianFloor": 126,
+                  "lowFloor": 99,
                   "highFloor": 157,
                   "bestFloor": 199,
-                  "stdDev": 21,
+                  "stdDev": 21.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 129.1,
-                  "medianFloor": 129,
-                  "lowFloor": 99,
-                  "highFloor": 159,
-                  "bestFloor": 199,
-                  "stdDev": 22.6,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 50,
-                  "meanFloor": 129.9,
-                  "medianFloor": 129,
+                  "meanFloor": 127.7,
+                  "medianFloor": 127,
                   "lowFloor": 99,
                   "highFloor": 159,
                   "bestFloor": 199,
@@ -1478,9 +1468,9 @@
                   "samples": 1000
                 },
                 {
-                  "fromFloor": 75,
-                  "meanFloor": 128.9,
-                  "medianFloor": 129,
+                  "fromFloor": 50,
+                  "meanFloor": 128.8,
+                  "medianFloor": 128,
                   "lowFloor": 99,
                   "highFloor": 159,
                   "bestFloor": 199,
@@ -1488,18 +1478,28 @@
                   "samples": 1000
                 },
                 {
-                  "fromFloor": 100,
-                  "meanFloor": 129.2,
-                  "medianFloor": 128,
+                  "fromFloor": 75,
+                  "meanFloor": 127.9,
+                  "medianFloor": 126,
                   "lowFloor": 99,
                   "highFloor": 159,
-                  "bestFloor": 202,
+                  "bestFloor": 209,
+                  "stdDev": 22.3,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 100,
+                  "meanFloor": 128.1,
+                  "medianFloor": 125.5,
+                  "lowFloor": 99,
+                  "highFloor": 159,
+                  "bestFloor": 213,
                   "stdDev": 22.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 158.2,
+                  "meanFloor": 158.1,
                   "medianFloor": 156,
                   "lowFloor": 149,
                   "highFloor": 171,
@@ -1521,18 +1521,18 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 117.5,
-                "mean": 120.65,
+                "median": 114,
+                "mean": 120.13,
                 "low": 99
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 91.4,
+              "retentionPct": 89.4,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
                   "meanFloor": 117.3,
-                  "medianFloor": 110,
+                  "medianFloor": 110.5,
                   "lowFloor": 99,
                   "highFloor": 145,
                   "bestFloor": 191,
@@ -1544,24 +1544,24 @@
                   "meanFloor": 117.6,
                   "medianFloor": 112,
                   "lowFloor": 99,
-                  "highFloor": 149,
+                  "highFloor": 148,
                   "bestFloor": 172,
                   "stdDev": 17.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 117.1,
+                  "meanFloor": 117,
                   "medianFloor": 111,
                   "lowFloor": 99,
                   "highFloor": 139,
                   "bestFloor": 181,
-                  "stdDev": 16.6,
+                  "stdDev": 16.5,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 117.6,
+                  "meanFloor": 117.5,
                   "medianFloor": 113,
                   "lowFloor": 99,
                   "highFloor": 142,
@@ -1571,17 +1571,17 @@
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 117.5,
+                  "meanFloor": 117.4,
                   "medianFloor": 111,
                   "lowFloor": 99,
                   "highFloor": 144,
                   "bestFloor": 188,
-                  "stdDev": 17.3,
+                  "stdDev": 17.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 154.6,
+                  "meanFloor": 154.5,
                   "medianFloor": 150,
                   "lowFloor": 149,
                   "highFloor": 164,
@@ -1609,9 +1609,9 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 169,
-                "mean": 168.59,
-                "low": 124
+                "median": 159,
+                "mean": 160.07,
+                "low": 114
               },
               "overlapWithPrimary": 0,
               "retentionPct": 100,
@@ -1619,62 +1619,62 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 166.2,
-                  "medianFloor": 168.5,
-                  "lowFloor": 125,
-                  "highFloor": 203,
-                  "bestFloor": 249,
-                  "stdDev": 28.7,
+                  "meanFloor": 156.9,
+                  "medianFloor": 158,
+                  "lowFloor": 113,
+                  "highFloor": 199,
+                  "bestFloor": 244,
+                  "stdDev": 30.8,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 165.6,
-                  "medianFloor": 164.5,
-                  "lowFloor": 125,
-                  "highFloor": 204,
+                  "meanFloor": 157,
+                  "medianFloor": 157,
+                  "lowFloor": 112,
+                  "highFloor": 199,
                   "bestFloor": 249,
-                  "stdDev": 29.3,
+                  "stdDev": 31.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 165.5,
-                  "medianFloor": 167,
-                  "lowFloor": 121,
-                  "highFloor": 205,
+                  "meanFloor": 156.6,
+                  "medianFloor": 158,
+                  "lowFloor": 112,
+                  "highFloor": 200,
                   "bestFloor": 244,
-                  "stdDev": 29.9,
+                  "stdDev": 31.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 166.6,
-                  "medianFloor": 168,
-                  "lowFloor": 125,
-                  "highFloor": 205,
-                  "bestFloor": 259,
-                  "stdDev": 30,
+                  "meanFloor": 158.3,
+                  "medianFloor": 159,
+                  "lowFloor": 113,
+                  "highFloor": 199,
+                  "bestFloor": 247,
+                  "stdDev": 31.7,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 166.5,
-                  "medianFloor": 166,
-                  "lowFloor": 125,
-                  "highFloor": 204,
-                  "bestFloor": 249,
-                  "stdDev": 28.6,
+                  "meanFloor": 157.3,
+                  "medianFloor": 159,
+                  "lowFloor": 114,
+                  "highFloor": 199,
+                  "bestFloor": 239,
+                  "stdDev": 31.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 177.1,
-                  "medianFloor": 172,
+                  "meanFloor": 176.4,
+                  "medianFloor": 169,
                   "lowFloor": 149,
                   "highFloor": 209,
-                  "bestFloor": 265,
-                  "stdDev": 22.2,
+                  "bestFloor": 249,
+                  "stdDev": 22,
                   "samples": 1000
                 }
               ]
@@ -1682,81 +1682,81 @@
             {
               "slot": 2,
               "teamIds": [
-                534,
-                693,
-                74451
+                74451,
+                134,
+                693
               ],
               "candidateSources": [
-                "maxPushNonLegendNoFarmMegaTeams"
+                "pushNonLegendTeams"
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 149,
-                "mean": 146.44,
-                "low": 111
+                "median": 148.5,
+                "mean": 140.98,
+                "low": 103
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 88.2,
+              "retentionPct": 93.4,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 142.1,
-                  "medianFloor": 149,
+                  "meanFloor": 139,
+                  "medianFloor": 139,
                   "lowFloor": 109,
-                  "highFloor": 173,
-                  "bestFloor": 229,
-                  "stdDev": 24.8,
+                  "highFloor": 178,
+                  "bestFloor": 223,
+                  "stdDev": 27.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 142.4,
-                  "medianFloor": 149,
+                  "meanFloor": 138.8,
+                  "medianFloor": 139,
                   "lowFloor": 109,
-                  "highFloor": 170,
-                  "bestFloor": 219,
-                  "stdDev": 24.4,
+                  "highFloor": 178,
+                  "bestFloor": 231,
+                  "stdDev": 27.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 142.8,
-                  "medianFloor": 148,
+                  "meanFloor": 140.5,
+                  "medianFloor": 139,
                   "lowFloor": 109,
                   "highFloor": 179,
-                  "bestFloor": 209,
-                  "stdDev": 24.9,
+                  "bestFloor": 220,
+                  "stdDev": 27.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 142.3,
-                  "medianFloor": 145.5,
+                  "meanFloor": 138.7,
+                  "medianFloor": 139,
                   "lowFloor": 109,
-                  "highFloor": 176,
-                  "bestFloor": 225,
-                  "stdDev": 25.1,
+                  "highFloor": 174,
+                  "bestFloor": 238,
+                  "stdDev": 26.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 142.2,
-                  "medianFloor": 149,
+                  "meanFloor": 139.1,
+                  "medianFloor": 139,
                   "lowFloor": 109,
-                  "highFloor": 173,
-                  "bestFloor": 219,
-                  "stdDev": 24.8,
+                  "highFloor": 179,
+                  "bestFloor": 236,
+                  "stdDev": 26.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 162.5,
+                  "meanFloor": 164.5,
                   "medianFloor": 159,
                   "lowFloor": 149,
-                  "highFloor": 184,
-                  "bestFloor": 221,
-                  "stdDev": 15.1,
+                  "highFloor": 189,
+                  "bestFloor": 230,
+                  "stdDev": 16.2,
                   "samples": 1000
                 }
               ]
@@ -1780,8 +1780,8 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 209,
-                "mean": 217.38,
-                "low": 184
+                "mean": 209.87,
+                "low": 166
               },
               "overlapWithPrimary": 0,
               "retentionPct": 100,
@@ -1789,62 +1789,62 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 214.7,
-                  "medianFloor": 210,
-                  "lowFloor": 171,
-                  "highFloor": 255,
-                  "bestFloor": 285,
-                  "stdDev": 30.4,
+                  "meanFloor": 206.1,
+                  "medianFloor": 209,
+                  "lowFloor": 159,
+                  "highFloor": 249,
+                  "bestFloor": 299,
+                  "stdDev": 33.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 213.9,
-                  "medianFloor": 212.5,
-                  "lowFloor": 170,
-                  "highFloor": 253,
-                  "bestFloor": 285,
-                  "stdDev": 30.6,
+                  "meanFloor": 204.7,
+                  "medianFloor": 208,
+                  "lowFloor": 159,
+                  "highFloor": 249,
+                  "bestFloor": 279,
+                  "stdDev": 33.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 214.7,
-                  "medianFloor": 209,
-                  "lowFloor": 173,
-                  "highFloor": 251,
+                  "meanFloor": 205.2,
+                  "medianFloor": 207,
+                  "lowFloor": 159,
+                  "highFloor": 249,
                   "bestFloor": 293,
-                  "stdDev": 29.6,
+                  "stdDev": 33,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 215.5,
-                  "medianFloor": 212.5,
-                  "lowFloor": 171,
-                  "highFloor": 258,
-                  "bestFloor": 299,
-                  "stdDev": 31.5,
+                  "meanFloor": 206.1,
+                  "medianFloor": 205.5,
+                  "lowFloor": 159,
+                  "highFloor": 250,
+                  "bestFloor": 280,
+                  "stdDev": 33,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 214,
+                  "meanFloor": 206.3,
                   "medianFloor": 209,
-                  "lowFloor": 170,
-                  "highFloor": 253,
+                  "lowFloor": 161,
+                  "highFloor": 249,
                   "bestFloor": 307,
-                  "stdDev": 30.8,
+                  "stdDev": 32.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 214,
-                  "medianFloor": 209.5,
-                  "lowFloor": 172,
-                  "highFloor": 252,
-                  "bestFloor": 285,
-                  "stdDev": 29.4,
+                  "meanFloor": 204.2,
+                  "medianFloor": 205.5,
+                  "lowFloor": 159,
+                  "highFloor": 249,
+                  "bestFloor": 279,
+                  "stdDev": 31.8,
                   "samples": 1000
                 }
               ]
@@ -1852,81 +1852,81 @@
             {
               "slot": 2,
               "teamIds": [
-                134,
                 534,
-                71301
+                74451,
+                693
               ],
               "candidateSources": [
-                "maxPushNonLegendTeams"
+                "pushNonLegendNoFarmMegaTeams"
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 199,
-                "mean": 195.32,
-                "low": 162
+                "median": 196.5,
+                "mean": 193.23,
+                "low": 151
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 95.2,
+              "retentionPct": 94,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 192.8,
-                  "medianFloor": 199,
-                  "lowFloor": 159,
-                  "highFloor": 222,
-                  "bestFloor": 255,
-                  "stdDev": 24.3,
+                  "meanFloor": 185.3,
+                  "medianFloor": 183,
+                  "lowFloor": 149,
+                  "highFloor": 220,
+                  "bestFloor": 261,
+                  "stdDev": 28.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 193.3,
-                  "medianFloor": 199,
-                  "lowFloor": 157,
+                  "meanFloor": 186.3,
+                  "medianFloor": 189,
+                  "lowFloor": 149,
                   "highFloor": 221,
-                  "bestFloor": 259,
-                  "stdDev": 24.8,
+                  "bestFloor": 265,
+                  "stdDev": 28.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 192.1,
-                  "medianFloor": 199,
-                  "lowFloor": 159,
-                  "highFloor": 220,
-                  "bestFloor": 259,
-                  "stdDev": 24.1,
+                  "meanFloor": 184.5,
+                  "medianFloor": 183,
+                  "lowFloor": 149,
+                  "highFloor": 219,
+                  "bestFloor": 273,
+                  "stdDev": 28.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 193,
-                  "medianFloor": 199,
-                  "lowFloor": 159,
-                  "highFloor": 222,
-                  "bestFloor": 259,
-                  "stdDev": 24.2,
+                  "meanFloor": 187,
+                  "medianFloor": 189,
+                  "lowFloor": 151,
+                  "highFloor": 221,
+                  "bestFloor": 270,
+                  "stdDev": 27.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 191.9,
-                  "medianFloor": 199,
-                  "lowFloor": 157,
-                  "highFloor": 219,
+                  "meanFloor": 185.9,
+                  "medianFloor": 189,
+                  "lowFloor": 149,
+                  "highFloor": 224,
                   "bestFloor": 269,
-                  "stdDev": 23.9,
+                  "stdDev": 28.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 193.4,
-                  "medianFloor": 199,
-                  "lowFloor": 161,
-                  "highFloor": 220,
-                  "bestFloor": 262,
-                  "stdDev": 22.9,
+                  "meanFloor": 188.2,
+                  "medianFloor": 189,
+                  "lowFloor": 152,
+                  "highFloor": 227,
+                  "bestFloor": 270,
+                  "stdDev": 27.7,
                   "samples": 1000
                 }
               ]
@@ -1949,9 +1949,9 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 259,
-                "mean": 257.64,
-                "low": 212
+                "median": 249,
+                "mean": 250.2,
+                "low": 202
               },
               "overlapWithPrimary": 0,
               "retentionPct": 100,
@@ -1959,62 +1959,62 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 262.7,
-                  "medianFloor": 264.5,
-                  "lowFloor": 224,
-                  "highFloor": 298,
+                  "meanFloor": 254,
+                  "medianFloor": 259,
+                  "lowFloor": 210,
+                  "highFloor": 295,
                   "bestFloor": 341,
-                  "stdDev": 26.4,
+                  "stdDev": 29.5,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 262,
-                  "medianFloor": 259,
-                  "lowFloor": 223,
-                  "highFloor": 298,
+                  "meanFloor": 253.7,
+                  "medianFloor": 256,
+                  "lowFloor": 209,
+                  "highFloor": 294,
                   "bestFloor": 325,
-                  "stdDev": 26.2,
+                  "stdDev": 29.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 261.7,
-                  "medianFloor": 260,
-                  "lowFloor": 224,
-                  "highFloor": 295,
+                  "meanFloor": 254.1,
+                  "medianFloor": 259,
+                  "lowFloor": 209,
+                  "highFloor": 289,
                   "bestFloor": 321,
-                  "stdDev": 25.7,
+                  "stdDev": 29.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 261.9,
-                  "medianFloor": 263,
-                  "lowFloor": 224,
-                  "highFloor": 296,
-                  "bestFloor": 327,
-                  "stdDev": 25.9,
+                  "meanFloor": 254.6,
+                  "medianFloor": 259,
+                  "lowFloor": 211,
+                  "highFloor": 293,
+                  "bestFloor": 324,
+                  "stdDev": 28.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 261.4,
-                  "medianFloor": 261.5,
-                  "lowFloor": 219,
-                  "highFloor": 299,
+                  "meanFloor": 253.6,
+                  "medianFloor": 255,
+                  "lowFloor": 209,
+                  "highFloor": 295,
                   "bestFloor": 338,
-                  "stdDev": 27.8,
+                  "stdDev": 30.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 261.8,
-                  "medianFloor": 264,
-                  "lowFloor": 222,
-                  "highFloor": 296,
-                  "bestFloor": 319,
-                  "stdDev": 26.6,
+                  "meanFloor": 255.1,
+                  "medianFloor": 259,
+                  "lowFloor": 210,
+                  "highFloor": 294,
+                  "bestFloor": 318,
+                  "stdDev": 28.9,
                   "samples": 1000
                 }
               ]
@@ -2031,72 +2031,72 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 249,
-                "mean": 243.5,
-                "low": 203
+                "median": 248.5,
+                "mean": 238.55,
+                "low": 199
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 96.1,
+              "retentionPct": 99.8,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 242.6,
-                  "medianFloor": 249,
-                  "lowFloor": 205,
-                  "highFloor": 271,
-                  "bestFloor": 308,
-                  "stdDev": 24.5,
+                  "meanFloor": 237.2,
+                  "medianFloor": 239.5,
+                  "lowFloor": 199,
+                  "highFloor": 269,
+                  "bestFloor": 301,
+                  "stdDev": 26.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 241.9,
-                  "medianFloor": 249,
-                  "lowFloor": 209,
+                  "meanFloor": 236.5,
+                  "medianFloor": 239,
+                  "lowFloor": 199,
                   "highFloor": 269,
-                  "bestFloor": 299,
-                  "stdDev": 23.6,
+                  "bestFloor": 310,
+                  "stdDev": 26.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 241,
-                  "medianFloor": 249,
-                  "lowFloor": 204,
-                  "highFloor": 270,
+                  "meanFloor": 235.8,
+                  "medianFloor": 239,
+                  "lowFloor": 199,
+                  "highFloor": 269,
                   "bestFloor": 309,
-                  "stdDev": 25,
+                  "stdDev": 27.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 242.1,
-                  "medianFloor": 249,
-                  "lowFloor": 208,
-                  "highFloor": 270,
-                  "bestFloor": 308,
-                  "stdDev": 23.8,
+                  "meanFloor": 235.9,
+                  "medianFloor": 239,
+                  "lowFloor": 199,
+                  "highFloor": 269,
+                  "bestFloor": 310,
+                  "stdDev": 26.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 242.5,
-                  "medianFloor": 249,
-                  "lowFloor": 209,
+                  "meanFloor": 236,
+                  "medianFloor": 239.5,
+                  "lowFloor": 199,
                   "highFloor": 269,
-                  "bestFloor": 313,
-                  "stdDev": 23.4,
+                  "bestFloor": 300,
+                  "stdDev": 26.5,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 242.4,
-                  "medianFloor": 249,
-                  "lowFloor": 204,
-                  "highFloor": 271,
-                  "bestFloor": 308,
-                  "stdDev": 24.7,
+                  "meanFloor": 235.9,
+                  "medianFloor": 239,
+                  "lowFloor": 199,
+                  "highFloor": 269,
+                  "bestFloor": 306,
+                  "stdDev": 27.1,
                   "samples": 1000
                 }
               ]
@@ -2126,8 +2126,8 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 104.5,
-                "mean": 105.71,
+                "median": 104,
+                "mean": 105.46,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -2136,11 +2136,11 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 105,
+                  "meanFloor": 104.9,
                   "medianFloor": 102,
                   "lowFloor": 99,
                   "highFloor": 115,
-                  "bestFloor": 145,
+                  "bestFloor": 143,
                   "stdDev": 7.8,
                   "samples": 1000
                 },
@@ -2151,7 +2151,7 @@
                   "lowFloor": 99,
                   "highFloor": 115,
                   "bestFloor": 149,
-                  "stdDev": 7.3,
+                  "stdDev": 7.4,
                   "samples": 1000
                 },
                 {
@@ -2209,11 +2209,11 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 99,
-                "mean": 102.14,
+                "mean": 102.03,
                 "low": 98
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 94.7,
+              "retentionPct": 95.2,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
@@ -2223,7 +2223,7 @@
                   "lowFloor": 97,
                   "highFloor": 109,
                   "bestFloor": 129,
-                  "stdDev": 5.9,
+                  "stdDev": 6,
                   "samples": 1000
                 },
                 {
@@ -2297,7 +2297,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 109,
-                "mean": 114.93,
+                "mean": 114.61,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -2311,12 +2311,12 @@
                   "lowFloor": 99,
                   "highFloor": 139,
                   "bestFloor": 169,
-                  "stdDev": 14.8,
+                  "stdDev": 14.7,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 114.4,
+                  "meanFloor": 114.5,
                   "medianFloor": 109,
                   "lowFloor": 99,
                   "highFloor": 136,
@@ -2326,7 +2326,7 @@
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 114.8,
+                  "meanFloor": 114.9,
                   "medianFloor": 109,
                   "lowFloor": 99,
                   "highFloor": 139,
@@ -2466,8 +2466,8 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 141,
-                "mean": 141.75,
+                "median": 140,
+                "mean": 140.22,
                 "low": 109
               },
               "overlapWithPrimary": 0,
@@ -2476,7 +2476,7 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 139.9,
+                  "meanFloor": 140.1,
                   "medianFloor": 141,
                   "lowFloor": 109,
                   "highFloor": 171,
@@ -2491,7 +2491,7 @@
                   "lowFloor": 109,
                   "highFloor": 175,
                   "bestFloor": 232,
-                  "stdDev": 25.1,
+                  "stdDev": 25.2,
                   "samples": 1000
                 },
                 {
@@ -2553,7 +2553,7 @@
                 "low": 99
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 81.2,
+              "retentionPct": 81.8,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
@@ -2636,8 +2636,8 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 175.5,
-                "mean": 180.53,
+                "median": 173.5,
+                "mean": 180.35,
                 "low": 150
               },
               "overlapWithPrimary": 0,
@@ -2646,12 +2646,12 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 185.3,
-                  "medianFloor": 185.5,
+                  "meanFloor": 185.1,
+                  "medianFloor": 185,
                   "lowFloor": 149,
-                  "highFloor": 221,
+                  "highFloor": 220,
                   "bestFloor": 260,
-                  "stdDev": 28.5,
+                  "stdDev": 28.6,
                   "samples": 1000
                 },
                 {
@@ -2661,7 +2661,7 @@
                   "lowFloor": 150,
                   "highFloor": 219,
                   "bestFloor": 259,
-                  "stdDev": 27.8,
+                  "stdDev": 27.6,
                   "samples": 1000
                 },
                 {
@@ -2719,21 +2719,21 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 149,
-                "mean": 150.65,
-                "low": 109
+                "mean": 150.82,
+                "low": 111
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 84.9,
+              "retentionPct": 85.9,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 150.6,
+                  "meanFloor": 150.2,
                   "medianFloor": 149,
                   "lowFloor": 119,
-                  "highFloor": 182,
+                  "highFloor": 181,
                   "bestFloor": 229,
-                  "stdDev": 24.6,
+                  "stdDev": 24.5,
                   "samples": 1000
                 },
                 {
@@ -2806,8 +2806,8 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 237.5,
-                "mean": 235.29,
+                "median": 238.5,
+                "mean": 236.31,
                 "low": 200
               },
               "overlapWithPrimary": 0,
@@ -2817,11 +2817,11 @@
                 {
                   "fromFloor": 1,
                   "meanFloor": 238.8,
-                  "medianFloor": 244,
+                  "medianFloor": 243,
                   "lowFloor": 200,
                   "highFloor": 274,
                   "bestFloor": 309,
-                  "stdDev": 27.9,
+                  "stdDev": 28.2,
                   "samples": 1000
                 },
                 {
@@ -2889,19 +2889,19 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 199,
-                "mean": 201.09,
+                "mean": 201.03,
                 "low": 167
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 83.8,
+              "retentionPct": 83.4,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 199.3,
+                  "meanFloor": 199.4,
                   "medianFloor": 199,
-                  "lowFloor": 159,
-                  "highFloor": 233,
+                  "lowFloor": 160,
+                  "highFloor": 234,
                   "bestFloor": 283,
                   "stdDev": 27.4,
                   "samples": 1000
@@ -2976,8 +2976,8 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 280.5,
-                "mean": 283.56,
+                "median": 281,
+                "mean": 284.36,
                 "low": 251
               },
               "overlapWithPrimary": 0,
@@ -2986,22 +2986,22 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 282,
+                  "meanFloor": 282.2,
                   "medianFloor": 283,
                   "lowFloor": 251,
                   "highFloor": 310,
                   "bestFloor": 348,
-                  "stdDev": 23.2,
+                  "stdDev": 23,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 284,
-                  "medianFloor": 285,
-                  "lowFloor": 254,
+                  "meanFloor": 284.2,
+                  "medianFloor": 286,
+                  "lowFloor": 255,
                   "highFloor": 312,
                   "bestFloor": 349,
-                  "stdDev": 23.2,
+                  "stdDev": 23.1,
                   "samples": 1000
                 },
                 {
@@ -3063,7 +3063,7 @@
                 "low": 211
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 88.8,
+              "retentionPct": 88.6,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
@@ -3144,17 +3144,18 @@
             {
               "slot": 1,
               "teamIds": [
-                72481,
-                445,
-                500
+                248,
+                376,
+                72481
               ],
               "candidateSources": [
-                "nonLegendTeams"
+                "maxPushNonLegendNoFarmMegaTeams",
+                "maxPushNonLegendTeams"
               ],
               "screeningRuns": 100,
               "screening": {
                 "median": 101,
-                "mean": 104.32,
+                "mean": 103.71,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -3163,52 +3164,52 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 104.5,
-                  "medianFloor": 101,
+                  "meanFloor": 102.7,
+                  "medianFloor": 100,
                   "lowFloor": 99,
-                  "highFloor": 114,
-                  "bestFloor": 142,
-                  "stdDev": 7.2,
+                  "highFloor": 109,
+                  "bestFloor": 134,
+                  "stdDev": 5.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 104.7,
-                  "medianFloor": 102,
+                  "meanFloor": 102.6,
+                  "medianFloor": 100,
                   "lowFloor": 99,
-                  "highFloor": 115,
-                  "bestFloor": 151,
-                  "stdDev": 7.3,
+                  "highFloor": 109,
+                  "bestFloor": 132,
+                  "stdDev": 5.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 104.5,
-                  "medianFloor": 101,
+                  "meanFloor": 102.7,
+                  "medianFloor": 100,
                   "lowFloor": 99,
-                  "highFloor": 113,
-                  "bestFloor": 149,
-                  "stdDev": 7.2,
+                  "highFloor": 109,
+                  "bestFloor": 129,
+                  "stdDev": 5.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 104.4,
-                  "medianFloor": 101,
+                  "meanFloor": 102.8,
+                  "medianFloor": 100,
                   "lowFloor": 99,
-                  "highFloor": 114,
-                  "bestFloor": 143,
-                  "stdDev": 6.9,
+                  "highFloor": 109,
+                  "bestFloor": 139,
+                  "stdDev": 5.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 105.3,
-                  "medianFloor": 103,
+                  "meanFloor": 103.4,
+                  "medianFloor": 101,
                   "lowFloor": 99,
-                  "highFloor": 116,
-                  "bestFloor": 143,
-                  "stdDev": 7.5,
+                  "highFloor": 110,
+                  "bestFloor": 133,
+                  "stdDev": 5.6,
                   "samples": 1000
                 },
                 {
@@ -3216,9 +3217,9 @@
                   "meanFloor": 150.3,
                   "medianFloor": 149,
                   "lowFloor": 149,
-                  "highFloor": 154,
-                  "bestFloor": 168,
-                  "stdDev": 2.9,
+                  "highFloor": 153,
+                  "bestFloor": 166,
+                  "stdDev": 2.7,
                   "samples": 1000
                 }
               ]
@@ -3226,81 +3227,82 @@
             {
               "slot": 2,
               "teamIds": [
-                71301,
-                248,
-                289
+                71151,
+                500,
+                530
               ],
               "candidateSources": [
-                "nonLegendTeams"
+                "pushNonLegendNoFarmMegaTeams",
+                "pushNonLegendTeams"
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 100,
-                "mean": 102.19,
-                "low": 99
+                "median": 99,
+                "mean": 99.64,
+                "low": 97
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 99,
+              "retentionPct": 98,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 102.9,
-                  "medianFloor": 100,
-                  "lowFloor": 99,
-                  "highFloor": 110,
-                  "bestFloor": 131,
-                  "stdDev": 5.9,
+                  "meanFloor": 99.6,
+                  "medianFloor": 99,
+                  "lowFloor": 97,
+                  "highFloor": 102,
+                  "bestFloor": 121,
+                  "stdDev": 3.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 103.2,
-                  "medianFloor": 100,
-                  "lowFloor": 99,
-                  "highFloor": 110,
-                  "bestFloor": 149,
-                  "stdDev": 6.3,
+                  "meanFloor": 99.5,
+                  "medianFloor": 99,
+                  "lowFloor": 97,
+                  "highFloor": 102,
+                  "bestFloor": 115,
+                  "stdDev": 2.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 103.1,
-                  "medianFloor": 100,
-                  "lowFloor": 99,
-                  "highFloor": 111,
-                  "bestFloor": 133,
-                  "stdDev": 6.2,
+                  "meanFloor": 99.5,
+                  "medianFloor": 99,
+                  "lowFloor": 97,
+                  "highFloor": 103,
+                  "bestFloor": 116,
+                  "stdDev": 3.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 102.9,
-                  "medianFloor": 100,
-                  "lowFloor": 99,
-                  "highFloor": 110,
-                  "bestFloor": 131,
-                  "stdDev": 6,
+                  "meanFloor": 99.4,
+                  "medianFloor": 99,
+                  "lowFloor": 97,
+                  "highFloor": 101,
+                  "bestFloor": 119,
+                  "stdDev": 3.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 103.5,
-                  "medianFloor": 101,
+                  "meanFloor": 100.1,
+                  "medianFloor": 99,
                   "lowFloor": 99,
-                  "highFloor": 111,
-                  "bestFloor": 134,
-                  "stdDev": 5.9,
+                  "highFloor": 103,
+                  "bestFloor": 119,
+                  "stdDev": 2.8,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 150,
+                  "meanFloor": 149.1,
                   "medianFloor": 149,
                   "lowFloor": 149,
-                  "highFloor": 152,
-                  "bestFloor": 169,
-                  "stdDev": 2.6,
+                  "highFloor": 149,
+                  "bestFloor": 156,
+                  "stdDev": 0.5,
                   "samples": 1000
                 }
               ]
@@ -3325,7 +3327,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 109,
-                "mean": 114.13,
+                "mean": 114.28,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -3334,12 +3336,12 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 113.5,
+                  "meanFloor": 113.6,
                   "medianFloor": 109,
                   "lowFloor": 99,
-                  "highFloor": 131,
+                  "highFloor": 132,
                   "bestFloor": 169,
-                  "stdDev": 13,
+                  "stdDev": 13.1,
                   "samples": 1000
                 },
                 {
@@ -3374,7 +3376,7 @@
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 113.4,
+                  "meanFloor": 113.3,
                   "medianFloor": 109,
                   "lowFloor": 99,
                   "highFloor": 129,
@@ -3406,12 +3408,12 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 108.5,
-                "mean": 109.88,
+                "median": 109,
+                "mean": 109.7,
                 "low": 99
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 99.5,
+              "retentionPct": 100,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
@@ -3420,7 +3422,7 @@
                   "medianFloor": 109,
                   "lowFloor": 99,
                   "highFloor": 126,
-                  "bestFloor": 169,
+                  "bestFloor": 165,
                   "stdDev": 11.7,
                   "samples": 1000
                 },
@@ -3496,7 +3498,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 146.5,
-                "mean": 143.16,
+                "mean": 143.23,
                 "low": 111
               },
               "overlapWithPrimary": 0,
@@ -3515,12 +3517,12 @@
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 140.8,
+                  "meanFloor": 140.6,
                   "medianFloor": 142,
                   "lowFloor": 110,
                   "highFloor": 169,
                   "bestFloor": 199,
-                  "stdDev": 22.3,
+                  "stdDev": 22.2,
                   "samples": 1000
                 },
                 {
@@ -3530,7 +3532,7 @@
                   "lowFloor": 109,
                   "highFloor": 169,
                   "bestFloor": 211,
-                  "stdDev": 22.2,
+                  "stdDev": 22.3,
                   "samples": 1000
                 },
                 {
@@ -3540,13 +3542,13 @@
                   "lowFloor": 109,
                   "highFloor": 168,
                   "bestFloor": 199,
-                  "stdDev": 22.1,
+                  "stdDev": 22.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 140.7,
-                  "medianFloor": 143.5,
+                  "meanFloor": 140.6,
+                  "medianFloor": 143,
                   "lowFloor": 109,
                   "highFloor": 169,
                   "bestFloor": 206,
@@ -3577,17 +3579,17 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 117,
-                "mean": 118.42,
+                "median": 115,
+                "mean": 118.23,
                 "low": 100
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 79.9,
+              "retentionPct": 78.5,
               "selectionReason": "best-zero-overlap-alternative-below-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 121.6,
+                  "meanFloor": 121.7,
                   "medianFloor": 119,
                   "lowFloor": 100,
                   "highFloor": 149,
@@ -3667,7 +3669,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 185,
-                "mean": 180.48,
+                "mean": 180.65,
                 "low": 149
               },
               "overlapWithPrimary": 0,
@@ -3676,7 +3678,7 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 178.9,
+                  "meanFloor": 178.7,
                   "medianFloor": 179,
                   "lowFloor": 148,
                   "highFloor": 213,
@@ -3686,42 +3688,42 @@
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 178.4,
+                  "meanFloor": 178.1,
                   "medianFloor": 179,
                   "lowFloor": 146,
                   "highFloor": 212,
                   "bestFloor": 252,
-                  "stdDev": 27.8,
+                  "stdDev": 27.7,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 178.9,
+                  "meanFloor": 179,
                   "medianFloor": 179,
                   "lowFloor": 147,
                   "highFloor": 219,
                   "bestFloor": 254,
-                  "stdDev": 29,
+                  "stdDev": 28.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 177.9,
-                  "medianFloor": 178,
-                  "lowFloor": 145,
+                  "meanFloor": 177.8,
+                  "medianFloor": 177.5,
+                  "lowFloor": 144,
                   "highFloor": 212,
                   "bestFloor": 256,
-                  "stdDev": 28.2,
+                  "stdDev": 28.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 179.5,
-                  "medianFloor": 180,
+                  "meanFloor": 179.4,
+                  "medianFloor": 179.5,
                   "lowFloor": 147,
                   "highFloor": 212,
                   "bestFloor": 249,
-                  "stdDev": 27.7,
+                  "stdDev": 27.8,
                   "samples": 1000
                 },
                 {
@@ -3729,7 +3731,7 @@
                   "meanFloor": 185.9,
                   "medianFloor": 185,
                   "lowFloor": 155,
-                  "highFloor": 217,
+                  "highFloor": 216,
                   "bestFloor": 266,
                   "stdDev": 23.8,
                   "samples": 1000
@@ -3838,7 +3840,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 221.5,
-                "mean": 219.81,
+                "mean": 219.78,
                 "low": 178
               },
               "overlapWithPrimary": 0,
@@ -3847,39 +3849,39 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 219.6,
+                  "meanFloor": 219.7,
                   "medianFloor": 219,
                   "lowFloor": 177,
                   "highFloor": 259,
-                  "bestFloor": 294,
-                  "stdDev": 30.9,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 25,
-                  "meanFloor": 218.2,
-                  "medianFloor": 219,
-                  "lowFloor": 175,
-                  "highFloor": 259,
-                  "bestFloor": 295,
-                  "stdDev": 30.9,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 50,
-                  "meanFloor": 218,
-                  "medianFloor": 219,
-                  "lowFloor": 177,
-                  "highFloor": 258,
                   "bestFloor": 294,
                   "stdDev": 30.7,
                   "samples": 1000
                 },
                 {
+                  "fromFloor": 25,
+                  "meanFloor": 218,
+                  "medianFloor": 219,
+                  "lowFloor": 175,
+                  "highFloor": 258,
+                  "bestFloor": 295,
+                  "stdDev": 31,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 50,
+                  "meanFloor": 217.9,
+                  "medianFloor": 219,
+                  "lowFloor": 177,
+                  "highFloor": 258,
+                  "bestFloor": 294,
+                  "stdDev": 30.6,
+                  "samples": 1000
+                },
+                {
                   "fromFloor": 75,
-                  "meanFloor": 221.3,
+                  "meanFloor": 221.2,
                   "medianFloor": 220,
-                  "lowFloor": 179,
+                  "lowFloor": 178,
                   "highFloor": 259,
                   "bestFloor": 299,
                   "stdDev": 31.5,
@@ -3887,7 +3889,7 @@
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 220.2,
+                  "meanFloor": 220.3,
                   "medianFloor": 219,
                   "lowFloor": 183,
                   "highFloor": 259,
@@ -3897,12 +3899,12 @@
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 219.9,
+                  "meanFloor": 219.6,
                   "medianFloor": 219,
-                  "lowFloor": 176,
+                  "lowFloor": 175,
                   "highFloor": 258,
                   "bestFloor": 289,
-                  "stdDev": 29.5,
+                  "stdDev": 29.6,
                   "samples": 1000
                 }
               ]
@@ -3919,32 +3921,32 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 176,
-                "mean": 175.99,
+                "median": 174,
+                "mean": 175.33,
                 "low": 137
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 79.5,
+              "retentionPct": 78.6,
               "selectionReason": "best-zero-overlap-alternative-below-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 179.5,
-                  "medianFloor": 176,
+                  "meanFloor": 179.8,
+                  "medianFloor": 177,
                   "lowFloor": 142,
-                  "highFloor": 220,
+                  "highFloor": 221,
                   "bestFloor": 272,
-                  "stdDev": 31.9,
+                  "stdDev": 31.7,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
                   "meanFloor": 178.5,
-                  "medianFloor": 174,
-                  "lowFloor": 142,
+                  "medianFloor": 174.5,
+                  "lowFloor": 143,
                   "highFloor": 219,
                   "bestFloor": 269,
-                  "stdDev": 31.5,
+                  "stdDev": 31.4,
                   "samples": 1000
                 },
                 {
@@ -4008,9 +4010,9 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 260,
-                "mean": 259.71,
-                "low": 221
+                "median": 259,
+                "mean": 257.9,
+                "low": 215
               },
               "overlapWithPrimary": 0,
               "retentionPct": 100,
@@ -4018,49 +4020,49 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 256.4,
+                  "meanFloor": 256.2,
                   "medianFloor": 259,
                   "lowFloor": 214,
                   "highFloor": 290,
                   "bestFloor": 319,
-                  "stdDev": 28.3,
+                  "stdDev": 28.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 258.9,
+                  "meanFloor": 258.7,
                   "medianFloor": 260,
                   "lowFloor": 218,
                   "highFloor": 295,
                   "bestFloor": 319,
-                  "stdDev": 28.6,
+                  "stdDev": 28.5,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 258.7,
-                  "medianFloor": 259.5,
+                  "meanFloor": 258.6,
+                  "medianFloor": 259,
                   "lowFloor": 217,
-                  "highFloor": 295,
+                  "highFloor": 296,
                   "bestFloor": 324,
                   "stdDev": 28.7,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 257.7,
+                  "meanFloor": 257.6,
                   "medianFloor": 259,
                   "lowFloor": 215,
                   "highFloor": 295,
                   "bestFloor": 321,
-                  "stdDev": 28.1,
+                  "stdDev": 28.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 259.2,
+                  "meanFloor": 259.1,
                   "medianFloor": 261,
-                  "lowFloor": 218,
+                  "lowFloor": 217,
                   "highFloor": 294,
                   "bestFloor": 325,
                   "stdDev": 28,
@@ -4068,12 +4070,12 @@
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 258.1,
+                  "meanFloor": 257.8,
                   "medianFloor": 259,
                   "lowFloor": 214,
                   "highFloor": 293,
                   "bestFloor": 329,
-                  "stdDev": 28.4,
+                  "stdDev": 28.6,
                   "samples": 1000
                 }
               ]
@@ -4081,81 +4083,81 @@
             {
               "slot": 2,
               "teamIds": [
-                72571,
-                31,
-                626
+                71301,
+                248,
+                289
               ],
               "candidateSources": [
                 "nonLegendTeams"
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 221.5,
-                "mean": 218.96,
-                "low": 184
+                "median": 221,
+                "mean": 222.63,
+                "low": 187
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 85.2,
+              "retentionPct": 85.3,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 219,
-                  "medianFloor": 219,
-                  "lowFloor": 184,
-                  "highFloor": 253,
-                  "bestFloor": 299,
-                  "stdDev": 27.5,
+                  "meanFloor": 219.9,
+                  "medianFloor": 218.5,
+                  "lowFloor": 179,
+                  "highFloor": 259,
+                  "bestFloor": 309,
+                  "stdDev": 31.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 218.5,
+                  "meanFloor": 218.2,
                   "medianFloor": 216,
-                  "lowFloor": 178,
-                  "highFloor": 259,
-                  "bestFloor": 311,
-                  "stdDev": 30.3,
+                  "lowFloor": 174,
+                  "highFloor": 260,
+                  "bestFloor": 300,
+                  "stdDev": 31.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 219.3,
-                  "medianFloor": 220,
+                  "meanFloor": 219.5,
+                  "medianFloor": 219,
                   "lowFloor": 179,
-                  "highFloor": 258,
-                  "bestFloor": 299,
-                  "stdDev": 29.6,
+                  "highFloor": 259,
+                  "bestFloor": 314,
+                  "stdDev": 31.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 219,
+                  "meanFloor": 219.9,
                   "medianFloor": 219,
-                  "lowFloor": 179,
-                  "highFloor": 256,
-                  "bestFloor": 289,
-                  "stdDev": 29,
+                  "lowFloor": 178,
+                  "highFloor": 260,
+                  "bestFloor": 306,
+                  "stdDev": 31.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 219.6,
-                  "medianFloor": 219.5,
-                  "lowFloor": 179,
-                  "highFloor": 257,
-                  "bestFloor": 292,
-                  "stdDev": 29.5,
+                  "meanFloor": 219.7,
+                  "medianFloor": 219,
+                  "lowFloor": 178,
+                  "highFloor": 259,
+                  "bestFloor": 305,
+                  "stdDev": 31.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 220,
-                  "medianFloor": 220,
+                  "meanFloor": 218.4,
+                  "medianFloor": 217,
                   "lowFloor": 178,
                   "highFloor": 259,
-                  "bestFloor": 295,
-                  "stdDev": 29.5,
+                  "bestFloor": 306,
+                  "stdDev": 30.2,
                   "samples": 1000
                 }
               ]
@@ -4186,8 +4188,8 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 99,
-                "mean": 100.41,
-                "low": 97
+                "mean": 100.55,
+                "low": 99
               },
               "overlapWithPrimary": 0,
               "retentionPct": 100,
@@ -4200,7 +4202,7 @@
                   "lowFloor": 95,
                   "highFloor": 107,
                   "bestFloor": 119,
-                  "stdDev": 4.5,
+                  "stdDev": 4.4,
                   "samples": 1000
                 },
                 {
@@ -4225,10 +4227,10 @@
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 99.9,
+                  "meanFloor": 100,
                   "medianFloor": 99,
                   "lowFloor": 97,
-                  "highFloor": 105,
+                  "highFloor": 106,
                   "bestFloor": 130,
                   "stdDev": 4.1,
                   "samples": 1000
@@ -4240,7 +4242,7 @@
                   "lowFloor": 99,
                   "highFloor": 108,
                   "bestFloor": 119,
-                  "stdDev": 3.4,
+                  "stdDev": 3.3,
                   "samples": 1000
                 },
                 {
@@ -4268,7 +4270,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 99,
-                "mean": 100.38,
+                "mean": 100.22,
                 "low": 98
               },
               "overlapWithPrimary": 0,
@@ -4279,10 +4281,10 @@
                   "fromFloor": 1,
                   "meanFloor": 99.9,
                   "medianFloor": 99,
-                  "lowFloor": 96,
+                  "lowFloor": 97,
                   "highFloor": 105,
-                  "bestFloor": 123,
-                  "stdDev": 4,
+                  "bestFloor": 125,
+                  "stdDev": 3.8,
                   "samples": 1000
                 },
                 {
@@ -4291,28 +4293,28 @@
                   "medianFloor": 99,
                   "lowFloor": 97,
                   "highFloor": 107,
-                  "bestFloor": 122,
-                  "stdDev": 4,
+                  "bestFloor": 129,
+                  "stdDev": 4.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 99.9,
+                  "meanFloor": 99.8,
                   "medianFloor": 99,
-                  "lowFloor": 97,
+                  "lowFloor": 96,
                   "highFloor": 105,
                   "bestFloor": 117,
-                  "stdDev": 3.8,
+                  "stdDev": 3.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 100,
+                  "meanFloor": 100.1,
                   "medianFloor": 99,
                   "lowFloor": 97,
                   "highFloor": 105,
                   "bestFloor": 123,
-                  "stdDev": 3.8,
+                  "stdDev": 3.9,
                   "samples": 1000
                 },
                 {
@@ -4356,7 +4358,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 104,
-                "mean": 105.86,
+                "mean": 106,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -4365,12 +4367,12 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 106.4,
+                  "meanFloor": 106.6,
                   "medianFloor": 105,
                   "lowFloor": 99,
                   "highFloor": 119,
                   "bestFloor": 149,
-                  "stdDev": 8.3,
+                  "stdDev": 8.6,
                   "samples": 1000
                 },
                 {
@@ -4428,17 +4430,17 @@
             {
               "slot": 2,
               "teamIds": [
-                70062,
                 130,
-                149
+                149,
+                73731
               ],
               "candidateSources": [
-                "nonLegendTeams"
+                "pushNonLegendTeams"
               ],
               "screeningRuns": 100,
               "screening": {
                 "median": 102,
-                "mean": 104.74,
+                "mean": 104.19,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -4447,52 +4449,52 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 104.8,
-                  "medianFloor": 102,
+                  "meanFloor": 104,
+                  "medianFloor": 101,
                   "lowFloor": 99,
-                  "highFloor": 113,
-                  "bestFloor": 153,
-                  "stdDev": 7.1,
+                  "highFloor": 112,
+                  "bestFloor": 141,
+                  "stdDev": 6.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 105.3,
-                  "medianFloor": 103,
+                  "meanFloor": 103.8,
+                  "medianFloor": 100,
                   "lowFloor": 99,
-                  "highFloor": 116,
-                  "bestFloor": 140,
-                  "stdDev": 7.6,
+                  "highFloor": 112,
+                  "bestFloor": 137,
+                  "stdDev": 6.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 104.9,
-                  "medianFloor": 102,
+                  "meanFloor": 104.2,
+                  "medianFloor": 100,
                   "lowFloor": 99,
-                  "highFloor": 116,
-                  "bestFloor": 141,
-                  "stdDev": 7.3,
+                  "highFloor": 114,
+                  "bestFloor": 140,
+                  "stdDev": 6.8,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 104.7,
-                  "medianFloor": 102,
+                  "meanFloor": 104,
+                  "medianFloor": 101,
                   "lowFloor": 99,
-                  "highFloor": 113,
-                  "bestFloor": 143,
-                  "stdDev": 7,
+                  "highFloor": 112,
+                  "bestFloor": 140,
+                  "stdDev": 6.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 105.2,
-                  "medianFloor": 103,
+                  "meanFloor": 104.3,
+                  "medianFloor": 101,
                   "lowFloor": 99,
-                  "highFloor": 115,
-                  "bestFloor": 141,
-                  "stdDev": 7.2,
+                  "highFloor": 113,
+                  "bestFloor": 149,
+                  "stdDev": 6.9,
                   "samples": 1000
                 },
                 {
@@ -4501,8 +4503,8 @@
                   "medianFloor": 149,
                   "lowFloor": 149,
                   "highFloor": 152,
-                  "bestFloor": 179,
-                  "stdDev": 2.7,
+                  "bestFloor": 167,
+                  "stdDev": 2.5,
                   "samples": 1000
                 }
               ]
@@ -4527,7 +4529,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 119,
-                "mean": 123.86,
+                "mean": 121.95,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -4536,62 +4538,62 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 120,
-                  "medianFloor": 118.5,
+                  "meanFloor": 119.2,
+                  "medianFloor": 115,
                   "lowFloor": 100,
-                  "highFloor": 149,
+                  "highFloor": 145,
                   "bestFloor": 181,
-                  "stdDev": 17,
+                  "stdDev": 16.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 121,
+                  "meanFloor": 120.1,
                   "medianFloor": 119,
                   "lowFloor": 100,
                   "highFloor": 149,
-                  "bestFloor": 174,
-                  "stdDev": 17.1,
+                  "bestFloor": 169,
+                  "stdDev": 16.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 121.4,
-                  "medianFloor": 119,
+                  "meanFloor": 119.9,
+                  "medianFloor": 118,
                   "lowFloor": 100,
-                  "highFloor": 149,
-                  "bestFloor": 179,
-                  "stdDev": 17.6,
+                  "highFloor": 146,
+                  "bestFloor": 175,
+                  "stdDev": 16.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 121.6,
+                  "meanFloor": 120.1,
                   "medianFloor": 119,
-                  "lowFloor": 100,
-                  "highFloor": 149,
-                  "bestFloor": 189,
-                  "stdDev": 16.9,
+                  "lowFloor": 101,
+                  "highFloor": 143,
+                  "bestFloor": 173,
+                  "stdDev": 15.5,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 120.3,
-                  "medianFloor": 119,
+                  "meanFloor": 119.4,
+                  "medianFloor": 117,
                   "lowFloor": 99,
-                  "highFloor": 149,
-                  "bestFloor": 179,
-                  "stdDev": 17.1,
+                  "highFloor": 147,
+                  "bestFloor": 172,
+                  "stdDev": 16.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 153.5,
+                  "meanFloor": 152.3,
                   "medianFloor": 149,
                   "lowFloor": 149,
-                  "highFloor": 161,
-                  "bestFloor": 196,
-                  "stdDev": 6.8,
+                  "highFloor": 159,
+                  "bestFloor": 179,
+                  "stdDev": 5.7,
                   "samples": 1000
                 }
               ]
@@ -4608,32 +4610,32 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 115,
-                "mean": 116.16,
+                "median": 117,
+                "mean": 117.06,
                 "low": 99
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 96.6,
+              "retentionPct": 98.3,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 117.9,
+                  "meanFloor": 117.7,
                   "medianFloor": 114,
                   "lowFloor": 99,
-                  "highFloor": 144,
-                  "bestFloor": 179,
-                  "stdDev": 17.2,
+                  "highFloor": 141,
+                  "bestFloor": 180,
+                  "stdDev": 16.8,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 117.3,
+                  "meanFloor": 117.4,
                   "medianFloor": 113,
                   "lowFloor": 99,
                   "highFloor": 141,
                   "bestFloor": 200,
-                  "stdDev": 17.1,
+                  "stdDev": 17.2,
                   "samples": 1000
                 },
                 {
@@ -4698,7 +4700,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 159,
-                "mean": 160.23,
+                "mean": 159.36,
                 "low": 129
               },
               "overlapWithPrimary": 0,
@@ -4707,62 +4709,62 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 160.1,
+                  "meanFloor": 159.2,
                   "medianFloor": 159,
                   "lowFloor": 129,
-                  "highFloor": 191,
-                  "bestFloor": 223,
-                  "stdDev": 22.8,
+                  "highFloor": 189,
+                  "bestFloor": 220,
+                  "stdDev": 22.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 160.2,
+                  "meanFloor": 159.1,
                   "medianFloor": 159,
-                  "lowFloor": 131,
-                  "highFloor": 191,
-                  "bestFloor": 232,
-                  "stdDev": 22.7,
+                  "lowFloor": 130,
+                  "highFloor": 189,
+                  "bestFloor": 229,
+                  "stdDev": 22,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 159.7,
+                  "meanFloor": 158.6,
                   "medianFloor": 159,
-                  "lowFloor": 133,
-                  "highFloor": 189,
-                  "bestFloor": 220,
-                  "stdDev": 21.4,
+                  "lowFloor": 134,
+                  "highFloor": 185,
+                  "bestFloor": 219,
+                  "stdDev": 20.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 160,
+                  "meanFloor": 159.1,
                   "medianFloor": 159,
                   "lowFloor": 131,
                   "highFloor": 189,
-                  "bestFloor": 247,
-                  "stdDev": 22.4,
+                  "bestFloor": 219,
+                  "stdDev": 21.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 161,
+                  "meanFloor": 160.5,
                   "medianFloor": 159,
                   "lowFloor": 137,
-                  "highFloor": 196,
-                  "bestFloor": 229,
-                  "stdDev": 22.5,
+                  "highFloor": 191,
+                  "bestFloor": 221,
+                  "stdDev": 21.8,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 167.8,
+                  "meanFloor": 166.4,
                   "medianFloor": 161,
                   "lowFloor": 149,
-                  "highFloor": 199,
-                  "bestFloor": 239,
-                  "stdDev": 17.8,
+                  "highFloor": 190,
+                  "bestFloor": 215,
+                  "stdDev": 16,
                   "samples": 1000
                 }
               ]
@@ -4869,7 +4871,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 209,
-                "mean": 210.31,
+                "mean": 208.48,
                 "low": 174
               },
               "overlapWithPrimary": 0,
@@ -4878,62 +4880,62 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 210.3,
+                  "meanFloor": 209.5,
                   "medianFloor": 209,
                   "lowFloor": 181,
-                  "highFloor": 240,
-                  "bestFloor": 282,
-                  "stdDev": 23.1,
+                  "highFloor": 239,
+                  "bestFloor": 270,
+                  "stdDev": 22.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 210,
+                  "meanFloor": 209.3,
                   "medianFloor": 209,
                   "lowFloor": 179,
-                  "highFloor": 240,
+                  "highFloor": 239,
                   "bestFloor": 269,
-                  "stdDev": 23.1,
+                  "stdDev": 22.5,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 210.3,
+                  "meanFloor": 209.9,
                   "medianFloor": 209,
                   "lowFloor": 182,
-                  "highFloor": 240,
+                  "highFloor": 239,
                   "bestFloor": 282,
-                  "stdDev": 22.7,
+                  "stdDev": 22,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 209.4,
+                  "meanFloor": 208.7,
                   "medianFloor": 209,
                   "lowFloor": 179,
-                  "highFloor": 241,
-                  "bestFloor": 269,
-                  "stdDev": 23.3,
+                  "highFloor": 239,
+                  "bestFloor": 267,
+                  "stdDev": 22.8,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 211.8,
+                  "meanFloor": 210.7,
                   "medianFloor": 209,
                   "lowFloor": 182,
-                  "highFloor": 242,
+                  "highFloor": 240,
                   "bestFloor": 279,
-                  "stdDev": 23.4,
+                  "stdDev": 22.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 210.4,
+                  "meanFloor": 210.3,
                   "medianFloor": 209,
                   "lowFloor": 179,
-                  "highFloor": 244,
-                  "bestFloor": 280,
-                  "stdDev": 23.8,
+                  "highFloor": 242,
+                  "bestFloor": 271,
+                  "stdDev": 23.5,
                   "samples": 1000
                 }
               ]
@@ -5040,7 +5042,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 259,
-                "mean": 258.78,
+                "mean": 258.35,
                 "low": 237
               },
               "overlapWithPrimary": 0,
@@ -5049,62 +5051,62 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 259.9,
+                  "meanFloor": 259.3,
                   "medianFloor": 259,
                   "lowFloor": 236,
-                  "highFloor": 288,
-                  "bestFloor": 312,
-                  "stdDev": 20.5,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 25,
-                  "meanFloor": 259.6,
-                  "medianFloor": 259,
-                  "lowFloor": 233,
-                  "highFloor": 289,
-                  "bestFloor": 319,
-                  "stdDev": 20.8,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 50,
-                  "meanFloor": 259.8,
-                  "medianFloor": 259,
-                  "lowFloor": 233,
-                  "highFloor": 287,
-                  "bestFloor": 313,
-                  "stdDev": 20.8,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 75,
-                  "meanFloor": 260.7,
-                  "medianFloor": 259,
-                  "lowFloor": 236,
-                  "highFloor": 288,
-                  "bestFloor": 320,
-                  "stdDev": 20.5,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 100,
-                  "meanFloor": 260.4,
-                  "medianFloor": 259,
-                  "lowFloor": 235,
-                  "highFloor": 288,
-                  "bestFloor": 312,
+                  "highFloor": 283,
+                  "bestFloor": 314,
                   "stdDev": 20.1,
                   "samples": 1000
                 },
                 {
-                  "fromFloor": 150,
-                  "meanFloor": 260.3,
+                  "fromFloor": 25,
+                  "meanFloor": 259.2,
+                  "medianFloor": 259,
+                  "lowFloor": 233,
+                  "highFloor": 286,
+                  "bestFloor": 312,
+                  "stdDev": 20.3,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 50,
+                  "meanFloor": 259.3,
+                  "medianFloor": 259,
+                  "lowFloor": 234,
+                  "highFloor": 285,
+                  "bestFloor": 310,
+                  "stdDev": 20.2,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 75,
+                  "meanFloor": 259.6,
+                  "medianFloor": 259,
+                  "lowFloor": 236,
+                  "highFloor": 284,
+                  "bestFloor": 306,
+                  "stdDev": 19.7,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 100,
+                  "meanFloor": 259.1,
                   "medianFloor": 259,
                   "lowFloor": 235,
-                  "highFloor": 288,
+                  "highFloor": 283,
+                  "bestFloor": 310,
+                  "stdDev": 19.4,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 150,
+                  "meanFloor": 259.4,
+                  "medianFloor": 259,
+                  "lowFloor": 235,
+                  "highFloor": 286,
                   "bestFloor": 322,
-                  "stdDev": 20.5,
+                  "stdDev": 20,
                   "samples": 1000
                 }
               ]
@@ -5217,8 +5219,8 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 99,
-                "mean": 103.87,
+                "median": 99.5,
+                "mean": 104.27,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -5227,32 +5229,32 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 103.8,
+                  "meanFloor": 103.9,
                   "medianFloor": 99,
                   "lowFloor": 99,
-                  "highFloor": 111,
+                  "highFloor": 112,
                   "bestFloor": 142,
-                  "stdDev": 6.7,
+                  "stdDev": 6.8,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 103.5,
+                  "meanFloor": 103.6,
                   "medianFloor": 99,
                   "lowFloor": 99,
-                  "highFloor": 110,
-                  "bestFloor": 138,
-                  "stdDev": 6.6,
+                  "highFloor": 111,
+                  "bestFloor": 159,
+                  "stdDev": 6.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 103.7,
+                  "meanFloor": 103.9,
                   "medianFloor": 99,
                   "lowFloor": 99,
                   "highFloor": 111,
                   "bestFloor": 149,
-                  "stdDev": 7.2,
+                  "stdDev": 7.3,
                   "samples": 1000
                 },
                 {
@@ -5262,17 +5264,17 @@
                   "lowFloor": 99,
                   "highFloor": 109,
                   "bestFloor": 131,
-                  "stdDev": 6.2,
+                  "stdDev": 6.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 103.8,
+                  "meanFloor": 103.9,
                   "medianFloor": 99,
                   "lowFloor": 99,
                   "highFloor": 111,
                   "bestFloor": 151,
-                  "stdDev": 6.9,
+                  "stdDev": 7.1,
                   "samples": 1000
                 },
                 {
@@ -5300,61 +5302,61 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 99,
-                "mean": 102.07,
-                "low": 99
+                "mean": 101.41,
+                "low": 98
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 100,
+              "retentionPct": 99.5,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 101.7,
-                  "medianFloor": 99,
-                  "lowFloor": 99,
-                  "highFloor": 109,
-                  "bestFloor": 129,
-                  "stdDev": 5.3,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 25,
-                  "meanFloor": 101.8,
-                  "medianFloor": 99,
-                  "lowFloor": 99,
-                  "highFloor": 109,
-                  "bestFloor": 131,
-                  "stdDev": 5.1,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 50,
-                  "meanFloor": 101.7,
-                  "medianFloor": 99,
-                  "lowFloor": 99,
-                  "highFloor": 109,
-                  "bestFloor": 133,
-                  "stdDev": 5.2,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 75,
-                  "meanFloor": 102.1,
-                  "medianFloor": 99,
-                  "lowFloor": 99,
-                  "highFloor": 109,
-                  "bestFloor": 132,
-                  "stdDev": 5.4,
-                  "samples": 1000
-                },
-                {
-                  "fromFloor": 100,
-                  "meanFloor": 102,
+                  "meanFloor": 101.1,
                   "medianFloor": 99,
                   "lowFloor": 99,
                   "highFloor": 109,
                   "bestFloor": 129,
                   "stdDev": 4.7,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 25,
+                  "meanFloor": 101.2,
+                  "medianFloor": 99,
+                  "lowFloor": 99,
+                  "highFloor": 109,
+                  "bestFloor": 121,
+                  "stdDev": 4.5,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 50,
+                  "meanFloor": 101.1,
+                  "medianFloor": 99,
+                  "lowFloor": 99,
+                  "highFloor": 109,
+                  "bestFloor": 133,
+                  "stdDev": 4.5,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 75,
+                  "meanFloor": 101.4,
+                  "medianFloor": 99,
+                  "lowFloor": 99,
+                  "highFloor": 109,
+                  "bestFloor": 138,
+                  "stdDev": 5.1,
+                  "samples": 1000
+                },
+                {
+                  "fromFloor": 100,
+                  "meanFloor": 101.4,
+                  "medianFloor": 99,
+                  "lowFloor": 99,
+                  "highFloor": 109,
+                  "bestFloor": 119,
+                  "stdDev": 4.3,
                   "samples": 1000
                 },
                 {
@@ -5364,7 +5366,7 @@
                   "lowFloor": 149,
                   "highFloor": 149,
                   "bestFloor": 164,
-                  "stdDev": 1.1,
+                  "stdDev": 1,
                   "samples": 1000
                 }
               ]
@@ -5389,7 +5391,7 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 109,
-                "mean": 111.01,
+                "mean": 109.82,
                 "low": 99
               },
               "overlapWithPrimary": 0,
@@ -5398,62 +5400,62 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 110.8,
+                  "meanFloor": 111.1,
                   "medianFloor": 109,
                   "lowFloor": 99,
                   "highFloor": 129,
                   "bestFloor": 179,
-                  "stdDev": 12.5,
+                  "stdDev": 12.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 110.4,
+                  "meanFloor": 110.9,
                   "medianFloor": 109,
                   "lowFloor": 99,
                   "highFloor": 129,
-                  "bestFloor": 169,
-                  "stdDev": 12.6,
+                  "bestFloor": 176,
+                  "stdDev": 13,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 110.4,
+                  "meanFloor": 111,
                   "medianFloor": 109,
                   "lowFloor": 99,
                   "highFloor": 129,
                   "bestFloor": 175,
-                  "stdDev": 12.3,
+                  "stdDev": 12.8,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 110.6,
+                  "meanFloor": 110.9,
                   "medianFloor": 109,
                   "lowFloor": 99,
                   "highFloor": 129,
                   "bestFloor": 162,
-                  "stdDev": 12.5,
+                  "stdDev": 12.7,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 110.1,
+                  "meanFloor": 110.5,
                   "medianFloor": 109,
                   "lowFloor": 99,
                   "highFloor": 129,
-                  "bestFloor": 179,
-                  "stdDev": 11.7,
+                  "bestFloor": 169,
+                  "stdDev": 12,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 152.8,
+                  "meanFloor": 152.9,
                   "medianFloor": 149,
                   "lowFloor": 149,
                   "highFloor": 159,
                   "bestFloor": 199,
-                  "stdDev": 6.6,
+                  "stdDev": 6.7,
                   "samples": 1000
                 }
               ]
@@ -5470,72 +5472,72 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 109,
-                "mean": 110.27,
+                "median": 105.5,
+                "mean": 106.71,
                 "low": 99
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 100,
+              "retentionPct": 96.8,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 109,
-                  "medianFloor": 109,
+                  "meanFloor": 106.7,
+                  "medianFloor": 105,
                   "lowFloor": 99,
-                  "highFloor": 123,
+                  "highFloor": 119,
                   "bestFloor": 159,
-                  "stdDev": 10.1,
+                  "stdDev": 9.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 108.7,
-                  "medianFloor": 109,
+                  "meanFloor": 106.6,
+                  "medianFloor": 104,
                   "lowFloor": 99,
-                  "highFloor": 122,
-                  "bestFloor": 159,
-                  "stdDev": 10.5,
+                  "highFloor": 119,
+                  "bestFloor": 149,
+                  "stdDev": 8.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 109.2,
-                  "medianFloor": 109,
+                  "meanFloor": 106.5,
+                  "medianFloor": 104,
                   "lowFloor": 99,
-                  "highFloor": 122,
-                  "bestFloor": 169,
-                  "stdDev": 10.7,
+                  "highFloor": 119,
+                  "bestFloor": 155,
+                  "stdDev": 8.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 109,
-                  "medianFloor": 109,
+                  "meanFloor": 106.8,
+                  "medianFloor": 105,
                   "lowFloor": 99,
-                  "highFloor": 123,
+                  "highFloor": 119,
                   "bestFloor": 149,
-                  "stdDev": 10.2,
+                  "stdDev": 9.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 108.9,
-                  "medianFloor": 109,
+                  "meanFloor": 107,
+                  "medianFloor": 105,
                   "lowFloor": 99,
-                  "highFloor": 121,
-                  "bestFloor": 169,
-                  "stdDev": 10.4,
+                  "highFloor": 119,
+                  "bestFloor": 149,
+                  "stdDev": 9.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 151,
+                  "meanFloor": 150.7,
                   "medianFloor": 149,
                   "lowFloor": 149,
                   "highFloor": 159,
-                  "bestFloor": 179,
-                  "stdDev": 4.1,
+                  "bestFloor": 183,
+                  "stdDev": 3.8,
                   "samples": 1000
                 }
               ]
@@ -5550,17 +5552,18 @@
               "slot": 1,
               "teamIds": [
                 289,
-                697,
-                72081
+                462,
+                55501
               ],
               "candidateSources": [
-                "pushNonLegendTeams"
+                "maxPushNonLegendNoFarmMegaTeams",
+                "maxPushNonLegendTeams"
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 139.5,
-                "mean": 135.95,
-                "low": 106
+                "median": 125.5,
+                "mean": 128.5,
+                "low": 101
               },
               "overlapWithPrimary": 0,
               "retentionPct": 100,
@@ -5568,62 +5571,62 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 133.6,
-                  "medianFloor": 133,
-                  "lowFloor": 105,
-                  "highFloor": 160,
-                  "bestFloor": 191,
-                  "stdDev": 21.3,
+                  "meanFloor": 128,
+                  "medianFloor": 126,
+                  "lowFloor": 102,
+                  "highFloor": 153,
+                  "bestFloor": 192,
+                  "stdDev": 19.8,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 133.7,
-                  "medianFloor": 133,
-                  "lowFloor": 108,
-                  "highFloor": 159,
-                  "bestFloor": 192,
-                  "stdDev": 20.7,
+                  "meanFloor": 128.3,
+                  "medianFloor": 128,
+                  "lowFloor": 103,
+                  "highFloor": 152,
+                  "bestFloor": 199,
+                  "stdDev": 19.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 134.2,
-                  "medianFloor": 133,
-                  "lowFloor": 109,
-                  "highFloor": 160,
-                  "bestFloor": 199,
-                  "stdDev": 21.3,
+                  "meanFloor": 128.9,
+                  "medianFloor": 128,
+                  "lowFloor": 102,
+                  "highFloor": 155,
+                  "bestFloor": 189,
+                  "stdDev": 20.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 132,
-                  "medianFloor": 129,
-                  "lowFloor": 106,
-                  "highFloor": 159,
-                  "bestFloor": 199,
-                  "stdDev": 21,
+                  "meanFloor": 127.6,
+                  "medianFloor": 125,
+                  "lowFloor": 104,
+                  "highFloor": 153,
+                  "bestFloor": 189,
+                  "stdDev": 19.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 133.1,
-                  "medianFloor": 132.5,
-                  "lowFloor": 106,
-                  "highFloor": 159,
-                  "bestFloor": 202,
-                  "stdDev": 20.9,
+                  "meanFloor": 128.1,
+                  "medianFloor": 126,
+                  "lowFloor": 101,
+                  "highFloor": 156,
+                  "bestFloor": 189,
+                  "stdDev": 20.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 156.3,
+                  "meanFloor": 155.7,
                   "medianFloor": 152,
                   "lowFloor": 149,
                   "highFloor": 169,
-                  "bestFloor": 199,
-                  "stdDev": 9.4,
+                  "bestFloor": 209,
+                  "stdDev": 8.6,
                   "samples": 1000
                 }
               ]
@@ -5631,81 +5634,81 @@
             {
               "slot": 2,
               "teamIds": [
-                462,
-                55501,
-                72481
+                70061,
+                609,
+                464
               ],
               "candidateSources": [
-                "pushNonLegendTeams"
+                "nonLegendTeams"
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 129,
-                "mean": 132.84,
-                "low": 105
+                "median": 119,
+                "mean": 122.33,
+                "low": 101
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 92.5,
+              "retentionPct": 94.8,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 133.7,
-                  "medianFloor": 131,
-                  "lowFloor": 107,
-                  "highFloor": 161,
-                  "bestFloor": 209,
-                  "stdDev": 22.3,
+                  "meanFloor": 120,
+                  "medianFloor": 117,
+                  "lowFloor": 99,
+                  "highFloor": 149,
+                  "bestFloor": 198,
+                  "stdDev": 17.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 133.2,
-                  "medianFloor": 131,
-                  "lowFloor": 106,
-                  "highFloor": 160,
-                  "bestFloor": 209,
-                  "stdDev": 22.2,
+                  "meanFloor": 120.4,
+                  "medianFloor": 119,
+                  "lowFloor": 100,
+                  "highFloor": 149,
+                  "bestFloor": 179,
+                  "stdDev": 16.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 132.4,
-                  "medianFloor": 129,
-                  "lowFloor": 103,
-                  "highFloor": 161,
-                  "bestFloor": 210,
-                  "stdDev": 22.9,
+                  "meanFloor": 120.5,
+                  "medianFloor": 118.5,
+                  "lowFloor": 99,
+                  "highFloor": 149,
+                  "bestFloor": 200,
+                  "stdDev": 17.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 132.3,
-                  "medianFloor": 129,
-                  "lowFloor": 102,
-                  "highFloor": 160,
+                  "meanFloor": 120.5,
+                  "medianFloor": 119,
+                  "lowFloor": 99,
+                  "highFloor": 149,
                   "bestFloor": 199,
-                  "stdDev": 22,
+                  "stdDev": 17.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 133.7,
-                  "medianFloor": 131,
-                  "lowFloor": 107,
-                  "highFloor": 161,
-                  "bestFloor": 209,
-                  "stdDev": 23.3,
+                  "meanFloor": 119.1,
+                  "medianFloor": 115,
+                  "lowFloor": 99,
+                  "highFloor": 145,
+                  "bestFloor": 182,
+                  "stdDev": 16.5,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 159,
-                  "medianFloor": 156,
+                  "meanFloor": 155.3,
+                  "medianFloor": 151,
                   "lowFloor": 149,
-                  "highFloor": 179,
-                  "bestFloor": 213,
-                  "stdDev": 12.2,
+                  "highFloor": 169,
+                  "bestFloor": 199,
+                  "stdDev": 8.4,
                   "samples": 1000
                 }
               ]
@@ -5720,8 +5723,8 @@
               "slot": 1,
               "teamIds": [
                 289,
-                462,
-                74451
+                55501,
+                72481
               ],
               "candidateSources": [
                 "maxPushNonLegendNoFarmMegaTeams",
@@ -5730,8 +5733,8 @@
               "screeningRuns": 100,
               "screening": {
                 "median": 179,
-                "mean": 179.1,
-                "low": 149
+                "mean": 177.92,
+                "low": 147
               },
               "overlapWithPrimary": 0,
               "retentionPct": 100,
@@ -5739,62 +5742,62 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 181.7,
-                  "medianFloor": 183,
-                  "lowFloor": 149,
+                  "meanFloor": 174.8,
+                  "medianFloor": 171,
+                  "lowFloor": 146,
                   "highFloor": 209,
-                  "bestFloor": 250,
-                  "stdDev": 23.4,
+                  "bestFloor": 268,
+                  "stdDev": 27.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 182.3,
-                  "medianFloor": 182,
+                  "meanFloor": 175.2,
+                  "medianFloor": 171,
                   "lowFloor": 149,
-                  "highFloor": 210,
-                  "bestFloor": 250,
-                  "stdDev": 23.1,
+                  "highFloor": 209,
+                  "bestFloor": 269,
+                  "stdDev": 26.7,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 182.8,
-                  "medianFloor": 183,
-                  "lowFloor": 151,
-                  "highFloor": 210,
-                  "bestFloor": 249,
-                  "stdDev": 22.8,
+                  "meanFloor": 176.8,
+                  "medianFloor": 174,
+                  "lowFloor": 149,
+                  "highFloor": 211,
+                  "bestFloor": 259,
+                  "stdDev": 27.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 181.9,
-                  "medianFloor": 183,
-                  "lowFloor": 151,
+                  "meanFloor": 174,
+                  "medianFloor": 169.5,
+                  "lowFloor": 142,
                   "highFloor": 209,
-                  "bestFloor": 250,
-                  "stdDev": 22.6,
+                  "bestFloor": 259,
+                  "stdDev": 28.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 182.7,
-                  "medianFloor": 184,
-                  "lowFloor": 152,
-                  "highFloor": 209,
-                  "bestFloor": 242,
-                  "stdDev": 22.5,
+                  "meanFloor": 175.8,
+                  "medianFloor": 172,
+                  "lowFloor": 149,
+                  "highFloor": 210,
+                  "bestFloor": 257,
+                  "stdDev": 27.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 182.3,
-                  "medianFloor": 179.5,
-                  "lowFloor": 152,
-                  "highFloor": 209,
-                  "bestFloor": 251,
-                  "stdDev": 21.9,
+                  "meanFloor": 181.4,
+                  "medianFloor": 179,
+                  "lowFloor": 150,
+                  "highFloor": 211,
+                  "bestFloor": 267,
+                  "stdDev": 24,
                   "samples": 1000
                 }
               ]
@@ -5802,81 +5805,81 @@
             {
               "slot": 2,
               "teamIds": [
-                71811,
-                55501,
-                567
+                70061,
+                609,
+                464
               ],
               "candidateSources": [
                 "nonLegendTeams"
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 160,
-                "mean": 160.41,
-                "low": 119
+                "median": 149,
+                "mean": 149.71,
+                "low": 109
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 89.4,
+              "retentionPct": 83.2,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 158.3,
-                  "medianFloor": 159,
-                  "lowFloor": 111,
-                  "highFloor": 199,
-                  "bestFloor": 245,
-                  "stdDev": 30.4,
+                  "meanFloor": 148.7,
+                  "medianFloor": 149,
+                  "lowFloor": 109,
+                  "highFloor": 189,
+                  "bestFloor": 223,
+                  "stdDev": 27.8,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 158.2,
-                  "medianFloor": 159,
-                  "lowFloor": 114,
-                  "highFloor": 199,
-                  "bestFloor": 231,
-                  "stdDev": 30,
+                  "meanFloor": 148.6,
+                  "medianFloor": 149,
+                  "lowFloor": 109,
+                  "highFloor": 189,
+                  "bestFloor": 239,
+                  "stdDev": 28.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 155.4,
-                  "medianFloor": 156,
+                  "meanFloor": 147.9,
+                  "medianFloor": 149,
                   "lowFloor": 109,
-                  "highFloor": 199,
-                  "bestFloor": 236,
-                  "stdDev": 30.5,
+                  "highFloor": 189,
+                  "bestFloor": 239,
+                  "stdDev": 28.7,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 157.2,
-                  "medianFloor": 159,
+                  "meanFloor": 148.8,
+                  "medianFloor": 149,
                   "lowFloor": 109,
-                  "highFloor": 199,
+                  "highFloor": 190,
                   "bestFloor": 249,
-                  "stdDev": 30.9,
+                  "stdDev": 30,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 155.8,
-                  "medianFloor": 158,
+                  "meanFloor": 147.2,
+                  "medianFloor": 149,
                   "lowFloor": 109,
-                  "highFloor": 199,
-                  "bestFloor": 229,
-                  "stdDev": 31,
+                  "highFloor": 189,
+                  "bestFloor": 240,
+                  "stdDev": 29.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 173.4,
-                  "medianFloor": 169,
+                  "meanFloor": 169.5,
+                  "medianFloor": 164.5,
                   "lowFloor": 149,
                   "highFloor": 199,
                   "bestFloor": 243,
-                  "stdDev": 19.5,
+                  "stdDev": 18.4,
                   "samples": 1000
                 }
               ]
@@ -5892,7 +5895,7 @@
               "teamIds": [
                 289,
                 462,
-                74451
+                55501
               ],
               "candidateSources": [
                 "maxPushNonLegendNoFarmMegaTeams",
@@ -5900,9 +5903,9 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 235.5,
-                "mean": 232.66,
-                "low": 205
+                "median": 227,
+                "mean": 222.98,
+                "low": 186
               },
               "overlapWithPrimary": 0,
               "retentionPct": 100,
@@ -5910,62 +5913,62 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 231.6,
-                  "medianFloor": 233,
-                  "lowFloor": 199,
-                  "highFloor": 259,
-                  "bestFloor": 291,
-                  "stdDev": 22.6,
+                  "meanFloor": 220,
+                  "medianFloor": 219,
+                  "lowFloor": 181,
+                  "highFloor": 256,
+                  "bestFloor": 290,
+                  "stdDev": 29,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 231.2,
-                  "medianFloor": 232,
-                  "lowFloor": 200,
-                  "highFloor": 259,
-                  "bestFloor": 299,
-                  "stdDev": 21.8,
+                  "meanFloor": 219.7,
+                  "medianFloor": 219,
+                  "lowFloor": 182,
+                  "highFloor": 253,
+                  "bestFloor": 291,
+                  "stdDev": 28.1,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 232.6,
-                  "medianFloor": 234,
-                  "lowFloor": 200,
-                  "highFloor": 259,
+                  "meanFloor": 219.2,
+                  "medianFloor": 219,
+                  "lowFloor": 179,
+                  "highFloor": 253,
                   "bestFloor": 299,
-                  "stdDev": 22,
+                  "stdDev": 29,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 231.6,
-                  "medianFloor": 232,
-                  "lowFloor": 199,
-                  "highFloor": 259,
-                  "bestFloor": 291,
-                  "stdDev": 22.1,
+                  "meanFloor": 221.7,
+                  "medianFloor": 219,
+                  "lowFloor": 189,
+                  "highFloor": 254,
+                  "bestFloor": 299,
+                  "stdDev": 26.6,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 232.2,
-                  "medianFloor": 232,
-                  "lowFloor": 201,
-                  "highFloor": 260,
+                  "meanFloor": 219.3,
+                  "medianFloor": 219,
+                  "lowFloor": 181,
+                  "highFloor": 254,
                   "bestFloor": 299,
-                  "stdDev": 22.8,
+                  "stdDev": 28.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 231.6,
-                  "medianFloor": 230,
-                  "lowFloor": 202,
-                  "highFloor": 259,
-                  "bestFloor": 293,
-                  "stdDev": 22.4,
+                  "meanFloor": 220.9,
+                  "medianFloor": 219,
+                  "lowFloor": 184,
+                  "highFloor": 255,
+                  "bestFloor": 292,
+                  "stdDev": 28.2,
                   "samples": 1000
                 }
               ]
@@ -5973,81 +5976,81 @@
             {
               "slot": 2,
               "teamIds": [
-                71811,
-                55501,
-                567
+                72481,
+                697,
+                628
               ],
               "candidateSources": [
-                "nonLegendTeams"
+                "pushNonLegendNoFarmMegaTeams"
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 205,
-                "mean": 203.56,
-                "low": 158
+                "median": 199,
+                "mean": 195.04,
+                "low": 159
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 87,
+              "retentionPct": 87.7,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 202.8,
-                  "medianFloor": 206,
-                  "lowFloor": 150,
-                  "highFloor": 249,
-                  "bestFloor": 279,
-                  "stdDev": 35,
+                  "meanFloor": 191.4,
+                  "medianFloor": 199,
+                  "lowFloor": 154,
+                  "highFloor": 223,
+                  "bestFloor": 280,
+                  "stdDev": 27.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 205,
-                  "medianFloor": 209,
-                  "lowFloor": 159,
-                  "highFloor": 249,
-                  "bestFloor": 280,
-                  "stdDev": 33.5,
+                  "meanFloor": 189.5,
+                  "medianFloor": 193.5,
+                  "lowFloor": 152,
+                  "highFloor": 219,
+                  "bestFloor": 289,
+                  "stdDev": 26,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 201.4,
-                  "medianFloor": 205.5,
+                  "meanFloor": 187.3,
+                  "medianFloor": 189,
                   "lowFloor": 149,
-                  "highFloor": 249,
-                  "bestFloor": 291,
-                  "stdDev": 35.7,
+                  "highFloor": 219,
+                  "bestFloor": 283,
+                  "stdDev": 27.8,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 201.9,
-                  "medianFloor": 205,
+                  "meanFloor": 188.3,
+                  "medianFloor": 189,
                   "lowFloor": 151,
-                  "highFloor": 249,
-                  "bestFloor": 282,
-                  "stdDev": 34.1,
+                  "highFloor": 221,
+                  "bestFloor": 269,
+                  "stdDev": 27.5,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 205.3,
-                  "medianFloor": 209,
-                  "lowFloor": 154,
-                  "highFloor": 249,
-                  "bestFloor": 281,
-                  "stdDev": 34.2,
+                  "meanFloor": 190.1,
+                  "medianFloor": 196.5,
+                  "lowFloor": 152,
+                  "highFloor": 223,
+                  "bestFloor": 289,
+                  "stdDev": 26.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 206.4,
-                  "medianFloor": 209,
-                  "lowFloor": 159,
-                  "highFloor": 249,
-                  "bestFloor": 284,
-                  "stdDev": 31.1,
+                  "meanFloor": 190.9,
+                  "medianFloor": 195,
+                  "lowFloor": 156,
+                  "highFloor": 224,
+                  "bestFloor": 279,
+                  "stdDev": 26.4,
                   "samples": 1000
                 }
               ]
@@ -6062,8 +6065,8 @@
               "slot": 1,
               "teamIds": [
                 289,
-                462,
-                74451
+                55501,
+                72481
               ],
               "candidateSources": [
                 "maxPushNonLegendNoFarmMegaTeams",
@@ -6071,9 +6074,9 @@
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 279,
-                "mean": 280.7,
-                "low": 254
+                "median": 272,
+                "mean": 271.71,
+                "low": 247
               },
               "overlapWithPrimary": 0,
               "retentionPct": 100,
@@ -6081,62 +6084,62 @@
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 277.3,
-                  "medianFloor": 277,
-                  "lowFloor": 253,
-                  "highFloor": 300,
-                  "bestFloor": 328,
-                  "stdDev": 18.4,
+                  "meanFloor": 275,
+                  "medianFloor": 275,
+                  "lowFloor": 249,
+                  "highFloor": 306,
+                  "bestFloor": 349,
+                  "stdDev": 24.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 277.5,
-                  "medianFloor": 277,
-                  "lowFloor": 251,
-                  "highFloor": 302,
-                  "bestFloor": 323,
-                  "stdDev": 19.1,
+                  "meanFloor": 275.9,
+                  "medianFloor": 276,
+                  "lowFloor": 249,
+                  "highFloor": 309,
+                  "bestFloor": 345,
+                  "stdDev": 24.4,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 277.8,
+                  "meanFloor": 276.3,
                   "medianFloor": 277,
-                  "lowFloor": 252,
-                  "highFloor": 302,
-                  "bestFloor": 342,
-                  "stdDev": 18.8,
+                  "lowFloor": 249,
+                  "highFloor": 309,
+                  "bestFloor": 349,
+                  "stdDev": 24.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 277.1,
-                  "medianFloor": 276,
-                  "lowFloor": 253,
-                  "highFloor": 301,
-                  "bestFloor": 329,
-                  "stdDev": 18.5,
+                  "meanFloor": 275.4,
+                  "medianFloor": 274,
+                  "lowFloor": 249,
+                  "highFloor": 307,
+                  "bestFloor": 356,
+                  "stdDev": 25.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 278.2,
-                  "medianFloor": 278.5,
-                  "lowFloor": 253,
-                  "highFloor": 302,
-                  "bestFloor": 331,
-                  "stdDev": 19.2,
+                  "meanFloor": 275.4,
+                  "medianFloor": 276,
+                  "lowFloor": 249,
+                  "highFloor": 309,
+                  "bestFloor": 343,
+                  "stdDev": 24.9,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 277.8,
-                  "medianFloor": 279,
-                  "lowFloor": 252,
-                  "highFloor": 301,
-                  "bestFloor": 328,
-                  "stdDev": 19,
+                  "meanFloor": 276,
+                  "medianFloor": 276,
+                  "lowFloor": 249,
+                  "highFloor": 309,
+                  "bestFloor": 343,
+                  "stdDev": 24.5,
                   "samples": 1000
                 }
               ]
@@ -6144,81 +6147,81 @@
             {
               "slot": 2,
               "teamIds": [
-                71811,
-                55501,
-                567
+                70061,
+                609,
+                464
               ],
               "candidateSources": [
                 "nonLegendTeams"
               ],
               "screeningRuns": 100,
               "screening": {
-                "median": 259.5,
-                "mean": 258.06,
-                "low": 219
+                "median": 259,
+                "mean": 248.7,
+                "low": 199
               },
               "overlapWithPrimary": 0,
-              "retentionPct": 93,
+              "retentionPct": 95.2,
               "selectionReason": "zero-overlap-alternative-at-least-80-percent",
               "floors": [
                 {
                   "fromFloor": 1,
-                  "meanFloor": 252.5,
-                  "medianFloor": 257,
-                  "lowFloor": 209,
-                  "highFloor": 292,
-                  "bestFloor": 321,
-                  "stdDev": 31.9,
+                  "meanFloor": 245.8,
+                  "medianFloor": 249,
+                  "lowFloor": 201,
+                  "highFloor": 286,
+                  "bestFloor": 320,
+                  "stdDev": 33,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 25,
-                  "meanFloor": 251.6,
-                  "medianFloor": 257,
-                  "lowFloor": 205,
-                  "highFloor": 293,
-                  "bestFloor": 319,
-                  "stdDev": 32.6,
+                  "meanFloor": 244.4,
+                  "medianFloor": 249,
+                  "lowFloor": 199,
+                  "highFloor": 289,
+                  "bestFloor": 315,
+                  "stdDev": 34,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 50,
-                  "meanFloor": 252.2,
-                  "medianFloor": 259,
-                  "lowFloor": 206,
-                  "highFloor": 292,
-                  "bestFloor": 339,
-                  "stdDev": 33.7,
+                  "meanFloor": 244.9,
+                  "medianFloor": 249,
+                  "lowFloor": 199,
+                  "highFloor": 285,
+                  "bestFloor": 327,
+                  "stdDev": 33.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 75,
-                  "meanFloor": 253.4,
-                  "medianFloor": 259,
-                  "lowFloor": 209,
-                  "highFloor": 293,
-                  "bestFloor": 324,
-                  "stdDev": 31.7,
+                  "meanFloor": 243.4,
+                  "medianFloor": 249,
+                  "lowFloor": 199,
+                  "highFloor": 283,
+                  "bestFloor": 323,
+                  "stdDev": 33.2,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 100,
-                  "meanFloor": 253.5,
-                  "medianFloor": 259,
-                  "lowFloor": 209,
-                  "highFloor": 293,
-                  "bestFloor": 329,
-                  "stdDev": 31.7,
+                  "meanFloor": 246.4,
+                  "medianFloor": 250,
+                  "lowFloor": 203,
+                  "highFloor": 287,
+                  "bestFloor": 322,
+                  "stdDev": 32.3,
                   "samples": 1000
                 },
                 {
                   "fromFloor": 150,
-                  "meanFloor": 254.5,
-                  "medianFloor": 259,
-                  "lowFloor": 209,
-                  "highFloor": 293,
-                  "bestFloor": 339,
-                  "stdDev": 31.1,
+                  "meanFloor": 245.4,
+                  "medianFloor": 249,
+                  "lowFloor": 202,
+                  "highFloor": 284,
+                  "bestFloor": 320,
+                  "stdDev": 32.4,
                   "samples": 1000
                 }
               ]
