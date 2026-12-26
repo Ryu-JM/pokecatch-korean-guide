@@ -128,7 +128,7 @@ try {
   const bookmark = await page.locator("#bookmark").getAttribute("href");
   assert.match(bookmark, /^javascript:/, "The bookmark should carry the export code");
   const tapBookmark = async tab => { const cdp = await context.newCDPSession(tab); await cdp.send("Page.navigate", { url: bookmark }).catch(() => {}); await cdp.detach(); };
-  // One tap in the game replaces the Box, with a panel as fallback when the popup is blocked.
+  // One tap in the game replaces the Box, in the same tab when the popup is blocked.
   await context.route("https://pokecatch-online.app/**", route => route.fulfill({ contentType: "text/html; charset=utf-8", headers: { "content-security-policy": gameCsp }, body: "<!doctype html><p>game" }));
   // The game may not reach a local server, so the published address is answered with the site under test.
   const site = "https://ryu-jm.github.io/pokecatch-korean-guide/";
@@ -143,29 +143,20 @@ try {
   await updated.waitForURL(/roadmap\.html$/, { timeout: 20000 });
   await updated.waitForFunction(() => document.querySelector("#updated")?.innerText.includes("7마리로 바꿨어요"));
   await updated.close();
-  await game.evaluate(() => { window.open = () => null; });
-  await tapBookmark(game);
-  const sent = context.waitForEvent("page");
-  await game.locator("#pokecatch-roadmap-export a").click();
-  const viaPanel = await sent;
-  await viaPanel.waitForURL(/roadmap\.html$/, { timeout: 20000 });
-  await viaPanel.close();
-  const boxFile = game.waitForEvent("download");
-  await game.locator("#pokecatch-roadmap-export button").first().click();
-  assert.equal((await boxFile).suggestedFilename(), "pokecatch-box.json", "The file export should still work");
-  // When storage runs short the game saves Pokémon and the dex as short arrays.
+  // When storage runs short the game saves Pokémon and the dex as short arrays. This one also has the popup blocked.
   await game.evaluate(() => {
-    window.open = url => { window.sentBox = url; return null; };
-    localStorage.setItem("gachamon-save-v1", JSON.stringify({ fmt: 2, dex: { 6: [1, null, 1, 1] }, mz: { r: ["kanto", "johto"], w: [], dx: 1, m: [["a", 6, 77, 5, 1, null, null, { shiny: true, rank: 2 }], ["b", 25, 10]] } }));
+    window.open = () => null;
+    localStorage.setItem("gachamon-save-v1", JSON.stringify({ fmt: 2, dex: { 6: [1, null, 1, 1] }, mz: { r: ["kanto", "johto"], w: [], dx: 1, m: [["a", 6, 77, 5, 1, null, null, { shiny: true, rank: 2 }], ["b", 25, 10, 0, 0]] } }));
   });
   await tapBookmark(game);
-  await game.waitForFunction(() => window.sentBox);
-  const packed = await game.evaluate(async () => {
-    const body = window.sentBox.split("#box=z.")[1].replace(/-/g, "+").replace(/_/g, "/");
-    return JSON.parse(await new Response(new Blob([Uint8Array.from(atob(body), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
-  });
-  assert.deepEqual(packed.mons.map(m => [m.id, m.level, m.rank, m.shiny, m.region]), [[6, 77, 2, true, "johto"], [25, 10, 0, false, "kanto"]], "A compact save should export the same Box");
-  assert.deepEqual(packed.shinyDex, [6]);
+  await game.waitForURL(/roadmap\.html$/, { timeout: 20000 });
+  const boxKey = "pokecatch-korean-box-v1";
+  const compact = await game.evaluate(key => JSON.parse(localStorage.getItem(key)), boxKey);
+  assert.deepEqual(compact.mons.map(m => [m.id, m.level, m.rank, m.shiny, m.region]), [[6, 77, 2, true, "johto"], [25, 10, 0, false, "kanto"]], "A compact save should give the same Box");
+  assert.deepEqual(compact.shinyDex, [6]);
+  // The rest of the run uses the Box from before; on a local server it is stored apart from the published site's.
+  const previous = await game.evaluate(key => localStorage.getItem(key + "-prev"), boxKey);
+  await page.evaluate(([key, box]) => localStorage.setItem(key, box), [boxKey, previous]);
   await game.close();
   // Raid goal: the plan is simulated from the imported Box and follows the chosen difficulty.
   await page.goto(base + "roadmap.html?raid=zone-150-1&interaction-smoke=1", { waitUntil: "domcontentloaded" });

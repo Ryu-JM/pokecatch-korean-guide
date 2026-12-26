@@ -50,14 +50,11 @@ assert.match(browserBoxSource, /function add\(m,source\)\{if\(!m\|\|m\.lent\)ret
   "browser Box import must also exclude borrowed expedition copies");
 assert.match(browserBoxSource, /factoryIndices\.push\(index\)/,
   "browser Box import must remap factory offsets after excluding borrowed copies");
-const bookmarkletSource = await readFile(new URL("../tools/box-export.js", import.meta.url), "utf8");
-assert.match(bookmarkletSource, /if\(!m\|\|m\.lent\)return/,
-  "the actual game bookmarklet must exclude borrowed expedition copies");
-assert.match(bookmarkletSource, /factoryIndices\.push\(index\)/,
-  "the actual game bookmarklet must remap factory offsets after filtering");
-assert.doesNotMatch(browserBoxSource, /createElement\('script'\)/, "the game blocks scripts from other sites, so the bookmark must carry the export code itself");
-assert.doesNotMatch(bookmarkletSource, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket/, "the export must never send the Box to a server");
-assert.match(bookmarkletSource, /"#box="/, "the Box must travel in the URL fragment, which browsers do not send");
+const bookmarkCode = JSON.parse(browserBoxSource.match(/^const bookmark=(".*");$/m)[1]);
+assert.ok(bookmarkCode.length < 800, "the bookmark must stay short enough to paste on a phone");
+assert.doesNotMatch(bookmarkCode, /[%#\n]/, "these characters change meaning inside a bookmark address");
+assert.doesNotMatch(bookmarkCode, /createElement|fetch\(|XMLHttpRequest|sendBeacon|WebSocket/, "the bookmark must load nothing and never send the Box to a server");
+assert.match(bookmarkCode, /box\.html\\x23box=/, "the Box must travel in the URL fragment, which browsers do not send");
 console.log("Box team smoke passed: party rules, move toggles and optional region-link metadata.");
 const {BONUS_MAX,BONUS_STEPS,shinyBonusOf}=await import("../engine/utils/shinyBonus.mjs"),winTargets=JSON.parse(await readFile(new URL("../engine/data/win-targets.json",import.meta.url),"utf8")),pools=JSON.parse(await readFile(new URL("../engine/data/box-rules.json",import.meta.url),"utf8")).pools;
 assert.deepEqual([BONUS_MAX,BONUS_STEPS],[winTargets.dexMax,winTargets.dexSteps],"shiny bonus constants match the battle data");
