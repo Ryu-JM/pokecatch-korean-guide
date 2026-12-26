@@ -1,9 +1,9 @@
 {
   "gameVersion": "0.6.332",
   "build": "e2057e16bb",
-  "generatedAt": "2026-12-26T04:40:00.000Z",
+  "generatedAt": "2026-12-26T08:30:15.446Z",
   "totalBosses": 8,
-  "rules": "전설 메가 레이드 8종. 포획 단계와 엘리트 I~V의 추천 파티는 이 저장소의 전투 엔진으로 계산(scripts/update-raid-teams.mjs).",
+  "rules": "여섯 마리 모두 Lv.100, 이로치 없음, 같은 랭크. 전설·환상과 메가진화는 한 마리씩. 승률 80%가 되는 가장 낮은 육성 단계의 파티이며 승률은 1,000번 싸운 결과(scripts/update-raid-teams.mjs).",
   "bosses": [
     {
       "rotationOrder": 1,
@@ -334,7 +334,8 @@
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "rotationOrder": 2,
@@ -650,7 +651,8 @@
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "rotationOrder": 3,
@@ -980,7 +982,8 @@
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "rotationOrder": 4,
@@ -1311,7 +1314,8 @@
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "rotationOrder": 5,
@@ -1641,7 +1645,8 @@
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "rotationOrder": 6,
@@ -1972,7 +1977,8 @@
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "rotationOrder": 7,
@@ -2303,7 +2309,8 @@
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "rotationOrder": 8,
@@ -2634,7 +2641,8 @@
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     }
   ]
 }

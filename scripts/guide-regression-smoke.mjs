@@ -195,9 +195,8 @@ try {
   await page.waitForFunction(()=>document.querySelectorAll("#rm-elite-boss option").length>=60,{},{timeout:30000});
   const eliteData=await page.evaluate(()=>fetch("../data/legend-challenges-v2-lite.json").then(r=>r.json()));
   assert.equal(eliteData.totalBosses,67,"legendary boss list should retain all 67 bosses");
-  assert.equal(eliteData.updatedEliteBossCount,63,"elite-v1 data should update 63 bosses");
-  assert.equal(eliteData.legacyEliteBossCount,4,"four Genesect forms should remain explicitly on legacy fallback data");
-  assert.ok((await page.locator("#elite-roadmap").innerText()).includes("최신 63종 · 구버전 보완 4종"),"elite panel should disclose mixed source versions");
+  assert.ok(eliteData.bosses.every(x=>x.gameVersion===eliteData.eliteDataVersion),"every boss team should be computed for the stated game version");
+  assert.ok((await page.locator("#elite-roadmap").innerText()).includes("추천 파티 자료 v"+eliteData.eliteDataVersion),"elite panel should disclose its data version");
   await page.locator("#rm-elite-tier").selectOption("1");
   assert.ok(await page.locator("#rm-elite-result .party .mon-card").count()>=6,"elite challenge should render recommended teams");
   assert.ok((await page.locator("#elite-roadmap").innerText()).includes("엘리트 I·II·IV·V 첫 승리"),"elite rewards should follow the current four-gem and V-frame rules");
