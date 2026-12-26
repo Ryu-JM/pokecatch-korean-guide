@@ -1,6 +1,6 @@
 // Keep the optimizer candidate search small enough for a deterministic CI smoke test.
 import assert from 'node:assert/strict';
-import { optimizeTeam, buildCandidatePool, buildCandidateMember } from '../engine/utils/teamOptimizer.mjs';
+import { optimizeTeam, buildCandidatePool } from '../engine/utils/teamOptimizer.mjs';
 import { simulate } from '../engine/utils/winRate.mjs';
 import { available, defaultMember, modeLimit } from '../engine/utils/winModes.mjs';
 
@@ -18,8 +18,18 @@ const pool = buildCandidatePool(input, 2);
 assert.ok(pool.length >= input.team.length, 'candidate pool includes current party');
 const ownedOnly = buildCandidatePool({ ...input, candidateIds: [248] }, 24);
 assert.deepEqual(new Set(ownedOnly), new Set([248]), 'Box restriction excludes every Pokémon not present in the owned Box');
-const ownedProfile = buildCandidateMember(6, input.team[0], { 6: { level: 63, rank: 2, shiny: true, taste: 'atk', tastePct: 20 } });
-assert.deepEqual({ id: ownedProfile.id, level: ownedProfile.level, rank: ownedProfile.rank, shiny: ownedProfile.shiny, taste: ownedProfile.taste }, { id: 6, level: 63, rank: 2, shiny: true, taste: 'atk' }, 'optimizer replacement uses the actual owned Pokémon profile');
+// 이로치와 일반: 따로 후보가 되고, 함께 나갈 수 없는 전투에서는 강한 쪽만 쓴다.
+const owned = Object.fromEntries([6, 9, 3, 130, 149].map(id => [id, [{ level: 63, rank: 2, shiny: false, taste: 'atk' }]]));
+owned[6].push({ level: 63, rank: 2, shiny: true, shinyBonus: 20, taste: 'atk' });
+const ownedInput = { ...input, target: 145, candidateProfiles: owned, candidateIds: Object.keys(owned).map(Number) };
+const both = optimizeTeam({ ...ownedInput, mode: 'zone', team: [248, 94, 212, 47, 442, 130].map(id => defaultMember(id)) }).team;
+assert.deepEqual(both.filter(m => m.id === 6).map(m => m.shiny).sort(), [false, true], 'ordinary bosses take the shiny and the normal of one species');
+assert.deepEqual([both[0].level, both[0].rank, both[0].taste], [63, 2, 'atk'], 'optimizer uses the actual owned Pokémon profile');
+owned[25] = [{ level: 63, rank: 0, shiny: false, taste: '' }];
+const single = optimizeTeam({ ...ownedInput, mode: 'elite', tier: 1, candidateIds: [...ownedInput.candidateIds, 25], team: [248, 94, 212, 47, 442, 130].map(id => defaultMember(id)) }).team;
+assert.deepEqual(single.filter(m => m.id === 6).map(m => m.shiny), [true], 'elite bosses take only the stronger one');
+const damage = shiny => simulate({ mode: 'zone', target: 145, tier: 0, night: false, runs: 100, seed: 1, team: [{ ...defaultMember(6), ...shiny }] }).avgDamage;
+assert.ok(damage({ shiny: true, shinyBonus: 20 }) > damage({}), 'shiny bonus raises battle damage');
 const progress = [];
 const result = optimizeTeam(input, p => progress.push(p), { candidateLimit: 2 });
 assert.equal(result.team.length, input.team.length, 'optimized party size');

@@ -1,7 +1,6 @@
 import * as g from "./engine/utils/growthRoadmap.mjs";
 import {megaMethod} from "./engine/utils/megaMethod.mjs";
 import * as raid from "./engine/utils/raidSchedule.mjs";
-import {boxMembers,parseBox} from "./engine/utils/box.mjs";
 import {statsOf} from "./engine/utils/winStats.mjs";
 import {track} from "./progress.mjs";
 import {$,BOX_KEY,dayFile,dex,dexLink,esc,img,load,partyHtml,pokedex,read,readBox,tone,typeKo} from "./site-common.mjs";
@@ -179,18 +178,16 @@ async function raidList(kind){
   return bosses.filter(b=>b.kind===kind).map(b=>({id:b.foeId,info:whereIn(places,b.foeId),stages:[["normal","일반",{mode:kind,target:b.foeId},b.normal?.top5],...(b.hasElite?elites(b):[]),...shinyStage(b,targets.shinyTargets.includes(b.foeId))]}));
 }
 const legend=id=>dex.byId.get(id)?.rarity==="legendary";
-// 이로치는 이로치 도감을 채운 만큼 능력치가 더 오른다.
-const shinyBonuses=()=>{try{return new Map(boxMembers(parseBox(JSON.stringify(box))).filter(m=>m.shiny).map(m=>[m.id,m.shinyBonus]))}catch{return new Map()}};
-function raidMember(id,owned,bonus){
+function raidMember(id,owned){
   const m=g.eliteMember(id,owned,dex),have=m.state==="ready"||m.state==="train"?"box":m.state,s=dex.byId.get(id).stats;
-  return {...g.simMember(m),level:have==="box"?m.mine.level:100,best:s.atk>=s.spa?"atk":"spa",legend:legend(id),have,start:have==="box"?m.mine.rank:0,shiny:have==="box"&&!!m.mine.shiny,shinyBonus:have==="box"&&m.mine.shiny?bonus.get(id)??0:0,...(have==="evolve"?{from:m.from}:{})};
+  return {...g.simMember(m),level:have==="box"?m.mine.level:100,best:s.atk>=s.spa?"atk":"spa",legend:legend(id),have,start:have==="box"?m.mine.rank:0,...(have==="evolve"?{from:m.from}:{})};
 }
 // 같은 종은 한 마리만 나갈 수 있는 난이도가 있어, 종마다 능력치 합이 가장 높은 한 마리를 쓴다(이로치 보너스와 맛 취향까지 본다).
-function raidRoster(bonus){
+function raidRoster(){
   const best=new Map();
   for(const m of box?.mons||[]){
     if(m.level<30||m.away||!dex.byId.has(m.id))continue;
-    const member=raidMember(m.id,new Map([[m.id,m]]),bonus),sum=Object.values(statsOf(member)).reduce((a,b)=>a+b,0);
+    const member=raidMember(m.id,new Map([[m.id,m]])),sum=Object.values(statsOf(member)).reduce((a,b)=>a+b,0);
     if(!(best.get(m.id)?.sum>=sum))best.set(m.id,{member,sum});
   }
   return [...best.values()].map(b=>b.member);
@@ -220,13 +217,13 @@ const matchText=w=>{
 let dailyInput=null,dailyWorker,candyTeam=[];
 const DAILY_KEY="pokecatch-daily-teams-v1",CANDY_NOTE={50:"하루에 받는 이상한사탕 25개를 모두 챙겨요.",70:"이상한사탕을 5개 더 받아요.",90:"이상한사탕을 5개 더 받아요."};
 function dailyRoster(){
-  const bonus=shinyBonuses(),best=new Map();
+  const best=new Map();
   for(const m of box.mons){
     if(m.level<30||m.away||!dex.byId.has(m.id))continue;
     const key=m.id+(m.shiny?"s":""),old=best.get(key);
     if(!old||m.rank>old.rank||m.rank===old.rank&&m.level>old.level)best.set(key,m);
   }
-  return [...best].map(([key,m])=>({...raidMember(m.id,new Map([[m.id,m]]),bonus),key}));
+  return [...best].map(([key,m])=>({...raidMember(m.id,new Map([[m.id,m]])),key}));
 }
 const DAILY_STEPS={bloc:[[.3,"보스 16마리와 하나씩 싸워 보는 중"],[.8,"누구를 키우면 좋은지 찾는 중"],[1,"키운 뒤의 결과를 확인하는 중"]],candy:[[.15,"내 포켓몬을 한 마리씩 싸워 보게 하는 중"],[.55,"지금 낼 수 있는 가장 센 팀을 찾는 중"],[.8,"누구를 어디까지 키우면 좋은지 찾는 중"],[1,"18가지 타입으로 다시 확인하는 중"]]};
 function drawDaily(turn,{cave,elite}){
@@ -287,8 +284,8 @@ async function drawTarget(turn){
   if(!box&&!teams.length){hero({...head,text:"이 레이드는 내 Box가 있어야 파티를 계산할 수 있어요.",buttons:'<a class="btn main" href="./tools/box.html">Box 불러오기</a>'});return ""}
   hero({...head,buttons:""});$("#plan").innerHTML="";
   const set=track($("#hero .foot"),RAID_STEPS);
-  const bonus=shinyBonuses(),roster=raidRoster(bonus),extra=[...new Set(teams.flat())].filter(id=>dex.byId.has(id)&&!roster.some(m=>m.id===id)).map(id=>raidMember(id,owned,bonus));
-  const key=[kind,boss.id,stage[0],box?.mons.length,roster.map(m=>[m.id,m.level,m.rank,m.taste,m.shiny]).join()].join("|");
+  const roster=raidRoster(),extra=[...new Set(teams.flat())].filter(id=>dex.byId.has(id)&&!roster.some(m=>m.id===id)).map(id=>raidMember(id,owned));
+  const key=[kind,boss.id,stage[0],box?.mons.length,roster.map(m=>[m.id,m.level,m.rank,m.taste,m.shiny,m.shinyBonus]).join()].join("|");
   let r;
   try{r=await planRaid(key,{quest,foe:boss.id,roster,extra,teams},v=>{if(turn===drawing)set(v)})}
   catch(e){if(turn!==drawing)return null;console.error(e);hero({...head,buttons:""});return '<p class="notice">이 레이드는 계산하지 못했어요. 다른 난이도를 골라 주세요.</p>'}

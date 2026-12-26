@@ -202,3 +202,10 @@ assert.ok(dexScript.includes('../data/legendaries.json'));
 assert.ok(dexScript.includes('../data/legendary-extras.json'));
 assert.ok(dexScript.includes('전설·환상 획득 정보'));
 assert.ok(dexMarkup.includes('dex-acquisition'));
+
+// 배틀 시뮬레이터의 포켓몬 목록에서 폼이 다른 같은 포켓몬을 이름만으로 구분할 수 있어야 한다.
+const { formNames } = await import('../engine/utils/pokemonNames.mjs');
+const simNames = formNames(pokedexLegacy.list, (await read('../data/pokemon-forms.json')).forms);
+assert.equal(new Set(simNames.values()).size, pokedexLegacy.list.length, 'simulator Pokémon names unique');
+for (const [id, name] of [[25, '피카츄 - 기본폼'], [38601, '테오키스 - 어택폼'], [64601, '블랙큐레무'], [20101, '안농 - B'], [70061, '메가 리자몽 X'], [678, '냐오닉스 - 수컷'], [248, '마기라스']])
+  assert.equal(simNames.get(id), name, 'simulator name of ' + id);

@@ -83,7 +83,7 @@ async function draw(){
   render(p,upTo,owned,wanted,null);
   const helpers=kind==="exp"&&box?farmTrainees({wanted,owned,mons:box.mons,carry:[],slots:5}):[],input=simInput(upTo,owned,helpers);
   if(!input){$("#sim-note")?.remove();return}
-  const key=[kind,mode,upTo,input.mons.map(m=>[m.id,m.rank,m.taste,m.shiny]).join(),input.trainees.map(m=>[m.id,m.level]).join()].join("|");
+  const key=[kind,mode,upTo,input.mons.map(m=>[m.id,m.rank,m.taste,m.shiny,m.shinyBonus]).join(),input.trainees.map(m=>[m.id,m.level,m.shinyBonus]).join()].join("|");
   const note=$("#sim-note"),set=note&&track(note,FARM_STEPS,{note:"끝나면 아래 추천이 내 Box에 맞게 바뀌어요"});
   const rows=await simulateBox(key,input,v=>{if(turn===drawing)set?.(v)});
   if(turn!==drawing)return;

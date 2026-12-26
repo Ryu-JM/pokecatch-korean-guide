@@ -1,7 +1,8 @@
 import { simulate } from './winRate.mjs';
 import { RAID_OWN } from './raidAllies.mjs';
 import { available, defaultMember, modeLimit } from './winModes.mjs';
-import { partyIssue } from './boxTeam/party.mjs';
+import { pairKey, partyIssue } from './boxTeam/party.mjs';
+import { statsOf } from './winStats.mjs';
 import dex from '../../data-v2/pokedex.json' with { type: 'json' };
 import index from '../data/pokemon-index.json' with { type: 'json' };
 
@@ -43,9 +44,16 @@ function objective(result, mode) {
   return (result.rate || 0) * 1_000_000 - (result.avgTurns || 0) * 100 + (result.avgDamage || 0);
 }
 
-export function buildCandidateMember(id, current, profiles = {}) {
-  const profile = profiles?.[id];
-  return profile ? { ...defaultMember(id, Number(profile.level) || current.level), ...profile, id } : { ...current, id };
+// 한 종에 이로치와 일반이 모두 있으면 프로필이 배열로 온다. 함께 나갈 수 없는 전투에서는 능력치가 높은 쪽만 쓴다.
+function candidateMembers(ids, profiles, encounter) {
+  const total = m => Object.values(statsOf(m)).reduce((a, b) => a + b, 0);
+  return ids.flatMap(id => {
+    const list = [profiles?.[id] ?? []].flat();
+    if (!list.length) return [{ id }];
+    const members = list.map(p => ({ id, profile: { ...defaultMember(id, Number(p.level) || 100), ...p, id } }));
+    if (new Set(members.map(m => pairKey(encounter, m.profile))).size === members.length) return members;
+    return [members.reduce((best, m) => total(m.profile) > total(best.profile) ? m : best)];
+  });
 }
 
 export function optimizeTeam(input, onProgress = () => {}, options = {}) {
@@ -56,17 +64,14 @@ export function optimizeTeam(input, onProgress = () => {}, options = {}) {
   const allies = input.mode === 'raid' ? input.team.slice(RAID_OWN).map(m => ({ ...m, ally: true })) : [];
   const size = input.team.length - allies.length;
   const limit = options.candidateLimit ?? (size >= 10 ? 32 : 64);
-  const candidates = buildCandidatePool(input, limit);
-  if (!candidates.length) throw new Error('Box에서 전투 데이터가 있는 후보 포켓몬을 찾지 못했습니다. Box를 다시 가져오거나 전투 데이터가 있는 포켓몬을 파티에 넣어 주세요.');
   const encounter = input.mode === 'elite' ? (input.encounter || 'elite') : input.mode;
+  const candidates = candidateMembers(buildCandidatePool(input, limit), input.candidateProfiles, encounter);
+  if (!candidates.length) throw new Error('Box에서 전투 데이터가 있는 후보 포켓몬을 찾지 못했습니다. Box를 다시 가져오거나 전투 데이터가 있는 포켓몬을 파티에 넣어 주세요.');
   const team = [];
   // Start from owned Box candidates, not the simulator's placeholder party.
   // Build a legal seed party before running the baseline simulation.
-  for (const id of candidates) {
-    const profile = input.candidateProfiles?.[id];
-    const member = profile
-      ? { ...defaultMember(id, Number(profile.level) || 100), ...profile, id }
-      : defaultMember(id, 100);
+  for (const { id, profile } of candidates) {
+    const member = profile || defaultMember(id, 100);
     if (!partyIssue(input.mode, [...team, member], encounter)) team.push(member);
     if (team.length === size) break;
   }
@@ -84,19 +89,20 @@ export function optimizeTeam(input, onProgress = () => {}, options = {}) {
     let chosen = team[slot];
     let chosenResult = baseline;
     let chosenScore = baselineScore;
-    for (const id of candidates) {
-      if (team.some((member, i) => i !== slot && member.id === id) || id === team[slot].id) {
+    for (const { id, profile } of candidates) {
+      const replacement = profile || { ...team[slot], id };
+      const key = pairKey(encounter, replacement);
+      if (team.some(member => pairKey(encounter, member) === key)) {
         done++;
         onProgress({ done, total, slot: slot + 1, candidate: id, skipped: true });
         continue;
       }
       try {
-        const replacement = buildCandidateMember(id, team[slot], input.candidateProfiles);
         const trialTeam = team.map((member, i) => i === slot ? replacement : member);
         const result = simulate({ ...searchInput, team: [...trialTeam, ...allies] });
         const score = objective(result, input.mode);
-        const previous = candidateScores.get(id);
-        if (!previous || score > previous.score) candidateScores.set(id, { id, score, rate: result.rate, avgDamage: result.avgDamage });
+        const previous = candidateScores.get(key);
+        if (!previous || score > previous.score) candidateScores.set(key, { id, shiny: replacement.shiny, score, rate: result.rate, avgDamage: result.avgDamage });
         if (score > chosenScore) {
           chosen = trialTeam[slot];
           chosenResult = result;
