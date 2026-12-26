@@ -27,7 +27,7 @@ async function drawDaily(period,file){
 let megaDay=0; // 오늘부터 며칠 뒤를 보고 있는지
 const MEGA_DAYS=13;
 async function drawMega(now){
-  const [data,teams]=await Promise.all([load("chapter-raids"),load("chapter-mega-raids-lite")]),rows=raid.chapterRaidsOn(data.raids,data.threshold,raid.kstDay(now)+megaDay,now);
+  const [data,teams]=await Promise.all([load("chapter-raids"),load("chapter-mega-raids-lite")]),rows=raid.chapterRaidsOn(data,raid.kstDay(now)+megaDay,now);
   $("#mega-day").textContent=(megaDay===0?"오늘 · ":megaDay===1?"내일 · ":"")+dayText.format(now+megaDay*86400000);
   $("#mega-prev").disabled=megaDay===0;$("#mega-next").disabled=megaDay===MEGA_DAYS;
   const line=row=>row.raids.map(x=>{

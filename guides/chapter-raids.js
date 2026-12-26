@@ -1,16 +1,14 @@
-(function(){
+import {isRaidOpen} from "../engine/utils/raidSchedule.mjs";
 const $=s=>document.querySelector(s), HOUR=3600000, dataUrl="../data/chapter-raids.json";
 let data,days=1;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function weatherRoll(key,slot){let hash=0x811c9dc5;for(const ch of `mraid:${key}|${slot}`){hash=Math.imul(hash^ch.charCodeAt(0),0x01000193)}hash=Math.imul(hash^(hash>>>16),0x85ebca6b);hash=Math.imul(hash^(hash>>>13),0xc2b2ae35);return((hash^(hash>>>16))>>>0)/0x100000000}
-function isOpen(key,slot,threshold){let hits=0;while(hits<16&&weatherRoll(key,slot-hits)<threshold)hits++;return hits%2===1}
 function localDate(d){return new Intl.DateTimeFormat("ko-KR",{month:"long",day:"numeric",weekday:"long"}).format(d)}
 function localTime(d){return d.toTimeString().slice(0,5)}
 function schedule(now,count){
  const base=new Date(now),days=[];
  for(let i=0;i<count;i++){const start=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i),end=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i+1),events=[];
   for(let slot=Math.ceil(start.getTime()/HOUR);slot*HOUR<end.getTime();slot++){
-   const time=new Date(slot*HOUR),raids=data.raids.filter(r=>isOpen(r.key,slot,data.threshold));
+   const time=new Date(slot*HOUR),raids=data.raids.filter(r=>isRaidOpen(r,slot,data));
    if(raids.length)events.push({time,raids});
   }
   days.push({date:start,events});
@@ -32,4 +30,3 @@ function renderBosses(){$("#boss-list").innerHTML=data.raids.map(r=>`<article cl
 $("#today").addEventListener("click",()=>{days=1;$("#today").setAttribute("aria-pressed","true");$("#week").setAttribute("aria-pressed","false");render()});
 $("#week").addEventListener("click",()=>{days=7;$("#today").setAttribute("aria-pressed","false");$("#week").setAttribute("aria-pressed","true");render()});
 fetch(dataUrl).then(r=>{if(!r.ok)throw Error("레이드 데이터를 불러오지 못했습니다.");return r.json()}).then(d=>{data=d;$("#version").textContent=d.gameVersion;$("#generated").textContent=d.generatedAt.slice(0,10);renderBosses();render();setInterval(render,30000)}).catch(e=>{$("#status").textContent=e.message});
-})();
