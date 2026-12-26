@@ -1,13 +1,22 @@
+// 북마크 안에 이 코드가 통째로 들어간다(box.js의 bookmark). 게임의 보안 정책이 다른 사이트의 스크립트를 막기 때문이다.
+// 고치면 사용자가 북마크를 다시 만들어야 하므로 꼭 필요할 때만 고친다. 주석은 한 줄 전체로만 쓴다.
 // 게임 탭에서 북마크로 실행된다. Box에 필요한 값만 골라 로드맵 사이트의 주소 # 뒤에 담아 연다.
 // # 뒤의 내용은 서버로 전송되지 않으므로 Box는 이 브라우저 밖으로 나가지 않는다.
-(async()=>{
+void (async()=>{
   const site=new URL("./box.html",document.currentScript?.src||"https://ryu-jm.github.io/pokecatch-korean-guide/tools/box-export.js").href;
   const el=(tag,style,text)=>{const e=document.createElement(tag);e.style.cssText=style;if(text)e.textContent=text;return e};
+  // 저장 공간이 모자라면 게임은 포켓몬과 도감을 짧은 배열(fmt 2)로 저장한다.
+  function unpackSave(s){
+    if(s?.fmt!==2||!s.mz)return s;
+    const {m=[],r=[],dx}=s.mz,out={...s,mons:m.map(e=>Array.isArray(e)?{uid:e[0],id:e[1],level:e[2],reg:r[e[4]],...e[7]}:e)};
+    if(dx===1)out.dex=Object.fromEntries(Object.entries(s.dex??{}).map(([id,d])=>[id,Array.isArray(d)?{shiny:d[3]}:d]));
+    return out;
+  }
   try{
     if(location.origin!=="https://pokecatch-online.app")return alert("PokeCatch 게임 페이지에서 실행하세요.");
     const raw=localStorage.getItem("gachamon-save-v1");
     if(!raw)return alert("이 브라우저에서 게임 저장 데이터를 찾지 못했습니다.");
-    const s=JSON.parse(raw),stats=["atk","spa","def","spd","spe"],mons=[],run=s.candy?.run;
+    const s=unpackSave(JSON.parse(raw)),stats=["atk","spa","def","spd","spe"],mons=[],run=s.candy?.run;
     const factoryUids=new Set(run?.mons?.map(e=>e.src)??[]),factoryIndices=[];
     function add(m,source){
       if(!m||m.lent)return;
