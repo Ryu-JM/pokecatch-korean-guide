@@ -93,14 +93,14 @@ function showCandidates(list){$("#optimizer-candidates").innerHTML=list.map((x,i
 // 마지막 결과 하나를 저장해 두고, 새로고침하면 어떤 전투의 결과인지와 함께 다시 보여준다.
 const picked=id=>$(id).selectedOptions[0]?.textContent||"";
 function keepResult(r,input,prefix="",candidates=null){
-  const {rate,avgDamage,avgStage,avgTurns,avgCleared,catchChance,interval,n,depth,bloc}=r,mode=input.mode;
-  const battle=[picked("#mode"),mode==="duel"?"":picked("#target"),["elite","league"].includes(mode)?picked("#tier"):""].filter(Boolean).join(" · ");
-  saveCalc("simulator",null,{r:{rate,avgDamage,avgStage,avgTurns,avgCleared,catchChance,interval,n,depth,bloc:bloc&&{avgStage:bloc.avgStage}},seed:input.seed,mode,target:String(input.target),prefix,candidates,battle,team:input.team.map(m=>(m.shiny?"이로치 ":"")+(ko.get(m.id)||"No."+m.id))});
+  const {rate,avgDamage,avgStage,avgTurns,avgCleared,catchChance,interval,n,depth,bloc}=r,mode=$("#mode").value,tier=$("#tier").value;
+  const battle=[picked("#mode"),mode==="duel"?"":picked("#target"),$("#tier-field").hidden?"":picked("#tier")].filter(Boolean).join(" · ");
+  saveCalc("simulator",null,{r:{rate,avgDamage,avgStage,avgTurns,avgCleared,catchChance,interval,n,depth,bloc:bloc&&{avgStage:bloc.avgStage}},seed:input.seed,mode,tier,target:String(input.target),prefix,candidates,battle,team:input.team.map(m=>(m.shiny?"이로치 ":"")+(ko.get(m.id)||"No."+m.id))});
 }
 function showLast(params){
   const last=lastCalc("simulator",null),v=last?.value;if(!v)return;
   // 다른 화면에서 고른 전투로 들어왔으면 그 전투의 결과일 때만 보여준다.
-  if(params.has("mode")&&(params.get("mode")!==v.mode||params.has("target")&&params.get("target")!==v.target))return;
+  if(params.has("mode")&&(params.get("mode")!==v.mode||["target","tier"].some(k=>params.has(k)&&params.get(k)!==v[k])))return;
   const status=$("#status").textContent;
   showResult(v.r,{seed:v.seed},calcTime(last.at)+"에 계산한 지난 결과 · "+v.battle+" · 파티: "+v.team.join(", ")+" · "+v.prefix);
   if(v.candidates)showCandidates(v.candidates);

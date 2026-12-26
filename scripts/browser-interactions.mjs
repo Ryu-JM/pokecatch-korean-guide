@@ -80,7 +80,7 @@ try {
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => !document.querySelector("#output").hidden, null, { timeout: 20000 });
   assert.equal(await page.locator("#rate").innerText(), rateText, "The last result should survive a reload");
-  assert.match(await page.locator("#result-extra").innerText(), /지난 결과/);
+  assert.match(await page.locator("#result-extra").innerText(), /지난 결과 · 일반 보스 · [^·]+ · 일반 ·/);
 
   // Roadmap resource advisor: a shard balance must be allocated once, not reused by every card.
   await page.addInitScript(() => {
