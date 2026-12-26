@@ -1,6 +1,7 @@
 import * as g from "./engine/utils/growthRoadmap.mjs";
 import {megaMethod} from "./engine/utils/megaMethod.mjs";
 import * as raid from "./engine/utils/raidSchedule.mjs";
+import {GOAL,goalOf} from "./engine/utils/raidGoal.mjs";
 import {statsOf} from "./engine/utils/winStats.mjs";
 import {askCalc,lastCalc,saveCalc} from "./calc-store.mjs";
 import {track} from "./progress.mjs";
@@ -171,7 +172,8 @@ const RAID_KINDS={mega:"전설 메가 레이드",zone:"일반 전설",roam:"배�
 // 종류마다 다른 자료를 {id, stages:[난이도, 이름, 전투 조건, 추천 파티]} 하나로 맞춘다.
 async function raidList(kind){
   const elites=(b,skip)=>Object.entries(b.elites||{}).filter(([n])=>n!==skip).map(([n,e])=>[n,"엘리트 "+roman[n],{mode:"elite",target:b.foeId,tier:Number(n)},e?.top5||e?.top3]);
-  const shinyStage=(b,has)=>has?[["shiny","이로치",{mode:"chroma",target:b.foeId},[]]]:[];
+  // 이로치 난이도는 전설마다 어려운 정도가 크게 달라서, 미리 찾아 둔 가장 센 파티와 그 승률(max)을 함께 쓴다.
+  const strongest=(await load("shiny-raid-parties")).raids,shinyStage=(b,has)=>has?[["shiny","이로치",{mode:"chroma",target:b.foeId},strongest[b.foeId]?.teams,strongest[b.foeId]?.max]]:[];
   if(kind==="mega"){const [{bosses},targets]=await Promise.all([load("mega-raid-challenges-lite"),load("win-targets")]);return bosses.map(b=>({id:b.foeId,info:"화요일에 하루 동안 열려요. 어떤 보스가 나오는지는 홈에서 확인하세요.",stages:[["normal","포획 단계",{mode:"mega",target:b.foeId,tier:1},b.capture?.top3],...elites(b),...shinyStage(b,targets.shinyTargets.includes(b.foeId))]}))}
   if(kind==="chapter"){
     const [{bosses},{raids}]=await Promise.all([load("chapter-mega-raids-lite"),load("chapter-raids")]);
@@ -183,7 +185,9 @@ async function raidList(kind){
     return row?raid.REGION_KEYS.map((key,i)=>({id:row[key],shiny:true,info:g.REGIONS[i].name+" 이로치 레이드. 내 포켓몬 2마리와 함께하는 포켓몬 4마리가 싸워요.",stages:[["normal","일반",{mode:"raid",target:row[key]},[]]]})):[];
   }
   const [{bosses},targets,places]=await Promise.all([load("legend-challenges-lite"),load("win-targets"),load("legendaries")]);
-  return bosses.filter(b=>b.kind===kind).map(b=>({id:b.foeId,info:whereIn(places,b.foeId),stages:[["normal","일반",{mode:kind,target:b.foeId},b.normal?.top5],...(b.hasElite?elites(b):[]),...shinyStage(b,targets.shinyTargets.includes(b.foeId))]}));
+  // 테오키스의 다른 폼처럼 전투 대상이 따로 없는 폼은 뺀다.
+  const sims=new Set([...targets.zones,...targets.extraZones].map(z=>z.id));
+  return bosses.filter(b=>b.kind===kind&&(sims.has(b.foeId)||b.hasElite)).map(b=>({id:b.foeId,info:whereIn(places,b.foeId),stages:[...(sims.has(b.foeId)?[["normal","일반",{mode:kind,target:b.foeId},b.normal?.top5]]:[]),...(b.hasElite?elites(b):[]),...shinyStage(b,targets.shinyTargets.includes(b.foeId))]}));
 }
 const legend=id=>dex.byId.get(id)?.rarity==="legendary";
 function raidMember(id,owned){
@@ -294,13 +298,16 @@ async function drawTarget(turn){
   state.raid={kind,id:boss.id,stage:stage[0]};save();
   $("#raid-boss").innerHTML=bosses.map(b=>'<option value="'+b.id+'">'+esc(dex.name(b.id))+'</option>').join("");$("#raid-boss").value=String(boss.id);
   $("#raid-stage").innerHTML=boss.stages.map(s=>'<option value="'+s[0]+'">'+s[1]+'</option>').join("");$("#raid-stage").value=stage[0];$("#raid-stage").parentElement.hidden=boss.stages.length<2;
-  const [,stageName,quest,top]=stage,oneLegend=["elite","chroma","mega","raid"].includes(quest.mode),harder=boss.stages[boss.stages.indexOf(stage)+1],owned=g.indexBox((box?.mons||[]).filter(m=>dex.byId.has(m.id))),teams=(top||[]).slice(0,5).map(t=>t.ids),shiny=!!boss.shiny||stage[0]==="shiny";
+  const [,stageName,quest,top,max]=stage,goalRate=goalOf(max),easier=goalRate<GOAL,oneLegend=["elite","chroma","mega","raid"].includes(quest.mode),harder=boss.stages[boss.stages.indexOf(stage)+1],owned=g.indexBox((box?.mons||[]).filter(m=>dex.byId.has(m.id))),teams=(top||[]).slice(0,5).map(t=>t.ids),shiny=!!boss.shiny||stage[0]==="shiny";
   const head={id:boss.id,shiny,title:esc(dex.name(boss.id))+"<br>"+(boss.stages.length>1?stageName+" ":"")+"깨기",text:esc(boss.info)};
   const sim='mode='+quest.mode+'&target='+quest.target+(quest.tier?'&tier='+quest.tier:'')+(quest.shinyFoe?'&shinyFoe=true':'');
   if(!box&&!teams.length){hero({...head,text:"이 레이드는 내 Box가 있어야 파티를 계산할 수 있어요.",buttons:'<a class="btn main" href="./tools/box.html">Box 불러오기</a>'});return ""}
   const roster=raidRoster(),extra=[...new Set(teams.flat())].filter(id=>dex.byId.has(id)&&!roster.some(m=>m.id===id)).map(id=>raidMember(id,owned));
-  const key=[VERSION,box?.mons.length,roster.map(m=>[m.id,m.level,m.rank,m.taste,m.shiny,m.shinyBonus])],slot="raid-"+[kind,boss.id,stage[0]].join("-"),last=lastCalc(slot,key),r=last?.value;
-  calc=mergeCalc([{last,weight:1,steps:RAID_STEPS,run:async on=>{const next=await planRaid({quest,foe:boss.id,roster,extra,teams},on);return ()=>saveCalc(slot,key,next)}}],"아직 계산하지 않은 레이드예요. 계산하기를 누르면 이길 수 있는 파티와 키울 순서를 찾아요.");
+  // 찾아 둔 파티가 공격이 아닌 능력치를 키울 때는 그 맛 취향을 따른다.
+  const flavor=new Map((top||[]).flatMap(t=>t.ids.map((id,i)=>[id,t.taste?.[i]])));
+  for(const m of [...roster,...extra]){const s=dex.byId.get(m.id).stats;m.low=s.atk>=s.spa?"spa":"atk";m.best=flavor.get(m.id)||m.best}
+  const key=[VERSION,goalRate,box?.mons.length,roster.map(m=>[m.id,m.level,m.rank,m.taste,m.shiny,m.shinyBonus])],slot="raid-"+[kind,boss.id,stage[0]].join("-"),last=lastCalc(slot,key),r=last?.value;
+  calc=mergeCalc([{last,weight:1,steps:RAID_STEPS,run:async on=>{const next=await planRaid({quest,foe:boss.id,roster,extra,teams,goal:goalRate},on);return ()=>saveCalc(slot,key,next)}}],"아직 계산하지 않은 레이드예요. 계산하기를 누르면 이길 수 있는 파티와 키울 순서를 찾아요.");
   if(!r){hero({...head,buttons:""});return boxHint()}
   const [rank,raids,places]=await Promise.all([load("rank-priority"),load("chapter-raids"),load("legendaries")]);if(turn!==drawing)return null;
   const plan=r.plan,win=!plan,final=win?r.team:plan.team,gems=(from,to)=>(to?rank.rankTable[to-1].totalGems:0)-(from?rank.rankTable[from-1].totalGems:0);
@@ -308,8 +315,9 @@ async function drawTarget(turn){
   hero({...head,rate:r.team.length?r.now:null,rateLabel:(boss.stages.length>1?stageName+" 난이도, ":"")+"내 Box로 지금 싸우면",big:r.team.length?null:"승률 "+plan.rate+"%",...(r.team.length?{}:{rateLabel:"아래 파티를 갖추면"}),buttons:'<button type="button" class="btn main" data-sim="'+sim+'" data-team="raid">'+(win?"이 파티로":"목표 파티로")+' 시뮬레이션</button>'+(win&&harder?'<button type="button" class="btn" data-stage="'+harder[0]+'">'+harder[1]+" 계산하기</button>":"")});
   const allyHtml=(r.allies.length?'<details><summary>함께하는 포켓몬 예시</summary>'+partyHtml(r.allies.map(m=>({...m,state:"ready"})),m=>"Lv."+m.level+" · 랭크 "+m.rank)+"</details>":"");
   const rule=quest.mode==="raid"?'<p class="muted">함께하는 4마리는 게임의 트레이너 두 명이 채워요. 누가 올지는 매번 달라서 여러 조합의 평균 승률을 냈어요. 친구에게 빌린 포켓몬을 넣으면 그 자리를 대신해요.</p><p class="muted">내 포켓몬의 랭크가 높으면 보스 체력도 늘어요. 이로치는 랭크가 높아도 늘지 않아요. 전설은 1마리만 넣을 수 있어요.</p>':'<p class="muted">'+(oneLegend?"이 난이도에는 전설을 1마리만 넣을 수 있어서, 그 규칙에 맞춰 짰어요.":"이 난이도에는 전설을 여러 마리 넣을 수 있어요."+(boss.stages.some(s=>s[2].mode==="elite")?" 엘리트는 1마리만 돼서 파티가 달라져요.":""))+"</p>";
+  const hard=easier?'<p class="notice">이 난이도는 모두 랭크 5인 가장 센 파티도 승률이 약 '+max+"%예요. 그래서 승률 "+goalRate+"%를 목표로 잡았어요. 여러 번 도전할 생각으로 준비하세요.</p>":"";
   const now=m=>'Lv.'+m.level+(m.rank?' · 랭크 '+m.rank:''),card=(list,label)=>partyHtml(list.map(m=>({...m,state:label(m)==="준비됨"||win?"ready":"train"})),label).replace('class="party"',list.length>3?'class="party six"':'class="party"');
-  if(win)return boxHint()+'<section><h2>'+(boss.stages.length>1?stageName+" 난이도는 ":"")+'지금 바로 깰 수 있어요</h2><p class="muted">내 Box의 이 파티로 싸우면 승률이 '+r.now+'%예요.</p>'+rule+card(r.team,now)+allyHtml+'</section><p class="source">게임 '+(quest.mode==="raid"?"v0.6.32":"v0.6.332")+' 규칙으로 1,000번 싸운 결과예요.</p>';
+  if(win)return boxHint()+'<section><h2>'+(easier?stageName+" 난이도에 지금 도전할 만해요":(boss.stages.length>1?stageName+" 난이도는 ":"")+"지금 바로 깰 수 있어요")+'</h2>'+hard+'<p class="muted">내 Box의 이 파티로 싸우면 승률이 '+r.now+'%예요.</p>'+rule+card(r.team,now)+allyHtml+'</section><p class="source">게임 '+(quest.mode==="raid"?"v0.6.32":"v0.6.332")+' 규칙으로 1,000번 싸운 결과예요.</p>';
   const obtain=s=>{
     const id=s.id,p=dex.byId.get(id);
     if(s.before.have==="evolve")return p.category==="mega"?"내 Box의 "+esc(josa(dex.name(s.before.from),"을/를"))+" 메가진화하세요. "+megaKo(id,p.num,raids.raids.find(x=>x.megaId===id)):"내 Box의 "+esc(josa(dex.name(s.before.from),"을/를"))+" 진화시키세요. "+link(dexLink(s.before.from),"진화 조건");
@@ -329,9 +337,9 @@ async function drawTarget(turn){
     return '<li class="'+(i?"":"at")+'"><b class="no">'+(i+1)+'</b>'+window.pkImage(s.id,dex.name(s.id),96,b.shiny)+'<div>'+(i?"":'<span class="tag">지금 할 일</span>')+'<h3>'+title+'</h3>'+(why?'<p class="why">'+why+'</p>':"")+(todo.length?'<ul class="work">'+todo.map(t=>'<li>'+t+'</li>').join("")+'</ul>':"")+'</div>'+(s.rate!=null?'<div class="after"><span>끝내면</span><strong>'+s.rate+'%</strong></div>':"")+'</li>';
   }).join("");
   const goal=m=>{const w=plan.steps.find(s=>s.id===m.id);return w?"Lv.100"+(m.rank?" · 랭크 "+m.rank:""):"준비됨"};
-  return boxHint()+(plan.rate<5?'<section><h2>아직은 이기기 어려워요</h2><p class="muted">지금 가진 포켓몬으로는 아래 파티를 모두 랭크 5까지 올려도 승률이 '+plan.rate+'%예요. 엘리트부터 깨면서 다른 포켓몬을 더 모으세요.</p></section>':steps?'<section><h2>'+(plan.rate>=80?"이 순서로 키우면 깰 수 있어요":"여기까지 키워도 아직 어려워요")+'</h2><p class="muted">'+(r.team.length?"승률이 "+r.now+"%에서 "+plan.rate+"%로 올라가요. ":"")+"들인 노력에 비해 승률이 많이 오르는 일부터 적었어요.</p><ol class=\"route\">"+steps+'</ol></section>':"")+
-    '<section><h2>목표 파티</h2><p class="muted">'+(plan.rate>=80?"":"모두 랭크 5까지 올려도 ")+"승률 "+plan.rate+'%</p>'+rule+card(final,goal)+allyHtml+'</section>'+(r.team.length&&r.now>0?'<section><h2>지금 가장 강한 파티</h2><p class="muted">승률 '+r.now+'%</p>'+card(r.team,now)+'</section>':"")+
-    '<p class="source">게임 '+(quest.mode==="raid"?"v0.6.32":"v0.6.332")+' 규칙으로 단계마다 1,000번 싸운 결과예요. 승률 80%가 넘으면 깰 수 있다고 봤어요.</p>';
+  return boxHint()+(plan.rate<5?'<section><h2>아직은 이기기 어려워요</h2><p class="muted">지금 가진 포켓몬으로는 아래 파티를 모두 랭크 5까지 올려도 승률이 '+plan.rate+'%예요. 엘리트부터 깨면서 다른 포켓몬을 더 모으세요.</p></section>':steps?'<section><h2>'+(plan.rate>=goalRate?easier?"이 순서로 키우면 도전할 만해요":"이 순서로 키우면 깰 수 있어요":"여기까지 키워도 아직 어려워요")+'</h2>'+hard+'<p class="muted">'+(r.team.length?"승률이 "+r.now+"%에서 "+plan.rate+"%로 올라가요. ":"")+"들인 노력에 비해 승률이 많이 오르는 일부터 적었어요.</p><ol class=\"route\">"+steps+'</ol></section>':"")+
+    '<section><h2>목표 파티</h2><p class="muted">'+(plan.rate>=goalRate?"":"모두 랭크 5까지 올려도 ")+"승률 "+plan.rate+'%</p>'+rule+card(final,goal)+allyHtml+'</section>'+(r.team.length&&r.now>0?'<section><h2>지금 가장 강한 파티</h2><p class="muted">승률 '+r.now+'%</p>'+card(r.team,now)+'</section>':"")+
+    '<p class="source">게임 '+(quest.mode==="raid"?"v0.6.32":"v0.6.332")+' 규칙으로 단계마다 1,000번 싸운 결과예요. 승률 '+goalRate+'%가 넘으면 '+(easier?"도전할 만하다고":"깰 수 있다고")+' 봤어요.</p>';
 }
 $("#raid-kind").innerHTML=Object.entries(RAID_KINDS).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join("");
 $("#raid-kind").addEventListener("change",e=>{state.raid={kind:e.target.value,stage:state.raid.stage};save();draw()});

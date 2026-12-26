@@ -3,10 +3,10 @@ import {RAID_OWN,raidAllies} from './raidAllies.mjs';
 import {counterTeam} from './counterTeam.mjs';
 import {simulate,simulateBatch} from './winRate.mjs';
 import {modeLimit} from './winModes.mjs';
+import {GOAL} from './raidGoal.mjs';
 import {partyIssue} from './boxTeam/party.mjs';
 import rules from '../data/win-rules.json' with {type:'json'};
 
-export const GOAL=.8; // 승률 80%면 깰 수 있다고 본다
 const MAX_STEPS=40,SEED=20261222;
 const legal=(quest,team)=>!partyIssue(quest.mode,team);
 const plain=({have,from,key,...m})=>m;
@@ -25,7 +25,7 @@ export function rateOf(quest,team,runs=100){
 function upgrades(m){
   const out=[];
   if(m.level<100)out.push({type:'level',cost:1,next:{...m,level:100}});
-  if(!m.taste)out.push({type:'taste',cost:1.5,next:{...m,taste:m.best,tastePct:20,penalty:m.best==='spa'?'atk':'spa',penaltyPct:20}});
+  if(!m.taste)out.push({type:'taste',cost:1.5,next:{...m,taste:m.best,tastePct:20,penalty:m.best==='spa'?'atk':m.best==='atk'?'spa':m.low,penaltyPct:20}});
   if(m.rank<5&&!m.keep)out.push({type:'rank',cost:1+(m.rank+1)*(m.legend?1.5:1),next:{...m,rank:m.rank+1,level:100}});
   return out;
 }
@@ -33,7 +33,9 @@ const JOIN={box:0,train:1,evolve:2.5,catch:5};
 
 // roster: 내 Box의 포켓몬. extra: 추천 파티에 나오지만 아직 없는 포켓몬(진화하거나 잡으면 Lv.100으로 쓴다).
 // 화면의 진행률이 멈춰 보이지 않도록 자주 진행 상황을 내보낸다. 값은 0~1이다.
-export function* raidPlan({quest,roster,extra=[],teams=[]}){
+// goal: 이 승률(%)을 넘기면 깰 수 있다고 본다.
+export function* raidPlan({quest,roster,extra=[],teams=[],goal=GOAL}){
+  const need=goal/100;
   const size=quest.mode==='raid'?RAID_OWN:modeLimit(quest.mode),test=(team,runs)=>rateOf(quest,team,runs);
   const solo=function*(list,from,to){
     const rows=[];
@@ -67,8 +69,8 @@ export function* raidPlan({quest,roster,extra=[],teams=[]}){
   // 2) 모자라면 한 단계씩 키운다. 시작할 수 있는 파티가 둘(내 파티, 추천 파티)이면 더 적은 노력으로 깨는 쪽을 쓴다.
   const all=[...roster,...extra],find=id=>all.find(m=>m.id===id);
   const bench=(yield* solo(all.map(m=>({...m,level:100})),.5,.52)).slice(0,14).map(m=>find(m.id));yield .52;
-  const strong=(t,r)=>r.rate>=GOAL&&rateOf(quest,t,1000).rate>=GOAL;
-  const climb=function*(start,from,span){
+  const strong=(t,r)=>r.rate>=need&&rateOf(quest,t,1000).rate>=need;
+  const climb=function*(start,from,span,swap=true){
     let t=start,r=test(t);const steps=[];let cost=0;
     while(!strong(t,r)&&steps.length<MAX_STEPS){
       let best=null;const before=Math.min(1,Math.max(steps.length/12,r.rate)),room=Math.min(1/12,1-before);
@@ -83,7 +85,7 @@ export function* raidPlan({quest,roster,extra=[],teams=[]}){
         for(const u of upgrades(m))consider(t.map((o,j)=>j===i?u.next:o),{type:u.type,id:m.id,cost:u.cost,from:m,to:u.next});
         yield from+span*(before+room*.4*(i+1)/t.length);
       }
-      for(const [n,m] of bench.filter(m=>!t.some(o=>o.id===m.id)).slice(0,6).entries()){
+      if(swap)for(const [n,m] of bench.filter(m=>!t.some(o=>o.id===m.id)).slice(0,6).entries()){
         t.forEach((o,i)=>{if(o.rank===o.start)consider(t.map((q,j)=>j===i?{...m,level:100}:q),{type:'join',id:m.id,out:o.id,cost:.5+JOIN[m.have==='box'&&m.level<100?'train':m.have],from:m,to:{...m,level:100}});});
         yield from+span*(before+room*(.4+.1*(n+1)));
       }
@@ -91,22 +93,26 @@ export function* raidPlan({quest,roster,extra=[],teams=[]}){
       t=best.next;r=best.x;cost+=best.step.cost;steps.push({...best.step,rate:r.rate});
       yield from+span*Math.min(1,Math.max(steps.length/12,r.rate));
     }
-    return {team:t,rate:r.rate,steps,cost,start};
+    return {team:t,rate:rateOf(quest,t,1000).rate,steps,cost,start};
   };
   let plan=null;
   const mine=team.length===size?[team]:[],starts=[...mine,...teams.slice(0,2).map(ids=>ids.map(find)).filter(t=>t.length===size&&t.every(Boolean)&&legal(quest,t))];
-  if(!team.length||!strong(team,now))for(const [i,start] of starts.entries()){
-    const known=i>=mine.length,joined=known?start.filter(m=>m.have!=='box'||m.level<100):[];
-    const c=yield* climb(start.map(m=>known?{...m,level:100}:m),.5+.45*i/starts.length,.45/starts.length);
+  const tryStart=function*(start,known,from,span,swap){
+    const joined=known?start.filter(m=>m.have!=='box'||m.level<100):[],c=yield* climb(start.map(m=>known?{...m,level:100}:m),from,span,swap);
     c.cost+=joined.reduce((n,m)=>n+.5+JOIN[m.have==='box'?'train':m.have],0);c.joined=joined;
-    if(!plan||(c.rate>=GOAL)>(plan.rate>=GOAL)||(c.rate>=GOAL)===(plan.rate>=GOAL)&&(c.rate>=GOAL?c.cost<plan.cost:c.rate>plan.rate))plan=c;
+    if(!plan||(c.rate>=need)>(plan.rate>=need)||(c.rate>=need)===(plan.rate>=need)&&(c.rate>=need?c.cost<plan.cost:c.rate>plan.rate))plan=c;
+  };
+  if(!team.length||!strong(team,now)){
+    for(const [i,start] of starts.entries())yield* tryStart(start,i>=mine.length,.5+.4*i/starts.length,.4/starts.length,true);
+    // 아주 어려운 레이드에서는 끝까지 키워야 승률이 보여서, 도중에 다른 포켓몬으로 바꾸다 길을 잃기 쉽다. 그러면 추천 파티를 그대로 끝까지 키워 본다.
+    if(plan&&plan.rate<need)for(const start of starts.slice(mine.length))yield* tryStart(start,true,.9,.05,false);
   }
   yield .95;
   const exact=t=>Math.round(rateOf(quest,t,1000).rate*100);
-  return {size,team,now:team.length?exact(team):0,plan:plan&&(yield* finish(quest,plan,exact))};
+  return {size,team,now:team.length?exact(team):0,plan:plan&&(yield* finish(quest,plan,exact,goal))};
 }
 // 같은 포켓몬에게 하는 일을 한 단계로 묶고, 단계마다 승률을 다시 잰다.
-function* finish(quest,{start,joined,steps,team},exact){
+function* finish(quest,{start,joined,steps,team},exact,goal){
   // 나중에 파티에서 빠지는 포켓몬에게 한 일은 필요 없다.
   const stay=new Set(team.map(m=>m.id)),work=new Map();
   const add=(id,part)=>{const w=work.get(id)||{id,parts:[],gain:0};w.parts.push(part);work.set(id,w);};
@@ -122,10 +128,10 @@ function* finish(quest,{start,joined,steps,team},exact){
   }
   const build=list=>base.map(m=>{const r=list.find(x=>x.id===m.id||x.out===m.id);return r?r.to:m;});
   // 빼도 깰 수 있는 단계는 뺀다. 아직 없는 포켓몬이 들어 있는 자리는 뺄 수 없다.
-  if(exact(build(rows))>=GOAL*100)for(const r of [...rows].reverse()){
+  if(exact(build(rows))>=goal)for(const r of [...rows].reverse()){
     if(!r.out&&r.before.have!=='box')continue;
     yield .96;
-    const less=rows.filter(x=>x!==r);if(legal(quest,build(less))&&exact(build(less))>=GOAL*100)rows=less;
+    const less=rows.filter(x=>x!==r);if(legal(quest,build(less))&&exact(build(less))>=goal)rows=less;
   }
   const ready=t=>t.every(m=>m.have==='box');
   const done=[];

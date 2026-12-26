@@ -148,6 +148,21 @@ assert.equal(r.legendaryBoss({...file,megaNext:{week:'2026-12-29',boss:25}},fri,
   assert.ok(weak.plan.steps.every(s=>s.to.level===100));
   assert.equal(matchup(382,250).eff,2);
 }
+// 전설 이로치 난이도: 적어 둔 파티가 규칙에 맞고 적힌 승률이 실제로 나와야 하며, 80%가 어려운 보스는 목표를 낮춘다.
+{
+  const {rateOf,raidPlan}=await import('../engine/utils/raidPlan.mjs'),{goalOf}=await import('../engine/utils/raidGoal.mjs'),{partyIssue}=await import('../engine/utils/boxTeam/party.mjs');
+  const d=g.createDex((await load('pokedex')).list),{raids}=await load('shiny-raid-parties');
+  assert.deepEqual([null,100,90,89,50,8].map(goalOf),[80,80,80,70,35,5]);
+  const member=(id,taste,rank)=>{const s=d.byId.get(id).stats,best=s.atk>=s.spa?'atk':'spa',low=best==='atk'?'spa':'atk';return {id,level:100,rank,shiny:false,shinyBonus:0,taste:rank?taste:'',tastePct:20,penalty:taste==='spa'?'atk':taste==='atk'?'spa':low,penaltyPct:20,best:taste,low,legend:d.byId.get(id).rarity==='legendary',have:'catch',start:0};};
+  for(const [id,{max,teams}] of Object.entries(raids))for(const t of teams){
+    const team=t.ids.map((x,i)=>member(x,t.taste[i],5));
+    assert.equal(partyIssue('chroma',team),null);assert.equal(team.length,6);
+    const rate=rateOf({mode:'chroma',target:Number(id)},team,1000).rate*100;assert.ok(Math.abs(rate-max)<=6,id+' '+rate+' '+max);
+  }
+  const [id,{max,teams:[t]}]=Object.entries(raids).sort((a,b)=>a[1].max-b[1].max)[0],goal=goalOf(max);assert.ok(goal<80);
+  const job=raidPlan({quest:{mode:'chroma',target:Number(id)},roster:[],extra:t.ids.map((x,i)=>member(x,t.taste[i],0)),teams:[t.ids],goal});let step;do step=job.next();while(!step.done);
+  assert.ok(step.value.plan.rate>=goal,'the hardest shiny raid still has a reachable goal');
+}
 // 방치 시뮬레이션이 원본 자료의 수치를 재현해야 한다.
 {
   const {estimate}=await import('../engine/utils/farmSim.mjs'),d=g.createDex((await load('pokedex')).list),{routes}=await load('farming-0.6.29'),calibration=await load('farming-calibration');
