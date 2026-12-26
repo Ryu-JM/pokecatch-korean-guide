@@ -25,19 +25,33 @@ export function legendaryBoss(file,period,knownIds){
 export const REGION_KEYS=['kanto','johto','hoenn','sinnoh','unova','kalos'];
 export function dailyRow(row,isKnown){return row&&REGION_KEYS.every(k=>Number.isSafeInteger(row[k])&&isKnown(row[k]))?row:null;}
 
-function roll(key,slot){
+function chance(text){
   let h=0x811c9dc5;
-  for(const ch of 'mraid:'+key+'|'+slot)h=Math.imul(h^ch.charCodeAt(0),0x01000193);
+  for(const ch of text)h=Math.imul(h^ch.charCodeAt(0),0x01000193);
   h=Math.imul(h^(h>>>16),0x85ebca6b);h=Math.imul(h^(h>>>13),0xc2b2ae35);
   return ((h^(h>>>16))>>>0)/0x100000000;
 }
-export function isRaidOpen(key,slot,threshold){let hits=0;while(hits<16&&roll(key,slot-hits)<threshold)hits++;return hits%2===1;}
+// 확률에 연속으로 걸린 시간 수가 홀수일 때만 열린다.
+function oddRun(key,slot,threshold,limit){let hits=0;while(hits<limit&&chance(key+'|'+(slot-hits))<threshold)hits++;return hits%2===1;}
+// 게임처럼 기기 시간으로 20시~8시가 밤이고, 밤에는 쾌청이 빠진다.
+const isNight=slot=>{const h=new Date(slot*HOUR).getHours();return h>=20||h<8;};
+export function chapterWeather({key,weights},slot,weatherChance,night=isNight(slot)){
+  if(!oddRun(key,slot,weatherChance,64))return null;
+  const list=Object.entries(weights).filter(([k])=>!(night&&k==='sun'));
+  let left=chance(slot+'|'+key)*list.reduce((sum,[,w])=>sum+w,0);
+  for(const [k,w] of list)if((left-=w)<=0)return k;
+  return list[0][0];
+}
+// 레이드 전용 추첨 말고도, 비·눈 레이드(ambient)는 그 챕터에 평소 날씨로 비·눈이 올 때도 열린다.
+export function isRaidOpen(raid,slot,{threshold,weatherChance},night){
+  return oddRun('mraid:'+raid.key,slot,threshold,16)||!!raid.ambient&&chapterWeather(raid.ambient,slot,weatherChance,night)===raid.ambient.when;
+}
 export const kstDay=now=>Math.floor((now+KST)/DAY);
 // 한국 시간 하루(0시~24시)에 열리는 챕터 메가 레이드 전체. day는 kstDay 값.
-export function chapterRaidsOn(raids,threshold,day,now){
+export function chapterRaidsOn(data,day,now){
   const first=Math.round((day*DAY-KST)/HOUR),current=Math.floor(now/HOUR),rows=[];
   for(let s=first;s<first+24;s++){
-    const open=raids.filter(r=>isRaidOpen(r.key,s,threshold));
+    const open=data.raids.filter(r=>isRaidOpen(r,s,data));
     if(open.length)rows.push({time:s*HOUR,state:s<current?'past':s===current?'active':'later',raids:open});
   }
   return rows;

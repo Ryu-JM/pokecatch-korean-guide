@@ -121,10 +121,18 @@ assert.equal(r.legendaryBoss({...file,day:'2026-12-24'},fri,ids),null);assert.eq
 assert.equal(r.legendaryBoss({...file,megaNext:{week:'2026-12-29',boss:25}},fri,ids),null);assert.equal(r.legendaryBoss(null,fri,ids),null);
 // 하루 일정은 지난 시간까지 포함해 한국 시간 0시부터 24시까지 모두 보여준다.
 {
-  const now=at('2026-12-25T12:30:00Z'),day=r.kstDay(now),rows=r.chapterRaidsOn(chapterRaids.raids,chapterRaids.threshold,day,now),start=at('2026-12-24T15:00:00Z'),hours=new Set(rows.map(x=>x.time));
-  for(let h=0;h<24;h++){const t=start+h*3600000;assert.equal(hours.has(t),chapterRaids.raids.some(x=>r.isRaidOpen(x.key,t/3600000,chapterRaids.threshold)));}
+  const now=at('2026-12-25T12:30:00Z'),day=r.kstDay(now),rows=r.chapterRaidsOn(chapterRaids,day,now),start=at('2026-12-24T15:00:00Z'),hours=new Set(rows.map(x=>x.time));
+  for(let h=0;h<24;h++){const t=start+h*3600000;assert.equal(hours.has(t),chapterRaids.raids.some(x=>r.isRaidOpen(x,t/3600000,chapterRaids)));}
   assert.ok(rows.every(x=>x.time>=start&&x.time<start+86400000&&x.state===(x.time+3600000<=now?'past':x.time<=now?'active':'later')));
-  assert.ok(r.chapterRaidsOn(chapterRaids.raids,chapterRaids.threshold,day+1,now).every(x=>x.state==='later'&&x.time>=start+86400000));
+  assert.ok(r.chapterRaidsOn(chapterRaids,day+1,now).every(x=>x.state==='later'&&x.time>=start+86400000));
+}
+// 비 레이드는 평소 날씨로 비가 올 때도 열린다. 2026-12-26 10시(한국)에 게임에서 메가 야도란이 확인됐다.
+{
+  const raid=key=>chapterRaids.raids.find(x=>x.key===key),slot=at('2026-12-26T01:00:00Z')/3600000;
+  assert.ok(r.isRaidOpen(raid('slowbronite'),slot,chapterRaids));
+  assert.ok(!r.isRaidOpen({...raid('slowbronite'),ambient:undefined},slot,chapterRaids));
+  assert.deepEqual(chapterRaids.raids.filter(x=>x.ambient).map(x=>x.key).sort(),['glalitite','sharpedonite','slowbronite']);
+  for(let s=slot;s<slot+500;s++)assert.notEqual(r.chapterWeather(raid('sharpedonite').ambient,s,chapterRaids.weatherChance,true),'sun');
 }
 // 목표 레이드: 지금 이길 수 있으면 계획이 없고, 아니면 승률이 오르는 순서를 돌려준다.
 {

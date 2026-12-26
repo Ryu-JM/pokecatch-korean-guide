@@ -3,6 +3,7 @@
   "build": "34d9d7d808",
   "generatedAt": "2026-12-21T05:59:29.072Z",
   "threshold": 0.075,
+  "weatherChance": 0.54,
   "source": "EEEEEEEEdison/pokecatch-online-guide · docs/.vitepress/data/mega-guide.json",
   "raids": [
     {
@@ -22,6 +23,7 @@
     },
     {
       "key": "slowbronite",
+      "ambient": {"key": "ch4", "when": "rain", "weights": {"rain": 8, "storm": 2}},
       "chapter": 5,
       "megaId": 70801,
       "baseId": 80,
@@ -97,6 +99,7 @@
     },
     {
       "key": "glalitite",
+      "ambient": {"key": "ch38", "when": "snow", "weights": {"rain": 8, "sun": 5, "storm": 2, "fog": 3, "snow": 1}},
       "chapter": 39,
       "megaId": 73621,
       "baseId": 362,
@@ -112,6 +115,7 @@
     },
     {
       "key": "sharpedonite",
+      "ambient": {"key": "ch39", "when": "rain", "weights": {"rain": 6, "sun": 5, "storm": 1.5}},
       "chapter": 40,
       "megaId": 73191,
       "baseId": 319,
