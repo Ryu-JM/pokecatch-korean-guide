@@ -118,3 +118,10 @@ main :is(.panel,.sim-panel,.filters) :is(select,input:not([type=checkbox]):not([
 @keyframes calc{from{background-position:-85% 0}to{background-position:185% 0}}
 @media(prefers-reduced-motion:reduce){.calc-bar:after{animation-duration:4s}.calc-bar i{transition:none}}
 @media(max-width:820px){.hero:has(.calc)>h1{order:-2}.hero:has(.calc)>.foot{order:-1;margin-top:0;padding-top:14px}.hero:has(.calc)>p{display:none}}
+
+/* 계산 버튼과 지난 결과 안내 */
+.calc-ask{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:16px;padding:14px 14px 14px 20px;border-radius:16px;background:var(--note)}
+.calc-ask[hidden]{display:none}
+.calc-ask>p{font-weight:700;line-height:1.5}.calc-ask>.btn{flex:none}
+.calc-ask>.calc{padding:6px 0}
+@media(max-width:560px){.calc-ask:not(:has(.calc)){flex-direction:column;align-items:stretch;padding:16px}}

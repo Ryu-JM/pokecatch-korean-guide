@@ -1,5 +1,6 @@
 import * as g from "./engine/utils/growthRoadmap.mjs";
 import {canFarm,farmMember,farmPlan,farmTrainees,farmYield,regionName} from "./engine/utils/farmPlan.mjs";
+import {askCalc,lastCalc,saveCalc} from "./calc-store.mjs";
 import {track} from "./progress.mjs";
 import {$,BOX_KEY,dex,esc,img,load,partyHtml,read,readBox,tone} from "./site-common.mjs";
 
@@ -12,7 +13,7 @@ let cleared=readCleared();
 const save=()=>{try{localStorage.setItem(STATE_KEY,JSON.stringify({kind,mode}))}catch{}};
 const saveCleared=()=>{try{localStorage.setItem(ROADMAP_KEY,JSON.stringify({...read(ROADMAP_KEY,{}),cleared}))}catch{}};
 
-const [farming,{chapters:story},calibration]=await Promise.all([load("farming-0.6.29"),load("story-chapters"),load("farming-calibration")]);
+const [farming,{chapters:story},calibration,rules]=await Promise.all([load("farming-0.6.29"),load("story-chapters"),load("farming-calibration"),load("win-targets")]);
 const big=n=>{ // 1억 2,040만처럼 읽기 쉽게
   const man=Math.round(n/1e4),eok=Math.floor(man/1e4),rest=man%1e4;
   return man<1?Math.round(n).toLocaleString("ko-KR"):[eok?eok+"억":"",rest||!eok?rest.toLocaleString("ko-KR")+"만":""].filter(Boolean).join(" ");
@@ -42,19 +43,17 @@ const freeSlot='<div class="slot free"><b>빈자리</b><small>키우고 싶은 �
 const section=(title,why,html)=>'<section><h2>'+title+'</h2><p class="muted">'+why+'</p>'+html+'</section>';
 
 // 내 Box를 전투 엔진으로 직접 돌려 본다. 영혼은 확률로 나오는 재료라 원본 자료를 그대로 쓴다.
-let worker,job=0;const simCache=new Map();
-function simulateBox(key,input,onProgress){
-  if(simCache.has(key))return Promise.resolve(simCache.get(key));
+let worker,job=0;
+function simulateBox(input,onProgress){
   worker?.terminate();const id=++job;
-  return new Promise(done=>{
+  return new Promise((done,fail)=>{
     worker=new Worker(new URL("./farm-sim.worker.mjs",import.meta.url),{type:"module"});
     worker.onmessage=({data})=>{
       if(id!==job)return;
       if(data.progress){onProgress(data.progress);return}
-      if(data.error)console.error(data.error);
-      const rows=data.result?.length?data.result:null;simCache.set(key,rows);done(rows);
+      if(data.error)fail(Error(data.error));else done(data.result||[]);
     };
-    worker.onerror=()=>done(null);
+    worker.onerror=e=>fail(Error(e.message||"계산 실패"));
     worker.postMessage(input);
   });
 }
@@ -71,8 +70,8 @@ function simInput(upTo,owned,trainees){
 
 const FARM_STEPS=[[.5,"내 포켓몬을 한 마리씩 싸워 보게 하는 중"],[.75,"여러 마리를 묶어 보는 중"],[.9,"장소마다 비교하는 중"],[1,"좋은 파티를 길게 돌려 확인하는 중"]];
 let drawing=0;
-async function draw(){
-  const turn=++drawing;
+async function draw(run=false){
+  const turn=++drawing,bar=$("#calc");worker?.terminate();bar.hidden=true;
   document.querySelectorAll("[data-kind]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.kind===kind)));
   $("#mode").value=mode;$("#cleared").value=String(cleared??"");$("#plan").setAttribute("aria-labelledby","tab-"+kind);
   $("#box-link").textContent=box?"내 Box "+box.mons.length+"마리":"내 Box 불러오기";
@@ -80,14 +79,18 @@ async function draw(){
   const upTo=cleared??g.LAST_CHAPTER,owned=g.indexBox(box?.mons),p=farmPlan({routes:farming.routes,kind,mode,cleared:upTo,owned,dex});
   const wanted=box&&kind==="exp"&&p.main?await wantedIds(owned):[];
   if(turn!==drawing)return;
-  render(p,upTo,owned,wanted,null);
   const helpers=kind==="exp"&&box?farmTrainees({wanted,owned,mons:box.mons,carry:[],slots:5}):[],input=simInput(upTo,owned,helpers);
-  if(!input){$("#sim-note")?.remove();return}
-  const key=[kind,mode,upTo,input.mons.map(m=>[m.id,m.rank,m.taste,m.shiny,m.shinyBonus]).join(),input.trainees.map(m=>[m.id,m.level,m.shinyBonus]).join()].join("|");
-  const note=$("#sim-note"),set=note&&track(note,FARM_STEPS,{note:"끝나면 아래 추천이 내 Box에 맞게 바뀌어요"});
-  const rows=await simulateBox(key,input,v=>{if(turn===drawing)set?.(v)});
-  if(turn!==drawing)return;
-  if(rows)render(p,upTo,owned,wanted,rows);else $("#sim-note")?.remove();
+  if(!input)return render(p,upTo,owned,wanted,null);
+  const slot="farm-"+kind+"-"+mode,key=[rules.version,rules.build,kind,mode,upTo,input.mons.map(m=>[m.id,m.rank,m.taste,m.shiny,m.shinyBonus]).join(),input.trainees.map(m=>[m.id,m.level,m.shinyBonus]).join()],last=lastCalc(slot,key);
+  render(p,upTo,owned,wanted,last?.value.length?last.value:null);
+  const ask=error=>askCalc(bar,{last,error:error||(last?.fresh&&!last.value.length?"내 Box로 돌릴 수 있는 파티를 찾지 못했어요. 아래는 일반 추천이에요.":""),first:"아래는 일반 추천이에요. 내 Box로 계산하면 지금 돌릴 수 있는 가장 좋은 파티를 찾아요."},()=>draw(true));
+  if(!run)return ask();
+  bar.hidden=false;const set=track(bar,FARM_STEPS,{note:"끝나면 아래 추천이 내 Box에 맞게 바뀌어요"});
+  try{
+    const rows=await simulateBox(input,v=>{if(turn===drawing)set(v)});
+    if(turn!==drawing)return;
+    saveCalc(slot,key,rows);draw();
+  }catch(e){console.error(e);if(turn===drawing)ask("계산하지 못했어요. 다시 눌러 주세요.")}
 }
 function render(p,upTo,owned,wanted,rows){
   const notices=(box?"":'<p class="notice">내 Box가 없어서 가장 효율이 좋은 파티를 보여드려요. <a class="text-link" href="./tools/box.html">Box를 불러오면</a> 지금 돌릴 수 있는 파티로 바뀝니다.</p>')+(cleared===null?'<p class="notice">어디까지 깼는지 위에서 골라 주세요. 지금은 스토리를 모두 깬 기준이에요.</p>':"");
@@ -98,8 +101,8 @@ function render(p,upTo,owned,wanted,rows){
     $("#plan").innerHTML=notices?'<div>'+notices+'</div>':"";return;
   }
   if(rows){
-    // 계산한 결과를 원본 자료와 같은 모양으로 바꾼다.
-    const places=rows.map(x=>({ready:true,value:x.value,loss:x.loss,members:x.team.map(m=>({id:m.id,state:"ready",mine:owned.get(m.id),need:{}})),route:{...x.spot,kind,ids:x.team.map(m=>m.id),trainees:Array(6-x.team.length).fill(0)}}));
+    // 계산한 결과를 원본 자료와 같은 모양으로 바꾼다. 레벨과 랭크는 계산할 때의 값을 쓴다.
+    const places=rows.map(x=>({ready:true,value:x.value,loss:x.loss,members:x.team.map(m=>({id:m.id,state:"ready",mine:m,need:{}})),route:{...x.spot,kind,ids:x.team.map(m=>m.id),trainees:Array(6-x.team.length).fill(0)}}));
     const best=farmPlan({routes:farming.routes,kind,mode,cleared:upTo,owned:new Map(),dex}).main,need=best&&{...best,members:best.route.ids.map(id=>farmMember(id,best.route,owned,dex))};
     p={main:places[0],places,goal:need&&need.value>places[0].value?need:null};
   }
@@ -113,8 +116,7 @@ function render(p,upTo,owned,wanted,rows){
   const party='<section><h2>싸우는 포켓몬 '+members.length+'마리</h2><p class="muted">'+(kind==="exp"?"이 포켓몬이 전투를 맡고, 나머지 자리가 경험치를 받아요.":kind==="gold"?"얻은 도구를 판 값까지 더한 돈이에요."+(members.length<6?" 남는 자리에는 키우고 싶은 포켓몬을 넣으세요.":""):"영혼 "+farming.rules.soul.need+"개를 모으면 "+esc(dex.name(farming.rules.soul.id))+"을 만날 수 있어요."+(owned.has(farming.rules.soul.id)?" 이미 내 Box에 있어요.":""))+'</p>'+partyHtml(members,needText)+'</section>';
   const goal=p.goal&&p.goal.value>=value*1.05?section("키우면 "+(p.goal.value/value).toFixed(1)+"배 빨라져요",esc(place(p.goal.route))+" · "+spotText(p.goal.route)+"에서 시간당 "+amount(p.goal.value)+(kind==="exp"?", 키우는 자리 "+(6-p.goal.members.length)+"칸이에요.":"이에요."),partyHtml(p.goal.members,needText).replace('class="party"','class="party six"')):"";
   const list=p.places.length>1?section("장소별 비교",p.main.ready?"지금 내 Box로 돌릴 수 있는 파티끼리 비교했어요.":"장소마다 가장 좋은 파티끼리 비교했어요.",'<ol class="spots">'+p.places.slice(0,6).map(x=>'<li><div><b>'+esc(place(x.route))+'</b><span class="muted">'+spotText(x.route)+(kind==="exp"?" · 키우는 자리 "+(6-x.members.length)+"칸":"")+'</span></div><div class="mons">'+x.route.ids.map(id=>img(id,52)).join("")+'</div><div class="value">'+amount(x.value)+'</div></li>').join("")+'</ol>'):"";
-  const working=rows||!box||kind==="soul"?"":'<div id="sim-note" class="working"></div>';
-  $("#plan").innerHTML=working+(notices?'<div>'+notices+'</div>':"")+(train?'<div class="two">'+party+train+'</div>':party.replace('class="party"','class="party six"'))+goal+list+
+  $("#plan").innerHTML=(notices?'<div>'+notices+'</div>':"")+(train?'<div class="two">'+party+train+'</div>':party.replace('class="party"','class="party six"'))+goal+list+
     '<p class="source">'+(rows?"내 Box를 게임 v0.6.292 전투 규칙으로 돌려 계산했어요. 경험치와 이동 시간은 원본 가이드의 v0.6.29 자료에 맞췄고, 그 자료와 평균 "+Math.round(calibration.error[kind].mean*100)+"% 차이가 나요.":"원본 가이드의 게임 v0.6.29 시뮬레이션 평균이에요. 랭크 1~4는 자료가 없어서 랭크 0 기준으로 계산했어요.")+(kind==="gold"&&upTo<g.LAST_CHAPTER?" 돈은 스토리를 모두 깬 기준이라 지금은 다를 수 있어요.":"")+'</p>';
 }
 $("#cleared").innerHTML='<option value="" disabled>골라 주세요</option><option value="0">이제 시작해요</option>'+g.REGIONS.map(r=>'<optgroup label="'+r.name+'">'+story.slice(r.first-1,r.last).map(c=>'<option value="'+c.no+'">'+window.pkChapter(c.no)+' · '+esc(c.label)+'</option>').join("")+'</optgroup>').join("");

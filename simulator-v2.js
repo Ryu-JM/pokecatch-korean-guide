@@ -1,4 +1,5 @@
 // UI adapter for all 18 native battle-engine modes.
+import {calcTime,lastCalc,saveCalc} from "./calc-store.mjs";
 import {track} from "./progress.mjs";
 import {available,defaultMember,tastePenalty,modeLimit,challengeStage} from "./engine/utils/winModes.mjs";
 import {parseBox} from "./engine/utils/box.mjs";
@@ -88,10 +89,27 @@ function showResult(r,input,prefix=''){
  $("#output").hidden=false;$("#rate").textContent=(r.rate*100).toFixed(2)+"%";$("#damage").textContent=Math.round(r.avgDamage).toLocaleString();$("#stage").textContent=fmt(r.avgStage);$("#turns").textContent=fmt(r.avgTurns);$("#cleared").textContent=fmt(r.avgCleared);$("#catch").textContent=Number.isFinite(r.catchChance)?(r.catchChance*100).toFixed(3)+"%":"—";$("#ci").textContent="95% 신뢰구간: "+(r.interval[0]*100).toFixed(2)+"% ~ "+(r.interval[1]*100).toFixed(2)+"%";
  let extra=prefix+"표본 "+r.n.toLocaleString()+"회 · 시드 "+input.seed;if(r.depth)extra+=" · 평균 도달 층 "+fmt(r.depth.mean,1)+" · 중앙값 "+fmt(r.depth.median,1)+" · 범위 "+r.depth.low+"–"+r.depth.high;if(r.bloc)extra+=" · 평균 단계 "+fmt(r.bloc.avgStage,2);if(r.underground)extra+=" · 지하통로 리포트 생성 완료";$("#result-extra").textContent=extra;$("#status").textContent="완료";
 }
+function showCandidates(list){$("#optimizer-candidates").innerHTML=list.map((x,i)=>{const mon=mons.find(m=>m.id===x.id),name=mon?.name||("No."+x.id);return '<div class="optimizer-candidate">'+window.pkImage(x.id,name,42,x.shiny)+'<div><b>'+(i+1)+'. '+name+(x.shiny?' 이로치':'')+'</b><small>탐색 성과 '+Math.round(x.score).toLocaleString()+'</small></div></div>'}).join('');$("#optimizer-rank").hidden=false}
+// 마지막 결과 하나를 저장해 두고, 새로고침하면 어떤 전투의 결과인지와 함께 다시 보여준다.
+const picked=id=>$(id).selectedOptions[0]?.textContent||"";
+function keepResult(r,input,prefix="",candidates=null){
+  const {rate,avgDamage,avgStage,avgTurns,avgCleared,catchChance,interval,n,depth,bloc}=r,mode=$("#mode").value,tier=$("#tier").value;
+  const battle=[picked("#mode"),mode==="duel"?"":picked("#target"),$("#tier-field").hidden?"":picked("#tier")].filter(Boolean).join(" · ");
+  saveCalc("simulator",null,{r:{rate,avgDamage,avgStage,avgTurns,avgCleared,catchChance,interval,n,depth,bloc:bloc&&{avgStage:bloc.avgStage}},seed:input.seed,mode,tier,target:String(input.target),prefix,candidates,battle,team:input.team.map(m=>(m.shiny?"이로치 ":"")+(ko.get(m.id)||"No."+m.id))});
+}
+function showLast(params){
+  const last=lastCalc("simulator",null),v=last?.value;if(!v)return;
+  // 다른 화면에서 고른 전투로 들어왔으면 그 전투의 결과일 때만 보여준다.
+  if(params.has("mode")&&(params.get("mode")!==v.mode||["target","tier"].some(k=>params.has(k)&&params.get(k)!==v[k])))return;
+  const status=$("#status").textContent;
+  showResult(v.r,{seed:v.seed},calcTime(last.at)+"에 계산한 지난 결과 · "+v.battle+" · 파티: "+v.team.join(", ")+" · "+v.prefix);
+  if(v.candidates)showCandidates(v.candidates);
+  $("#status").textContent=status;
+}
 $("#start").addEventListener("click",()=>{const input=collectInput();if(!input)return;stop();$("#output").hidden=true;$("#optimizer-rank").hidden=true;setBusy(true);set=track($("#live"),[[1,"전투를 준비하는 중"]]);
- try{const worker=new Worker(new URL("./engine/utils/winRate.worker.mjs",import.meta.url),{type:"module"});activeWorker=worker;worker.onmessage=({data})=>{if(activeWorker!==worker)return;if(data.progress){const p=data.progress;set(p.done/input.runs,p.done.toLocaleString()+" / "+input.runs.toLocaleString()+"번째 싸움")}else if(data.result){showResult(data.result,input);stop()}else{$("#status").textContent="계산 오류: "+(data.error||"알 수 없는 오류");stop()}};worker.onerror=e=>{$("#status").textContent="Worker 오류: "+(e.message||"계산 실패");stop()};worker.postMessage(input)}catch(e){$("#status").textContent="Worker 시작 오류: "+e.message;stop()}});
+ try{const worker=new Worker(new URL("./engine/utils/winRate.worker.mjs",import.meta.url),{type:"module"});activeWorker=worker;worker.onmessage=({data})=>{if(activeWorker!==worker)return;if(data.progress){const p=data.progress;set(p.done/input.runs,p.done.toLocaleString()+" / "+input.runs.toLocaleString()+"번째 싸움")}else if(data.result){showResult(data.result,input);keepResult(data.result,input);stop()}else{$("#status").textContent="계산 오류: "+(data.error||"알 수 없는 오류");stop()}};worker.onerror=e=>{$("#status").textContent="Worker 오류: "+(e.message||"계산 실패");stop()};worker.postMessage(input)}catch(e){$("#status").textContent="Worker 시작 오류: "+e.message;stop()}});
 $("#optimize").addEventListener("click",()=>{const input=collectInput();if(!input)return;stop();$("#output").hidden=true;$("#optimizer-rank").hidden=true;setBusy(true);set=track($("#live"),[[1,"내 Box에서 후보를 고르는 중"]]);
- try{const worker=new Worker(new URL("./team-optimizer.worker.mjs",import.meta.url),{type:"module"});activeOptimizer=worker;worker.onmessage=({data})=>{if(activeOptimizer!==worker)return;if(data.progress){const p=data.progress;if(p.phase==="verify"){set(.8+.2*p.done/p.total,"찾은 파티로 확인하는 중 · "+p.done.toLocaleString()+" / "+p.total.toLocaleString()+"번째 싸움")}else{set(.8*p.done/p.total,p.slot+"번째 자리에 넣을 포켓몬을 찾는 중 · "+p.done.toLocaleString()+" / "+p.total.toLocaleString())}}else if(data.optimized){const result=data.optimized;result.team.forEach((member,i)=>{fillCard(document.querySelectorAll("#team .member")[i],member)});showResult(result.result,input,"후보 "+result.candidateCount+"종 · 평가 "+result.evaluations+"회 · 최종 검증 ");$("#optimizer-candidates").innerHTML=result.rankedCandidates.map((x,i)=>{const mon=mons.find(m=>m.id===x.id),name=mon?.name||("No."+x.id);return '<div class="optimizer-candidate">'+window.pkImage(x.id,name,42,x.shiny)+'<div><b>'+(i+1)+'. '+name+(x.shiny?' 이로치':'')+'</b><small>탐색 성과 '+Math.round(x.score).toLocaleString()+'</small></div></div>'}).join('');$("#optimizer-rank").hidden=false;stop()}else{$("#status").textContent="자동 탐색 오류: "+(data.error||"알 수 없는 오류");stop()}};worker.onerror=e=>{$("#status").textContent="탐색 Worker 오류: "+(e.message||"계산 실패");stop()};worker.postMessage(input)}catch(e){$("#status").textContent="탐색 시작 오류: "+e.message;stop()}});
+ try{const worker=new Worker(new URL("./team-optimizer.worker.mjs",import.meta.url),{type:"module"});activeOptimizer=worker;worker.onmessage=({data})=>{if(activeOptimizer!==worker)return;if(data.progress){const p=data.progress;if(p.phase==="verify"){set(.8+.2*p.done/p.total,"찾은 파티로 확인하는 중 · "+p.done.toLocaleString()+" / "+p.total.toLocaleString()+"번째 싸움")}else{set(.8*p.done/p.total,p.slot+"번째 자리에 넣을 포켓몬을 찾는 중 · "+p.done.toLocaleString()+" / "+p.total.toLocaleString())}}else if(data.optimized){const result=data.optimized;result.team.forEach((member,i)=>{fillCard(document.querySelectorAll("#team .member")[i],member)});const prefix="후보 "+result.candidateCount+"종 · 평가 "+result.evaluations+"회 · 최종 검증 ";showResult(result.result,input,prefix);showCandidates(result.rankedCandidates);keepResult(result.result,{...input,team:result.team},prefix,result.rankedCandidates.map(({id,shiny,score})=>({id,shiny,score})));stop()}else{$("#status").textContent="자동 탐색 오류: "+(data.error||"알 수 없는 오류");stop()}};worker.onerror=e=>{$("#status").textContent="탐색 Worker 오류: "+(e.message||"계산 실패");stop()};worker.postMessage(input)}catch(e){$("#status").textContent="탐색 시작 오류: "+e.message;stop()}});
 teamUI();opts();
 // A local Box party is passed explicitly from tools/box.html; no Box data is uploaded.
 if(new URLSearchParams(window.location.search).get("fromBox")==="1"){
@@ -112,4 +130,5 @@ if(requestedMode&&Object.hasOwn(available,requestedMode)&&[...$("#mode").options
   for(const [param,selector] of [['fromFloor','#from-floor'],['toFloor','#to-floor'],['flavor','#flavor'],['boost','#boost'],['shinyFoe','#shiny-foe'],['targetDmg','#target-dmg'],['date','#date']]){const value=params.get(param);if(value!==null&&$(selector))$(selector).value=value}
 }
 routeLink();
+showLast(params);
 $("#shiny-foe").addEventListener("change",routeLink);

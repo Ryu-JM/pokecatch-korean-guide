@@ -77,6 +77,10 @@ try {
   const rateText = await page.locator("#rate").innerText();
   assert.match(rateText, /^\d+(?:\.\d+)?%$/, "Simulator should return a formatted win rate");
   assert.ok((await page.locator("#damage").innerText()).trim().length > 0, "Simulator should calculate average damage");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => !document.querySelector("#output").hidden, null, { timeout: 20000 });
+  assert.equal(await page.locator("#rate").innerText(), rateText, "The last result should survive a reload");
+  assert.match(await page.locator("#result-extra").innerText(), /지난 결과 · 일반 보스 · [^·]+ · 일반 ·/);
 
   // Roadmap resource advisor: a shard balance must be allocated once, not reused by every card.
   await page.addInitScript(() => {
@@ -160,15 +164,39 @@ try {
   await game.close();
   // Raid goal: the plan is simulated from the imported Box and follows the chosen difficulty.
   await page.goto(base + "roadmap.html?raid=zone-150-1&interaction-smoke=1", { waitUntil: "domcontentloaded" });
+  const calculate = () => page.locator("#calc [data-calc]").click();
+  await page.waitForSelector("#calc [data-calc]", { timeout: 20000 });
+  await page.waitForTimeout(1500);
+  assert.equal(await page.locator(".calc, #plan .source").count(), 0, "Nothing should be calculated before the button is pressed");
+  await calculate();
   await page.waitForSelector("#plan .source", { timeout: 90000 });
   assert.equal(await page.locator("#raid-stage").inputValue(), "1");
   assert.match(await page.locator("#plan .route").innerText(), /끝내면\s*\d+%/, "Each step should show the win rate after it");
+  // A reload shows the stored result at once and does not start a new run.
+  const planText = await page.locator("#plan").innerText();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#plan .source", { timeout: 20000 });
+  assert.equal(await page.locator("#plan").innerText(), planText, "The stored plan should survive a reload");
+  assert.match(await page.locator("#calc").innerText(), /에 계산한 결과예요\.\s+다시 계산하기/);
+  // A changed Box keeps the old result and says that it is outdated.
+  await page.evaluate(() => {
+    const key = "pokecatch-korean-box-v1", box = JSON.parse(localStorage.getItem(key));
+    box.mons.pop();
+    localStorage.setItem(key, JSON.stringify(box));
+    dispatchEvent(new StorageEvent("storage", { key }));
+  });
+  await page.waitForFunction(() => document.querySelector("#calc")?.innerText.includes("그 뒤로"), null, { timeout: 20000 });
+  assert.equal(await page.locator("#plan .source").count(), 1);
+  assert.match(await page.locator("#calc").innerText(), /그 뒤로 Box나 조건이 바뀌었어요/);
   await page.locator("#raid-stage").selectOption("normal");
+  await page.waitForFunction(() => document.querySelector("#hero h1")?.innerText.includes("일반") && !document.querySelector("#plan .source"));
+  await calculate();
   await page.waitForFunction(() => document.querySelector("#hero h1")?.innerText.includes("일반") && document.querySelector("#plan .source"), null, { timeout: 90000 });
   // Every raid family that has a shiny battle offers it.
   await page.goto(base + "roadmap.html?raid=mega-71501-shiny&interaction-smoke=1", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelector("#raid-stage")?.value === "shiny", null, { timeout: 20000 });
   await page.goto(base + "roadmap.html?raid=chapter-70181-shiny&interaction-smoke=1", { waitUntil: "domcontentloaded" });
+  await calculate();
   await page.waitForSelector("#plan .source", { timeout: 90000 });
   assert.equal(await page.locator("#raid-stage").inputValue(), "shiny");
   await page.goto(base + "strategies.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
@@ -177,7 +205,10 @@ try {
   assert.equal(await page.locator('#boss-detail a[href*="-shiny"]').count(), 1);
   // Farming: the Box is simulated in a worker.
   await page.goto(base + "farming.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
+  await calculate();
   await page.waitForFunction(() => document.querySelector("#plan .source")?.innerText.includes("내 Box를"), null, { timeout: 90000 });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#plan .source")?.innerText.includes("내 Box를"), null, { timeout: 20000 });
 
   // Underground: every start floor is simulated and the goal re-ranks them without a new run.
   await page.addInitScript(() => {
@@ -186,19 +217,27 @@ try {
   });
   await page.goto(base + "underground.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
   await page.locator('[data-cave="flooded"]').click();
+  await calculate();
   await page.waitForFunction(() => /^[1-9]\d?%$/.test(document.querySelector("#hero .calc strong")?.textContent ?? ""), null, { polling: 20, timeout: 30000 });
   await page.waitForSelector("#plan .source", { timeout: 90000 });
   assert.equal(await page.locator("[data-start]").count(), 3, "Only unlocked start floors should be compared");
   await page.locator("#goal").selectOption("g2");
   await page.locator("#by").selectOption("day");
   assert.match(await page.locator("#hero").innerText(), /층부터[\s\S]*드문 주얼/, "The recommendation should name the floor and the resource");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#plan .source", { timeout: 20000 });
+  assert.equal(await page.locator("[data-start]").count(), 3, "The stored floors should survive a reload");
   // Daily teams: the candy factory and the bloc boss fill in after the page is shown.
   await page.addInitScript(() => localStorage.setItem("pokecatch-roadmap-v1", JSON.stringify({ cleared: 102 })));
   await page.goto(base + "roadmap.html?interaction-smoke=2", { waitUntil: "domcontentloaded" });
+  await calculate();
   await page.waitForSelector("#bloc .result", { timeout: 90000 });
   assert.equal(await page.locator("#bloc-boss option").count(), 16, "Every bloc boss should have a line-up");
   assert.equal(await page.locator("#bloc-team .slot").count(), 10);
   await page.waitForSelector("#candy .result", { timeout: 120000 });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#candy .result", { timeout: 20000 });
+  assert.equal(await page.locator("#bloc .result, #elite .slot").count() > 1, true, "Every stored result should survive a reload");
   assert.deepEqual(errors, [], "No uncaught browser errors: " + JSON.stringify(errors));
   console.log("Browser interaction smoke passed: Pokédex search/detail/reset and simulator party/duel controls.");
 } finally {
