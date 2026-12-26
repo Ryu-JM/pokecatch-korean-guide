@@ -1,10 +1,11 @@
 // 사탕 공장과 월드보스의 추천 파티를 사이트의 전투 엔진과 게임 규칙으로 다시 찾는다.
 // 실행: node scripts/update-content-teams.mjs candy   사탕 공장 파티, 성과, 보상표 (4코어에서 20~30분)
 //       node scripts/update-content-teams.mjs world   월드보스 방어막 파티
+// 사탕 공장은 끝난 계산을 임시 폴더에 남겨, 중간에 멈춰도 다시 실행하면 이어서 한다.
 // 사탕 공장은 날마다 상대가 바뀌므로 여섯 날의 편성으로 싸워 평균을 낸다.
 import {Worker,isMainThread,parentPort} from 'node:worker_threads';
-import {availableParallelism} from 'node:os';
-import {readFile,writeFile} from 'node:fs/promises';
+import {availableParallelism,tmpdir} from 'node:os';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {simulateBatch} from '../engine/utils/winRate.mjs';
 import {factoryRewards,candyFloor} from '../engine/utils/winFloors.mjs';
 import {partyIssue,beingOf,teamApart} from '../engine/utils/boxTeam/party.mjs';
@@ -35,6 +36,8 @@ const VARIANTS={
   nonLegendTeamNoFarmedMega:id=>!legend(id)&&!farmed(id),
   nonLegendTeam:id=>!legend(id)
 };
+// 파티를 고를 때는 약한 상대가 나오는 앞쪽 층을 건너뛴다. 5층마다 모두 회복하므로 그 다음 층부터 싸워도 결과가 같다.
+const SKIP={r0:36,t20:36,r2:46,r5:56};
 const best=id=>{const {atk,spa}=rules.stats[id].base;return atk>=spa?'atk':'spa'};
 const flavor=id=>best(id)==='atk'?'辣':'涩';
 function member(id,tier){
@@ -63,7 +66,12 @@ function outcome(counts){
 }
 // 한 자리씩 바꿔 가며 더 깊이 가는 파티를 찾는다. 후보를 몇 개 남겨 더 많이 싸워 보고 고른다.
 function climb(starts,pool,score,verify,cache=new Map()){
-  const seen=new Map(),test=team=>{const k=key(team);if(!cache.has(k))cache.set(k,{team,s:score(team)});seen.set(k,cache.get(k));return cache.get(k)};
+  const seen=new Map(),test=(team,bar=-Infinity)=>{
+    const k=key(team);
+    // 절반만 싸워 보고 지금 파티보다 뚜렷이 약하면 거기서 그만둔다.
+    if(!cache.has(k)){const q=bar>-Infinity?score(team,true):Infinity;cache.set(k,q<bar-1.5?{team,s:q}:{team,s:score(team,false)})}
+    seen.set(k,cache.get(k));return cache.get(k);
+  };
   for(const start of starts){
     let now=test(start);
     for(let moved=true;moved;){
@@ -72,7 +80,7 @@ function climb(starts,pool,score,verify,cache=new Map()){
         if(now.team.includes(id))continue;
         const next=now.team.map((x,j)=>j===i?id:x);
         if(!legal(next))continue;
-        const r=test(next);if(r.s>now.s+.2){now=r;moved=true}
+        const r=test(next,now.s);if(r.s>now.s+.2){now=r;moved=true}
       }
     }
   }
@@ -90,8 +98,8 @@ const entrants=[...byStats.filter(id=>!legend(id)&&!mega(id)).slice(0,130),...by
 // before: 지금 사이트에 있는 추천 파티. 여기서도 이어서 바꿔 보므로 새 추천이 예전 파티보다 약해지지 않는다.
 function candyType(type,before){
   const alone=Object.fromEntries(Object.keys(TIERS).map(t=>[t,new Map(entrants.map(id=>[id,depth(floors([id],type,t,2))]))]));
-  // 구성 조건이 달라도 같은 파티는 한 번만 싸운다. 파티를 고를 때는 모두 회복하는 25층 다음부터 싸운다.
-  const caches=Object.fromEntries(Object.keys(TIERS).map(t=>[t,new Map()])),verified=new Map(),soon={from:targets.candy.camp*5+1};
+  // 구성 조건이 달라도 같은 파티는 한 번만 싸운다.
+  const caches=Object.fromEntries(Object.keys(TIERS).map(t=>[t,new Map()])),verified=new Map();
   const out={},soloOrder=t=>[...entrants].sort((a,b)=>alone[t].get(b)-alone[t].get(a));
   for(const [name,ok] of Object.entries(VARIANTS)){
     const byTier={},subsByTier={};
@@ -99,7 +107,7 @@ function candyType(type,before){
       const order=soloOrder(t),was=before[name]?.[t]??[],pool=[...new Set([...pools(order,ok),...was])];
       // 조건이 더 좁은 구성에서 찾은 파티도 출발점으로 쓴다.
       const known=Object.entries(out).filter(([k])=>k.startsWith('non')===name.startsWith('non')).map(([,v])=>v.byTier[t].ids);
-      const team=climb([fill(pool),...(was.length?[was]:[]),...known.slice(-2)],pool,x=>depth(floors(x,type,t,2,soon)),x=>{const k=t+key(x);if(!verified.has(k))verified.set(k,depth(floors(x,type,t,20,soon)));return verified.get(k)},caches[t]);
+      const team=climb([fill(pool),...(was.length?[was]:[]),...known.slice(-2)],pool,(x,quick)=>depth(floors(x,type,t,quick?1:2,{from:SKIP[t]})),x=>{const k=t+key(x);if(!verified.has(k))verified.set(k,depth(floors(x,type,t,20,{from:SKIP[t]})));return verified.get(k)},caches[t]);
       byTier[t]={ids:team,flavors:team.map(flavor),isLegendFlags:team.map(legend),tiers:{[t]:outcome(floors(team,type,t,100))}};
       subsByTier[t]=soloOrder('r2').filter(id=>ok(id)&&!team.includes(id)).slice(0,6).map(id=>({id,flavorZh:flavor(id),isLegend:legend(id),soloR2:round(alone.r2.get(id),0)}));
     }
@@ -108,20 +116,33 @@ function candyType(type,before){
   }
   return {out,alone:Object.fromEntries(Object.entries(alone).map(([t,m])=>[t,[...m]]))};
 }
-// 열여덟 타입을 모두 상대하는 범용 파티.
-function candyAll({name,tier,order,starts}){
-  const pool=pools(order,VARIANTS[name]),types=targets.types;
-  const score=(runs,dates)=>team=>mean(types.map(type=>depth(floors(team,type,tier,runs,{dates,from:targets.candy.camp*5+1}))));
-  const team=climb([fill(pool),...starts.filter(legal)],pool,score(1,DATES.slice(0,3)),score(10));
-  const rows=types.map(type=>outcome(floors(team,type,tier,50)));
-  return {ids:team,flavors:team.map(flavor),avg:round(mean(rows.map(r=>r.avg))),big:round(mean(rows.map(r=>r.big)))};
+// 열여덟 타입을 모두 상대하는 범용 파티. 고를 때는 타입을 번갈아 절반씩, 마지막에는 모두와 싸워 본다.
+function candyAll({names,tier,order,before}){
+  const types=targets.types,half=n=>types.filter((_,i)=>i%2===n),cache=new Map(),verified=new Map(),out={};
+  const score=(over,runs,dates)=>team=>mean(over.map(type=>depth(floors(team,type,tier,runs,{dates,from:SKIP[tier]}))));
+  const first=score(half(0),1,DATES.slice(0,3)),second=score(half(1),1,DATES.slice(3)),full=score(types,10);
+  for(const name of names){
+    const ok=VARIANTS[name],pool=pools(order,ok),starts=[fill(pool),...before.filter(team=>team.every(ok)&&legal(team)),...Object.values(out).slice(-2).map(x=>x.ids)];
+    const team=climb(starts,pool,(x,quick)=>quick?first(x):(first(x)+second(x))/2,x=>{const k=key(x);if(!verified.has(k))verified.set(k,full(x));return verified.get(k)},cache);
+    const rows=types.map(type=>outcome(floors(team,type,tier,50)));
+    out[name]={ids:team,flavors:team.map(flavor),avg:round(mean(rows.map(r=>r.avg))),big:round(mean(rows.map(r=>r.big)))};
+  }
+  return out;
 }
 
+// 끝난 일은 임시 폴더에 남긴다. 게임 버전이나 물어본 내용이 다르면 새로 계산한다.
+const CACHE=new URL('file://'+tmpdir()+'/pokecatch-candy-'+targets.build+'/');
 async function pooled(jobs,onDone){
-  const queue=[...jobs];
-  await Promise.all(Array.from({length:Math.min(jobs.length,availableParallelism())},()=>new Promise((ok,fail)=>{
+  await mkdir(CACHE,{recursive:true});
+  const queue=[];
+  for(const job of jobs){
+    const saved=await readFile(new URL(job.name+'.json',CACHE),'utf8').then(JSON.parse,()=>null);
+    if(saved&&JSON.stringify(saved.job)===JSON.stringify(job))onDone(job,saved.result);else queue.push(job);
+  }
+  if(!queue.length)return;
+  await Promise.all(Array.from({length:Math.min(queue.length,availableParallelism())},()=>new Promise((ok,fail)=>{
     const worker=new Worker(new URL(import.meta.url)),next=()=>{const job=queue.shift();if(job)worker.postMessage(job);else{worker.terminate();ok()}};
-    worker.on('error',fail);worker.on('message',({job,result})=>{onDone(job,result);next()});next();
+    worker.on('error',fail);worker.on('message',async({job,result})=>{await writeFile(new URL(job.name+'.json',CACHE),JSON.stringify({job,result}));onDone(job,result);next()});next();
   })));
 }
 const file=f=>new URL('../data/'+f+'.json',import.meta.url),read=async f=>JSON.parse(await readFile(file(f),'utf8')),save=(f,d)=>writeFile(file(f),JSON.stringify(d)+'\n');
@@ -129,12 +150,13 @@ const stamp=()=>({generatedAt:new Date().toISOString(),gameVersion:targets.versi
 
 async function candy(){
   const old=await read('candy-factory'),found=new Map();
-  await pooled(old.types.map(t=>({kind:'type',type:t.type,before:Object.fromEntries(Object.keys(VARIANTS).map(k=>[k,Object.fromEntries(Object.keys(TIERS).map(x=>[x,(t[k]?.byTier?.[x]??t[k])?.ids?.filter(id=>VARIANTS[k](id))]).filter(([,v])=>v?.length===SIZE&&legal(v)))]))})),(job,result)=>{found.set(job.type,result);console.log(found.size+'/18',job.type,Object.entries(result.out).map(([k,v])=>k+' '+Object.keys(TIERS).map(t=>v.byTier[t].tiers[t].avg).join('/')).join(' | '))});
+  await pooled(old.types.map(t=>({kind:'type',name:'type-'+t.type,type:t.type,before:Object.fromEntries(Object.keys(VARIANTS).map(k=>[k,Object.fromEntries(Object.keys(TIERS).map(x=>[x,(t[k]?.byTier?.[x]??t[k])?.ids?.filter(id=>VARIANTS[k](id))]).filter(([,v])=>v?.length===SIZE&&legal(v)))]))})),(job,result)=>{found.set(job.type,result);console.log(found.size+'/18',job.type,Object.entries(result.out).map(([k,v])=>k+' '+Object.keys(TIERS).map(t=>v.byTier[t].tiers[t].avg).join('/')).join(' | '))});
   const order=t=>{const sum=new Map(entrants.map(id=>[id,0]));for(const {alone} of found.values())for(const [id,d] of alone[t])sum.set(id,sum.get(id)+d);return [...sum].sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
   const universal=Object.fromEntries(Object.keys(VARIANTS).map(k=>[k,{}])),jobs=[];
-  const before=t=>['legend','nonLegend'].map(k=>old.universalHigh?.[k]?.ids).filter(Boolean);
-  for(const name of Object.keys(VARIANTS))for(const tier of Object.keys(TIERS))jobs.push({kind:'all',name,tier,order:order(tier),starts:before(tier).filter(team=>team.every(VARIANTS[name]))});
-  await pooled(jobs,({name,tier},r)=>{universal[name][tier]=r;console.log('범용',name,tier,r.avg,r.ids.join())});
+  const before=['legend','nonLegend'].map(k=>old.universalHigh?.[k]?.ids).concat(Object.values(old.universal??{}).flatMap(v=>Object.values(v).map(x=>x.ids))).filter(Boolean);
+  const leg=Object.keys(VARIANTS).filter(k=>!k.startsWith('non')),non=Object.keys(VARIANTS).filter(k=>k.startsWith('non'));
+  for(const names of [leg,non])for(const tier of Object.keys(TIERS))jobs.push({kind:'all',name:'all-'+names.at(-1)+'-'+tier,names,tier,order:order(tier),before});
+  await pooled(jobs,({tier},result)=>{for(const [name,r] of Object.entries(result)){universal[name][tier]=r;console.log('범용',name,tier,r.avg,r.ids.join())}});
   const summary=(leg,non)=>Object.fromEntries(Object.keys(TIERS).map(t=>{
     const spec=k=>{const rows=[...found.values()].map(f=>f.out[k].byTier[t].tiers[t]);return {avg:round(mean(rows.map(r=>r.avg))),big:round(mean(rows.map(r=>r.big)))}};
     const a=spec(leg),b=spec(non),u=universal[leg][t],v=universal[non][t];

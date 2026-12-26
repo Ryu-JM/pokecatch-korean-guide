@@ -351,26 +351,34 @@ try {
   assert.equal(await page.locator("#box-advisor-kind").inputValue(),"elite","legendary detail action should switch the Box advisor to elite challenges");
   assert.equal(await page.locator("#box-advisor-sub").inputValue(),targetBoss,"legendary detail action should select the recommended boss");
   assert.equal(await page.locator("#box-advisor-rank").inputValue(),targetTier,"legendary detail action should select the recommended difficulty");
-  await page.evaluate(()=>{
-    localStorage.setItem("pokecatch-korean-box-v1",JSON.stringify({
-      format:"pc-box-1",mons:[
-        {id:483,level:100,rank:1,shiny:false,source:"box",up:{spa:0.25},h:"atk"},
-        {id:589,level:100,rank:2,shiny:false,source:"box",up:{},h:""},
-        {id:282,level:99,rank:0,shiny:false,source:"box",up:{},h:""},
-        {id:625,level:95,rank:0,shiny:false,source:"box",up:{},h:""},
-        {id:248,level:100,rank:2,shiny:true,source:"box",up:{},h:""},
-        {id:212,level:100,rank:0,shiny:false,source:"box",up:{},h:""},
-        {id:136,level:11,rank:0,shiny:false,source:"box",up:{},h:""}
-      ]
-    }));
-  });
-  await page.reload({waitUntil:"domcontentloaded"});
+  // 지금 추천 파티 하나를 그대로 가진 Box라야 "즉시 도전 후보"가 나온다.
+  const readyTeam=eliteData.bosses.find(b=>b.foeId===487).elites[1].top5[0].ids;
+  const useBox=async ready=>{
+    await page.evaluate(ready=>{
+      localStorage.setItem("pokecatch-korean-box-v1",JSON.stringify({
+        format:"pc-box-1",mons:[
+          ...ready.map(id=>({id,level:100,rank:1,shiny:false,source:"box",up:{},h:""})),
+          {id:483,level:100,rank:1,shiny:false,source:"box",up:{spa:0.25},h:"atk"},
+          {id:589,level:100,rank:2,shiny:false,source:"box",up:{},h:""},
+          {id:282,level:99,rank:0,shiny:false,source:"box",up:{},h:""},
+          {id:625,level:95,rank:0,shiny:false,source:"box",up:{},h:""},
+          {id:248,level:100,rank:2,shiny:true,source:"box",up:{},h:""},
+          {id:212,level:100,rank:0,shiny:false,source:"box",up:{},h:""},
+          {id:136,level:11,rank:0,shiny:false,source:"box",up:{},h:""}
+        ].filter((m,i,all)=>all.findIndex(x=>x.id===m.id)===i)
+      }));
+    },ready);
+    await page.reload({waitUntil:"domcontentloaded"});
+  };
+  await useBox(readyTeam);
   await page.waitForFunction(()=>document.querySelector("#box-growth-advisor")?.innerText.includes("즉시 도전 후보"),{},{timeout:30000});
   const levelAwareText=await page.locator("#box-growth-advisor").innerText();
   assert.ok(levelAwareText.includes("Lv.90 이상 6/6"),"legendary recommendations should evaluate actual levels of all six party members");
   assert.ok(levelAwareText.includes("평균 Lv."),"legendary recommendations should display average party level");
   assert.ok(levelAwareText.includes("최저 Lv."),"legendary recommendations should display minimum party level");
   assert.ok(/Lv.100 R1|Lv.100 R2/.test(levelAwareText),"legendary recommendations should display each owned member rank");
+  await useBox([]);
+  await page.waitForFunction(()=>document.querySelector("#box-growth-advisor")?.innerText.includes("Box 7마리"),{},{timeout:30000});
 
 
   assert.ok(await page.locator("#box-resource-advisor [data-resource='shard3']").count(),"resource advisor should expose legendary shard balance");
