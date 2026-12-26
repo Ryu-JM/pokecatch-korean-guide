@@ -45,7 +45,7 @@ export function validMember(m){
 export function defaultMember(id,level=100){return {id,level,rank:0,shiny:false,shinyBonus:0,taste:'',tastePct:20,penalty:'spa',penaltyPct:20};}
 function check(ok){if(!ok)throw new RangeError('Invalid encounter');}
 
-// 0.6.292 LegendZones.knobs / eliteKnobs. The exported zone has a single
+// 0.6.332 LegendZones.knobs / eliteKnobs. The exported zone has a single
 // rotating opponent. Explicit forms have their own HP and damage multipliers
 // (identical across I–V, with separate shiny adjustments).
 const deoxys=new Map([

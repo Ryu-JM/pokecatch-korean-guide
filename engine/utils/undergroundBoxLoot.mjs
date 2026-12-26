@@ -1,8 +1,8 @@
-// Native 0.6.292. Expected drops conditional on a fully cleared floor.
+// Native 0.6.332 (weights unchanged since 0.6.292). Expected drops conditional on a fully cleared floor.
 // Weights stay in draw order for the offline event parity harness.
 import targets from '../data/win-targets.json' with {type:'json'};
 
-export const lootVersion='34d9d7d808';
+export const lootVersion='e2057e16bb';
 export const bands=[1,25,50,75,100,150,200];
 export const shardUnits=[1,1,1,1,2,2,2],guardUnits=[1,1,1,1,2,3,3];
 export const prices=[108.1388,181.388,359.8,1000,5000];

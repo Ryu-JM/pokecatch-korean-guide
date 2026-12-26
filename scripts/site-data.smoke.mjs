@@ -21,7 +21,7 @@ assert.equal(new Set(dex.list.map(p => p.id)).size, dex.list.length, 'Pokedex ID
 assert.ok(dex.list.every(p => p.nameKo && p.stats && p.types?.length), 'Pokedex core fields');
 assert.equal(dex.list.filter(p => p.legendInfo).length, 85, 'Legendary acquisition detail coverage');
 assert.equal(dex.list.filter(p => p.formNoteEn).length, 152, 'Special form note coverage');
-assert.equal(dex.sourceVersion, '0.6.292', 'Pokedex source version');
+assert.equal(dex.sourceVersion, '0.6.332', 'Pokedex source version');
 assert.equal(priority.systems.shiny.items.length, 314, 'Shiny ranking pool');
 assert.equal(priority.systems.taste.items.length, 376, 'Taste priority pool');
 assert.equal(priority.systems.rank.items.length, 376, 'Rank-up priority pool');

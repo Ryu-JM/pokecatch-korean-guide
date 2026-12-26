@@ -1,7 +1,7 @@
 // Strategy data explorer. Source versions are shown per content family; no cross-version equivalence is assumed.
 const $=s=>document.querySelector(s),typeKo={normal:'노말',fire:'불꽃',water:'물',electric:'전기',grass:'풀',ice:'얼음',fighting:'격투',poison:'독',ground:'땅',flying:'비행',psychic:'에스퍼',bug:'벌레',rock:'바위',ghost:'고스트',dragon:'드래곤',dark:'악',steel:'강철',fairy:'페어리'},rarityKo={common:'흔함',uncommon:'조금 드묾',rare:'드묾',legendary:'전설',unique:'고유',supreme:'지존'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const weatherKo={storm:'폭풍',snow:'눈',ash:'화산재','clear(动态)':'변화형 맑음',sun:'강한 햇빛',rain:'비',breeze:'산들바람',gale:'강풍',clear:'맑음'};
+const weatherKo={storm:'폭풍',snow:'눈',ash:'화산재','clear(动态)':'변화형 맑음',sun:'강한 햇빛',rain:'비',breeze:'산들바람',gale:'강풍',clear:'맑음',sand:'모래바람',psyche:'사이코필드'};
 const whenKo={全天:'하루 종일',day:'낮',night:'밤',白天:'낮',夜晚:'밤'};
 const tierLabelKo={'裸面板 R0':'기본 능력치 R0','口味·R0':'맛 설정 R0',R1:'R1',R2:'R2',R3:'R3',R4:'R4',R5:'R5'};
 

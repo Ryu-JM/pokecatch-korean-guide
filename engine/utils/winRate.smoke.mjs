@@ -5,6 +5,7 @@ import rules from '../data/win-rules.json' with { type: 'json' };
 import targets from '../data/win-targets.json' with { type: 'json' };
 import refs from '../data/win-reference.json' with { type: 'json' };
 import { available, defaultMember, modeLimit } from './winModes.mjs';
+import { lootVersion } from './undergroundBoxLoot.mjs';
 
 const ids = [248, 94, 212, 47, 442, 130, 409, 483, 486, 64601];
 const party = mode => ids.slice(0, modeLimit(mode)).map(id => defaultMember(id, 100));
@@ -70,10 +71,10 @@ process.stdout.write('win-rate smoke tests passed: 18 modes; deterministic seed,
 assert.equal(refs.version, rules.version, 'reference/rules version');
 assert.equal(refs.build, rules.build, 'reference/rules build');
 for (const sample of refs.samples) {
-  const result = simulate(sample);
-  assert.equal(result.n, sample.runs, sample.mode + ': reference sample count');
+  const result = simulate({ ...sample, runs: 1000 });
+  assert.equal(result.n, 1000, sample.mode + ': reference sample count');
   assert.ok(Math.abs(result.rate - sample.wins / sample.runs) <= 0.12,
-    sample.mode + ': current engine should remain within 12 percentage points of captured reference rate');
+    sample.mode + ' ' + sample.target + ': current engine should remain within 12 percentage points of captured reference rate');
 }
 
 
@@ -102,6 +103,7 @@ for (const sample of refs.samples) {
 // Independent stat-formula cross-checks against the captured game rules.
 assert.equal(rules.version, targets.version, 'rules/targets version');
 assert.equal(rules.build, targets.build, 'rules/targets build');
+assert.equal(lootVersion, targets.build, 'underground loot table must be checked against the current game build');
 for (const member of [defaultMember(248, 100), { ...defaultMember(94, 87), rank: 3, shiny: true, shinyBonus: 10, taste: 'atk', tastePct: 17, penalty: 'spa', penaltyPct: 12 }]) {
   const actual = statsOf(member);
   const expected = {};
