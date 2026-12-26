@@ -1,7 +1,8 @@
 // UI adapter for all 18 native battle-engine modes.
 import {track} from "./progress.mjs";
 import {available,defaultMember,tastePenalty,modeLimit} from "./engine/utils/winModes.mjs";
-import {parseBox,shinyBonusOf} from "./engine/utils/box.mjs";
+import {parseBox} from "./engine/utils/box.mjs";
+import {BONUS_MAX as MAX_BONUS,shinyBonusOf} from "./engine/utils/shinyBonus.mjs";
 import {pairKey} from "./engine/utils/boxTeam/party.mjs";
 import index from "./engine/data/pokemon-index.json" with {type:"json"};
 import dex from "./data/pokedex.json" with {type:"json"};
@@ -19,7 +20,7 @@ function opts(){const mode=$("#mode").value,rows=available[mode]||[];$("#target"
 function routeLink(){const mode=$("#mode").value,id=Number($("#target").value),name=ko.get(id),tier=Number($("#tier").value)||0,roam=[243,244,245,380,381,481,641,642].includes(id),mega=String(id).length===5&&/^(715|738|771)/.test(id);const kind={zone:"zone",roam:"roam",mega:"mega",chapterRaid:"chapter",chroma:mega?"mega":roam?"roam":"zone",elite:mega?"mega":roam?"roam":"zone"}[mode],a=$("#route-link");a.hidden=!kind||!name;if(!a.hidden){a.href="./roadmap.html?raid="+kind+"-"+id+"-"+(mode==="elite"&&tier?tier:mode==="chroma"||mode==="chapterRaid"&&$("#shiny-foe").value==="true"?"shiny":"normal");a.textContent=name+" 깨는 로드맵 보기"}}
 function specialFields(mode){const floor=['tower','candy','underground'].includes(mode),date=['tower','candy','underground'].includes(mode);$('#target-field').hidden=mode==='duel';$('#tier-field').hidden=!['elite','league'].includes(mode);$('#special-fields').hidden=!(floor||mode==='bloc'||mode==='worldboss'||mode==='chapterRaid'||mode==='roam');$('#from-floor-field').hidden=!floor;$('#to-floor-field').hidden=!floor;$('#flavor-field').hidden=mode!=='bloc';$('#boost-field').hidden=mode!=='worldboss';$('#target-dmg-field').hidden=mode!=='worldboss';$('#date-field').hidden=!date;$('#shiny-foe-field').hidden=mode!=='chapterRaid';$('#master-ball-field').hidden=mode!=='roam'}
 // 이로치 능력치 보너스. 내 Box가 있으면 이로치 도감에서 계산하고, 없으면 최대치로 둔다.
-const MAX_BONUS=20,boxBonus=(()=>{try{const raw=localStorage.getItem("pokecatch-korean-box-v1");return raw?shinyBonusOf(parseBox(raw)):null}catch{return null}})();
+const boxBonus=(()=>{try{const raw=localStorage.getItem("pokecatch-korean-box-v1");return raw?shinyBonusOf(parseBox(raw)):null}catch{return null}})();
 const bonusFor=(id,mine)=>mine&&boxBonus?boxBonus(id):MAX_BONUS;
 const shinyFields=key=>'<label>이로치<select '+key+'="shiny"><option value="false">아니오</option><option value="true">예</option></select></label>';
 const bonusField=key=>'<label class="shiny-bonus" hidden>이로치 보너스<select '+key+'="shinyBonus">'+Array.from({length:MAX_BONUS/2+1},(_,i)=>'<option value="'+i*2+'">+'+i*2+'%</option>').join("")+'</select></label>';

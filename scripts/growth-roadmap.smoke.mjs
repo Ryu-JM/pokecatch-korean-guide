@@ -55,6 +55,7 @@ assert.equal(new Set(elite.next.map(e=>e.id)).size,elite.next.length,'one tier p
 const strong=g.elitePlan(snowball,legend.bosses,g.indexBox([487,483,72481,471,675,289,248].map(id=>mon(id,100,{rank:1,up:{atk:16}}))),dex);
 assert.deepEqual([strong.next[0].id,strong.next[0].work],[487,0],'the elite the Box is ready for comes first');
 assert.ok(simulate({mode:'elite',target:487,tier:1,night:false,runs:1000,seed:1,team:strong.next[0].options[0].members.map(m=>g.simMember(m))}).rate>.8,'the goal state wins on the current engine');
+assert.deepEqual([{shiny:true,shinyBonus:14},{}].map(x=>g.simMember(g.eliteMember(248,g.indexBox([mon(248,100,x)]),dex)).shinyBonus),[14,0],'the Box shiny bonus reaches the battle engine');
 // 엘리트와 이로치 레이드는 전설을 한 마리만, 일반 전설은 여러 마리 넣을 수 있다.
 {
   const {partyIssue}=await import('../engine/utils/boxTeam/party.mjs'),{raidPlan}=await import('../engine/utils/raidPlan.mjs');

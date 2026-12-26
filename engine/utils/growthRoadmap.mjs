@@ -219,7 +219,7 @@ export function eliteMember(id,owned,dex){
 // 시뮬레이터 입력. goal이면 Lv.100, 맛 취향, 랭크 1까지 키운 상태로 만든다.
 export function simMember(m,goal=false){
   const mine=m.state==='evolve'?null:m.mine,taste=m.need?.taste===false||goal?m.stat:'',penalty=mine?.h&&mine.h!==taste?mine.h:taste==='spa'?'atk':'spa';
-  return {id:m.id,level:goal?100:mine?.level??100,rank:goal?Math.max(ELITE_GOAL_RANK,mine?.rank??0):mine?.rank??0,shiny:!!mine?.shiny,shinyBonus:0,
+  return {id:m.id,level:goal?100:mine?.level??100,rank:goal?Math.max(ELITE_GOAL_RANK,mine?.rank??0):mine?.rank??0,shiny:!!mine?.shiny,shinyBonus:mine?.shinyBonus??0,
     taste,tastePct:20,penalty,penaltyPct:20,...(mine?.ban?.length?{ban:mine.ban}:{})};
 }
 export function elitePlan(snowball,bosses,owned,dex){

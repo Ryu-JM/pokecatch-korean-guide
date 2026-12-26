@@ -60,3 +60,7 @@ assert.match(browserBoxSource, /ryu-jm\.github\.io\/pokecatch-korean-guide\/tool
 assert.doesNotMatch(bookmarkletSource, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket/, "the export must never send the Box to a server");
 assert.match(bookmarkletSource, /"#box="/, "the Box must travel in the URL fragment, which browsers do not send");
 console.log("Box team smoke passed: party rules, move toggles and optional region-link metadata.");
+const {BONUS_MAX,BONUS_STEPS,shinyBonusOf}=await import("../engine/utils/shinyBonus.mjs"),winTargets=JSON.parse(await readFile(new URL("../engine/data/win-targets.json",import.meta.url),"utf8")),pools=JSON.parse(await readFile(new URL("../engine/data/box-rules.json",import.meta.url),"utf8")).pools;
+assert.deepEqual([BONUS_MAX,BONUS_STEPS],[winTargets.dexMax,winTargets.dexSteps],"shiny bonus constants match the battle data");
+const halfKanto=shinyBonusOf({shinyDex:pools.kanto.slice(0,Math.ceil(pools.kanto.length/2))});
+assert.deepEqual([halfKanto(6),halfKanto(70061),halfKanto(248)],[10,10,0],"the shiny bonus follows each region's shiny dex");
