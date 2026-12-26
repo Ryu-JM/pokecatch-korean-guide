@@ -62,6 +62,18 @@ try {
   await page.waitForFunction(() => document.querySelectorAll("#team .member").length > 0, null, { timeout: 20000 });
   const teamCount = await page.locator("#team .member").count();
   assert.ok(teamCount >= 1, "Simulator should render a default party");
+  // 칸에 이미 적힌 이름을 지우지 않고 바로 검색해도 찾는 포켓몬이 나와야 한다.
+  const slot5 = page.locator('#team input[data-k="id"]').nth(4);
+  await slot5.click();
+  await page.keyboard.type("로파파");
+  await page.locator('#team-picker [data-id="272"]').click();
+  assert.equal(await slot5.inputValue(), "로파파 · #272", "Slot 5 should accept a searched Pokémon");
+  assert.equal(await slot5.getAttribute("data-selected-id"), "272");
+  await slot5.click();
+  await page.keyboard.type("없는포켓몬");
+  await page.locator("#team-picker .picker-empty").waitFor();
+  await page.locator("h1").click();
+  assert.equal(await slot5.inputValue(), "로파파 · #272", "Leaving without a match should keep the previous Pokémon");
   await page.locator("#mode").selectOption("duel");
   await page.waitForFunction(() => !document.querySelector("#enemy-panel").hidden);
   assert.ok(await page.locator("#enemy-team .member").count() > 0, "Duel mode should render enemy party");

@@ -40,3 +40,9 @@
 .text-link{font-weight:800}#route-link{display:inline-grid;align-items:center;min-height:44px;margin-top:10px}
 .member .shiny-bonus{grid-column:1/-1}
 @media(max-width:520px){#team .member input,#enemy-team .member input{padding-inline:9px}#team .member-fields select,#enemy-team .member-fields select{padding-left:9px;padding-right:22px!important;background-position:right 7px center!important}.member input[type=number]{appearance:textfield}.member input::-webkit-inner-spin-button{display:none}}
+.picker-list{position:absolute;z-index:20;margin:0;padding:6px;list-style:none;overflow-y:auto;overscroll-behavior:contain;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:0 12px 32px #15171c2e}
+.picker-list li{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 10px;border-radius:10px;font-size:16px;font-weight:700;line-height:1.3}
+.picker-list li[data-id]{cursor:pointer}
+.picker-list li[data-id]:hover,.picker-list li[aria-selected=true]{background:var(--gray)}
+.picker-list .pk-image{width:40px;height:40px;flex:none}
+.picker-list .picker-empty{color:var(--soft)}
