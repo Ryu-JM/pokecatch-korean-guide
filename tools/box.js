@@ -2,7 +2,15 @@ import db from "../engine/data/win-rules.json" with { type: "json" };
 import boxRules from "../engine/data/box-rules.json" with { type: "json" };
 import targets from "../engine/data/win-targets.json" with { type: "json" };
 
-function pickBox(s){
+// 저장 공간이 모자라면 게임은 포켓몬과 도감을 짧은 배열(fmt 2)로 저장한다.
+function unpackSave(s){
+  if(s?.fmt!==2||!s.mz)return s;
+  const {m=[],r=[],dx}=s.mz,out={...s,mons:m.map(e=>Array.isArray(e)?{uid:e[0],id:e[1],level:e[2],reg:r[e[4]],...e[7]}:e)};
+  if(dx===1)out.dex=Object.fromEntries(Object.entries(s.dex??{}).map(([id,d])=>[id,Array.isArray(d)?{shiny:d[3]}:d]));
+  return out;
+}
+function pickBox(save){
+ const s=unpackSave(save);
  const mons=[],stats=["atk","spa","def","spd","spe"],run=s.candy?.run;
  const factoryUids=new Set(run?.mons?.map(entry=>entry.src)??[]),factoryIndices=[];
  const rawLink=s.link?.to,linkTo=typeof rawLink==="string"&&Object.hasOwn(boxRules.pools,rawLink)?rawLink:null;
@@ -16,7 +24,9 @@ function pickBox(s){
  return{format:"pc-box-1",mons,shinyDex,autoSwitch:s.autoSwitch!==false,linkTo,...underground&&{underground},...run&&{factoryIndices}};
 }
 function downloadBox(select){if(location.origin!=="https://pokecatch-online.app")return alert("게임 페이지에서 실행하세요.");const raw=localStorage.getItem("gachamon-save-v1");if(!raw)return alert("이 브라우저에서 게임 저장 데이터를 찾지 못했습니다.");try{const file=new Blob([JSON.stringify(select(JSON.parse(raw)))],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="pokecatch-box.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}catch(e){alert("Box 추출 실패: "+e.message)}}
-const bookmark="javascript:(()=>{const s=document.createElement('script');s.src='https://ryu-jm.github.io/pokecatch-korean-guide/tools/box-export.js';document.head.appendChild(s)})()";
+// 게임은 다른 사이트의 스크립트를 막으므로 추출 코드를 북마크 안에 모두 넣는다.
+let bookmark="";
+const bookmarkReady=fetch("./box-export.js",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(code=>{bookmark="javascript:"+encodeURIComponent(code.replace(/^\s*\/\/.*$/gm,"").replace(/\n\s*/g,"\n").trim());$("#bookmark").href=bookmark}).catch(()=>{$("#copied").textContent="추출 코드를 불러오지 못했어요. 이 페이지를 새로고침해 주세요."});
 const $=s=>document.querySelector(s),KEY="pokecatch-korean-box-v1",PLAN_KEY="pokecatch-korean-box-plans-v1",SIM_KEY="pokecatch-box-simulator-team-v1",SIM_META_KEY="pokecatch-box-simulator-meta-v1";
 let dex=[],box=null;
 const sourceName={box:"박스",under:"지하통로",daycare:"돌봄·보육"},stats=["atk","spa","def","spd","spe"];
@@ -46,7 +56,7 @@ function normalize(input){
  return{format:"pc-box-1",mons,shinyDex:[...new Set(data.shinyDex)],autoSwitch:data.autoSwitch,...underground&&{underground},linkTo,factoryIndices:[...new Set(factoryIndices)]};
 }
 function render(){$("#undo").hidden=!localStorage.getItem(PREV_KEY);const mons=box?.mons||[],shiny=mons.filter(m=>m.shiny).length;$("#total").textContent=mons.length;$("#shiny").textContent=shiny;const q=$("#q").value.trim().toLowerCase(),f=$("#filter").value;const list=mons.map((m,i)=>({m,i,p:dex.find(x=>x.id===m.id)})).filter(({m,p})=>(!q||[p?.nameKo,p?.name,m.id,p?.num].join(" ").toLowerCase().includes(q))&&(f==="all"||(f==="shiny"?m.shiny:m.source===f)));$("#rows").innerHTML=list.map(({m,i,p})=>'<tr><td><div class="cell">'+window.pkImage(m.id,"",56,m.shiny)+'<div><b>'+esc(p?.nameKo||p?.name||("ID "+m.id))+'</b></div></div></td><td>'+m.level+'</td><td>R'+m.rank+'</td><td>'+(m.shiny?"★ 이로치":"일반")+'</td><td>'+esc(sourceName[m.source]||m.source)+'</td></tr>').join("")||'<tr><td colspan="5">검색 결과가 없습니다.</td></tr>';}
-async function load(){ $("#bookmark").href=bookmark;try{dex=(await fetch("../data/pokedex.json").then(r=>r.json())).list}catch{}try{const raw=localStorage.getItem(KEY);if(raw){box=normalize(JSON.parse(raw));$("#status").textContent="저장된 Box "+box.mons.length+"마리를 불러왔어요.";$("#how").open=false}}catch(e){$("#status").textContent="저장된 Box를 읽지 못했습니다: "+e.message}render();}
+async function load(){ try{dex=(await fetch("../data/pokedex.json").then(r=>r.json())).list}catch{}try{const raw=localStorage.getItem(KEY);if(raw){box=normalize(JSON.parse(raw));$("#status").textContent="저장된 Box "+box.mons.length+"마리를 불러왔어요.";$("#how").open=false}}catch(e){$("#status").textContent="저장된 Box를 읽지 못했습니다: "+e.message}render();}
 const PREV_KEY=KEY+"-prev",UPDATED_KEY="pokecatch-box-updated",GAME="https://pokecatch-online.app";
 function apply(next){const old=localStorage.getItem(KEY);if(old)localStorage.setItem(PREV_KEY,old);localStorage.setItem(KEY,JSON.stringify(next));box=next}
 function importBox(text,trusted=false){try{const next=normalize(JSON.parse(text)),before=box?.mons.length;if(!trusted&&!confirm(next.mons.length+"마리의 Box를 가져올까요? 기존 Box를 바꿉니다."))return false;apply(next);$("#status").textContent=box.mons.length+"마리를 가져왔어요.";$("#how").open=false;try{sessionStorage.setItem(UPDATED_KEY,JSON.stringify({count:next.mons.length,before}))}catch{}return true}catch(err){$("#status").textContent="가져오기 실패: "+(err instanceof SyntaxError?"Box 파일의 내용이 아니거나 일부만 복사됐어요.":err.message);return false}finally{render()}}
@@ -67,7 +77,7 @@ function showDevice(name){for(const b of devices){const on=b.dataset.device===na
 for(const b of devices)b.addEventListener("click",()=>showDevice(b.dataset.device));
 showDevice(/Android/i.test(navigator.userAgent)?"android":/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1?"ios":"pc");
 $("#bookmark").addEventListener("click",e=>{e.preventDefault();$("#copied").textContent="누르지 말고 즐겨찾기 막대로 끌어다 놓아 주세요.";$("#copied").scrollIntoView({block:"center"})});
-for(const b of document.querySelectorAll(".copy"))b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(bookmark);b.textContent="복사했어요"}catch{prompt("아래 코드를 모두 복사하세요.",bookmark);return}setTimeout(()=>b.textContent="추출 코드 복사",2500)});
+for(const b of document.querySelectorAll(".copy"))b.addEventListener("click",async()=>{if(!bookmark){await bookmarkReady;if(!bookmark)return}try{await navigator.clipboard.writeText(bookmark);b.textContent="복사했어요"}catch{prompt("아래 코드를 모두 복사하세요.",bookmark);return}setTimeout(()=>b.textContent="추출 코드 복사",2500)});
 $("#export").addEventListener("click",()=>{if(!box)return $("#status").textContent="먼저 Box JSON을 가져와 주세요.";const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(box,null,2)],{type:"application/json"}));a.href=url;a.download="pokecatch-box-local.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $("#clear").addEventListener("click",()=>{if(!confirm("이 브라우저의 Box를 지울까요?"))return;localStorage.removeItem(KEY);localStorage.removeItem(PREV_KEY);localStorage.removeItem(PLAN_KEY);localStorage.removeItem(SIM_KEY);localStorage.removeItem(SIM_META_KEY);box=null;$("#how").open=true;$("#status").textContent="Box를 지웠어요.";render();});
 $("#undo").addEventListener("click",()=>{const prev=localStorage.getItem(PREV_KEY);if(!prev)return;try{const old=normalize(JSON.parse(prev));if(!confirm("바꾸기 전 Box("+old.mons.length+"마리)로 되돌릴까요?"))return;apply(old);$("#status").textContent=old.mons.length+"마리의 이전 Box로 되돌렸어요."}catch(e){$("#status").textContent="되돌리지 못했어요: "+e.message}render()});

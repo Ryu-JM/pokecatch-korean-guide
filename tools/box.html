@@ -45,7 +45,8 @@ kbd{font:700 14px/1 inherit;font-family:inherit;padding:3px 7px;border-radius:6p
 <section class="box-import"><p id="status" class="status" role="status">아직 가져온 Box가 없습니다.</p><label class="primary">파일 고르기<input id="file" type="file" accept=".json,application/json" hidden></label><p>Box는 이 브라우저에만 저장되고 서버로 보내지 않아요.</p></section>
 <div class="box-actions"><a class="btn" href="../roadmap.html">내 로드맵 보기</a><button id="export" class="btn">백업 저장</button><button id="undo" class="btn" hidden>이전 Box로 되돌리기</button><button id="clear" class="btn danger">Box 지우기</button></div>
 <details id="how" class="how" open><summary>게임에서 Box 가져오는 방법</summary>
-<p class="lead">처음 한 번만 준비하면, 다음부터는 게임에서 한 번 눌러 Box를 바꿀 수 있어요. 전에 만든 "Box 추출"도 그대로 쓰면 돼요.</p>
+<p class="lead">처음 한 번만 준비하면, 다음부터는 게임에서 한 번 눌러 Box를 바꿀 수 있어요.</p>
+<p class="notice"><b>전에 만든 "Box 추출"은 이제 작동하지 않아요.</b> 게임이 업데이트되면서 막혔어요. 전에 만든 것은 지우고 아래 순서대로 한 번만 다시 만들어 주세요.</p>
 <div class="seg" role="tablist" aria-label="기기"><button type="button" role="tab" id="tab-pc" data-device="pc" aria-controls="how-pc">PC</button><button type="button" role="tab" id="tab-android" data-device="android" aria-controls="how-android">안드로이드</button><button type="button" role="tab" id="tab-ios" data-device="ios" aria-controls="how-ios">아이폰</button></div>
 <p id="copied" role="status" class="muted"></p>
 <div id="how-pc" role="tabpanel" aria-labelledby="tab-pc"><ol class="box-steps"><li><b>즐겨찾기 막대 보이게 하기</b><p>크롬과 엣지는 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>를 눌러요. 맥은 <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>예요. 주소창 아래에 줄이 하나 생기면 돼요.</p></li><li><b>아래 버튼을 그 막대로 끌어다 놓기</b><p>누르지 말고, 마우스로 잡은 채 막대 위까지 끌고 가서 놓아요. 막대에 "Box 추출"이 생기면 돼요.</p><a id="bookmark" class="primary" draggable="true" href="#">Box 추출</a></li><li><b>평소 하던 브라우저로 게임 열기</b><p>게임이 다 뜨고 내 포켓몬이 보일 때까지 기다려요.</p><a class="btn" href="https://pokecatch-online.app" target="_blank" rel="noreferrer">게임 열기</a></li><li><b>게임 화면에서 막대의 "Box 추출" 누르기</b><p>로드맵 사이트가 새 탭으로 열리면서 내 Box가 바로 바뀌어요. 탭이 안 열리면 게임 화면 아래에 뜬 "로드맵 사이트로 보내기"를 눌러요.</p><p>포켓몬을 새로 잡거나 키운 뒤에는 이 4번만 다시 하면 돼요.</p></li></ol></div>
@@ -55,7 +56,7 @@ kbd{font:700 14px/1 inherit;font-family:inherit;padding:3px 7px;border-radius:6p
 <dt>"게임 페이지에서 실행하세요"라고 떠요</dt><dd>게임이 아닌 다른 탭에서 눌렀어요. 게임 탭을 연 채로 다시 눌러요.</dd>
 <dt>"게임 저장 데이터를 찾지 못했습니다"라고 떠요</dt><dd>평소 게임하던 브라우저가 아니에요. 게임 기록은 브라우저마다 따로 저장되니, 내 포켓몬이 보이는 브라우저에서 해요.</dd>
 <dt>Box가 잘못 바뀌었어요</dt><dd>위의 "이전 Box로 되돌리기"를 눌러요. 바로 전 Box 하나를 보관해요.</dd>
-<dt>눌러도 아무 일이 없어요</dt><dd>게임을 새로고침하고 다시 눌러요. 휴대폰은 북마크 주소가 javascript:로 시작하는지도 확인해요.</dd>
+<dt>눌러도 아무 일이 없어요</dt><dd>12월 26일 전에 만든 북마크라면 지우고 다시 만들어요. 새로 만든 것이라면 게임을 새로고침하고 다시 눌러요. 휴대폰은 북마크 주소가 javascript:로 시작하는지도 확인해요.</dd>
 <dt>PC의 Box를 휴대폰에서 보고 싶어요</dt><dd>PC의 게임 화면 아래에 뜬 창에서 "파일로 저장"을 눌러요. pokecatch-box.json을 휴대폰으로 보낸 뒤, 휴대폰에서 이 페이지를 열고 "파일 고르기"를 눌러요.</dd>
 <dt>포켓몬을 새로 잡거나 키웠어요</dt><dd>저절로 바뀌지는 않아요. 게임에서 "Box 추출"을 한 번 더 누르면 돼요.</dd></dl>
 <details class="note"><summary>PC에서 즐겨찾기 없이 직접 복사하기</summary><p>게임 탭에서 <kbd>F12</kbd> → Application → Local Storage → https://pokecatch-online.app 순서로 열고, gachamon-save-v1의 값을 전부 복사해 아래에 붙여 넣어요. 이 값에는 게임 기록 전체가 들어 있으니 다른 사람에게 보내지 마세요.</p><textarea id="paste" aria-label="복사한 저장 데이터"></textarea><button type="button" id="paste-import" class="btn main">붙여 넣은 내용 가져오기</button></details></div>

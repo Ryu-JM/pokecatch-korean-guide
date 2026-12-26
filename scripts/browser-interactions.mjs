@@ -123,8 +123,13 @@ try {
   const boxBackup = page.waitForEvent("download");
   await page.locator("#export").click();
   assert.equal((await boxBackup).suggestedFilename(), "pokecatch-box-local.json", "Box backup should export");
+  // The game only runs its own scripts, so the bookmark has to work without loading anything.
+  const gameCsp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src 'self'; base-uri 'self'; form-action 'self'";
+  const bookmark = await page.locator("#bookmark").getAttribute("href");
+  assert.match(bookmark, /^javascript:/, "The bookmark should carry the export code");
+  const tapBookmark = async tab => { const cdp = await context.newCDPSession(tab); await cdp.send("Page.navigate", { url: bookmark }).catch(() => {}); await cdp.detach(); };
   // One tap in the game replaces the Box, with a panel as fallback when the popup is blocked.
-  await context.route("https://pokecatch-online.app/**", route => route.fulfill({ contentType: "text/html; charset=utf-8", body: "<!doctype html><p>game" }));
+  await context.route("https://pokecatch-online.app/**", route => route.fulfill({ contentType: "text/html; charset=utf-8", headers: { "content-security-policy": gameCsp }, body: "<!doctype html><p>game" }));
   // The game may not reach a local server, so the published address is answered with the site under test.
   const site = "https://ryu-jm.github.io/pokecatch-korean-guide/";
   if (base !== site) await context.route(site + "**", async route => route.fulfill({ response: await context.request.get(route.request().url().replace(site, base)) }));
@@ -133,13 +138,13 @@ try {
   const gameMons = [...boxIds, 6].map(id => ({ id, level: 100, rank: 0, reg: "kanto" }));
   await game.evaluate(save => localStorage.setItem("gachamon-save-v1", save), JSON.stringify({ mons: gameMons, dex: {} }));
   const popup = context.waitForEvent("page");
-  await game.addScriptTag({ url: site + "tools/box-export.js" });
+  await tapBookmark(game);
   const updated = await popup;
   await updated.waitForURL(/roadmap\.html$/, { timeout: 20000 });
   await updated.waitForFunction(() => document.querySelector("#updated")?.innerText.includes("7마리로 바꿨어요"));
   await updated.close();
   await game.evaluate(() => { window.open = () => null; });
-  await game.addScriptTag({ url: site + "tools/box-export.js" });
+  await tapBookmark(game);
   const sent = context.waitForEvent("page");
   await game.locator("#pokecatch-roadmap-export a").click();
   const viaPanel = await sent;
@@ -148,6 +153,19 @@ try {
   const boxFile = game.waitForEvent("download");
   await game.locator("#pokecatch-roadmap-export button").first().click();
   assert.equal((await boxFile).suggestedFilename(), "pokecatch-box.json", "The file export should still work");
+  // When storage runs short the game saves Pokémon and the dex as short arrays.
+  await game.evaluate(() => {
+    window.open = url => { window.sentBox = url; return null; };
+    localStorage.setItem("gachamon-save-v1", JSON.stringify({ fmt: 2, dex: { 6: [1, null, 1, 1] }, mz: { r: ["kanto", "johto"], w: [], dx: 1, m: [["a", 6, 77, 5, 1, null, null, { shiny: true, rank: 2 }], ["b", 25, 10]] } }));
+  });
+  await tapBookmark(game);
+  await game.waitForFunction(() => window.sentBox);
+  const packed = await game.evaluate(async () => {
+    const body = window.sentBox.split("#box=z.")[1].replace(/-/g, "+").replace(/_/g, "/");
+    return JSON.parse(await new Response(new Blob([Uint8Array.from(atob(body), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+  });
+  assert.deepEqual(packed.mons.map(m => [m.id, m.level, m.rank, m.shiny, m.region]), [[6, 77, 2, true, "johto"], [25, 10, 0, false, "kanto"]], "A compact save should export the same Box");
+  assert.deepEqual(packed.shinyDex, [6]);
   await game.close();
   // Raid goal: the plan is simulated from the imported Box and follows the chosen difficulty.
   await page.goto(base + "roadmap.html?raid=zone-150-1&interaction-smoke=1", { waitUntil: "domcontentloaded" });

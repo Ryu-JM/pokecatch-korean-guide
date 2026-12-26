@@ -55,8 +55,7 @@ assert.match(bookmarkletSource, /if\(!m\|\|m\.lent\)return/,
   "the actual game bookmarklet must exclude borrowed expedition copies");
 assert.match(bookmarkletSource, /factoryIndices\.push\(index\)/,
   "the actual game bookmarklet must remap factory offsets after filtering");
-assert.match(browserBoxSource, /ryu-jm\.github\.io\/pokecatch-korean-guide\/tools\/box-export\.js/,
-  "the bookmarklet must load the deployed GitHub Pages export script, not a stale Vercel copy");
+assert.doesNotMatch(browserBoxSource, /createElement\('script'\)/, "the game blocks scripts from other sites, so the bookmark must carry the export code itself");
 assert.doesNotMatch(bookmarkletSource, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket/, "the export must never send the Box to a server");
 assert.match(bookmarkletSource, /"#box="/, "the Box must travel in the URL fragment, which browsers do not send");
 console.log("Box team smoke passed: party rules, move toggles and optional region-link metadata.");
