@@ -135,11 +135,13 @@ export function tastePlan(taste,owned,dex){
 }
 export function shinyPlan(shiny,box,dex){
   const have=new Set([...(box?.mons||[]).filter(m=>m.shiny).map(m=>m.id),...(box?.shinyDex||[])]);
+  const root=id=>dex.earlier(id).at(-1)??id,families=new Set((box?.mons||[]).filter(m=>m.shiny).map(m=>root(m.id)));
   const items=shiny.items.map(i=>{
     const line=dex.earlier(i.id);
     return {id:i.id,tier:i.tier,order:i.rank,kind:i.breedKind,base:line.at(-1)??i.id,have:have.has(i.id),near:line.find(id=>have.has(id))??null};
   });
-  return {next:items.filter(i=>!i.have),done:items.filter(i=>i.have).length,total:items.length};
+  // 같은 계열의 다른 갈래 이로치가 이미 있으면(가디안이 있을 때의 엘레이드) 새로 구하라고 하지 않는다. 진화만 시키면 되는 것은 남긴다.
+  return {next:items.filter(i=>!i.have&&(i.near||!families.has(root(i.id)))),done:items.filter(i=>i.have).length,total:items.length};
 }
 
 // 교환으로 영입할 이로치. 하루 교환 한도만큼 등급별로 고른다. 진화 전 단계는 등급이 낮을 때가 많아 한도가 넉넉한 등급으로 받는다.
@@ -153,7 +155,7 @@ export function tradePlan({shiny,market,grid,box,dex,limits=TRADE_LIMITS}){
   // 통신교환 진화는 받는 순간 일어나서 진화 전 모습은 도감에 남지 않는다.
   const paths=(p,arrival=true)=>[[p.id],...(p.evolvesTo||[]).flatMap(e=>{const to=byName.get(e.name);return to&&tradable(to)?paths(to,false).map(rest=>arrival&&/Link Cable/i.test(e.condition)?rest:[p.id,...rest]):[];})];
   const priority=new Map(shiny.items.map(i=>[i.id,i])),roots=[...dex.byId.values()].filter(tradable),picks=[],left={...limits};
-  const family=id=>dex.earlier(id).at(-1)??id,used=new Set();
+  const family=id=>dex.earlier(id).at(-1)??id,used=new Set(),owned=new Set([...mine].map(family));
   const add=(p,path,item)=>{
     const added=path.filter(id=>regionOf(id)&&!known.has(id));
     left[p.rarity]--;used.add(family(p.id));
@@ -162,19 +164,19 @@ export function tradePlan({shiny,market,grid,box,dex,limits=TRADE_LIMITS}){
     const now=r?count(r):0,after=r?step(r,now):0;
     picks.push({id:p.id,rarity:p.rarity,goal:path.at(-1),added,item:item??null,region:r?.key??null,bonus:after*2,up:(after-before)*2,need:r&&after<10?Math.ceil((after+1)*r.ids.size/10)-now:0});
   };
-  // 1) 여러 콘텐츠에 쓰이는 이로치부터. 이미 같은 계열 이로치가 있으면 진화시키면 되니 넘어간다.
+  // 1) 여러 콘텐츠에 쓰이는 이로치부터. 가디안이 있는데 엘레이드를 노리고 랄토스를 권하는 일이 없게, 이미 이로치가 있는 계열은 갈래가 달라도 넘어간다.
   const order=['common','uncommon','rare'];
   for(const item of [...priority.values()].sort((a,b)=>b.score-a.score)){
-    if(mine.has(item.id)||dex.earlier(item.id).some(id=>mine.has(id))||used.has(family(item.id)))continue;
+    if(owned.has(family(item.id))||used.has(family(item.id)))continue;
     const ways=roots.filter(p=>left[p.rarity]>0).map(p=>({p,path:paths(p).find(x=>x.at(-1)===item.id)})).filter(w=>w.path)
       .sort((a,b)=>order.indexOf(a.p.rarity)-order.indexOf(b.p.rarity)||b.path.length-a.path.length);
     if(ways[0])add(ways[0].p,ways[0].path,item);
   }
-  // 2) 남은 자리는 이로치 도감을 가장 많이 채우는 포켓몬으로. 같으면 다음 보너스가 가까운 지방부터.
+  // 2) 남은 자리는 이로치 도감을 가장 많이 채우는 포켓몬으로. 같으면 다음 보너스가 가까운 지방부터. 이로치가 있는 계열은 다른 후보가 없을 때만 고른다.
   for(const rarity of ['rare','uncommon','common'])while(left[rarity]>0){
     let best=null;
-    for(const p of roots){
-      if(p.rarity!==rarity||used.has(family(p.id)))continue;
+    for(const again of [false,true])if(!best)for(const p of roots){
+      if(p.rarity!==rarity||used.has(family(p.id))||owned.has(family(p.id))!==again)continue;
       for(const path of paths(p)){
         const gain=path.filter(id=>regionOf(id)&&!known.has(id)).length;if(!gain)continue;
         const r=regionOf(path.find(id=>regionOf(id)&&!known.has(id))),n=count(r),s=step(r,n),need=s>=10?999:Math.ceil((s+1)*r.ids.size/10)-n;
