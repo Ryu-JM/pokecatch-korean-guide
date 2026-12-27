@@ -16,7 +16,8 @@ for (const target of targets.underground.themes) {
   const old = legacy.themes.find(row => row.key === target.key);
   const sourceRows = [
     ...(old?.pushNonLegendTeams ?? []).map(team => ({ team, source: 'pushNonLegendTeams' })),
-    ...(old?.maxPushNonLegendTeams ?? []).map(team => ({ team, source: 'maxPushNonLegendTeams' }))
+    ...(old?.maxPushNonLegendTeams ?? []).map(team => ({ team, source: 'maxPushNonLegendTeams' })),
+    ...(old?.nonLegendTeams ?? []).map(team => ({ team, source: 'nonLegendTeams' }))
   ];
   const candidates = new Map();
   for (const row of sourceRows) {
