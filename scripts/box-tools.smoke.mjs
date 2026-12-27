@@ -44,12 +44,16 @@ const factoryExport=pickBox({mons:[
   {uid:"normal",id:94,level:80,rank:0,shiny:false,lent:false}
 ],candy:{run:{mons:[{src:"factory"}]}},dex:{}});
 assert.deepEqual(factoryExport.factoryIndices,[0],"factory offsets must reference filtered owned Box indices");
+const deepest=under=>pickBox({mons:[],dex:{},under:{extra:0,slots:[],...under}}).underground.best;
+assert.deepEqual([{best:180},{top:180,best:0},{top:60,best:80},{}].map(deepest),[180,180,80,0],"start floors open from the older or the current record, whichever is deeper");
 
 const browserBoxSource = await readFile(new URL("../tools/box.js", import.meta.url), "utf8");
 assert.match(browserBoxSource, /function add\(m,source\)\{if\(!m\|\|m\.lent\)return;/,
   "browser Box import must also exclude borrowed expedition copies");
 assert.match(browserBoxSource, /factoryIndices\.push\(index\)/,
   "browser Box import must remap factory offsets after excluding borrowed copies");
+assert.match(browserBoxSource, /best:Math\.max\(under\.top\?\?0,under\.best\?\?0\)/,
+  "browser Box import must read the deepest floor from both record fields");
 const bookmarkCode = JSON.parse(browserBoxSource.match(/^const bookmark=(".*");$/m)[1]);
 assert.ok(bookmarkCode.length < 800, "the bookmark must stay short enough to paste on a phone");
 assert.doesNotMatch(bookmarkCode, /[%#\n]/, "these characters change meaning inside a bookmark address");
