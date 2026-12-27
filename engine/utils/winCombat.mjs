@@ -72,7 +72,8 @@ function weakest(opts){
   }
   return low;
 }
-function prepareGroup(group,model,offset,matchups){
+// memo: 같은 규칙으로 여러 파티를 견줄 때, 이미 본 두 포켓몬의 상성 계산을 다시 쓴다(사탕 공장 추천 계산).
+function prepareGroup(group,model,offset,matchups,memo){
   const {allies,tier,zone,boss,condition:q}=model;
   const weather=model.weatherDamage??db.weather[model.weather]??{};
   const gym=group.kind==='gym',power=group.power??1;
@@ -102,6 +103,15 @@ function prepareGroup(group,model,offset,matchups){
         if(!cache.has(a))cache.set(a,matchup(a));
         return cache.get(a);
       };
+    }else if(memo){
+      const foe=[m.id,m.level,m.rank,m.statMult].join('/');
+      let known=memo.get(foe);
+      if(!known)memo.set(foe,known=new Map());
+      mon.options=allies.map((a,j)=>{
+        const own=q.team[j],key=[own.id,own.level,own.rank,own.shiny,own.shinyBonus,own.taste,own.tastePct,own.penalty,own.penaltyPct].join('/');
+        if(!known.has(key))known.set(key,matchup(a));
+        return known.get(key);
+      });
     }else mon.options=allies.map(matchup);
     matchups?.set(key,mon);
     return mon;
@@ -128,14 +138,14 @@ export function prepareGroups(model,matchups){
 
 // Draw only the floors that are reached. Fixed weekly/daily encounters can
 // reuse the same prepared groups, but underground routes change on every run.
-export function climbGroups(model){
+export function climbGroups(model,memo){
   const random=model.mode==='underground';
   const matchups=random?new Map():undefined;
   const fixed=random?null:[...model.floors(0)];
   return function* (trial){
     let offset=0;
     for(const group of fixed??model.floors(trial)){
-      if(!group.monsters)prepareGroup(group,model,offset,matchups);
+      if(!group.monsters)prepareGroup(group,model,offset,matchups,memo);
       offset+=group.team.length;
       yield group;
     }

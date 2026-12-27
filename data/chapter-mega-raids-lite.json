@@ -1,9 +1,9 @@
 {
-  "gameVersion": "0.6.21",
-  "build": "f4cf2d402b",
-  "generatedAt": "2026-12-10T00:51:56.553Z",
+  "gameVersion": "0.6.332",
+  "build": "e2057e16bb",
+  "generatedAt": "2026-12-26T08:30:15.445Z",
   "totalBosses": 10,
-  "rules": "칼로스 리그 클리어 후 챕터의 지정 날씨에서 출현하는 메가 레이드. 일반/이로치 조우별 추천 파티는 원본 스냅샷.",
+  "rules": "여섯 마리 모두 Lv.100, 이로치 없음, 같은 랭크. 전설·환상과 메가진화는 한 마리씩. 승률 80%가 되는 가장 낮은 육성 단계의 파티이며 승률은 1,000번 싸운 결과(scripts/update-raid-teams.mjs).",
   "bosses": [
     {
       "order": 1,
@@ -170,16 +170,46 @@
           "top3": [
             {
               "ids": [
-                70031,
-                251,
-                483,
+                182,
                 103,
-                635,
-                332
+                71811,
+                154,
+                332,
+                635
               ],
               "winRate": 100,
-              "avgTurns": 16.8,
-              "avgKo": 1.48,
+              "avgTurns": 15.1,
+              "avgKo": 0.97,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                182,
+                103,
+                74601,
+                154,
+                332,
+                275
+              ],
+              "winRate": 99.8,
+              "avgTurns": 14.6,
+              "avgKo": 1.1,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                182,
+                103,
+                71811,
+                154,
+                72001,
+                275
+              ],
+              "winRate": 99.7,
+              "avgTurns": 14.8,
+              "avgKo": 0.85,
               "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
@@ -191,22 +221,53 @@
           "top3": [
             {
               "ids": [
-                70031,
+                182,
                 103,
-                635,
-                332,
-                181,
-                673
+                74601,
+                154,
+                72001,
+                275
               ],
               "winRate": 100,
-              "avgTurns": 14.8,
-              "avgKo": 1.81,
+              "avgTurns": 12.2,
+              "avgKo": 0.09,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                182,
+                103,
+                74601,
+                154,
+                332,
+                717
+              ],
+              "winRate": 100,
+              "avgTurns": 12.3,
+              "avgKo": 0.19,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                182,
+                103,
+                74601,
+                154,
+                658,
+                275
+              ],
+              "winRate": 100,
+              "avgTurns": 13,
+              "avgKo": 0.15,
               "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "order": 3,
@@ -237,47 +298,108 @@
       "encounters": {
         "shiny": {
           "minTierLabel": "裸面板 R0",
-          "minCostSummary": "全员裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
           "top3": [
             {
               "ids": [
+                71501,
+                289,
                 589,
-                462,
-                534,
                 598,
-                470,
+                534,
                 465
               ],
               "winRate": 100,
-              "avgTurns": 15.7,
-              "avgKo": 1.38,
+              "avgTurns": 13.6,
+              "avgKo": 0.31,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                644,
+                289,
+                589,
+                598,
+                534,
+                462
+              ],
+              "winRate": 100,
+              "avgTurns": 14.5,
+              "avgKo": 1.02,
               "costSummary": "全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                74601,
+                589,
+                598,
+                534,
+                462,
+                465
+              ],
+              "winRate": 100,
+              "avgTurns": 15.4,
+              "avgKo": 1.03,
+              "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
           ]
         },
         "normal": {
           "minTierLabel": "裸面板 R0",
-          "minCostSummary": "全员裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
           "top3": [
             {
               "ids": [
+                644,
+                289,
                 589,
-                462,
-                534,
                 598,
-                470,
+                534,
+                70031
+              ],
+              "winRate": 100,
+              "avgTurns": 11.2,
+              "avgKo": 0.03,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                64801,
+                289,
+                589,
+                598,
+                534,
                 465
               ],
               "winRate": 100,
-              "avgTurns": 12.5,
-              "avgKo": 0.07,
+              "avgTurns": 11.8,
+              "avgKo": 0.05,
               "costSummary": "全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                289,
+                589,
+                598,
+                534,
+                74601,
+                465
+              ],
+              "winRate": 100,
+              "avgTurns": 11.7,
+              "avgKo": 0.07,
+              "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "order": 4,
@@ -439,62 +561,108 @@
       "encounters": {
         "shiny": {
           "minTierLabel": "裸面板 R0",
-          "minCostSummary": "全员裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
           "top3": [
             {
               "ids": [
-                385,
-                485,
                 716,
-                378,
-                64602,
-                376
+                89,
+                73761,
+                437,
+                376,
+                462
               ],
-              "winRate": 99,
-              "avgTurns": 14.5,
-              "avgKo": 2.02,
-              "costSummary": "全员裸面板 R0",
+              "winRate": 98.8,
+              "avgTurns": 16.7,
+              "avgKo": 1.82,
+              "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             },
             {
               "ids": [
-                385,
-                485,
-                64602,
+                716,
+                89,
+                72081,
+                437,
                 376,
-                671,
-                700
+                601
               ],
-              "winRate": 100,
-              "avgTurns": 12.5,
-              "avgKo": 2.55,
-              "costSummary": "0 宝石 · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "口味·R0"
+              "winRate": 98.1,
+              "avgTurns": 16,
+              "avgKo": 1.93,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                73031,
+                376,
+                89,
+                306,
+                437,
+                468
+              ],
+              "winRate": 94.2,
+              "avgTurns": 16.9,
+              "avgKo": 2.59,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
             }
           ]
         },
         "normal": {
           "minTierLabel": "裸面板 R0",
-          "minCostSummary": "全员裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
           "top3": [
             {
               "ids": [
-                385,
-                485,
+                716,
+                89,
+                73061,
+                437,
                 376,
-                671,
-                700,
-                530
+                601
               ],
               "winRate": 100,
-              "avgTurns": 15.4,
-              "avgKo": 2.75,
-              "costSummary": "全员裸面板 R0",
+              "avgTurns": 12.4,
+              "avgKo": 0.75,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                716,
+                89,
+                73761,
+                437,
+                376,
+                306
+              ],
+              "winRate": 100,
+              "avgTurns": 12.5,
+              "avgKo": 0.77,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                530,
+                89,
+                72081,
+                437,
+                376,
+                601
+              ],
+              "winRate": 99.9,
+              "avgTurns": 13.3,
+              "avgKo": 1.29,
+              "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "order": 6,
@@ -529,15 +697,45 @@
             {
               "ids": [
                 716,
+                73031,
                 675,
-                671,
-                72481,
-                700,
-                560
+                560,
+                248,
+                289
               ],
               "winRate": 100,
-              "avgTurns": 20.1,
-              "avgKo": 3.84,
+              "avgTurns": 16,
+              "avgKo": 1.05,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                716,
+                73031,
+                675,
+                560,
+                468,
+                589
+              ],
+              "winRate": 100,
+              "avgTurns": 15.6,
+              "avgKo": 1.18,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                464,
+                73031,
+                675,
+                560,
+                468,
+                289
+              ],
+              "winRate": 100,
+              "avgTurns": 16.3,
+              "avgKo": 1.43,
               "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
@@ -545,26 +743,57 @@
         },
         "normal": {
           "minTierLabel": "裸面板 R0",
-          "minCostSummary": "全员裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
           "top3": [
             {
               "ids": [
+                716,
+                72141,
                 675,
-                671,
-                700,
                 560,
-                468,
-                464
+                248,
+                289
               ],
               "winRate": 100,
-              "avgTurns": 13.8,
-              "avgKo": 1.17,
-              "costSummary": "全员裸面板 R0",
+              "avgTurns": 11.9,
+              "avgKo": 0.08,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                716,
+                73031,
+                675,
+                560,
+                464,
+                289
+              ],
+              "winRate": 100,
+              "avgTurns": 12.4,
+              "avgKo": 0.11,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                538,
+                73031,
+                675,
+                560,
+                248,
+                289
+              ],
+              "winRate": 100,
+              "avgTurns": 13.3,
+              "avgKo": 0.25,
+              "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "order": 7,
@@ -594,47 +823,108 @@
       "encounters": {
         "shiny": {
           "minTierLabel": "裸面板 R0",
-          "minCostSummary": "全员裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
           "top3": [
             {
               "ids": [
-                244,
+                250,
+                72291,
+                500,
+                157,
+                637,
+                62
+              ],
+              "winRate": 100,
+              "avgTurns": 14.8,
+              "avgKo": 0.57,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
                 485,
-                369,
-                306,
-                324,
-                637
+                72291,
+                500,
+                157,
+                55501,
+                62
               ],
               "winRate": 100,
               "avgTurns": 16.9,
-              "avgKo": 2.71,
-              "costSummary": "全员裸面板 R0",
+              "avgKo": 0.98,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                55501,
+                72291,
+                500,
+                157,
+                637,
+                62
+              ],
+              "winRate": 99.2,
+              "avgTurns": 17,
+              "avgKo": 1.16,
+              "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
           ]
         },
         "normal": {
           "minTierLabel": "裸面板 R0",
-          "minCostSummary": "全员裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
           "top3": [
             {
               "ids": [
-                244,
-                369,
-                306,
-                324,
+                250,
+                72291,
+                500,
+                55501,
                 637,
-                157
+                62
               ],
               "winRate": 100,
-              "avgTurns": 14,
-              "avgKo": 1.31,
-              "costSummary": "全员裸面板 R0",
+              "avgTurns": 12.6,
+              "avgKo": 0.02,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                250,
+                72571,
+                500,
+                157,
+                637,
+                62
+              ],
+              "winRate": 100,
+              "avgTurns": 12.4,
+              "avgKo": 0.03,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                250,
+                72291,
+                500,
+                157,
+                637,
+                59
+              ],
+              "winRate": 100,
+              "avgTurns": 12.3,
+              "avgKo": 0.04,
+              "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "order": 8,
@@ -669,16 +959,46 @@
           "top3": [
             {
               "ids": [
-                644,
-                465,
-                70031,
-                534,
+                71501,
+                589,
+                652,
+                598,
                 462,
-                652
+                154
               ],
               "winRate": 100,
-              "avgTurns": 17.8,
-              "avgKo": 1.02,
+              "avgTurns": 18.2,
+              "avgKo": 1.33,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                74601,
+                652,
+                598,
+                462,
+                3,
+                534
+              ],
+              "winRate": 100,
+              "avgTurns": 20,
+              "avgKo": 1.59,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                74601,
+                652,
+                598,
+                154,
+                181,
+                534
+              ],
+              "winRate": 100,
+              "avgTurns": 18.9,
+              "avgKo": 1.67,
               "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
@@ -690,22 +1010,53 @@
           "top3": [
             {
               "ids": [
-                465,
-                70031,
-                534,
-                462,
+                71501,
+                589,
                 652,
-                470
+                598,
+                465,
+                154
               ],
               "winRate": 100,
-              "avgTurns": 15.4,
-              "avgKo": 0.41,
+              "avgTurns": 14.2,
+              "avgKo": 0.01,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                74601,
+                652,
+                598,
+                465,
+                3,
+                534
+              ],
+              "winRate": 100,
+              "avgTurns": 14.3,
+              "avgKo": 0.07,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                71501,
+                589,
+                182,
+                598,
+                462,
+                154
+              ],
+              "winRate": 100,
+              "avgTurns": 14.8,
+              "avgKo": 0.07,
               "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "order": 9,
@@ -736,20 +1087,50 @@
       "encounters": {
         "shiny": {
           "minTierLabel": "裸面板 R0",
-          "minCostSummary": "全员裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
           "top3": [
+            {
+              "ids": [
+                250,
+                55501,
+                637,
+                72291,
+                609,
+                157
+              ],
+              "winRate": 100,
+              "avgTurns": 14.9,
+              "avgKo": 0.56,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                485,
+                55501,
+                637,
+                72291,
+                609,
+                655
+              ],
+              "winRate": 100,
+              "avgTurns": 15.8,
+              "avgKo": 0.65,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
             {
               "ids": [
                 55501,
                 637,
-                136,
                 609,
-                467,
-                655
+                655,
+                500,
+                59
               ],
               "winRate": 100,
-              "avgTurns": 16.6,
-              "avgKo": 1.42,
+              "avgTurns": 16.8,
+              "avgKo": 1.49,
               "costSummary": "全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
@@ -757,26 +1138,57 @@
         },
         "normal": {
           "minTierLabel": "裸面板 R0",
-          "minCostSummary": "全员裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
           "top3": [
+            {
+              "ids": [
+                250,
+                55501,
+                637,
+                72291,
+                609,
+                136
+              ],
+              "winRate": 100,
+              "avgTurns": 12.7,
+              "avgKo": 0.01,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                250,
+                55501,
+                655,
+                72291,
+                609,
+                157
+              ],
+              "winRate": 100,
+              "avgTurns": 13,
+              "avgKo": 0.02,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
             {
               "ids": [
                 55501,
                 637,
-                136,
                 609,
-                467,
-                655
+                157,
+                500,
+                72571
               ],
               "winRate": 100,
-              "avgTurns": 13.9,
-              "avgKo": 0.14,
-              "costSummary": "全员裸面板 R0",
+              "avgTurns": 13.5,
+              "avgKo": 0.1,
+              "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     },
     {
       "order": 10,
@@ -807,26 +1219,57 @@
       "encounters": {
         "shiny": {
           "minTierLabel": "裸面板 R0",
-          "minCostSummary": "全员裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
           "top3": [
             {
               "ids": [
+                250,
+                70062,
                 637,
-                55501,
                 6,
-                609,
-                534,
-                324
+                55501,
+                655
               ],
               "winRate": 100,
-              "avgTurns": 14.3,
-              "avgKo": 1.83,
-              "costSummary": "全员裸面板 R0",
+              "avgTurns": 11.9,
+              "avgKo": 0.09,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                250,
+                72141,
+                637,
+                6,
+                55501,
+                609
+              ],
+              "winRate": 100,
+              "avgTurns": 12,
+              "avgKo": 0.15,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                655,
+                70062,
+                637,
+                6,
+                55501,
+                609
+              ],
+              "winRate": 100,
+              "avgTurns": 12.4,
+              "avgKo": 0.71,
+              "costSummary": "1 Mega · 全员裸面板 R0",
               "tierLabel": "裸面板 R0"
             }
           ]
         }
-      }
+      },
+      "gameVersion": "0.6.332"
     }
   ]
 }

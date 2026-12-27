@@ -49,7 +49,7 @@ function renderBossDetail(){
   const entry=tier[2],teams=(entry?.top5||entry?.top3||[]).slice().sort((x,y)=>(y.winRate-x.winRate)||(x.avgTurns-y.avgTurns)).slice(0,3);
   const facts=[b.weatherText||weatherKo[b.weather]||b.weather,b.when&&whenKo[b.when]!=='하루 종일'?whenKo[b.when]||b.when:''].filter(Boolean);
   $('#boss-detail').innerHTML='<section class="boss-hero hue" style="--c:'+window.pkTone(byId.get(Number(b.foeId))?.types)+'"><div><h3>'+esc(bossName(b))+'</h3><div class="boss-meta">'+facts.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+(tier[3]?simLink(tier[3]):'')+(kind==='zone'||kind==='roam'?bossFormsPanel(b.foeId):'')+'</div>'+window.pkBig(b.foeId,name(b.foeId),tier[0]==='shiny')+'</section>'
-    +(Number(tier[0])?'<p class="elite-note">엘리트 승률은 원본 자료의 숫자예요. 육성이 덜 된 파티는 훨씬 낮을 수 있으니 시뮬레이션으로 확인하세요.</p>':'')
+    +(Number(tier[0])?'<p class="elite-note">엘리트 승률은 여섯 마리를 모두 추천 단계까지 키웠을 때예요. 육성이 덜 된 파티는 훨씬 낮을 수 있으니 시뮬레이션으로 확인하세요.</p>':'')
     +(teams.length?'<div class="team-ranking">'+teams.map((t,i)=>teamCard(t.ids,'추천 파티 '+(i+1),[['승률',t.winRate+'%'],['평균 턴',Number(t.avgTurns||0).toFixed(1)],['육성',tierLabelKo[t.tierLabel||entry.minTierLabel]||t.tierLabel||entry.minTierLabel||'—']])).join('')+'</div>':'<div class="empty">'+(tier[0]==='shiny'?'이로치전은 정해진 추천 파티가 없어요. <a class="text-link" href="./roadmap.html?raid='+kind+'-'+b.foeId+'-shiny">내 Box로 이길 파티 찾기</a>':'이 난이도의 추천 파티 데이터가 없습니다.')+'</div>');
 }
 function renderWorld(){

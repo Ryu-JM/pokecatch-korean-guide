@@ -85,5 +85,5 @@
 1. `node scripts/update-win-data.mjs`는 게임 번들을 브라우저(Playwright)에서 열어 능력치·기술·상성·상태이상 면역·날씨·보스 수치를 읽고, 사이트와 다른 항목을 출력한다. `--write`를 붙이면 `engine/data`와 `data`의 전투 데이터, 두 도감, `version`·`build`를 함께 고친다. 사이트 도감에 없는 새 포켓몬은 번호만 알려 준다.
 2. 전투 규칙(교체 기준, 분노 게이지, 상태이상 등)이 바뀌었으면 `engine/utils/winCombat.mjs`를 직접 고친다. 숫자만 맞추는 1번으로는 잡히지 않으니 패치노트에서 확인한다.
 3. 지하통로 보상 가중치(게임의 `CONFIG.UNDERGROUND.LOOT`)를 `engine/utils/undergroundBoxLoot.mjs`와 비교하고 `lootVersion`을 새 build로 바꾼다. 다르면 지하통로 화면이 계산을 멈춘다.
-4. 수치가 바뀐 보스는 `node scripts/update-raid-teams.mjs 717 71501 …`로 추천 파티와 승률을 다시 구한다. 다시 구한 보스에는 `gameVersion`이 붙는다.
+4. 수치가 바뀐 보스는 `node scripts/update-raid-teams.mjs 717 71501 …`로 추천 파티와 승률을 다시 구한다. 다시 구한 보스에는 `gameVersion`이 붙는다. 번호를 빼면 지금 버전으로 계산하지 않은 보스와 리그를 모두 돌리고(4코어에서 약 한 시간), `league`를 붙이면 지역 엘리트 리그만 돌린다. 사탕 공장과 월드보스는 `node scripts/update-content-teams.mjs candy`(약 45분, 멈춰도 이어서 돈다), `… world`로 다시 구한다.
 5. 지하통로 시뮬레이션은 `main`에 올라가면 GitHub Actions가 다시 돌린다.
