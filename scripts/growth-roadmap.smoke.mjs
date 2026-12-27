@@ -87,6 +87,15 @@ assert.deepEqual([{shiny:true,shinyBonus:14},{}].map(x=>g.simMember(g.eliteMembe
   for(const t of base)for(const p of t.picks){assert.equal(dex.byId.get(p.id).rarity,t.rarity);assert.ok(![...market.noShiny,...market.quest].includes(p.id));}
   const first=base[0].picks[0],again=plan([{id:first.goal,shiny:true,level:100,rank:0}]).flatMap(t=>t.picks);
   assert.ok(!again.some(p=>p.goal===first.goal),'an owned shiny is not recommended again');
+  // 가디안처럼 진화한 이로치가 하나라도 있으면, 엘레이드 같은 다른 갈래나 진화 전 모습도 권하지 않는다.
+  const root=id=>dex.earlier(id).at(-1)??id,members=new Map();for(const p of dex.byId.values())if(p.category==='regular'){const r=root(p.id);members.set(r,[...(members.get(r)||[]),p.id]);}
+  assert.equal(root(282),280);assert.equal(root(475),280);
+  const wanted=id=>g.shinyPlan(shiny,{mons:[{id,shiny:true}]},dex).next.some(i=>i.id===475);
+  assert.ok(!wanted(282)&&wanted(281),'only a branch that is still one evolution away stays on the shiny list');
+  for(const ids of members.values())if(ids.length>1)for(const id of ids.slice(1)){
+    const picks=plan([{id,shiny:true,level:100,rank:0}]).flatMap(t=>t.picks);
+    assert.equal(picks.length,8);assert.ok(!picks.some(p=>ids.includes(p.id)),id+' is owned, so its family should not be recommended');
+  }
 }
 
 // 성장 계획 설정: 첫 전설 파티, 지하통로 팀, 랭크 추천 규칙.
@@ -98,8 +107,9 @@ for(const [foe,rate] of Object.entries(first.winRate)){
 const withFirst=m=>g.legendPlan({snowball,bosses:legend.bosses,owned:g.indexBox(m),dex,firstTeam:first}).next.find(s=>s.foeId===481);
 assert.deepEqual(withFirst([]).team.ids,first.ids);
 assert.ok(withFirst([589,625,376].map(id=>mon(id))).team.ids.includes(589),'a Box that already has the older team keeps it');
-const cave=g.cavePlan(caves,g.indexBox([mon(289),mon(55501,100,{rank:2}),mon(72481,100,{rank:4})]),dex);
-assert.deepEqual([cave.theme,cave.done,cave.total],['galleries',1,3]);
+// 추천 팀은 자료를 다시 계산할 때마다 바뀌므로, 지금 자료의 한 팀을 가지고 있다고 놓고 확인한다.
+const caveTeam=caves.themes.find(t=>t.key==='galleries').stages.find(s=>s.rank===4).teamIds,cave=g.cavePlan(caves,g.indexBox(caveTeam.map((id,i)=>mon(id,100,{rank:i?2:4}))),dex);
+assert.deepEqual([cave.members.map(m=>m.id),cave.done,cave.total],[caveTeam,1,caveTeam.length]);
 assert.equal(g.memberPlan(72481,100,g.indexBox([mon(248,100,{rank:2})]),dex).state,'catch','a ranked species cannot Mega Evolve');
 const pick=(m,o)=>g.rankPlan(rank,g.indexBox(m),dex,{...conf.rank,...o}).next;
 assert.equal(pick([mon(250),mon(64602)])[0].id,64602);
