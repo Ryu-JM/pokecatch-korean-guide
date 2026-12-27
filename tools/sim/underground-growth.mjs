@@ -16,7 +16,8 @@ for (const target of targets.underground.themes) {
   const old = legacy.themes.find(row => row.key === target.key);
   const sourceRows = [
     ...(old?.pushNonLegendTeams ?? []).map(team => ({ team, source: 'pushNonLegendTeams' })),
-    ...(old?.maxPushNonLegendTeams ?? []).map(team => ({ team, source: 'maxPushNonLegendTeams' }))
+    ...(old?.maxPushNonLegendTeams ?? []).map(team => ({ team, source: 'maxPushNonLegendTeams' })),
+    ...(old?.nonLegendTeams ?? []).map(team => ({ team, source: 'nonLegendTeams' }))
   ];
   const candidates = new Map();
   for (const row of sourceRows) {
@@ -90,8 +91,8 @@ const output = {
     night: false,
     runsPerScenario: runs,
     candidateScreeningRuns: screeningRuns,
-    candidateSelection: 'per cave and rank, screen the archived non-legendary push and max-push parties at floor 1; choose highest median depth, then highest mean; re-simulate all listed starts at 1000 runs',
-    caveDataSource: 'archived v0.6.21 team candidates, all results re-simulated with current engine'
+    candidateSelection: 'per cave and rank, screen the recommended non-legendary push and max-push parties at floor 1; choose highest median depth, then highest mean; re-simulate all listed starts at 1000 runs',
+    caveDataSource: `recommended v${legacy.gameVersion} team candidates, all results re-simulated with current engine`
   },
   starts,
   ranks,

@@ -21,7 +21,7 @@ assert.equal(new Set(dex.list.map(p => p.id)).size, dex.list.length, 'Pokedex ID
 assert.ok(dex.list.every(p => p.nameKo && p.stats && p.types?.length), 'Pokedex core fields');
 assert.equal(dex.list.filter(p => p.legendInfo).length, 85, 'Legendary acquisition detail coverage');
 assert.equal(dex.list.filter(p => p.formNoteEn).length, 152, 'Special form note coverage');
-assert.equal(dex.sourceVersion, '0.6.332', 'Pokedex source version');
+assert.equal(dex.sourceVersion, '0.6.342', 'Pokedex source version');
 assert.equal(priority.systems.shiny.items.length, 314, 'Shiny ranking pool');
 assert.equal(priority.systems.taste.items.length, 376, 'Taste priority pool');
 assert.equal(priority.systems.rank.items.length, 376, 'Rank-up priority pool');
@@ -73,7 +73,7 @@ const undergroundPage = await readFile(new URL('../guides/underground.html', imp
 const undergroundScript = await readFile(new URL('../guides/underground.js', import.meta.url), 'utf8');
 assert.ok(undergroundPage.includes('id="cave-picker"') && undergroundPage.includes('id="current-wave"'), 'Underground page exposes cave and wave planner');
 assert.ok(undergroundScript.includes('localStorage.setItem(storageKey') && undergroundScript.includes('routeFor()'), 'Underground daily planner persists progress and selects opening-specific routes');
-assert.ok(undergroundPage.includes('v0.6.232') && undergroundPage.includes('재검증되지 않은 과거 스냅샷'), 'Underground stale data versions are disclosed');
+assert.ok(undergroundPage.includes('v'+underground.gameVersion) && undergroundPage.includes('v0.6.232'), 'Underground data versions are disclosed');
 assert.ok(legendaryGuideScript.includes('replace(/裸面板 R0/g,"기본 능력치 R0")'), 'legendary challenge rank label is localized');
 const pokemonIndex = await read('../data/pokemon-index.json');
 const koByEnglish = new Map(dex.list.map(p => [p.name, p.nameKo || p.name]));

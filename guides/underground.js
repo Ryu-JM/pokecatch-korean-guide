@@ -86,7 +86,7 @@ function renderReserves(){
  }
  $("#reserve-note").textContent='기준: Lv.100 · R5 · 최대 맛 취향 · 150층 시작 · '+reserveData.runs+'회 검증. 게임 내 파견을 자동 실행하지 않는 참고용 대체 파티 데이터입니다.';
 }
-function renderStamina(){const s=data.stamina;$("#stamina").innerHTML=[["파티 인원",s.teamSize+"마리"],["기본 슬롯",s.baseSlots+"개"],["최대 슬롯",s.maxSlots+"개"],["기본 일일 원정",s.baseDailyTrips+"회"],["최대 일일 원정",s.maxDailyTrips+"회"],["최대 층수",fmt(s.maxFloors)+"층"],["추가 슬롯 비용",s.slotCosts.map(fmt).join(" / ")],["최대 고유 포켓몬",s.maxUniqueMons+"마리"]].map(x=>'<div class="tile">'+x[0]+'<b>'+x[1]+'</b></div>').join("");$("#schedules").innerHTML=Object.entries(data.pushSchedules).map(([key,v])=>'<div class="tile" style="margin:8px 0"><h3>'+({nonLegendNoFarmMega:"비전설 · 메가 파밍 제외",nonLegend:"비전설",noLegOrFarmMega:"전설 제외 · 메가 파밍 제외",noFarmRegMega:"일반 메가 파밍 제외",noLegMega:"전설 메가 제외",withLegend:"전설 포함"}[key]||key)+'</h3><p>원정 '+v.tripCount+'회 · 샤드 환산 '+fmt(v.totalShardEq)+' · 총 소요 '+mins(v.totalDurationMin)+'</p><p class="muted">최장 단일 원정 '+mins(v.maxSingleMin)+' · 슬롯 최장 '+mins(v.maxSlotMin)+'</p></div>').join("");}
+function renderStamina(){const s=data.stamina;$("#stamina").innerHTML=[["파티 인원",s.teamSize+"마리"],["기본 슬롯",s.baseSlots+"개"],["최대 슬롯",s.maxSlots+"개"],["기본 일일 원정",s.baseDailyTrips+"회"],["최대 일일 원정",s.maxDailyTrips+"회"],["최대 층수",fmt(s.maxFloors)+"층"],["추가 슬롯 비용",s.slotCosts.map(fmt).join(" / ")],["최대 고유 포켓몬",s.maxUniqueMons+"마리"]].map(x=>'<div class="tile">'+x[0]+'<b>'+x[1]+'</b></div>').join("");$("#schedules").innerHTML=Object.entries(data.pushSchedules).map(([key,v])=>'<div class="tile" style="margin:8px 0"><h3>'+({nonLegendNoFarmMega:"비전설 · 메가 파밍 제외",nonLegend:"비전설",noLegOrFarmMega:"전설 메가 · 메가 파밍 제외",noFarmRegMega:"일반 메가 파밍 제외",noLegMega:"전설 메가 제외",withLegend:"전설 포함"}[key]||key)+'</h3><p>원정 '+v.tripCount+'회 · 샤드 환산 '+fmt(v.totalShardEq)+' · 총 소요 '+mins(v.totalDurationMin)+'</p><p class="muted">최장 단일 원정 '+mins(v.maxSingleMin)+' · 슬롯 최장 '+mins(v.maxSlotMin)+'</p></div>').join("");}
 const frozenDaily=await fetch("../data/underground-daily-batches-0.6.232.json").then(r=>{if(!r.ok)throw Error("daily data HTTP "+r.status);return r.json()});
 const daily=reviewedSchedule(frozenDaily,review);
 const growthSim=await fetch("../data/underground-growth-sim.json").then(r=>r.ok?r.json():null).catch(()=>null);
@@ -97,7 +97,7 @@ function readState(){try{const s=JSON.parse(localStorage.getItem(storageKey)||"n
 function saveState(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{}}
 function routeFor(){if(state.picked.length!==daily.limits.slots)return null;const missing=daily.themeKeys.filter(k=>!state.picked.includes(k));return daily.profiles[state.profile].routes.find(r=>r.missing.length===missing.length&&missing.every(k=>r.missing.includes(k)))||null;}
 function teamMap(){return new Map(daily.profiles[state.profile].teams.map(t=>[t.id,t]));}
-const tasteCode={辣:"atk",涩:"def",酸:"spa",甜:"spd",苦:"spe"};
+const tasteCode={辣:"atk",涩:"spa",酸:"def",甜:"spe",苦:"spd"};
 function sendTeamToSimulator(cave,fromFloor,codes,members=alternativeRules.members){
  const team=codes.map(code=>{
   const meta=members[code]||{},shiny=meta.shiny??(code>0);
@@ -120,7 +120,7 @@ function altMetric(teamId,codes,base){
  const row=planner.stats(teamId,codes);
  if(!row)return codes.join()===base.ids.join()?"기준 팀 측정값 사용":"이 조합은 실측 수익 데이터가 없습니다.";
  const delta=Math.round(row.eq)-Math.round(base.eq);
- return "실측 샤드 등가 "+fmt(row.eq)+" · 평균 F"+Number(row.floor).toFixed(1)+" · 최소 F"+Number(row.min).toFixed(1)+(codes.join()===base.ids.join()?"":" · 원래 팀 대비 "+(delta>0?"+":"")+fmt(delta));
+ return "실측 샤드 등가 "+fmt(row.eq)+" · 평균 F"+Number(row.floor).toFixed(1)+" · 평균 "+mins(row.min)+(codes.join()===base.ids.join()?"":" · 원래 팀 대비 "+(delta>0?"+":"")+fmt(delta));
 }
 function teamCard(t){
  const base=alternativeData.teams[t.id];

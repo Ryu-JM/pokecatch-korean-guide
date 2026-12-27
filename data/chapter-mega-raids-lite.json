@@ -1,6 +1,6 @@
 {
-  "gameVersion": "0.6.332",
-  "build": "e2057e16bb",
+  "gameVersion": "0.6.342",
+  "build": "89eb0ac82c",
   "generatedAt": "2026-12-26T08:30:15.445Z",
   "totalBosses": 10,
   "rules": "여섯 마리 모두 Lv.100, 이로치 없음, 같은 랭크. 전설·환상과 메가진화는 한 마리씩. 승률 80%가 되는 가장 낮은 육성 단계의 파티이며 승률은 1,000번 싸운 결과(scripts/update-raid-teams.mjs).",
@@ -135,7 +135,7 @@
           ]
         }
       },
-      "gameVersion": "0.6.332"
+      "gameVersion": "0.6.342"
     },
     {
       "order": 2,
@@ -267,7 +267,7 @@
           ]
         }
       },
-      "gameVersion": "0.6.332"
+      "gameVersion": "0.6.342"
     },
     {
       "order": 3,
@@ -399,7 +399,7 @@
           ]
         }
       },
-      "gameVersion": "0.6.332"
+      "gameVersion": "0.6.342"
     },
     {
       "order": 4,
@@ -530,7 +530,7 @@
           ]
         }
       },
-      "gameVersion": "0.6.332"
+      "gameVersion": "0.6.342"
     },
     {
       "order": 5,
@@ -662,7 +662,7 @@
           ]
         }
       },
-      "gameVersion": "0.6.332"
+      "gameVersion": "0.6.342"
     },
     {
       "order": 6,
@@ -793,7 +793,7 @@
           ]
         }
       },
-      "gameVersion": "0.6.332"
+      "gameVersion": "0.6.342"
     },
     {
       "order": 7,
@@ -924,7 +924,7 @@
           ]
         }
       },
-      "gameVersion": "0.6.332"
+      "gameVersion": "0.6.342"
     },
     {
       "order": 8,
@@ -1056,7 +1056,7 @@
           ]
         }
       },
-      "gameVersion": "0.6.332"
+      "gameVersion": "0.6.342"
     },
     {
       "order": 9,
@@ -1188,7 +1188,7 @@
           ]
         }
       },
-      "gameVersion": "0.6.332"
+      "gameVersion": "0.6.342"
     },
     {
       "order": 10,
@@ -1269,7 +1269,7 @@
           ]
         }
       },
-      "gameVersion": "0.6.332"
+      "gameVersion": "0.6.342"
     }
   ]
 }

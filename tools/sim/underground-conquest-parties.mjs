@@ -161,7 +161,7 @@ const output = {
     candidateScreeningRuns: screeningRuns,
     candidateSelection: 'per cave and rank, screen archived non-legendary candidates; choose the highest-median primary and the highest-median zero-overlap alternate, preferring an alternate retaining at least 80% of the primary median where available',
     dailyDispatchRule: 'the two parties have zero Pokémon ID overlap and can be dispatched on the same day without reusing a Pokémon',
-    caveDataSource: 'archived v0.6.21 non-legendary candidate pools, all results re-simulated with current engine'
+    caveDataSource: `recommended v${legacy.gameVersion} non-legendary candidate pools, all results re-simulated with current engine`
   },
   starts,
   ranks,
