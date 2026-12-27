@@ -1,12 +1,13 @@
-// 사탕 공장과 월드보스의 추천 파티를 사이트의 전투 엔진과 게임 규칙으로 다시 찾는다.
+// 사탕 공장, 월드보스, 포록 보스의 추천 파티를 사이트의 전투 엔진과 게임 규칙으로 다시 찾는다.
 // 실행: node scripts/update-content-teams.mjs candy   사탕 공장 파티, 성과, 보상표 (4코어에서 45분쯤)
 //       node scripts/update-content-teams.mjs world   월드보스 방어막 파티
+//       node scripts/update-content-teams.mjs bloc    포록 보스 파티와 예상 보상 (4코어에서 10분쯤)
 // 사탕 공장은 끝난 계산을 임시 폴더에 남겨, 중간에 멈춰도 다시 실행하면 이어서 한다.
 // 사탕 공장은 날마다 상대가 바뀌므로 여섯 날의 편성으로 싸워 평균을 낸다.
 import {Worker,isMainThread,parentPort} from 'node:worker_threads';
 import {availableParallelism,tmpdir} from 'node:os';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
-import {simulateBatch} from '../engine/utils/winRate.mjs';
+import {simulate,simulateBatch} from '../engine/utils/winRate.mjs';
 import {factoryRewards,candyFloor} from '../engine/utils/winFloors.mjs';
 import {partyIssue,beingOf,teamApart} from '../engine/utils/boxTeam/party.mjs';
 import box from '../engine/data/box-rules.json' with {type:'json'};
@@ -234,9 +235,62 @@ async function world(){
   await save('world-boss',{...stamp(),mechanics,shield:{tierLabels:shield.tierLabels,pools},capture:{boss:capture.boss}});
 }
 
-if(!isMainThread)parentPort.on('message',job=>parentPort.postMessage({job,result:job.kind==='type'?candyType(job.type,job.before):candyAll(job)}));
+/* 포록 보스: 열 마리가 150초 동안 보스를 때린다. 평일에는 보스가 좋아하는 맛의 능력치가 오르므로 다섯 맛의 평균을 낸다. */
+const BLOC=targets.bloc.size,WEEKDAY=['atk','def','spa','spd','spe'];
+const FLAVOR={atk:'辣',spa:'涩'},HATE={atk:'spa',spa:'atk'};
+const blocLegal=team=>!partyIssue('bloc',team.map(m=>({id:m.id,shiny:false})));
+// R0은 맛과 이로치 없이, R5는 모두 이로치에 공격이나 특수공격 맛 최대로 본다.
+const blocMember=(m,tier)=>tier==='r5'?{id:m.id,level:100,rank:5,shiny:true,shinyBonus:20,taste:m.taste,tastePct:20,penalty:HATE[m.taste],penaltyPct:20}:{id:m.id,level:100,rank:0,shiny:false,taste:'',tastePct:20,penalty:'spa',penaltyPct:20};
+const blocInput=(boss,tier,team,flavor,runs)=>({mode:'bloc',target:boss,tier:0,night:false,flavor,team:team.map(m=>blocMember(m,tier)),runs,seed:SEED});
+function blocBoss({boss,before}){
+  const out={};
+  for(const tier of ['r0','r5']){
+    // 보스 한 단계를 넘기는 데 드는 피해가 12만쯤이라, 단계와 피해량을 같은 무게로 더한다.
+    const part=(team,flavor,runs)=>{const b=simulateBatch(blocInput(boss,tier,team,flavor,runs));return depth(b.counts)+b.damage/runs/120000};
+    const score=(team,runs)=>mean(WEEKDAY.map(f=>part(team,f,runs)))+part(team,'all',runs*2);
+    const code=m=>m.id+m.taste,cache=new Map(),test=(team,runs=4)=>{const k=runs+team.map(code).sort().join();if(!cache.has(k))cache.set(k,score(team,runs));return cache.get(k)};
+    const start=before[tier].map(id=>({id,taste:best(id)}));
+    // 한 자리에 넣어 보고 도움이 되는 순서로 후보를 추린다. 공격과 특수공격 맛을 모두 시험한다.
+    const forms=ids.flatMap(id=>tier==='r5'?[{id,taste:'atk'},{id,taste:'spa'}]:[{id,taste:best(id)}]),plain=start.findIndex(m=>!mega(m.id)),spot=start.findIndex(m=>mega(m.id));
+    const rows=forms.map(m=>{
+      const at=start.findIndex(x=>x.id===m.id),i=at>=0?at:mega(m.id)&&spot>=0?spot:plain,team=start.map((x,j)=>j===i?m:x);
+      return {m,s:blocLegal(team)?score(team,2):-Infinity};
+    }).filter(r=>r.s>-Infinity).sort((a,b)=>b.s-a.s);
+    const pool=[...rows.filter(r=>!mega(r.m.id)).slice(0,34),...rows.filter(r=>mega(r.m.id)).slice(0,10)].map(r=>r.m);
+    const fresh=[];for(const m of pool)if(fresh.length<BLOC&&!fresh.some(x=>x.id===m.id)&&blocLegal([...fresh,m]))fresh.push(m);
+    const found=[start,fresh].filter(t=>t.length===BLOC).map(team=>{
+      let now=test(team);
+      for(let moved=true;moved;){
+        moved=false;
+        for(let i=0;i<BLOC;i++)for(const m of pool){
+          const next=team.map((x,j)=>j===i?m:x);
+          if(new Set(next.map(x=>x.id)).size<BLOC||!blocLegal(next))continue;
+          const s=test(next);if(s>now+.02){team=next;now=s;moved=true}
+        }
+      }
+      return team;
+    });
+    const {team}=[start,...found].map(team=>({team,s:score(team,50)})).sort((a,b)=>b.s-a.s)[0];
+    const day=flavors=>{
+      const all=flavors.map(f=>simulate(blocInput(boss,tier,team,f,1000))),avg=k=>mean(all.map(k));
+      return {step:round(avg(r=>r.avgStage)),dmg:Math.round(avg(r=>r.avgDamage)),got:round(avg(r=>r.bloc.blocks)),rb:round(avg(r=>r.bloc.rainbow)),allKoRate:round(avg(r=>100*r.bloc.knockouts/r.n))};
+    };
+    out[tier]={ids:team.map(m=>m.id),...(tier==='r5'?{flavors:team.map(m=>FLAVOR[m.taste])}:{}),weekday:day(WEEKDAY),weekend:day(['all'])};
+  }
+  return out;
+}
+async function bloc(){
+  const old=await read('bloc-boss'),found=new Map();
+  await pooled(old.bosses.map(b=>({kind:'bloc',name:'bloc-'+b.bossId,boss:b.bossId,before:{r0:b.plans.r0.ids,r5:b.plans.r5.ids}})),({boss},result)=>{
+    found.set(boss,result);const was=old.bosses.find(b=>b.bossId===boss).plans;
+    console.log(boss,['r0','r5'].map(t=>t+' '+['weekday','weekend'].map(d=>was[t][d].step+'→'+result[t][d].step).join(' ')+' '+result[t].ids.join()).join(' | '));
+  });
+  await save('bloc-boss',{...stamp(),mechanics:old.mechanics,method:{runs:1000,shinyBonus:20,script:'scripts/update-content-teams.mjs'},tierLabels:old.tierLabels,bosses:old.bosses.map(b=>({...b,plans:found.get(b.bossId)}))});
+}
+
+if(!isMainThread)parentPort.on('message',job=>parentPort.postMessage({job,result:{type:()=>candyType(job.type,job.before),all:()=>candyAll(job),bloc:()=>blocBoss(job)}[job.kind]()}));
 else{
-  const run={candy,world}[process.argv[2]];
-  if(!run)throw Error('candy 또는 world를 붙여 실행하세요');
+  const run={candy,world,bloc}[process.argv[2]];
+  if(!run)throw Error('candy, world, bloc 가운데 하나를 붙여 실행하세요');
   await run();
 }

@@ -97,7 +97,7 @@ function readState(){try{const s=JSON.parse(localStorage.getItem(storageKey)||"n
 function saveState(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{}}
 function routeFor(){if(state.picked.length!==daily.limits.slots)return null;const missing=daily.themeKeys.filter(k=>!state.picked.includes(k));return daily.profiles[state.profile].routes.find(r=>r.missing.length===missing.length&&missing.every(k=>r.missing.includes(k)))||null;}
 function teamMap(){return new Map(daily.profiles[state.profile].teams.map(t=>[t.id,t]));}
-const tasteCode={辣:"atk",涩:"def",酸:"spa",甜:"spd",苦:"spe"};
+const tasteCode={辣:"atk",涩:"spa",酸:"def",甜:"spe",苦:"spd"};
 function sendTeamToSimulator(cave,fromFloor,codes,members=alternativeRules.members){
  const team=codes.map(code=>{
   const meta=members[code]||{},shiny=meta.shiny??(code>0);
@@ -120,7 +120,7 @@ function altMetric(teamId,codes,base){
  const row=planner.stats(teamId,codes);
  if(!row)return codes.join()===base.ids.join()?"기준 팀 측정값 사용":"이 조합은 실측 수익 데이터가 없습니다.";
  const delta=Math.round(row.eq)-Math.round(base.eq);
- return "실측 샤드 등가 "+fmt(row.eq)+" · 평균 F"+Number(row.floor).toFixed(1)+" · 최소 F"+Number(row.min).toFixed(1)+(codes.join()===base.ids.join()?"":" · 원래 팀 대비 "+(delta>0?"+":"")+fmt(delta));
+ return "실측 샤드 등가 "+fmt(row.eq)+" · 평균 F"+Number(row.floor).toFixed(1)+" · 평균 "+mins(row.min)+(codes.join()===base.ids.join()?"":" · 원래 팀 대비 "+(delta>0?"+":"")+fmt(delta));
 }
 function teamCard(t){
  const base=alternativeData.teams[t.id];
