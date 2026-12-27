@@ -20,7 +20,8 @@ function pickBox(save){
  for(const item of s.pension?.mons??[])add(item.mon,"daycare");
  const shinyDex=Object.keys(s.dex??{}).filter(id=>s.dex[id]?.shiny).map(Number),under=s.under;
 
- const underground=under?{extra:under.extra??0,slots:Math.max(1+(under.extra??0),under.slots?.length??0),best:under.best??0}:undefined;
+ // 게임은 지난 최고 층을 top으로 옮기고 best를 새 기록용으로 0부터 다시 센다. 시작 층은 둘 중 높은 쪽으로 열린다.
+ const underground=under?{extra:under.extra??0,slots:Math.max(1+(under.extra??0),under.slots?.length??0),best:Math.max(under.top??0,under.best??0)}:undefined;
  return{format:"pc-box-1",mons,shinyDex,autoSwitch:s.autoSwitch!==false,linkTo,...underground&&{underground},...run&&{factoryIndices}};
 }
 function downloadBox(select){if(location.origin!=="https://pokecatch-online.app")return alert("게임 페이지에서 실행하세요.");const raw=localStorage.getItem("gachamon-save-v1");if(!raw)return alert("이 브라우저에서 게임 저장 데이터를 찾지 못했습니다.");try{const file=new Blob([JSON.stringify(select(JSON.parse(raw)))],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="pokecatch-box.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}catch(e){alert("Box 추출 실패: "+e.message)}}

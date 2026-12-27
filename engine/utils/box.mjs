@@ -33,7 +33,8 @@ export function pickBox(s){
   const under=s.under;
   const underground=under&&{
     extra:under.extra??0,slots:Math.max(1+(under.extra??0),under.slots?.length??0),
-    best:under.best??0
+    // 게임은 지난 최고 층을 top으로 옮기고 best를 새 기록용으로 0부터 다시 센다.
+    best:Math.max(under.top??0,under.best??0)
   };
   // Factory offsets refer to the filtered owned Box array, not raw save slots.
   const rawLink=s.link?.to;

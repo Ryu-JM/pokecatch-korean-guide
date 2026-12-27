@@ -18,6 +18,9 @@ try{if(raw)box=parseBox(JSON.stringify(raw))}catch(e){console.error(e)}
 const cave=box?.underground,slots=cave?.slots??4,trips=[0,8,9,10,10][slots];
 const starts=targets.underground.starts.filter(f=>f<=Math.max(1,cave?.best??1));
 
+// 예전에 가져온 Box에는 최고 층이 0으로 들어 있을 수 있다.
+const shallow=starts.length>1?"":'<p class="notice">Box에 적힌 지하통로 최고 기록이 '+(cave?.best??0)+'층이라 1층부터만 계산해요. 25층 이상 가 봤다면 <a href="./tools/box.html">Box를 다시 가져오세요</a>.</p>';
+
 const num=n=>n>=100?Math.round(n).toLocaleString("ko-KR"):n>=10?n.toFixed(1).replace(/\.0$/,""):n.toFixed(2).replace(/\.?0+$/,"")||"0";
 const span=min=>{const m=Math.max(1,Math.round(min)),h=Math.floor(m/60);return (h?h+"시간 ":"")+(m%60||!h?m%60+"분":"")};
 const [,unit,of]=[0,()=>GOALS[state.goal][1],p=>GOALS[state.goal][2](p)];
@@ -50,7 +53,7 @@ function draw(){
   const waves=[];for(const t of plan.trips)(waves[t.wave]??=[]).push(t);
   const member=k=>{const m=mons[Number(k.split(":")[1])];return '<a class="slot" href="'+dexLink(m.id)+'">'+window.pkImage(m.id,dex.name(m.id),84,m.shiny)+"<b>"+esc(dex.name(m.id))+"</b><small>Lv."+m.level+" · 랭크 "+m.rank+"</small></a>"};
   const order='<section><h2>오늘 보낼 순서</h2><p class="muted">'+shown.start+"층에서 시작해요. 한 번에 보낸 팀이 모두 돌아오면 다음 팀들을 보내세요. 같은 포켓몬은 하루에 한 번만 써요.</p>"+waves.filter(Boolean).map((w,i)=>'<div class="wave"><h3>'+(i+1)+"번째 <small>"+(i?"시작하고 약 "+span(w[0].start)+" 뒤":"지금")+'</small></h3><div class="trips">'+w.map(t=>'<article class="trip" style="--c:'+window.pkTone([CAVES[t.theme][1]])+'"><h4>'+CAVES[t.theme][0]+"</h4><p>약 "+Math.round(t.meanFloor)+"층까지 · "+span(t.minutes)+'</p><div class="party three">'+t.order.map(member).join("")+"</div></article>").join("")+"</div></div>").join("")+"</section>";
-  $("#plan").innerHTML=(plan.count<trips?'<p class="notice">보낼 수 있는 포켓몬이 모자라 하루 '+trips+"번 중 "+plan.count+"번만 짰어요.</p>":"")+table+order+'<p class="source">게임 v'+targets.version+" 규칙과 보상 확률로 내 Box의 팀을 싸워 보게 한 결과예요. 걸리는 시간은 어림값이고, 주얼은 같은 등급 원석 하나를 하나로 셌어요. 게임에서 직접 재 본 값은 아니에요.</p>";
+  $("#plan").innerHTML=shallow+(plan.count<trips?'<p class="notice">보낼 수 있는 포켓몬이 모자라 하루 '+trips+"번 중 "+plan.count+"번만 짰어요.</p>":"")+table+order+'<p class="source">게임 v'+targets.version+" 규칙과 보상 확률로 내 Box의 팀을 싸워 보게 한 결과예요. 걸리는 시간은 어림값이고, 주얼은 같은 등급 원석 하나를 하나로 셌어요. 게임에서 직접 재 본 값은 아니에요.</p>";
 }
 function stop(){for(const w of workers)w.terminate();workers=[];busy=false}
 // 동굴 조합과 시간대마다 마지막 결과를 따로 저장한다.
@@ -61,7 +64,7 @@ const ask=(last,error)=>askCalc($("#calc"),{last,error,first:"동굴을 다 골�
 function show(error){
   stop();run++;rows=[];picked=null;$("#calc").hidden=true;
   if(!cave)return;
-  $("#plan").innerHTML="";
+  $("#plan").innerHTML=shallow;
   if(state.caves.length!==slots)return hero(462,"동굴을<br>골라 주세요","게임의 지하통로에 지금 보이는 동굴 "+slots+"개를 위에서 누르세요.");
   const last=lastCalc(slot(),conditions());ask(last,error);
   if(!last)return hero(462,"시작 층을<br>비교해 보세요","내 Box로 시작할 수 있는 "+starts.length+"개 층에서 하루 원정을 미리 돌려 봐요.");
