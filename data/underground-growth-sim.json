@@ -1,8 +1,8 @@
 {
   "schema": "pokecatch-underground-growth-v2",
-  "generatedAt": "2026-12-27T06:50:14.732Z",
-  "gameVersion": "0.6.332",
-  "build": "e2057e16bb",
+  "generatedAt": "2026-12-27T07:54:28.592Z",
+  "gameVersion": "0.6.342",
+  "build": "89eb0ac82c",
   "assumptions": {
     "partySize": 3,
     "partyLevel": 100,
@@ -12,8 +12,8 @@
     "night": false,
     "runsPerScenario": 1000,
     "candidateScreeningRuns": 100,
-    "candidateSelection": "per cave and rank, screen the archived non-legendary push and max-push parties at floor 1; choose highest median depth, then highest mean; re-simulate all listed starts at 1000 runs",
-    "caveDataSource": "archived v0.6.21 team candidates, all results re-simulated with current engine"
+    "candidateSelection": "per cave and rank, screen the recommended non-legendary push and max-push parties at floor 1; choose highest median depth, then highest mean; re-simulate all listed starts at 1000 runs",
+    "caveDataSource": "recommended v0.6.342 team candidates, all results re-simulated with current engine"
   },
   "starts": [
     1,
@@ -35,7 +35,7 @@
     {
       "key": "flooded",
       "status": "complete",
-      "candidatesScreened": 4,
+      "candidatesScreened": 25,
       "stages": [
         {
           "rank": 0,
@@ -45,9 +45,9 @@
             74451
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "nonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
             "median": 104,
@@ -120,79 +120,79 @@
         {
           "rank": 1,
           "teamIds": [
-            598,
-            55501,
-            74451
+            445,
+            70031,
+            55501
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "pushNonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
-            "median": 112,
-            "mean": 118.77,
+            "median": 113.5,
+            "mean": 117.32,
             "low": 99
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 116.6,
-              "medianFloor": 111,
-              "lowFloor": 99,
-              "highFloor": 140,
-              "bestFloor": 170,
-              "stdDev": 15.5,
-              "samples": 1000
-            },
-            {
-              "fromFloor": 25,
-              "meanFloor": 117.1,
-              "medianFloor": 112,
-              "lowFloor": 99,
-              "highFloor": 140,
-              "bestFloor": 172,
-              "stdDev": 15.7,
-              "samples": 1000
-            },
-            {
-              "fromFloor": 50,
-              "meanFloor": 116.8,
-              "medianFloor": 113,
+              "meanFloor": 115.3,
+              "medianFloor": 109,
               "lowFloor": 99,
               "highFloor": 139,
-              "bestFloor": 179,
-              "stdDev": 15.6,
-              "samples": 1000
-            },
-            {
-              "fromFloor": 75,
-              "meanFloor": 118.1,
-              "medianFloor": 114,
-              "lowFloor": 99,
-              "highFloor": 142,
               "bestFloor": 189,
               "stdDev": 15.9,
               "samples": 1000
             },
             {
-              "fromFloor": 100,
-              "meanFloor": 117.6,
-              "medianFloor": 114.5,
+              "fromFloor": 25,
+              "meanFloor": 115.4,
+              "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 140,
-              "bestFloor": 171,
-              "stdDev": 15.5,
+              "highFloor": 139,
+              "bestFloor": 179,
+              "stdDev": 15.7,
+              "samples": 1000
+            },
+            {
+              "fromFloor": 50,
+              "meanFloor": 116,
+              "medianFloor": 109,
+              "lowFloor": 99,
+              "highFloor": 139,
+              "bestFloor": 189,
+              "stdDev": 16.2,
+              "samples": 1000
+            },
+            {
+              "fromFloor": 75,
+              "meanFloor": 115.3,
+              "medianFloor": 109,
+              "lowFloor": 99,
+              "highFloor": 139,
+              "bestFloor": 174,
+              "stdDev": 14.9,
+              "samples": 1000
+            },
+            {
+              "fromFloor": 100,
+              "meanFloor": 116.7,
+              "medianFloor": 112,
+              "lowFloor": 99,
+              "highFloor": 139,
+              "bestFloor": 183,
+              "stdDev": 16,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 153.1,
-              "medianFloor": 149,
+              "meanFloor": 153.8,
+              "medianFloor": 150,
               "lowFloor": 149,
-              "highFloor": 161,
-              "bestFloor": 190,
-              "stdDev": 6.5,
+              "highFloor": 163,
+              "bestFloor": 189,
+              "stdDev": 7,
               "samples": 1000
             }
           ]
@@ -205,9 +205,9 @@
             74451
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "nonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
             "median": 149,
@@ -280,79 +280,79 @@
         {
           "rank": 3,
           "teamIds": [
-            598,
-            55501,
-            74451
+            74451,
+            589,
+            598
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
-            "median": 179,
-            "mean": 181.92,
+            "median": 181,
+            "mean": 179.64,
             "low": 149
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 185.2,
-              "medianFloor": 187,
+              "meanFloor": 181.5,
+              "medianFloor": 179,
               "lowFloor": 149,
-              "highFloor": 228,
-              "bestFloor": 270,
-              "stdDev": 31.8,
+              "highFloor": 214,
+              "bestFloor": 259,
+              "stdDev": 26.9,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 184.5,
-              "medianFloor": 181.5,
+              "meanFloor": 180.8,
+              "medianFloor": 179,
               "lowFloor": 149,
-              "highFloor": 227,
-              "bestFloor": 268,
-              "stdDev": 32.4,
+              "highFloor": 216,
+              "bestFloor": 260,
+              "stdDev": 27.3,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 184.5,
-              "medianFloor": 184,
+              "meanFloor": 182.4,
+              "medianFloor": 180.5,
               "lowFloor": 149,
-              "highFloor": 227,
-              "bestFloor": 269,
-              "stdDev": 32.4,
+              "highFloor": 217,
+              "bestFloor": 249,
+              "stdDev": 26.3,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 185.2,
-              "medianFloor": 187.5,
+              "meanFloor": 182.7,
+              "medianFloor": 182,
               "lowFloor": 149,
-              "highFloor": 228,
-              "bestFloor": 275,
-              "stdDev": 31.5,
+              "highFloor": 219,
+              "bestFloor": 250,
+              "stdDev": 27.6,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 184.4,
-              "medianFloor": 187,
+              "meanFloor": 181.3,
+              "medianFloor": 179.5,
               "lowFloor": 149,
-              "highFloor": 222,
-              "bestFloor": 271,
-              "stdDev": 31.6,
+              "highFloor": 211,
+              "bestFloor": 262,
+              "stdDev": 26,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 188.5,
-              "medianFloor": 189,
-              "lowFloor": 151,
-              "highFloor": 223,
-              "bestFloor": 259,
-              "stdDev": 26.8,
+              "meanFloor": 184.4,
+              "medianFloor": 187,
+              "lowFloor": 150,
+              "highFloor": 216,
+              "bestFloor": 260,
+              "stdDev": 24.3,
               "samples": 1000
             }
           ]
@@ -360,79 +360,79 @@
         {
           "rank": 4,
           "teamIds": [
-            598,
-            55501,
-            74451
+            74451,
+            589,
+            598
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
-            "median": 238.5,
-            "mean": 232.89,
-            "low": 185
+            "median": 241,
+            "mean": 237.96,
+            "low": 199
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 235.9,
-              "medianFloor": 239,
+              "meanFloor": 232.5,
+              "medianFloor": 235,
               "lowFloor": 199,
-              "highFloor": 275,
-              "bestFloor": 309,
-              "stdDev": 31.6,
+              "highFloor": 266,
+              "bestFloor": 303,
+              "stdDev": 27.1,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 233.9,
+              "meanFloor": 232.8,
               "medianFloor": 235,
-              "lowFloor": 194,
-              "highFloor": 274,
-              "bestFloor": 309,
-              "stdDev": 32.1,
+              "lowFloor": 199,
+              "highFloor": 268,
+              "bestFloor": 302,
+              "stdDev": 28,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 233.9,
-              "medianFloor": 239,
-              "lowFloor": 198,
-              "highFloor": 273,
-              "bestFloor": 310,
-              "stdDev": 31.4,
+              "meanFloor": 232.6,
+              "medianFloor": 235,
+              "lowFloor": 199,
+              "highFloor": 268,
+              "bestFloor": 295,
+              "stdDev": 28.3,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 235,
-              "medianFloor": 239,
-              "lowFloor": 197,
-              "highFloor": 273,
-              "bestFloor": 309,
-              "stdDev": 32.4,
+              "meanFloor": 231.5,
+              "medianFloor": 234,
+              "lowFloor": 199,
+              "highFloor": 266,
+              "bestFloor": 304,
+              "stdDev": 28.1,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 233.7,
-              "medianFloor": 239,
-              "lowFloor": 193,
-              "highFloor": 272,
-              "bestFloor": 309,
-              "stdDev": 32.1,
+              "meanFloor": 231.2,
+              "medianFloor": 234,
+              "lowFloor": 199,
+              "highFloor": 260,
+              "bestFloor": 299,
+              "stdDev": 28,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 233,
-              "medianFloor": 235,
-              "lowFloor": 198,
-              "highFloor": 273,
-              "bestFloor": 306,
-              "stdDev": 32.3,
+              "meanFloor": 232.3,
+              "medianFloor": 232,
+              "lowFloor": 199,
+              "highFloor": 268,
+              "bestFloor": 299,
+              "stdDev": 26.6,
               "samples": 1000
             }
           ]
@@ -445,9 +445,9 @@
             74451
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "nonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
             "median": 289,
@@ -522,84 +522,84 @@
     {
       "key": "volcanic",
       "status": "complete",
-      "candidatesScreened": 4,
+      "candidatesScreened": 26,
       "stages": [
         {
           "rank": 0,
           "teamIds": [
+            74451,
             134,
-            350,
-            74451
+            365
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 26,
           "screeningRuns": 100,
           "screening": {
             "median": 99,
-            "mean": 100.59,
+            "mean": 101.65,
             "low": 99
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 100.5,
+              "meanFloor": 101.1,
               "medianFloor": 99,
               "lowFloor": 99,
               "highFloor": 109,
-              "bestFloor": 119,
-              "stdDev": 4,
+              "bestFloor": 129,
+              "stdDev": 4.2,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 100.1,
+              "meanFloor": 101,
               "medianFloor": 99,
               "lowFloor": 99,
-              "highFloor": 106,
-              "bestFloor": 125,
+              "highFloor": 109,
+              "bestFloor": 123,
               "stdDev": 4,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 100.2,
+              "meanFloor": 101,
               "medianFloor": 99,
               "lowFloor": 99,
-              "highFloor": 107,
-              "bestFloor": 122,
-              "stdDev": 4,
+              "highFloor": 109,
+              "bestFloor": 119,
+              "stdDev": 3.9,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 100.1,
+              "meanFloor": 100.8,
               "medianFloor": 99,
               "lowFloor": 99,
-              "highFloor": 106,
-              "bestFloor": 119,
+              "highFloor": 109,
+              "bestFloor": 123,
               "stdDev": 3.7,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 100.7,
+              "meanFloor": 101.2,
               "medianFloor": 99,
               "lowFloor": 99,
               "highFloor": 109,
-              "bestFloor": 124,
-              "stdDev": 3.6,
+              "bestFloor": 119,
+              "stdDev": 4.2,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 149.1,
+              "meanFloor": 149.2,
               "medianFloor": 149,
               "lowFloor": 149,
               "highFloor": 149,
               "bestFloor": 159,
-              "stdDev": 0.4,
+              "stdDev": 1.1,
               "samples": 1000
             }
           ]
@@ -607,79 +607,79 @@
         {
           "rank": 1,
           "teamIds": [
-            74451,
-            134,
-            693
+            70801,
+            130,
+            445
           ],
           "candidateSources": [
-            "pushNonLegendTeams"
+            "nonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 26,
           "screeningRuns": 100,
           "screening": {
-            "median": 106,
-            "mean": 106.44,
+            "median": 109,
+            "mean": 110.8,
             "low": 99
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 105.7,
-              "medianFloor": 103,
+              "meanFloor": 110.3,
+              "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 119,
-              "bestFloor": 149,
-              "stdDev": 8.6,
+              "highFloor": 124,
+              "bestFloor": 161,
+              "stdDev": 10.7,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 105.9,
-              "medianFloor": 103,
+              "meanFloor": 110.3,
+              "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 119,
-              "bestFloor": 149,
-              "stdDev": 8.3,
+              "highFloor": 125,
+              "bestFloor": 151,
+              "stdDev": 10.6,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 105.6,
-              "medianFloor": 103,
+              "meanFloor": 109.7,
+              "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 117,
-              "bestFloor": 159,
-              "stdDev": 7.8,
+              "highFloor": 124,
+              "bestFloor": 149,
+              "stdDev": 10.1,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 106,
-              "medianFloor": 104,
+              "meanFloor": 110.5,
+              "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 119,
-              "bestFloor": 149,
-              "stdDev": 8.1,
+              "highFloor": 124,
+              "bestFloor": 150,
+              "stdDev": 10.4,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 105.5,
-              "medianFloor": 102,
+              "meanFloor": 110.1,
+              "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 119,
-              "bestFloor": 149,
-              "stdDev": 8.3,
+              "highFloor": 125,
+              "bestFloor": 154,
+              "stdDev": 10.9,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 150.2,
+              "meanFloor": 150,
               "medianFloor": 149,
               "lowFloor": 149,
-              "highFloor": 153,
-              "bestFloor": 179,
-              "stdDev": 3.1,
+              "highFloor": 152,
+              "bestFloor": 172,
+              "stdDev": 2.7,
               "samples": 1000
             }
           ]
@@ -687,78 +687,78 @@
         {
           "rank": 2,
           "teamIds": [
+            289,
             74451,
-            134,
-            693
+            365
           ],
           "candidateSources": [
-            "pushNonLegendTeams"
+            "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 26,
           "screeningRuns": 100,
           "screening": {
-            "median": 118.5,
-            "mean": 120.41,
-            "low": 99
+            "median": 121,
+            "mean": 124.61,
+            "low": 105
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 116.9,
-              "medianFloor": 110,
-              "lowFloor": 99,
-              "highFloor": 139,
-              "bestFloor": 173,
-              "stdDev": 16.6,
+              "meanFloor": 127.3,
+              "medianFloor": 124,
+              "lowFloor": 106,
+              "highFloor": 150,
+              "bestFloor": 189,
+              "stdDev": 18.1,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 117.5,
-              "medianFloor": 112,
-              "lowFloor": 99,
-              "highFloor": 147,
-              "bestFloor": 189,
-              "stdDev": 17.5,
+              "meanFloor": 128.1,
+              "medianFloor": 125,
+              "lowFloor": 107,
+              "highFloor": 149,
+              "bestFloor": 183,
+              "stdDev": 18.5,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 117,
-              "medianFloor": 109,
-              "lowFloor": 99,
-              "highFloor": 140,
-              "bestFloor": 189,
-              "stdDev": 17.2,
+              "meanFloor": 127.5,
+              "medianFloor": 125,
+              "lowFloor": 107,
+              "highFloor": 149,
+              "bestFloor": 181,
+              "stdDev": 18.1,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 116.7,
-              "medianFloor": 109,
-              "lowFloor": 99,
-              "highFloor": 139,
-              "bestFloor": 199,
-              "stdDev": 17,
+              "meanFloor": 127.8,
+              "medianFloor": 125,
+              "lowFloor": 107,
+              "highFloor": 150,
+              "bestFloor": 180,
+              "stdDev": 18.2,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 118.3,
-              "medianFloor": 112,
-              "lowFloor": 99,
-              "highFloor": 149,
-              "bestFloor": 180,
-              "stdDev": 17.7,
+              "meanFloor": 127.9,
+              "medianFloor": 124,
+              "lowFloor": 106,
+              "highFloor": 152,
+              "bestFloor": 203,
+              "stdDev": 19.1,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 155.2,
-              "medianFloor": 151,
+              "meanFloor": 154.6,
+              "medianFloor": 149,
               "lowFloor": 149,
               "highFloor": 169,
-              "bestFloor": 209,
+              "bestFloor": 199,
               "stdDev": 8.5,
               "samples": 1000
             }
@@ -767,79 +767,79 @@
         {
           "rank": 3,
           "teamIds": [
-            534,
-            693,
-            71301
+            74451,
+            134,
+            365
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 26,
           "screeningRuns": 100,
           "screening": {
-            "median": 149,
-            "mean": 141.1,
-            "low": 109
+            "median": 169,
+            "mean": 174.2,
+            "low": 149
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 141,
-              "medianFloor": 146,
-              "lowFloor": 109,
-              "highFloor": 169,
-              "bestFloor": 219,
-              "stdDev": 23.6,
+              "meanFloor": 166.8,
+              "medianFloor": 164,
+              "lowFloor": 144,
+              "highFloor": 199,
+              "bestFloor": 249,
+              "stdDev": 23.1,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 140.2,
-              "medianFloor": 144,
-              "lowFloor": 109,
-              "highFloor": 169,
-              "bestFloor": 209,
+              "meanFloor": 166.3,
+              "medianFloor": 162,
+              "lowFloor": 141,
+              "highFloor": 199,
+              "bestFloor": 249,
               "stdDev": 23.4,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 138.3,
-              "medianFloor": 139,
-              "lowFloor": 109,
-              "highFloor": 169,
-              "bestFloor": 219,
-              "stdDev": 23.7,
+              "meanFloor": 165.2,
+              "medianFloor": 160,
+              "lowFloor": 141,
+              "highFloor": 199,
+              "bestFloor": 249,
+              "stdDev": 23.5,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 140.5,
-              "medianFloor": 144.5,
-              "lowFloor": 109,
-              "highFloor": 170,
-              "bestFloor": 214,
-              "stdDev": 24.6,
+              "meanFloor": 166.4,
+              "medianFloor": 162.5,
+              "lowFloor": 143,
+              "highFloor": 199,
+              "bestFloor": 249,
+              "stdDev": 23.4,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 140.5,
-              "medianFloor": 145,
-              "lowFloor": 109,
-              "highFloor": 171,
-              "bestFloor": 209,
-              "stdDev": 24.7,
+              "meanFloor": 167.1,
+              "medianFloor": 165,
+              "lowFloor": 145,
+              "highFloor": 199,
+              "bestFloor": 237,
+              "stdDev": 23.6,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 160.7,
-              "medianFloor": 159,
+              "meanFloor": 170.9,
+              "medianFloor": 169,
               "lowFloor": 149,
-              "highFloor": 179,
-              "bestFloor": 211,
-              "stdDev": 13.1,
+              "highFloor": 199,
+              "bestFloor": 245,
+              "stdDev": 19.7,
               "samples": 1000
             }
           ]
@@ -847,79 +847,79 @@
         {
           "rank": 4,
           "teamIds": [
-            534,
-            693,
-            71301
+            74451,
+            134,
+            365
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 26,
           "screeningRuns": 100,
           "screening": {
-            "median": 190.5,
-            "mean": 188.59,
-            "low": 149
+            "median": 216,
+            "mean": 216.73,
+            "low": 199
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 187.1,
-              "medianFloor": 190,
-              "lowFloor": 151,
-              "highFloor": 219,
-              "bestFloor": 249,
-              "stdDev": 25.9,
+              "meanFloor": 217.5,
+              "medianFloor": 212,
+              "lowFloor": 196,
+              "highFloor": 249,
+              "bestFloor": 280,
+              "stdDev": 24,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 186.1,
-              "medianFloor": 189,
-              "lowFloor": 149,
-              "highFloor": 217,
-              "bestFloor": 261,
-              "stdDev": 25.8,
+              "meanFloor": 217,
+              "medianFloor": 214,
+              "lowFloor": 192,
+              "highFloor": 249,
+              "bestFloor": 280,
+              "stdDev": 23.5,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 187,
-              "medianFloor": 189,
-              "lowFloor": 149,
-              "highFloor": 220,
-              "bestFloor": 259,
-              "stdDev": 26.7,
+              "meanFloor": 219.2,
+              "medianFloor": 218,
+              "lowFloor": 199,
+              "highFloor": 250,
+              "bestFloor": 292,
+              "stdDev": 24.1,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 186.3,
-              "medianFloor": 189,
-              "lowFloor": 150,
-              "highFloor": 220,
-              "bestFloor": 267,
-              "stdDev": 26.8,
+              "meanFloor": 218.1,
+              "medianFloor": 215,
+              "lowFloor": 198,
+              "highFloor": 249,
+              "bestFloor": 284,
+              "stdDev": 22.9,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 186.2,
-              "medianFloor": 189,
-              "lowFloor": 149,
-              "highFloor": 219,
-              "bestFloor": 269,
-              "stdDev": 26.1,
+              "meanFloor": 217.3,
+              "medianFloor": 215.5,
+              "lowFloor": 195,
+              "highFloor": 249,
+              "bestFloor": 289,
+              "stdDev": 23.6,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 186.1,
-              "medianFloor": 188.5,
-              "lowFloor": 151,
-              "highFloor": 219,
-              "bestFloor": 253,
-              "stdDev": 25,
+              "meanFloor": 216.6,
+              "medianFloor": 213,
+              "lowFloor": 195,
+              "highFloor": 249,
+              "bestFloor": 279,
+              "stdDev": 23.5,
               "samples": 1000
             }
           ]
@@ -927,79 +927,79 @@
         {
           "rank": 5,
           "teamIds": [
-            534,
             693,
-            71301
+            74451,
+            365
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 26,
           "screeningRuns": 100,
           "screening": {
-            "median": 239,
-            "mean": 232.84,
-            "low": 199
+            "median": 266,
+            "mean": 266.52,
+            "low": 249
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 236,
-              "medianFloor": 239,
-              "lowFloor": 199,
-              "highFloor": 269,
-              "bestFloor": 299,
-              "stdDev": 26.7,
+              "meanFloor": 265.2,
+              "medianFloor": 264,
+              "lowFloor": 245,
+              "highFloor": 294,
+              "bestFloor": 324,
+              "stdDev": 21.2,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 236.6,
-              "medianFloor": 239,
-              "lowFloor": 199,
-              "highFloor": 269,
+              "meanFloor": 265.9,
+              "medianFloor": 265,
+              "lowFloor": 247,
+              "highFloor": 295,
               "bestFloor": 319,
-              "stdDev": 26.9,
+              "stdDev": 21.3,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 236.4,
-              "medianFloor": 239,
-              "lowFloor": 199,
-              "highFloor": 269,
-              "bestFloor": 299,
-              "stdDev": 26.6,
+              "meanFloor": 262.9,
+              "medianFloor": 260,
+              "lowFloor": 235,
+              "highFloor": 292,
+              "bestFloor": 331,
+              "stdDev": 22.2,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 238.1,
-              "medianFloor": 242.5,
-              "lowFloor": 199,
-              "highFloor": 270,
-              "bestFloor": 300,
-              "stdDev": 26.6,
+              "meanFloor": 265.5,
+              "medianFloor": 265,
+              "lowFloor": 242,
+              "highFloor": 296,
+              "bestFloor": 320,
+              "stdDev": 22.3,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 237.2,
-              "medianFloor": 241,
-              "lowFloor": 199,
-              "highFloor": 269,
-              "bestFloor": 310,
-              "stdDev": 26.7,
+              "meanFloor": 264.6,
+              "medianFloor": 266,
+              "lowFloor": 239,
+              "highFloor": 295,
+              "bestFloor": 321,
+              "stdDev": 22.2,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 236.2,
-              "medianFloor": 240,
-              "lowFloor": 199,
-              "highFloor": 267,
-              "bestFloor": 309,
-              "stdDev": 26.2,
+              "meanFloor": 262.7,
+              "medianFloor": 260,
+              "lowFloor": 236,
+              "highFloor": 292,
+              "bestFloor": 328,
+              "stdDev": 22.3,
               "samples": 1000
             }
           ]
@@ -1009,74 +1009,74 @@
     {
       "key": "crystal",
       "status": "complete",
-      "candidatesScreened": 5,
+      "candidatesScreened": 27,
       "stages": [
         {
           "rank": 0,
           "teamIds": [
-            289,
             55501,
-            72141
+            289,
+            72601
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "pushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 27,
           "screeningRuns": 100,
           "screening": {
-            "median": 104.5,
-            "mean": 106.02,
+            "median": 106,
+            "mean": 105.8,
             "low": 99
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 104.4,
+              "meanFloor": 104.3,
               "medianFloor": 100,
               "lowFloor": 99,
               "highFloor": 114,
-              "bestFloor": 149,
-              "stdDev": 7.6,
-              "samples": 1000
-            },
-            {
-              "fromFloor": 25,
-              "meanFloor": 104.7,
-              "medianFloor": 101,
-              "lowFloor": 99,
-              "highFloor": 114,
-              "bestFloor": 139,
+              "bestFloor": 152,
               "stdDev": 7.2,
               "samples": 1000
             },
             {
+              "fromFloor": 25,
+              "meanFloor": 104,
+              "medianFloor": 100,
+              "lowFloor": 99,
+              "highFloor": 113,
+              "bestFloor": 139,
+              "stdDev": 6.6,
+              "samples": 1000
+            },
+            {
               "fromFloor": 50,
-              "meanFloor": 104.6,
+              "meanFloor": 104.4,
               "medianFloor": 101,
               "lowFloor": 99,
-              "highFloor": 115,
-              "bestFloor": 137,
-              "stdDev": 7,
+              "highFloor": 112,
+              "bestFloor": 149,
+              "stdDev": 7.2,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 104.8,
+              "meanFloor": 104.6,
               "medianFloor": 101,
               "lowFloor": 99,
-              "highFloor": 115,
-              "bestFloor": 152,
-              "stdDev": 7.7,
+              "highFloor": 114,
+              "bestFloor": 135,
+              "stdDev": 7.2,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 104.8,
+              "meanFloor": 105,
               "medianFloor": 102,
               "lowFloor": 99,
-              "highFloor": 114,
-              "bestFloor": 149,
-              "stdDev": 7.4,
+              "highFloor": 116,
+              "bestFloor": 139,
+              "stdDev": 7.2,
               "samples": 1000
             },
             {
@@ -1085,7 +1085,7 @@
               "medianFloor": 149,
               "lowFloor": 149,
               "highFloor": 153,
-              "bestFloor": 170,
+              "bestFloor": 169,
               "stdDev": 2.9,
               "samples": 1000
             }
@@ -1094,79 +1094,79 @@
         {
           "rank": 1,
           "teamIds": [
-            289,
             55501,
+            675,
             72141
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 27,
           "screeningRuns": 100,
           "screening": {
             "median": 109,
-            "mean": 114.78,
+            "mean": 114.83,
             "low": 99
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 114.6,
+              "meanFloor": 113.9,
               "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 138,
-              "bestFloor": 172,
-              "stdDev": 14.7,
+              "highFloor": 134,
+              "bestFloor": 199,
+              "stdDev": 14.1,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 114.8,
+              "meanFloor": 112.8,
               "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 136,
-              "bestFloor": 170,
-              "stdDev": 14.5,
+              "highFloor": 130,
+              "bestFloor": 179,
+              "stdDev": 13.3,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 115.3,
+              "meanFloor": 112.4,
               "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 139,
-              "bestFloor": 175,
-              "stdDev": 15.1,
+              "highFloor": 129,
+              "bestFloor": 164,
+              "stdDev": 13.3,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 113.6,
+              "meanFloor": 113.3,
               "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 132,
+              "highFloor": 131,
               "bestFloor": 179,
               "stdDev": 13.8,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 114.2,
+              "meanFloor": 112.4,
               "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 134,
-              "bestFloor": 169,
-              "stdDev": 14.2,
+              "highFloor": 129,
+              "bestFloor": 170,
+              "stdDev": 13.5,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 153.6,
+              "meanFloor": 153.2,
               "medianFloor": 149,
               "lowFloor": 149,
-              "highFloor": 162,
-              "bestFloor": 191,
-              "stdDev": 6.8,
+              "highFloor": 160,
+              "bestFloor": 187,
+              "stdDev": 6.4,
               "samples": 1000
             }
           ]
@@ -1174,79 +1174,79 @@
         {
           "rank": 2,
           "teamIds": [
-            289,
             55501,
+            675,
             72141
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 27,
           "screeningRuns": 100,
           "screening": {
-            "median": 133.5,
-            "mean": 138.3,
-            "low": 103
+            "median": 142,
+            "mean": 139.95,
+            "low": 109
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 140.8,
-              "medianFloor": 141,
+              "meanFloor": 137.8,
+              "medianFloor": 138,
               "lowFloor": 109,
-              "highFloor": 171,
-              "bestFloor": 229,
-              "stdDev": 25.3,
+              "highFloor": 169,
+              "bestFloor": 221,
+              "stdDev": 24.6,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 141,
-              "medianFloor": 142,
-              "lowFloor": 109,
-              "highFloor": 174,
-              "bestFloor": 224,
-              "stdDev": 25,
+              "meanFloor": 137,
+              "medianFloor": 135,
+              "lowFloor": 108,
+              "highFloor": 169,
+              "bestFloor": 209,
+              "stdDev": 24.4,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 140.2,
-              "medianFloor": 140,
+              "meanFloor": 136.9,
+              "medianFloor": 137,
               "lowFloor": 109,
-              "highFloor": 169,
-              "bestFloor": 226,
-              "stdDev": 23.9,
+              "highFloor": 168,
+              "bestFloor": 209,
+              "stdDev": 23,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 140.4,
-              "medianFloor": 141,
+              "meanFloor": 136.4,
+              "medianFloor": 135,
               "lowFloor": 109,
-              "highFloor": 173,
-              "bestFloor": 223,
-              "stdDev": 25.1,
+              "highFloor": 169,
+              "bestFloor": 219,
+              "stdDev": 24.2,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 139.7,
-              "medianFloor": 140,
+              "meanFloor": 135.9,
+              "medianFloor": 133,
               "lowFloor": 109,
-              "highFloor": 171,
-              "bestFloor": 228,
-              "stdDev": 24.9,
+              "highFloor": 169,
+              "bestFloor": 229,
+              "stdDev": 24.1,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 162.8,
+              "meanFloor": 161.6,
               "medianFloor": 159,
               "lowFloor": 149,
-              "highFloor": 185,
-              "bestFloor": 225,
-              "stdDev": 14.7,
+              "highFloor": 179,
+              "bestFloor": 219,
+              "stdDev": 13.5,
               "samples": 1000
             }
           ]
@@ -1254,14 +1254,14 @@
         {
           "rank": 3,
           "teamIds": [
-            289,
             55501,
+            289,
             72141
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 27,
           "screeningRuns": 100,
           "screening": {
             "median": 191.5,
@@ -1334,79 +1334,79 @@
         {
           "rank": 4,
           "teamIds": [
-            289,
             55501,
-            72141
+            289,
+            74751
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "pushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 27,
           "screeningRuns": 100,
           "screening": {
-            "median": 242.5,
-            "mean": 239.13,
-            "low": 203
+            "median": 248.5,
+            "mean": 240.12,
+            "low": 209
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 236.6,
-              "medianFloor": 239,
-              "lowFloor": 199,
+              "meanFloor": 238.6,
+              "medianFloor": 243,
+              "lowFloor": 204,
               "highFloor": 269,
-              "bestFloor": 302,
-              "stdDev": 28.2,
+              "bestFloor": 316,
+              "stdDev": 26.7,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 236.3,
-              "medianFloor": 239,
-              "lowFloor": 202,
-              "highFloor": 271,
-              "bestFloor": 307,
-              "stdDev": 27.7,
+              "meanFloor": 239.8,
+              "medianFloor": 245.5,
+              "lowFloor": 203,
+              "highFloor": 269,
+              "bestFloor": 312,
+              "stdDev": 26.1,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 238.1,
-              "medianFloor": 241,
-              "lowFloor": 201,
-              "highFloor": 273,
-              "bestFloor": 313,
-              "stdDev": 28.9,
+              "meanFloor": 238.7,
+              "medianFloor": 244,
+              "lowFloor": 203,
+              "highFloor": 269,
+              "bestFloor": 308,
+              "stdDev": 26.9,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 237.3,
-              "medianFloor": 239,
-              "lowFloor": 201,
-              "highFloor": 272,
-              "bestFloor": 313,
-              "stdDev": 28.6,
+              "meanFloor": 238.7,
+              "medianFloor": 243,
+              "lowFloor": 204,
+              "highFloor": 269,
+              "bestFloor": 302,
+              "stdDev": 26.2,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 236.4,
-              "medianFloor": 239,
-              "lowFloor": 199,
-              "highFloor": 272,
-              "bestFloor": 319,
-              "stdDev": 29.5,
+              "meanFloor": 239.1,
+              "medianFloor": 244,
+              "lowFloor": 203,
+              "highFloor": 269,
+              "bestFloor": 304,
+              "stdDev": 25.7,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 236.5,
-              "medianFloor": 240,
-              "lowFloor": 200,
+              "meanFloor": 238.1,
+              "medianFloor": 241.5,
+              "lowFloor": 202,
               "highFloor": 271,
-              "bestFloor": 309,
-              "stdDev": 28.6,
+              "bestFloor": 322,
+              "stdDev": 26.9,
               "samples": 1000
             }
           ]
@@ -1414,79 +1414,79 @@
         {
           "rank": 5,
           "teamIds": [
-            289,
             55501,
+            675,
             72141
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 27,
           "screeningRuns": 100,
           "screening": {
-            "median": 280.5,
-            "mean": 279.35,
-            "low": 250
+            "median": 287,
+            "mean": 279.52,
+            "low": 249
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 282.9,
-              "medianFloor": 285,
-              "lowFloor": 252,
-              "highFloor": 311,
-              "bestFloor": 346,
-              "stdDev": 23.9,
+              "meanFloor": 280.9,
+              "medianFloor": 283,
+              "lowFloor": 249,
+              "highFloor": 309,
+              "bestFloor": 353,
+              "stdDev": 24.6,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 283,
-              "medianFloor": 284,
-              "lowFloor": 252,
-              "highFloor": 310,
-              "bestFloor": 339,
-              "stdDev": 22.4,
+              "meanFloor": 279.7,
+              "medianFloor": 281,
+              "lowFloor": 249,
+              "highFloor": 309,
+              "bestFloor": 345,
+              "stdDev": 25.6,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 282.9,
-              "medianFloor": 285,
-              "lowFloor": 252,
-              "highFloor": 311,
-              "bestFloor": 349,
-              "stdDev": 24,
+              "meanFloor": 279.5,
+              "medianFloor": 280,
+              "lowFloor": 249,
+              "highFloor": 309,
+              "bestFloor": 344,
+              "stdDev": 25,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 283.1,
-              "medianFloor": 286,
-              "lowFloor": 251,
-              "highFloor": 311,
-              "bestFloor": 339,
-              "stdDev": 24.4,
+              "meanFloor": 279.6,
+              "medianFloor": 280,
+              "lowFloor": 249,
+              "highFloor": 309,
+              "bestFloor": 342,
+              "stdDev": 24.9,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 283.6,
-              "medianFloor": 287,
-              "lowFloor": 252,
-              "highFloor": 310,
-              "bestFloor": 344,
-              "stdDev": 24,
+              "meanFloor": 279.6,
+              "medianFloor": 281,
+              "lowFloor": 249,
+              "highFloor": 309,
+              "bestFloor": 351,
+              "stdDev": 25.7,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 281.9,
-              "medianFloor": 284,
-              "lowFloor": 250,
+              "meanFloor": 280.4,
+              "medianFloor": 281,
+              "lowFloor": 251,
               "highFloor": 309,
-              "bestFloor": 339,
-              "stdDev": 24.1,
+              "bestFloor": 340,
+              "stdDev": 24.6,
               "samples": 1000
             }
           ]
@@ -1496,84 +1496,84 @@
     {
       "key": "dark",
       "status": "complete",
-      "candidatesScreened": 4,
+      "candidatesScreened": 23,
       "stages": [
         {
           "rank": 0,
           "teamIds": [
-            376,
-            625,
+            289,
+            55501,
             72481
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "pushNonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 23,
           "screeningRuns": 100,
           "screening": {
-            "median": 101,
-            "mean": 102.93,
+            "median": 105,
+            "mean": 106.09,
             "low": 99
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 102.2,
-              "medianFloor": 99,
+              "meanFloor": 105.3,
+              "medianFloor": 103,
               "lowFloor": 99,
-              "highFloor": 109,
-              "bestFloor": 130,
-              "stdDev": 5,
+              "highFloor": 115,
+              "bestFloor": 144,
+              "stdDev": 7.2,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 102.3,
-              "medianFloor": 99,
+              "meanFloor": 105.5,
+              "medianFloor": 103,
               "lowFloor": 99,
-              "highFloor": 109,
-              "bestFloor": 129,
-              "stdDev": 5.1,
+              "highFloor": 118,
+              "bestFloor": 140,
+              "stdDev": 7.5,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 102.2,
-              "medianFloor": 99,
+              "meanFloor": 105.2,
+              "medianFloor": 103,
               "lowFloor": 99,
-              "highFloor": 109,
-              "bestFloor": 131,
-              "stdDev": 5.1,
+              "highFloor": 114,
+              "bestFloor": 150,
+              "stdDev": 7.2,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 102.2,
-              "medianFloor": 99,
+              "meanFloor": 105.2,
+              "medianFloor": 103,
               "lowFloor": 99,
-              "highFloor": 109,
-              "bestFloor": 131,
-              "stdDev": 5.1,
+              "highFloor": 116,
+              "bestFloor": 139,
+              "stdDev": 7.3,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 102.6,
-              "medianFloor": 100,
+              "meanFloor": 105.5,
+              "medianFloor": 103,
               "lowFloor": 99,
-              "highFloor": 109,
-              "bestFloor": 132,
-              "stdDev": 5,
+              "highFloor": 116,
+              "bestFloor": 149,
+              "stdDev": 7.5,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 149.9,
+              "meanFloor": 150.3,
               "medianFloor": 149,
               "lowFloor": 149,
-              "highFloor": 152,
-              "bestFloor": 167,
-              "stdDev": 2.3,
+              "highFloor": 154,
+              "bestFloor": 171,
+              "stdDev": 3,
               "samples": 1000
             }
           ]
@@ -1581,79 +1581,79 @@
         {
           "rank": 1,
           "teamIds": [
-            376,
-            445,
+            289,
+            500,
             72481
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "pushNonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 23,
           "screeningRuns": 100,
           "screening": {
-            "median": 109,
-            "mean": 113.04,
+            "median": 115,
+            "mean": 118.65,
             "low": 99
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 113.8,
-              "medianFloor": 110,
+              "meanFloor": 114.2,
+              "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 131,
-              "bestFloor": 159,
-              "stdDev": 12.6,
+              "highFloor": 136,
+              "bestFloor": 189,
+              "stdDev": 14.9,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 114.2,
+              "meanFloor": 114,
               "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 132,
+              "highFloor": 134,
               "bestFloor": 179,
-              "stdDev": 13.2,
+              "stdDev": 14.4,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 114,
+              "meanFloor": 114.7,
               "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 131,
-              "bestFloor": 189,
-              "stdDev": 13,
+              "highFloor": 136,
+              "bestFloor": 184,
+              "stdDev": 14.7,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 113.8,
+              "meanFloor": 114.4,
               "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 130,
-              "bestFloor": 174,
-              "stdDev": 12.7,
+              "highFloor": 137,
+              "bestFloor": 189,
+              "stdDev": 15.2,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 114.1,
+              "meanFloor": 114.6,
               "medianFloor": 109,
-              "lowFloor": 100,
-              "highFloor": 131,
-              "bestFloor": 169,
-              "stdDev": 12.3,
+              "lowFloor": 99,
+              "highFloor": 136,
+              "bestFloor": 179,
+              "stdDev": 14.5,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 152.5,
-              "medianFloor": 149,
+              "meanFloor": 154.6,
+              "medianFloor": 151.5,
               "lowFloor": 149,
-              "highFloor": 159,
-              "bestFloor": 183,
-              "stdDev": 5.6,
+              "highFloor": 164,
+              "bestFloor": 198,
+              "stdDev": 7.4,
               "samples": 1000
             }
           ]
@@ -1666,9 +1666,9 @@
             72481
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "nonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 23,
           "screeningRuns": 100,
           "screening": {
             "median": 143.5,
@@ -1746,9 +1746,9 @@
             72481
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "nonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 23,
           "screeningRuns": 100,
           "screening": {
             "median": 180.5,
@@ -1822,78 +1822,78 @@
           "rank": 4,
           "teamIds": [
             376,
-            445,
+            289,
             72481
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 23,
           "screeningRuns": 100,
           "screening": {
-            "median": 219,
-            "mean": 214.75,
-            "low": 173
+            "median": 220.5,
+            "mean": 218.64,
+            "low": 172
           },
           "floors": [
             {
               "fromFloor": 1,
               "meanFloor": 220.2,
-              "medianFloor": 219,
-              "lowFloor": 179,
+              "medianFloor": 220,
+              "lowFloor": 175,
               "highFloor": 259,
-              "bestFloor": 293,
-              "stdDev": 30.6,
+              "bestFloor": 299,
+              "stdDev": 32,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 217.8,
+              "meanFloor": 218.2,
               "medianFloor": 219,
-              "lowFloor": 175,
-              "highFloor": 258,
-              "bestFloor": 295,
-              "stdDev": 30.4,
+              "lowFloor": 174,
+              "highFloor": 259,
+              "bestFloor": 299,
+              "stdDev": 31.9,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 218.3,
+              "meanFloor": 219.6,
               "medianFloor": 219,
-              "lowFloor": 178,
-              "highFloor": 258,
-              "bestFloor": 299,
-              "stdDev": 30.7,
+              "lowFloor": 176,
+              "highFloor": 259,
+              "bestFloor": 295,
+              "stdDev": 31.9,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 220.4,
-              "medianFloor": 220,
-              "lowFloor": 180,
+              "meanFloor": 218.1,
+              "medianFloor": 219,
+              "lowFloor": 174,
               "highFloor": 259,
-              "bestFloor": 304,
-              "stdDev": 30.2,
+              "bestFloor": 290,
+              "stdDev": 32.1,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 217.7,
+              "meanFloor": 217.9,
               "medianFloor": 219,
-              "lowFloor": 173,
+              "lowFloor": 174,
               "highFloor": 259,
               "bestFloor": 299,
-              "stdDev": 30.7,
+              "stdDev": 32.5,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 219.2,
+              "meanFloor": 218.7,
               "medianFloor": 219,
-              "lowFloor": 179,
-              "highFloor": 257,
-              "bestFloor": 294,
-              "stdDev": 29,
+              "lowFloor": 173,
+              "highFloor": 259,
+              "bestFloor": 292,
+              "stdDev": 31.6,
               "samples": 1000
             }
           ]
@@ -1902,78 +1902,78 @@
           "rank": 5,
           "teamIds": [
             376,
-            625,
+            555,
             72481
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 4,
+          "candidatesScreened": 23,
           "screeningRuns": 100,
           "screening": {
-            "median": 259,
-            "mean": 256.44,
-            "low": 223
+            "median": 267.5,
+            "mean": 257.41,
+            "low": 209
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 254.9,
+              "meanFloor": 254.6,
               "medianFloor": 259,
-              "lowFloor": 215,
-              "highFloor": 289,
-              "bestFloor": 319,
-              "stdDev": 27.4,
+              "lowFloor": 207,
+              "highFloor": 293,
+              "bestFloor": 325,
+              "stdDev": 32.9,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 253.9,
-              "medianFloor": 257,
-              "lowFloor": 215,
-              "highFloor": 287,
-              "bestFloor": 315,
-              "stdDev": 27.2,
+              "meanFloor": 255.6,
+              "medianFloor": 260,
+              "lowFloor": 209,
+              "highFloor": 293,
+              "bestFloor": 328,
+              "stdDev": 32.2,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 255,
+              "meanFloor": 256.7,
               "medianFloor": 259,
-              "lowFloor": 216,
-              "highFloor": 287,
-              "bestFloor": 315,
-              "stdDev": 26.7,
+              "lowFloor": 211,
+              "highFloor": 295,
+              "bestFloor": 333,
+              "stdDev": 31.7,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 254.6,
-              "medianFloor": 257.5,
-              "lowFloor": 217,
-              "highFloor": 287,
-              "bestFloor": 325,
-              "stdDev": 25.7,
+              "meanFloor": 256.4,
+              "medianFloor": 259,
+              "lowFloor": 211,
+              "highFloor": 294,
+              "bestFloor": 328,
+              "stdDev": 30.4,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 254.4,
-              "medianFloor": 259,
-              "lowFloor": 215,
-              "highFloor": 286,
-              "bestFloor": 314,
-              "stdDev": 26.9,
+              "meanFloor": 255.8,
+              "medianFloor": 262,
+              "lowFloor": 205,
+              "highFloor": 295,
+              "bestFloor": 323,
+              "stdDev": 33.3,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 255.5,
+              "meanFloor": 255.9,
               "medianFloor": 259,
-              "lowFloor": 216,
-              "highFloor": 289,
-              "bestFloor": 315,
-              "stdDev": 27.3,
+              "lowFloor": 210,
+              "highFloor": 294,
+              "bestFloor": 319,
+              "stdDev": 31.4,
               "samples": 1000
             }
           ]
@@ -1983,84 +1983,84 @@
     {
       "key": "ancient",
       "status": "complete",
-      "candidatesScreened": 5,
+      "candidatesScreened": 25,
       "stages": [
         {
           "rank": 0,
           "teamIds": [
-            149,
-            468,
-            70801
+            70062,
+            55501,
+            289
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "pushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
-            "median": 99,
-            "mean": 100.04,
-            "low": 95
+            "median": 100,
+            "mean": 102.67,
+            "low": 99
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 100.1,
+              "meanFloor": 102.6,
               "medianFloor": 99,
-              "lowFloor": 97,
-              "highFloor": 106,
-              "bestFloor": 119,
-              "stdDev": 3.9,
+              "lowFloor": 99,
+              "highFloor": 109,
+              "bestFloor": 131,
+              "stdDev": 5.8,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 100.1,
+              "meanFloor": 102.3,
               "medianFloor": 99,
-              "lowFloor": 97,
-              "highFloor": 106,
-              "bestFloor": 119,
-              "stdDev": 3.9,
+              "lowFloor": 99,
+              "highFloor": 109,
+              "bestFloor": 132,
+              "stdDev": 5.3,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 99.8,
+              "meanFloor": 102.2,
               "medianFloor": 99,
-              "lowFloor": 97,
-              "highFloor": 104,
-              "bestFloor": 123,
-              "stdDev": 3.8,
+              "lowFloor": 99,
+              "highFloor": 109,
+              "bestFloor": 139,
+              "stdDev": 5.3,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 99.9,
+              "meanFloor": 102.5,
               "medianFloor": 99,
-              "lowFloor": 97,
-              "highFloor": 104,
-              "bestFloor": 129,
-              "stdDev": 4,
+              "lowFloor": 99,
+              "highFloor": 109,
+              "bestFloor": 131,
+              "stdDev": 5.5,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 100.9,
-              "medianFloor": 99,
+              "meanFloor": 102.7,
+              "medianFloor": 100,
               "lowFloor": 99,
-              "highFloor": 107,
-              "bestFloor": 123,
-              "stdDev": 3.6,
+              "highFloor": 109,
+              "bestFloor": 129,
+              "stdDev": 5,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 149.2,
+              "meanFloor": 149.3,
               "medianFloor": 149,
               "lowFloor": 149,
-              "highFloor": 149,
-              "bestFloor": 159,
-              "stdDev": 1,
+              "highFloor": 150,
+              "bestFloor": 160,
+              "stdDev": 1.2,
               "samples": 1000
             }
           ]
@@ -2068,79 +2068,79 @@
         {
           "rank": 1,
           "teamIds": [
-            130,
-            468,
-            73761
+            70062,
+            55501,
+            289
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "pushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
-            "median": 101,
-            "mean": 104.28,
+            "median": 109,
+            "mean": 112.01,
             "low": 99
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 104.3,
-              "medianFloor": 101,
+              "meanFloor": 109.1,
+              "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 112,
-              "bestFloor": 139,
-              "stdDev": 6.7,
+              "highFloor": 124,
+              "bestFloor": 153,
+              "stdDev": 10.8,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 104.3,
-              "medianFloor": 101,
+              "meanFloor": 109.3,
+              "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 112,
-              "bestFloor": 139,
-              "stdDev": 6.8,
+              "highFloor": 122,
+              "bestFloor": 163,
+              "stdDev": 10.8,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 104.5,
-              "medianFloor": 101,
+              "meanFloor": 109.7,
+              "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 112,
-              "bestFloor": 141,
-              "stdDev": 7,
+              "highFloor": 126,
+              "bestFloor": 160,
+              "stdDev": 11.4,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 104.5,
-              "medianFloor": 101,
+              "meanFloor": 109.7,
+              "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 111,
-              "bestFloor": 149,
-              "stdDev": 6.8,
+              "highFloor": 126,
+              "bestFloor": 162,
+              "stdDev": 11.2,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 104.7,
-              "medianFloor": 102,
+              "meanFloor": 109.7,
+              "medianFloor": 109,
               "lowFloor": 99,
-              "highFloor": 112,
-              "bestFloor": 139,
-              "stdDev": 6.9,
+              "highFloor": 129,
+              "bestFloor": 173,
+              "stdDev": 11.4,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 149.4,
+              "meanFloor": 151.9,
               "medianFloor": 149,
               "lowFloor": 149,
-              "highFloor": 149,
-              "bestFloor": 169,
-              "stdDev": 1.7,
+              "highFloor": 159,
+              "bestFloor": 179,
+              "stdDev": 4.8,
               "samples": 1000
             }
           ]
@@ -2148,79 +2148,79 @@
         {
           "rank": 2,
           "teamIds": [
-            130,
+            55501,
             468,
             73761
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
-            "median": 118,
-            "mean": 120.34,
-            "low": 101
+            "median": 120,
+            "mean": 124.54,
+            "low": 99
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 119.2,
-              "medianFloor": 116.5,
+              "meanFloor": 124.1,
+              "medianFloor": 119,
               "lowFloor": 99,
-              "highFloor": 148,
-              "bestFloor": 179,
-              "stdDev": 16,
+              "highFloor": 154,
+              "bestFloor": 199,
+              "stdDev": 20.8,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 119.9,
-              "medianFloor": 118.5,
-              "lowFloor": 100,
-              "highFloor": 148,
-              "bestFloor": 172,
-              "stdDev": 16.2,
+              "meanFloor": 124.8,
+              "medianFloor": 119,
+              "lowFloor": 99,
+              "highFloor": 154,
+              "bestFloor": 196,
+              "stdDev": 20.9,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 119.4,
-              "medianFloor": 116,
-              "lowFloor": 100,
-              "highFloor": 149,
-              "bestFloor": 170,
-              "stdDev": 16.1,
+              "meanFloor": 125.9,
+              "medianFloor": 119,
+              "lowFloor": 99,
+              "highFloor": 159,
+              "bestFloor": 199,
+              "stdDev": 22.6,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 119.6,
+              "meanFloor": 124.3,
               "medianFloor": 119,
-              "lowFloor": 100,
-              "highFloor": 144,
-              "bestFloor": 171,
-              "stdDev": 15.7,
+              "lowFloor": 99,
+              "highFloor": 158,
+              "bestFloor": 189,
+              "stdDev": 21,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 119.9,
+              "meanFloor": 125,
               "medianFloor": 119,
-              "lowFloor": 100,
-              "highFloor": 149,
-              "bestFloor": 169,
-              "stdDev": 16.1,
+              "lowFloor": 99,
+              "highFloor": 155,
+              "bestFloor": 209,
+              "stdDev": 21.9,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 152.1,
-              "medianFloor": 149,
+              "meanFloor": 157.3,
+              "medianFloor": 154,
               "lowFloor": 149,
-              "highFloor": 159,
-              "bestFloor": 189,
-              "stdDev": 5.4,
+              "highFloor": 170,
+              "bestFloor": 203,
+              "stdDev": 10.2,
               "samples": 1000
             }
           ]
@@ -2233,9 +2233,10 @@
             73761
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "maxPushNonLegendTeams",
+            "nonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
             "median": 159,
@@ -2313,9 +2314,10 @@
             73761
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "maxPushNonLegendTeams",
+            "nonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
             "median": 209,
@@ -2388,79 +2390,80 @@
         {
           "rank": 5,
           "teamIds": [
-            130,
-            468,
-            73761
+            70801,
+            55501,
+            289
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "pushNonLegendTeams",
+            "nonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
-            "median": 260.5,
-            "mean": 260.3,
-            "low": 237
+            "median": 262.5,
+            "mean": 262.67,
+            "low": 232
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 258,
+              "meanFloor": 255.3,
               "medianFloor": 259,
-              "lowFloor": 231,
-              "highFloor": 283,
-              "bestFloor": 319,
-              "stdDev": 20.2,
+              "lowFloor": 216,
+              "highFloor": 289,
+              "bestFloor": 324,
+              "stdDev": 26.2,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 259.1,
+              "meanFloor": 256.1,
               "medianFloor": 259,
-              "lowFloor": 234,
-              "highFloor": 284,
-              "bestFloor": 319,
-              "stdDev": 20.1,
+              "lowFloor": 218,
+              "highFloor": 289,
+              "bestFloor": 332,
+              "stdDev": 25.8,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 258.2,
+              "meanFloor": 256.1,
               "medianFloor": 259,
-              "lowFloor": 233,
-              "highFloor": 283,
-              "bestFloor": 311,
-              "stdDev": 20.1,
+              "lowFloor": 219,
+              "highFloor": 289,
+              "bestFloor": 329,
+              "stdDev": 24.8,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 259.3,
+              "meanFloor": 256.8,
               "medianFloor": 259,
-              "lowFloor": 238,
-              "highFloor": 284,
-              "bestFloor": 319,
-              "stdDev": 19.3,
+              "lowFloor": 219,
+              "highFloor": 289,
+              "bestFloor": 315,
+              "stdDev": 25.5,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 259.1,
+              "meanFloor": 256.9,
               "medianFloor": 259,
-              "lowFloor": 231,
-              "highFloor": 285,
-              "bestFloor": 309,
-              "stdDev": 20.1,
+              "lowFloor": 219,
+              "highFloor": 289,
+              "bestFloor": 326,
+              "stdDev": 25.4,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 260,
-              "medianFloor": 260,
-              "lowFloor": 235,
-              "highFloor": 285,
-              "bestFloor": 309,
-              "stdDev": 20.4,
+              "meanFloor": 255.6,
+              "medianFloor": 258,
+              "lowFloor": 218,
+              "highFloor": 289,
+              "bestFloor": 322,
+              "stdDev": 25.5,
               "samples": 1000
             }
           ]
@@ -2470,19 +2473,19 @@
     {
       "key": "galleries",
       "status": "complete",
-      "candidatesScreened": 5,
+      "candidatesScreened": 25,
       "stages": [
         {
           "rank": 0,
           "teamIds": [
             289,
-            55501,
-            72481
+            72481,
+            55501
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "pushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
             "median": 100.5,
@@ -2556,13 +2559,13 @@
           "rank": 1,
           "teamIds": [
             289,
-            55501,
-            72481
+            72481,
+            55501
           ],
           "candidateSources": [
-            "maxPushNonLegendTeams"
+            "pushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
             "median": 109,
@@ -2635,79 +2638,79 @@
         {
           "rank": 2,
           "teamIds": [
-            289,
-            55501,
-            72481
+            365,
+            462,
+            73761
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
-            "median": 132,
-            "mean": 134.28,
-            "low": 100
+            "median": 143,
+            "mean": 138.4,
+            "low": 109
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 132.2,
-              "medianFloor": 129,
-              "lowFloor": 105,
-              "highFloor": 159,
+              "meanFloor": 136.9,
+              "medianFloor": 138,
+              "lowFloor": 109,
+              "highFloor": 160,
               "bestFloor": 199,
-              "stdDev": 22,
+              "stdDev": 20.1,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 129.8,
-              "medianFloor": 129,
-              "lowFloor": 103,
-              "highFloor": 159,
-              "bestFloor": 209,
-              "stdDev": 22,
+              "meanFloor": 138.6,
+              "medianFloor": 143,
+              "lowFloor": 109,
+              "highFloor": 161,
+              "bestFloor": 199,
+              "stdDev": 19.8,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 132.6,
-              "medianFloor": 129,
-              "lowFloor": 108,
-              "highFloor": 162,
-              "bestFloor": 209,
-              "stdDev": 22.8,
+              "meanFloor": 137.9,
+              "medianFloor": 139,
+              "lowFloor": 110,
+              "highFloor": 161,
+              "bestFloor": 199,
+              "stdDev": 20.2,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 132.6,
-              "medianFloor": 129,
-              "lowFloor": 104,
-              "highFloor": 162,
-              "bestFloor": 210,
-              "stdDev": 22.9,
+              "meanFloor": 138.9,
+              "medianFloor": 141.5,
+              "lowFloor": 110,
+              "highFloor": 161,
+              "bestFloor": 199,
+              "stdDev": 20.2,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 131.4,
-              "medianFloor": 129,
-              "lowFloor": 104,
+              "meanFloor": 137.4,
+              "medianFloor": 139,
+              "lowFloor": 109,
               "highFloor": 159,
-              "bestFloor": 209,
-              "stdDev": 22,
+              "bestFloor": 199,
+              "stdDev": 19.2,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 159.4,
-              "medianFloor": 159,
+              "meanFloor": 156.4,
+              "medianFloor": 152,
               "lowFloor": 149,
-              "highFloor": 179,
-              "bestFloor": 216,
-              "stdDev": 12.4,
+              "highFloor": 169,
+              "bestFloor": 200,
+              "stdDev": 9.5,
               "samples": 1000
             }
           ]
@@ -2716,78 +2719,78 @@
           "rank": 3,
           "teamIds": [
             289,
-            55501,
-            72481
+            73761,
+            471
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
-            "median": 177,
-            "mean": 178.1,
-            "low": 149
+            "median": 199,
+            "mean": 189.45,
+            "low": 158
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 173.5,
-              "medianFloor": 169,
-              "lowFloor": 146,
-              "highFloor": 209,
-              "bestFloor": 270,
-              "stdDev": 27.6,
+              "meanFloor": 185.7,
+              "medianFloor": 189,
+              "lowFloor": 155,
+              "highFloor": 211,
+              "bestFloor": 249,
+              "stdDev": 22.9,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 174.7,
-              "medianFloor": 173,
-              "lowFloor": 145,
-              "highFloor": 209,
-              "bestFloor": 260,
-              "stdDev": 27.5,
+              "meanFloor": 185.4,
+              "medianFloor": 189,
+              "lowFloor": 155,
+              "highFloor": 210,
+              "bestFloor": 249,
+              "stdDev": 22.2,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 175.9,
-              "medianFloor": 172,
-              "lowFloor": 149,
+              "meanFloor": 184.8,
+              "medianFloor": 187,
+              "lowFloor": 153,
               "highFloor": 209,
-              "bestFloor": 259,
-              "stdDev": 26.2,
+              "bestFloor": 249,
+              "stdDev": 22.5,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 175.6,
-              "medianFloor": 172,
-              "lowFloor": 148,
-              "highFloor": 209,
-              "bestFloor": 275,
-              "stdDev": 27.5,
+              "meanFloor": 186.8,
+              "medianFloor": 193,
+              "lowFloor": 155,
+              "highFloor": 210,
+              "bestFloor": 259,
+              "stdDev": 22.8,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 176.5,
-              "medianFloor": 176,
-              "lowFloor": 149,
-              "highFloor": 210,
-              "bestFloor": 264,
-              "stdDev": 27.6,
+              "meanFloor": 186,
+              "medianFloor": 189,
+              "lowFloor": 155,
+              "highFloor": 209,
+              "bestFloor": 257,
+              "stdDev": 22,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 179.6,
-              "medianFloor": 179,
-              "lowFloor": 149,
-              "highFloor": 209,
-              "bestFloor": 279,
-              "stdDev": 23.1,
+              "meanFloor": 187,
+              "medianFloor": 189,
+              "lowFloor": 157,
+              "highFloor": 211,
+              "bestFloor": 249,
+              "stdDev": 21.2,
               "samples": 1000
             }
           ]
@@ -2796,78 +2799,78 @@
           "rank": 4,
           "teamIds": [
             289,
-            462,
-            55501
+            73761,
+            471
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
-            "median": 226.5,
-            "mean": 222.73,
-            "low": 186
+            "median": 248,
+            "mean": 237.37,
+            "low": 203
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 220.2,
-              "medianFloor": 219,
-              "lowFloor": 184,
-              "highFloor": 254,
-              "bestFloor": 290,
-              "stdDev": 27.9,
+              "meanFloor": 236.3,
+              "medianFloor": 240,
+              "lowFloor": 205,
+              "highFloor": 261,
+              "bestFloor": 299,
+              "stdDev": 22.5,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 219.2,
-              "medianFloor": 219,
-              "lowFloor": 183,
-              "highFloor": 251,
-              "bestFloor": 299,
-              "stdDev": 27,
+              "meanFloor": 236.8,
+              "medianFloor": 242,
+              "lowFloor": 206,
+              "highFloor": 261,
+              "bestFloor": 312,
+              "stdDev": 22.7,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 220.2,
-              "medianFloor": 219,
-              "lowFloor": 179,
-              "highFloor": 253,
-              "bestFloor": 291,
-              "stdDev": 28.2,
+              "meanFloor": 237.9,
+              "medianFloor": 245,
+              "lowFloor": 206,
+              "highFloor": 262,
+              "bestFloor": 300,
+              "stdDev": 22.8,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 220.5,
-              "medianFloor": 219,
-              "lowFloor": 184,
-              "highFloor": 255,
-              "bestFloor": 292,
-              "stdDev": 28.1,
+              "meanFloor": 237.8,
+              "medianFloor": 244,
+              "lowFloor": 207,
+              "highFloor": 261,
+              "bestFloor": 295,
+              "stdDev": 21.6,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 220.1,
-              "medianFloor": 219,
-              "lowFloor": 184,
-              "highFloor": 254,
-              "bestFloor": 289,
-              "stdDev": 26.9,
+              "meanFloor": 237.3,
+              "medianFloor": 243,
+              "lowFloor": 205,
+              "highFloor": 263,
+              "bestFloor": 294,
+              "stdDev": 22.7,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 220.4,
-              "medianFloor": 219,
-              "lowFloor": 185,
-              "highFloor": 254,
-              "bestFloor": 282,
-              "stdDev": 27,
+              "meanFloor": 237,
+              "medianFloor": 242,
+              "lowFloor": 207,
+              "highFloor": 262,
+              "bestFloor": 302,
+              "stdDev": 22.1,
               "samples": 1000
             }
           ]
@@ -2876,78 +2879,78 @@
           "rank": 5,
           "teamIds": [
             289,
-            55501,
-            72481
+            73761,
+            471
           ],
           "candidateSources": [
             "maxPushNonLegendTeams"
           ],
-          "candidatesScreened": 5,
+          "candidatesScreened": 25,
           "screeningRuns": 100,
           "screening": {
-            "median": 274,
-            "mean": 274.35,
-            "low": 249
+            "median": 282.5,
+            "mean": 281.57,
+            "low": 253
           },
           "floors": [
             {
               "fromFloor": 1,
-              "meanFloor": 275.2,
-              "medianFloor": 275,
-              "lowFloor": 249,
-              "highFloor": 307,
-              "bestFloor": 342,
-              "stdDev": 24.3,
+              "meanFloor": 281.6,
+              "medianFloor": 283,
+              "lowFloor": 256,
+              "highFloor": 303,
+              "bestFloor": 333,
+              "stdDev": 19.4,
               "samples": 1000
             },
             {
               "fromFloor": 25,
-              "meanFloor": 274.5,
-              "medianFloor": 275,
-              "lowFloor": 249,
+              "meanFloor": 282,
+              "medianFloor": 284,
+              "lowFloor": 256,
               "highFloor": 304,
-              "bestFloor": 352,
-              "stdDev": 24.5,
+              "bestFloor": 327,
+              "stdDev": 19.2,
               "samples": 1000
             },
             {
               "fromFloor": 50,
-              "meanFloor": 276.2,
-              "medianFloor": 275,
-              "lowFloor": 249,
-              "highFloor": 304,
-              "bestFloor": 348,
-              "stdDev": 23.5,
+              "meanFloor": 281.4,
+              "medianFloor": 283,
+              "lowFloor": 257,
+              "highFloor": 303,
+              "bestFloor": 342,
+              "stdDev": 18.3,
               "samples": 1000
             },
             {
               "fromFloor": 75,
-              "meanFloor": 275.1,
-              "medianFloor": 275,
-              "lowFloor": 249,
-              "highFloor": 306,
-              "bestFloor": 349,
-              "stdDev": 24,
+              "meanFloor": 281.9,
+              "medianFloor": 283,
+              "lowFloor": 257,
+              "highFloor": 305,
+              "bestFloor": 329,
+              "stdDev": 18.8,
               "samples": 1000
             },
             {
               "fromFloor": 100,
-              "meanFloor": 275.4,
-              "medianFloor": 274,
-              "lowFloor": 249,
-              "highFloor": 308,
-              "bestFloor": 343,
-              "stdDev": 24.5,
+              "meanFloor": 281.8,
+              "medianFloor": 283,
+              "lowFloor": 256,
+              "highFloor": 304,
+              "bestFloor": 340,
+              "stdDev": 19.5,
               "samples": 1000
             },
             {
               "fromFloor": 150,
-              "meanFloor": 274.3,
-              "medianFloor": 274,
-              "lowFloor": 249,
-              "highFloor": 304,
-              "bestFloor": 334,
-              "stdDev": 24.3,
+              "meanFloor": 281.5,
+              "medianFloor": 284,
+              "lowFloor": 255,
+              "highFloor": 303,
+              "bestFloor": 328,
+              "stdDev": 19.4,
               "samples": 1000
             }
           ]
