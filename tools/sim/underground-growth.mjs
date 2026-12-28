@@ -14,6 +14,7 @@ const better = (a, b) => a.median > b.median || (a.median === b.median && a.mean
 
 for (const target of targets.underground.themes) {
   const old = legacy.themes.find(row => row.key === target.key);
+  if (!old) continue; // 추천 파티를 아직 계산하지 않은 동굴
   const sourceRows = [
     ...(old?.pushNonLegendTeams ?? []).map(team => ({ team, source: 'pushNonLegendTeams' })),
     ...(old?.maxPushNonLegendTeams ?? []).map(team => ({ team, source: 'maxPushNonLegendTeams' })),

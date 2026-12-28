@@ -239,6 +239,17 @@ try {
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForSelector("#plan .source", { timeout: 20000 });
   assert.equal(await page.locator("[data-start]").count(), 3, "The stored floors should survive a reload");
+  // The next caves are random, so only the teams for the caves on screen are shown, and sent teams are remembered.
+  assert.equal(await page.locator("#plan .trip").count(), 1, "Only the visible cave should get a team now");
+  await page.locator("[data-send]").click();
+  assert.match(await page.locator("#sent").innerText(), /1번 보냈어요/);
+  assert.equal(await page.locator('[data-cave][aria-pressed="true"]').count(), 0, "Sending teams should clear the caves");
+  await page.locator('[data-cave="lush"]').click();
+  await calculate();
+  await page.waitForSelector("#plan .source", { timeout: 90000 });
+  assert.equal(await page.locator("[data-start]").count(), 3, "Every start floor should still be compared after sending");
+  await page.locator("#sent button").click();
+  assert.equal(await page.locator("#sent").innerText(), "");
   // Daily teams: the candy factory and the bloc boss fill in after the page is shown.
   await page.addInitScript(() => localStorage.setItem("pokecatch-roadmap-v1", JSON.stringify({ cleared: 102 })));
   await page.goto(base + "roadmap.html?interaction-smoke=2", { waitUntil: "domcontentloaded" });

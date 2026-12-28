@@ -3,14 +3,12 @@ import {version,requestContext,capacity,orderedTeam} from './boxTeam/request.mjs
 import {createScheduler} from './boxTeam/scheduler.mjs';
 import {budgets,ranges,summarize} from './boxTeam/statistics.mjs';
 import {simulateBatch} from './winRate.mjs';
-import {themes,initialState,planDay,planWaves,waveContext,checkDay,comparePlans} from './undergroundBoxDay.mjs';
-import {shortlistRosters} from './undergroundBoxRosters.mjs';
+import {themes,initialState,caveSequence,planDay,checkDay} from './undergroundBoxDay.mjs';
 import {lootModel,lootVersion} from './undergroundBoxLoot.mjs';
 import {candidateRows,moveTrials,searchLimits} from './undergroundBoxCandidates.mjs';
 
-const rules=version+'/under-4/'+lootVersion;
+const rules=version+'/under-5/'+lootVersion;
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
-const identity=t=>JSON.stringify([t.theme,t.fromFloor,t.order]);
 const candidate=({theme,fromFloor,order,changes=[]})=>({theme,fromFloor,order,changes});
 const fail=(status,reason,more)=>({status,reason,...more});
 const cancelled=()=>fail('cancelled','CANCELLED');
@@ -57,16 +55,6 @@ function group(rows){
   }
   return map;
 }
-function solve(initial,rows,options){
-  const map=group(rows);
-  const plan=options.fixed?planWaves:planDay;
-  const a=plan(initial,map,options);
-  const b=plan(initial,map,{...options,easy:true});
-  return {income:comparePlans(a,b,false)<=0?a:b,easy:comparePlans(a,b,true)<=0?a:b};
-}
-const selectedRows=plans=>[...new Map([plans.income,plans.easy].flatMap(plan=>plan.trips)
-  .filter(t=>!t.protected).map(t=>[identity(t),t])).values()];
-
 export function createUndergroundSolver({workerFactory,events=globalThis.window}={}){
   const scheduler=createScheduler({workerFactory,events:null});
   let active,snapshot,disposed=false,serial=0;
@@ -116,7 +104,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
       if(scope.status!=='ready')return fail(scope.status,scope.reason??'MISSING_CONTEXT',{missing:scope.missing});
       const visible=scope.target.themes;
       scope={...scope,target:{...scope.target,themes}};
-      initial=initialState(scope,visible,themeSeed,resume);
+      initial=initialState(scope,visible,resume);
     }catch(error){
       if(error instanceof RangeError)return fail('invalid',error.message==='Invalid Box file'?'INVALID_BOX':error.message);
       throw error;
@@ -134,13 +122,9 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
     if(cap===0)return fail('not-found','BUDGET_EXHAUSTED',{pool,checked:0});
     const available=scope.stock.members.filter(m=>!scope.byKey.get(m.key)&&!initial.used.has(m.key));
     const left=pool.tripUpperBound-initial.trips.length;
-    const active=initial.bays.filter(b=>b.job!=null).length;
-    const fixed=initial.bays.length>=3&&initial.bays.every(b=>!b.conditional)&&
-      (!active||initial.bays.length===4&&initial.trips.every(t=>t.wave===0&&t.claim>initial.now));
-    const waves=fixed?waveContext(initial):null;
-    const options={limit:pool.tripUpperBound,width:searchLimits[quality].width,window:windowMinutes,seed:themeSeed,fixed,waves};
+    const topics=caveSequence(initial.visible,left,themeSeed);
+    const options={sequence:topics,left,slots:scope.target.slots,window:windowMinutes,budget:searchLimits[quality].width*200};
     const value=lootModel(profile);
-    const topics=left===1&&initial.bays.length===1&&initial.bays[0].job==null?[initial.bays[0].theme]:themes;
     const draft=left>0?candidateRows(available,left,scope.target.starts,topics,quality):{rows:[],coverage:{}};
     if(draft.provedEmpty&&!initial.trips.length)return fail('impossible','NO_LEGAL_TEAM',{pool,coverage:draft.coverage});
     let computed=0,reused=0,lastYield=performance.now();
@@ -180,12 +164,8 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
     progress({phase:'plan',rows:rows.length,computed,reused,jobId:job.id});
     await tick();
     if(job.cancelled)return cancelled();
-    const shortlist=waves&&left>0?shortlistRosters(rows.filter(t=>t.minutes+waves.first.now<=windowMinutes),
-      waves.profiles(left),left,options.width*200,quality==='deep'):null;
-    // Incomplete inventories or restricted budgets may have no full packing.
-    const preliminary=shortlist?.finalists.length?null:solve(initial,rows,options);
-    const finalists=preliminary?selectedRows(preliminary):shortlist.finalists,candidates=[];
-    const screening=preliminary?.income??shortlist;
+    const screening=planDay(initial,group(rows),options);
+    const finalists=screening.trips.filter(t=>!t.protected),candidates=[];
     if(!finalists.length&&!initial.trips.length)
       return fail('not-found','BUDGET_EXHAUSTED',{pool,coverage:draft.coverage,computed,reused});
     let edits=0;
@@ -224,25 +204,20 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
         verified.push({...t,...t.baseline,changes:[],acceptedGain:0,meanFloor:mean,exits});
       }
     }
-    const {income,easy}=solve(initial,verified,options);
-    for(const plan of [income,easy]){
-      const issue=checkDay(scope,plan.trips);
-      if(issue)throw Error(issue);
-    }
+    const income=planDay(initial,group(verified),options);
+    const issue=checkDay(scope,income.trips);
+    if(issue)throw Error(issue);
     if(!income.count)return fail('not-found','BUDGET_EXHAUSTED',{pool,coverage:draft.coverage,computed,reused});
     const full=income.count===scope.target.maxTrips;
     const reason=full?null:income.count<pool.tripUpperBound?'BUDGET_EXHAUSTED':'INSUFFICIENT_STOCK';
     const output={status:full?'complete':'partial',reason,pool,revision,quality,seeds,themeSeed,
       windowMinutes,profile,rules,autoSwitch:{imported:box.autoSwitch,effective:true},
-      conditional:income.conditional||easy.conditional,lootVerified:false,settlementVerified:true,timeEstimated:true,
-      forecast:fixed?'fixed-waves':'conditional-template',score:'shards-plus-geode-equivalent',
+      conditional:income.conditional,lootVerified:false,settlementVerified:true,timeEstimated:true,
+      forecast:'sample-caves',score:'shards-plus-geode-equivalent',
       coverage:{...draft.coverage,screened:rows.length,edits,finalists:finalists.length,
         screenPerTeam:budgets[quality].screen,verifyPerTeam:budgets[quality].verify,
-        width:options.width,expanded:screening.expanded,pruned:screening.pruned,
-        limited:!!(screening.limited||income.limited||easy.limited)},
-      missingTrips:scope.target.maxTrips-income.count,computed,reused,cached:false,income,easy,
-      difference:{eq:income.eq-easy.eq,shards:income.shards-easy.shards,
-        visits:income.visits-easy.visits,minutes:income.minutes-easy.minutes}};
+        expanded:screening.expanded,pruned:screening.pruned,limited:screening.limited},
+      missingTrips:scope.target.maxTrips-income.count,computed,reused,cached:false,income};
     record(reports,reportKey,structuredClone(output),8);
     return output;
   }

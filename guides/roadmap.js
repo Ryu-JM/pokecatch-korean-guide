@@ -195,7 +195,7 @@ function mountRegions(){
  const first=document.querySelector(".region-panel");if(first?.open)openRegion(regions[0],first);
 }
 function renderUnderground(data,dexData,sim){
- const root=$("#underground-roadmap"),names={flooded:"침수 동굴",ancient:"고대 동굴",crystal:"수정 동굴",dark:"어둠 동굴",volcanic:"화산 동굴",galleries:"갱도"};
+ const root=$("#underground-roadmap"),names={flooded:"침수 동굴",ancient:"고대 동굴",crystal:"수정 동굴",dark:"어둠 동굴",volcanic:"화산 동굴",galleries:"갱도",lush:"수풀 동굴",industrial:"공업 동굴",frozen:"빙결 동굴",ossuary:"유골 동굴",hideout:"아지트",meteor:"운석 동굴"};
  const typeNames={water:"물",grass:"풀",electric:"전기",fire:"불꽃",rock:"바위",ground:"땅",ice:"얼음",psychic:"에스퍼",steel:"강철",ghost:"고스트",dark:"악",poison:"독",dragon:"드래곤",fighting:"격투",fairy:"페어리",normal:"노말",bug:"벌레",flying:"비행"};
  const ranks=[0,1,2,3,4,5],starts=sim?.starts||[1,25,50,75,100,150];
  const verified=sim?.schema==="pokecatch-underground-conquest-v4";
