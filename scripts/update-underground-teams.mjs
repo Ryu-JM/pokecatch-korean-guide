@@ -1,12 +1,11 @@
 // 지하통로 가이드의 추천 자료를 사이트의 전투 엔진과 게임 규칙으로 다시 계산한다.
-// 실행: node scripts/update-underground-teams.mjs teams   동굴별 추천 포켓몬과 파티, 장기 원정 계획
-//       node scripts/update-underground-teams.mjs daily   일일 원정 10팀, 교체 후보, 전설이 부족할 때의 대체 파티
-// daily는 정해 둔 팀과 순서를 그대로 두고 수치만 다시 잰다. 끝난 계산은 임시 폴더에 남겨, 멈춰도 이어서 한다.
+// 실행: node scripts/update-underground-teams.mjs   동굴별 추천 포켓몬과 파티, 하루에 겹치지 않게 보낼 팀
+// 끝난 계산은 임시 폴더에 남겨, 멈춰도 이어서 한다.
 import {Worker,isMainThread,parentPort} from 'node:worker_threads';
 import {availableParallelism,tmpdir} from 'node:os';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {simulate,simulateBatch} from '../engine/utils/winRate.mjs';
-import {lootModel} from '../engine/utils/undergroundBoxLoot.mjs';
+import {lootModel,digMs} from '../engine/utils/undergroundBoxLoot.mjs';
 import {partyIssue,beingOf} from '../engine/utils/boxTeam/party.mjs';
 import box from '../engine/data/box-rules.json' with {type:'json'};
 import dex from '../engine/data/pokemon-index.json' with {type:'json'};
@@ -19,12 +18,11 @@ const legend=id=>!!(dex[id].legendary||dex[id].mythical),mega=id=>beingOf({id})=
 const ids=Object.keys(dex).map(Number).filter(id=>rules.stats[id]&&(box.forms[id]??box.singles[id]??id)!==493&&id<90000);
 const mean=list=>list.reduce((a,b)=>a+b,0)/list.length,round=(x,n=1)=>+x.toFixed(n);
 const best=id=>{const {atk,spa}=rules.stats[id].base;return atk>=spa?'atk':'spa'},other=s=>s==='atk'?'spa':'atk';
-const FLAVOR={atk:'辣',spa:'涩'},TASTE={辣:'atk',涩:'spa',酸:'def',甜:'spe',苦:'spd'};
+const FLAVOR={atk:'辣',spa:'涩'};
 // R0은 맛과 이로치 없이, R5는 모두 이로치(도감 보너스 +20%)에 공격이나 특수공격 맛 최대로 본다.
 const member=(m,rank)=>rank?{id:m.id,level:100,rank,shiny:true,shinyBonus:20,taste:m.taste,tastePct:20,penalty:other(m.taste),penaltyPct:20}:{id:m.id,level:100,rank:0,shiny:false,taste:'',tastePct:20,penalty:'spa',penaltyPct:20};
 
-// 원정 시간. 걷는 시간은 게임의 층별 대기 시간이고, 전투 시간은 v0.6.247에서 잰 67개 파티의 시간에 맞췄다(오차 평균 4.5분).
-const WALK={1:45,25:40,50:35,75:30,100:25,150:10};
+// 원정 시간. 땅 파는 시간은 게임의 층별 대기 시간이고, 전투 시간은 v0.6.247에서 잰 67개 파티의 시간에 맞췄다(오차 평균 4.5분).
 const value=lootModel();
 function report(theme,from,team,runs,seed=SEED,memo){
   const counts={};let turns=0,n=0;
@@ -34,7 +32,8 @@ function report(theme,from,team,runs,seed=SEED,memo){
   }
   const rows=Object.entries(counts).map(([f,k])=>[+f,k]).sort((a,b)=>a[0]-b[0]),avg=rows.reduce((s,[f,k])=>s+f*k,0)/runs;
   const {shards,geodeEq,eq}=value(from,{counts,n:runs});
-  const minutes=4.5+(avg-from+1)*(WALK[from]+2.33)/60+.095*turns/runs;
+  const dig=rows.reduce((s,[f,k])=>s+digMs(from,f)*k,0)/runs/1000;
+  const minutes=4.5+((avg-from+1)*2.33+dig)/60+.095*turns/runs;
   return {avg,eq,shards,geodeEq,minutes,turns:turns/runs,rows,max:rows.at(-1)[0],
     se:Math.sqrt(rows.reduce((s,[f,k])=>s+(f-avg)**2*k,0)/runs/runs)};
 }
@@ -136,7 +135,9 @@ async function pooled(jobs,onDone){
 }
 const file=f=>new URL('../data/'+f+'.json',import.meta.url),read=async f=>JSON.parse(await readFile(file(f),'utf8')),save=(f,d)=>writeFile(file(f),JSON.stringify(d)+'\n');
 
-// 하루 열 번 보낼 겹치지 않는 열 팀. 일일 원정의 열 팀에서 쓸 수 없는 포켓몬을 바꾸고, 한 마리씩 바꾸거나 팀끼리 맞바꿔 수익을 올린다.
+// 동굴마다 한 팀씩, 서로 겹치지 않는 열두 팀. 다음에 나올 동굴은 알 수 없으므로 하루 수익은 열두 팀 평균의 열 배로 본다.
+// 동굴별 최고 파티에서 겹치는 포켓몬을 바꾸고, 한 마리씩 바꾸거나 팀끼리 맞바꿔 수익을 올린다.
+const TRIPS=10;
 function plan({variant,starts,order}){
   return starts.map(start=>improve(variant,start,order)).sort((a,b)=>earned(b)-earned(a))[0];
 }
@@ -147,7 +148,7 @@ function improve(variant,start,order){
     if(++calls%50===0&&[...memo.values()].reduce((n,x)=>n+x.size,0)>MEMO_LIMIT/2)memo.clear();
     const k=theme+runs+key(team);if(!cache.has(k))cache.set(k,report(theme,DEEP,team.map(m=>member(m,5)),runs,SEED,memo).eq);return cache.get(k);
   };
-  const form=id=>({id,taste:best(id)}),rows=start.map(t=>({theme:t.theme,team:t.ids.filter(ok).map(form)})),used=()=>new Set(rows.flatMap(r=>r.team.map(m=>m.id)));
+  const form=id=>({id,taste:best(id)}),taken=new Set(),rows=start.map(t=>({theme:t.theme,team:t.ids.filter(id=>ok(id)&&!taken.has(id)&&taken.add(id)).map(form)})),used=()=>new Set(rows.flatMap(r=>r.team.map(m=>m.id)));
   const free=theme=>{const u=used(),list=order[theme].filter(id=>ok(id)&&!u.has(id));return [...list.filter(id=>!mega(id)).slice(0,22),...list.filter(mega).slice(0,8)].map(form)};
   for(const r of rows)while(r.team.length<SIZE)r.team.push(free(r.theme).find(m=>legal([...r.team,m])));
   for(let moved=true,round=0;moved&&round<6;round++){
@@ -166,22 +167,17 @@ function improve(variant,start,order){
       if(gain(8)>-300&&gain(30)>60&&gain(200)>30){a.team=x;b.team=y;moved=true}
     }
   }
-  return rows.map(({theme,team})=>{const r=report(theme,DEEP,team.map(m=>member(m,5)),1000);return {theme,ids:team.map(m=>m.id),eq:Math.round(r.eq),min:Math.round(r.minutes),floor:Math.round(r.avg)}});
+  return rows.map(({theme,team})=>{const r=report(theme,DEEP,team.map(m=>member(m,5)),1000);return {theme,ids:team.map(m=>m.id),flavors:team.map(m=>FLAVOR[m.taste]),hateFlavors:team.map(m=>FLAVOR[other(m.taste)]),eq:Math.round(r.eq),min:Math.round(r.minutes),floor:Math.round(r.avg)}});
 }
 function schedule(picked){
-  const slots=Array.from({length:4},(_,i)=>({slotNo:i+1,totalMin:0,totalShardEq:0,trips:[]}));
-  // 오래 걸리는 팀부터 가장 빨리 비는 자리에 넣는다. 같은 자리에서 같은 동굴을 되풀이하지 않는다.
-  for(const r of [...picked].sort((a,b)=>b.min-a.min)){
-    const byTime=[...slots].sort((a,b)=>a.totalMin-b.totalMin),s=byTime.find(s=>s.trips.length<3&&!s.trips.some(t=>t.themeKey===r.theme))??byTime[0];
-    s.totalMin+=r.min;s.totalShardEq+=r.eq;s.trips.push({themeKey:r.theme,ids:r.ids,fromFloor:DEEP,avgFloor:r.floor,shardEq:r.eq,durationMin:r.min});
-  }
-  const all=k=>picked.reduce((s,r)=>s+r[k],0);
-  return {feasible:true,tripCount:picked.length,totalShardEq:all('eq'),totalDurationMin:all('min'),maxSingleMin:Math.max(...picked.map(r=>r.min)),maxSlotMin:Math.max(...slots.map(s=>s.totalMin)),slots};
+  const day=k=>Math.round(picked.reduce((s,r)=>s+r[k],0)/picked.length*TRIPS);
+  return {tripCount:TRIPS,totalShardEq:day('eq'),totalDurationMin:day('min'),maxSingleMin:Math.max(...picked.map(r=>r.min)),
+    teams:targets.underground.themes.map(t=>picked.find(r=>r.theme===t.key)).map(r=>({themeKey:r.theme,ids:r.ids,flavors:r.flavors,hateFlavors:r.hateFlavors,fromFloor:DEEP,avgFloor:r.floor,shardEq:r.eq,durationMin:r.min}))};
 }
 
 async function teams(){
   const old=await read('underground-full'),found={};
-  const was=(t,rank,name)=>(t[(rank?'maxPush':'push')+name+'Teams']??[]).map(x=>x.ids).filter(x=>x.every(GROUPS[name]));
+  const was=(t,rank,name)=>(t?.[(rank?'maxPush':'push')+name+'Teams']??[]).map(x=>x.ids).filter(x=>x.every(GROUPS[name]));
   await pooled(targets.underground.themes.flatMap(({key:theme})=>[0,5].map(rank=>{const t=old.themes.find(x=>x.key===theme);return {kind:'cave',name:'cave-'+theme+'-r'+rank,theme,rank,before:Object.fromEntries(Object.keys(GROUPS).map(n=>[n,was(t,rank,n)]))}})),({theme,rank},result)=>{found[theme+rank]=result;console.log('동굴',theme,'R'+rank,Object.entries(result.teams).map(([k,v])=>k+' '+v[0].map(m=>m.id).join()).join(' | '))});
   // 화면에 쓰는 파티와, 장기 계획에 쓸 후보 파티를 1,000번씩 싸워 본다.
   const jobs=new Map(),add=(theme,rank,team)=>{const name=['team',theme,rank,key(team)].join('-');jobs.set(name,{kind:'measure',name,theme,rank,team});return name};
@@ -196,7 +192,7 @@ async function teams(){
   // 조건이 더 좁은 구성에서 찾은 파티가 더 깊이 갔으면 넓은 구성에도 그 파티를 쓴다.
   const lists=(theme,rank,name)=>Object.keys(GROUPS).flatMap(k=>shown[theme+rank+k]).filter(n=>jobs.get(n).team.every(m=>GROUPS[name](m.id)));
   const themes=targets.underground.themes.map(({key:theme,types})=>{
-    const t=old.themes.find(x=>x.key===theme),row={key:theme,types,zh:t.zh,shortZh:t.shortZh};
+    const t=old.themes.find(x=>x.key===theme)??{},row={key:theme,types};
     const solo=[0,5].map(r=>new Map(found[theme+r].solo)),pool=(ok,n)=>[...solo[1]].filter(([id])=>ok(id)).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,n)
       .map(([id,d])=>({id,types:rules.stats[id].types,flavorZh:FLAVOR[best(id)],hateZh:FLAVOR[other(best(id))],isLegend:legend(id),isMega:mega(id),soloR0:Math.round(solo[0].get(id)),soloR5:Math.round(d)}));
     Object.assign(row,{legPool:pool(legend,12),legPoolNoLegMega:pool(id=>legend(id)&&!mega(id),12),nonLegPool:pool(id=>!legend(id),24)});
@@ -210,79 +206,20 @@ async function teams(){
       .filter(x=>!x.some(legend)&&!seen.has(x.join())&&seen.add(x.join())).slice(0,40).map(x=>({ids:x,isLegends:x.map(legend),isMegas:x.map(mega),legendCount:0}));
     return row;
   });
-  const base=await read('underground-daily-batches-0.6.232'),start=base.profiles.allRobust.teams.map(t=>({theme:t.key,ids:t.ids})),pushSchedules={},label=name=>name[0].toLowerCase()+name.slice(1);
-  const before=name=>old.pushSchedules[label(name)].slots.flatMap(s=>s.trips).map(t=>({theme:t.themeKey,ids:t.ids}));
+  const pushSchedules={},label=name=>name[0].toLowerCase()+name.slice(1);
+  const before=name=>targets.underground.themes.map(({key:theme})=>({theme,ids:sorted(lists(theme,5,name))[0].team.map(m=>m.id)}));
   const order=Object.fromEntries(targets.underground.themes.map(({key:theme})=>[theme,[...found[theme+5].solo].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(x=>x[0])])),plans=new Map();
-  await pooled(Object.keys(GROUPS).map(variant=>({kind:'plan',name:'plan-'+variant,variant,starts:[start,before(variant)],order})),({variant},rows)=>plans.set(variant,rows));
+  await pooled(Object.keys(GROUPS).map(variant=>({kind:'plan',name:'day-'+variant,variant,starts:[before(variant),before(variant).reverse()],order})),({variant},rows)=>plans.set(variant,rows));
   // 조건이 더 좁은 계획이 더 벌면 넓은 계획에도 그 열 팀을 쓴다.
   for(const name of Object.keys(GROUPS)){
-    const rows=[...plans.values()].filter(rows=>rows.every(r=>r.ids.every(GROUPS[name]))).sort((a,b)=>earned(b)-earned(a))[0],was=old.pushSchedules[label(name)];
-    pushSchedules[label(name)]=schedule(rows);console.log('계획',name,was.totalShardEq,'→',earned(rows),rows.map(r=>r.theme+' '+r.ids.join()).join(' | '));
+    const rows=[...plans.values()].filter(rows=>rows.every(r=>r.ids.every(GROUPS[name]))).sort((a,b)=>earned(b)-earned(a))[0];
+    pushSchedules[label(name)]=schedule(rows);console.log('계획',name,pushSchedules[label(name)].totalShardEq,rows.map(r=>r.theme+' '+r.ids.join()).join(' | '));
   }
-  for(const t of themes)for(const n of ['NonLegend','WithLegend']){const o=old.themes.find(x=>x.key===t.key);console.log(t.key,n,'R0',o['push'+n+'Teams'][0]?.r0.avgFloor,'→',t['push'+n+'Teams'][0].r0.avgFloor,'R5',o['maxPush'+n+'Teams'][0]?.avgFloor,'→',t['maxPush'+n+'Teams'][0].avgFloor,t['maxPush'+n+'Teams'][0].ids.join())}
+  for(const t of themes)for(const n of ['NonLegend','WithLegend']){const o=old.themes.find(x=>x.key===t.key);if(!o)continue;console.log(t.key,n,'R0',o['push'+n+'Teams'][0]?.r0.avgFloor,'→',t['push'+n+'Teams'][0].r0.avgFloor,'R5',o['maxPush'+n+'Teams'][0]?.avgFloor,'→',t['maxPush'+n+'Teams'][0].avgFloor,t['maxPush'+n+'Teams'][0].ids.join())}
   await save('underground-full',{generatedAt:new Date().toISOString(),gameVersion:targets.version,build:targets.build,method:{runs:1000,shinyBonus:20,script:'scripts/update-underground-teams.mjs'},stamina:old.stamina,pushSchedules,themes});
 }
 
-/* 일일 원정: 열 팀과 출발 순서는 정해 둔 그대로 두고, 층수와 수익, 시간을 다시 잰다. */
-const CHECK=100;
-function trio({theme,list,members,runs}){
-  return list.map(codes=>{
-    const team=codes.map(code=>{const {flavor,hate}=members[code],shiny=code>0;return {id:Math.abs(code),level:100,rank:5,shiny,shinyBonus:shiny?20:0,taste:TASTE[flavor],tastePct:20,penalty:TASTE[hate],penaltyPct:20}});
-    const {avg,eq,minutes,turns,rows}=report(theme,DEEP,team,runs);
-    // 층마다 걸린 시간은 그 파티의 평균 전투 시간에서 어림한다.
-    const time=f=>4.5+(f-DEEP+1)*((WALK[DEEP]+2.33)/60+.095*turns/Math.max(1,avg-DEEP+1));
-    return {floor:round(avg,2),eq:round(eq,2),min:round(minutes,2),...(runs>CHECK?{times:rows.map(([f,k])=>[round(time(f),2),k])}:{})};
-  });
-}
-// 함께 보낸 팀 가운데 가장 늦은 팀을 기다린다. 수령 5분과 출발 1분을 더한다.
-function wallMinutes(waves,times){
-  let seed=SEED;const next=()=>(seed=seed*48271%2147483647)/2147483647;
-  const draw=rows=>{let left=next()*rows.reduce((s,[,k])=>s+k,0);for(const [t,k] of rows)if((left-=k)<0)return t;return rows.at(-1)[0]};
-  const all=Array.from({length:2000},()=>waves.reduce((s,wave)=>s+6+Math.max(...wave.map(id=>draw(times[id]))),0));
-  return {holdoutWallMin:round(mean(all),2),observedMaxWallMin:round(Math.max(...all),2)};
-}
-async function daily(){
-  const [base,review,alt,options,reserves]=await Promise.all(['underground-daily-batches-0.6.232','underground-review','underground-daily-alternatives','underground-party-options','underground-reserves'].map(read));
-  // 시간 절약 계획에만 나오는 포켓몬도 맛 취향을 적어 둔다.
-  const members={...options.members};
-  for(const p of Object.values(base.profiles))for(const t of p.teams)t.ids.forEach((id,i)=>{members[id]??={unit:t.bodyIds[i],pool:'1A',flavor:FLAVOR[best(id)],hate:FLAVOR[other(best(id))],mega:mega(id),legend:legend(id),single:0}});
-  const need=new Map(),got=new Map(),name=(theme,runs,codes)=>[theme,runs,codes].join('/');
-  const add=(theme,runs,codes)=>need.set(name(theme,runs,codes),{theme,runs,codes});
-  const swap=(ids,pos,code)=>ids.map((x,i)=>i===pos?code:x);
-  for(const p of Object.values(base.profiles))for(const t of p.teams)add(t.key,1000,t.ids);
-  for(const [id,t] of Object.entries(alt.teams)){
-    add(t.cave,CHECK,t.ids);for(const c of t.choices)add(t.cave,CHECK,swap(t.ids,c.pos,c.code));
-    for(const k of Object.keys(options.extra[id]??{}))add(t.cave,CHECK,k.split(',').map(Number));
-  }
-  for(const t of reserves.teams)add(t.cave,1000,t.ids);
-  for(const s of reserves.slots)for(const c of s.choices)add(reserves.teams[s.team].cave,1000,swap(reserves.teams[s.team].ids,s.position,c.id));
-  for(const p of reserves.plans)p.ids.forEach((codes,i)=>add(reserves.teams[i].cave,1000,codes));
-  const groups=new Map();for(const x of need.values()){const k=x.theme+'-'+x.runs;groups.set(k,[...(groups.get(k)??[]),x.codes])}
-  const jobs=[];
-  for(const [k,list] of groups){const [theme,runs]=k.split('-'),step=+runs>CHECK?10:100;for(let i=0;i<list.length;i+=step){const part=list.slice(i,i+step);jobs.push({kind:'trio',name:'trio-'+k+'-'+i,theme,runs:+runs,list:part,members:Object.fromEntries(part.flat().map(c=>[c,members[c]]))})}}
-  await pooled(jobs,(job,rows)=>{job.list.forEach((codes,i)=>got.set(name(job.theme,job.runs,codes),rows[i]));console.log('측정',got.size+'/'+need.size)});
-  const at=(theme,runs,codes)=>got.get(name(theme,runs,codes)),metric=r=>({floor:r.floor,min:r.min,eq:r.eq});
-  const version={gameVersion:targets.version,build:targets.build},sum=(list,f)=>round(list.reduce((s,x)=>s+f(x),0),2);
-  const profiles=Object.fromEntries(Object.entries(base.profiles).map(([key,p])=>{
-    const rows=Object.fromEntries(p.teams.map(t=>[t.id,at(t.key,1000,t.ids)])),times=Object.fromEntries(Object.entries(rows).map(([id,r])=>[id,r.times]));
-    const routes=p.routes.map(r=>({missing:r.missing,...wallMinutes(r.waves,times)})),was=review.profiles[key].holdout;
-    const holdout={meanEq:sum(Object.values(rows),r=>r.eq),runs:1000,meanWallMin:round(mean(routes.map(r=>r.holdoutWallMin)),2),maxWallMin:Math.max(...routes.map(r=>r.observedMaxWallMin))};
-    console.log(key,'하루',was.meanEq,'→',holdout.meanEq,'시간',was.meanWallMin,'→',holdout.meanWallMin);
-    return [key,{teams:Object.fromEntries(p.teams.map(t=>{const r=rows[t.id];return [t.id,{ids:t.ids,key:t.key,meanFloor:round(r.floor),meanEq:r.eq,meanMin:r.min,maxMin:Math.max(...r.times.map(x=>x[0])),runs:1000}]})),routes,holdout}];
-  }));
-  await save('underground-review',{...version,sourceBuild:review.sourceBuild,rosterHash:review.rosterHash,method:{runs:1000,script:'scripts/update-underground-teams.mjs'},profiles});
-  await save('underground-daily-alternatives',{...version,rosterHash:alt.rosterHash,runs:CHECK,members:alt.members,teams:Object.fromEntries(Object.entries(alt.teams).map(([id,t])=>[id,{cave:t.cave,ids:t.ids,...metric(at(t.cave,CHECK,t.ids)),choices:t.choices.map(c=>({pos:c.pos,code:c.code,...metric(at(t.cave,CHECK,swap(t.ids,c.pos,c.code)))}))}]))});
-  await save('underground-party-options',{...options,...version,runs:CHECK,members,extra:Object.fromEntries(Object.entries(options.extra).map(([id,rows])=>[id,Object.fromEntries(Object.keys(rows).map(k=>[k,metric(at(alt.teams[id].cave,CHECK,k.split(',').map(Number)))]))]))});
-  const eq=(i,codes)=>at(reserves.teams[i].cave,1000,codes).eq,total=sum(reserves.teams.map((t,i)=>eq(i,t.ids)),x=>x);
-  await save('underground-reserves',{...version,rosterHash:reserves.rosterHash,runs:1000,counts:reserves.counts,pools:reserves.pools,
-    teams:reserves.teams.map((t,i)=>({...t,eq:eq(i,t.ids)})),
-    slots:reserves.slots.map(s=>({...s,choices:s.choices.map(c=>{const e=eq(s.team,swap(reserves.teams[s.team].ids,s.position,c.id));return {id:c.id,eq:e,delta:round(e-eq(s.team,reserves.teams[s.team].ids),2)}}).sort((a,b)=>b.eq-a.eq)})),
-    plans:reserves.plans.map(p=>{const e=sum(p.ids.map((codes,i)=>eq(i,codes)),x=>x);console.log('대체',p.tag,p.eq,'→',e);return {tag:p.tag,ids:p.ids,normal:p.normal,shiny:p.shiny,eq:e,delta:round(e-total,2)}}),eq:total});
-}
-
-if(!isMainThread)parentPort.on('message',job=>parentPort.postMessage({job,result:{cave,measure,plan,trio}[job.kind](job)}));
+if(!isMainThread)parentPort.on('message',job=>parentPort.postMessage({job,result:{cave,measure,plan}[job.kind](job)}));
 else{
-  const run={teams,daily}[process.argv[2]];
-  if(!run)throw Error('teams 또는 daily를 붙여 실행하세요');
-  await run();
+  await teams();
 }

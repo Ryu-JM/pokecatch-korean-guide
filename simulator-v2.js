@@ -1,6 +1,7 @@
 // UI adapter for all 18 native battle-engine modes.
 import {calcTime,lastCalc,saveCalc} from "./calc-store.mjs";
 import {track} from "./progress.mjs";
+import {caveLabel} from "./cave-names.mjs";
 import {available,defaultMember,tastePenalty,modeLimit,challengeStage} from "./engine/utils/winModes.mjs";
 import {parseBox} from "./engine/utils/box.mjs";
 import {BONUS_MAX as MAX_BONUS,shinyBonusOf} from "./engine/utils/shinyBonus.mjs";
@@ -14,7 +15,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>(
 const ko=formNames(dex.list,forms.forms),byId=new Map(dex.list.map(p=>[p.id,p.num]));
 const mons=Object.keys(index).map(Number).map(id=>({id,num:byId.get(id)??id,name:ko.get(id)||index[id].nameEn||("No."+id),en:index[id].nameEn||""})).sort((a,b)=>a.num-b.num||a.id-b.id);
 const defaults=[248,94,212,47,442,130,409,483,486,64601];
-function label(row,mode){const regions={kanto:'관동',johto:'성도',hoenn:'호연',sinnoh:'신오',unova:'하나',kalos:'칼로스'};if(mode==='candy')return typeKo[row.id]||row.id;if(mode==='underground')return (row.types||[]).map(x=>typeKo[x]||x).join(' · ')+' 테마';if(mode==='worldboss')return '아르세우스';if(mode==='worldCatch')return '아르세우스 월드 포획';if(mode==='tower')return '일반 배틀타워';if(mode==='league')return (regions[row.id]||row.id)+' 리그';if(mode==='gym')return '체육관 #'+row.id;if(mode==='chapter')return window.pkChapter(row.id);if(mode==='event')return '이벤트 전투 #'+row.id;if(mode==='bloc'||mode==='raid'||mode==='duel')return ko.get(Number(row.id))||index[row.id]?.nameEn||('No.'+row.id);return ko.get(Number(row.id))||index[row.id]?.nameEn||row.nameKo||row.name||('No.'+row.id)}
+function label(row,mode){const regions={kanto:'관동',johto:'성도',hoenn:'호연',sinnoh:'신오',unova:'하나',kalos:'칼로스'};if(mode==='candy')return typeKo[row.id]||row.id;if(mode==='underground')return caveLabel(row.id);if(mode==='worldboss')return '아르세우스';if(mode==='worldCatch')return '아르세우스 월드 포획';if(mode==='tower')return '일반 배틀타워';if(mode==='league')return (regions[row.id]||row.id)+' 리그';if(mode==='gym')return '체육관 #'+row.id;if(mode==='chapter')return window.pkChapter(row.id);if(mode==='event')return '이벤트 전투 #'+row.id;if(mode==='bloc'||mode==='raid'||mode==='duel')return ko.get(Number(row.id))||index[row.id]?.nameEn||('No.'+row.id);return ko.get(Number(row.id))||index[row.id]?.nameEn||row.nameKo||row.name||('No.'+row.id)}
 // 보스는 어느 전투 유형에서 골라도 일반, 엘리트 1~5, 이로치 난이도를 고를 수 있다. 값은 challengeStage의 단계(6은 이로치)와 같다.
 const BOSS_MODES=["elite","zone","roam","mega","chroma"],SHINY_STAGE=6,stageName=n=>n===0?"일반":n===SHINY_STAGE?"이로치":"엘리트 "+n+" (R"+n+")";
 function stageOptions(fallback){

@@ -1,4 +1,5 @@
 import {available,defaultMember,tastePenalty,modeLimit} from "../engine/utils/winModes.mjs";
+import {caveLabel} from "../cave-names.mjs";
 import index from "../engine/data/pokemon-index.json" with {type:"json"};
 import dex from "../data/pokedex.json" with {type:"json"};
 import forms from "../data/pokemon-forms.json" with {type:"json"};
@@ -9,14 +10,13 @@ const ko=formNames(dex.list,forms.forms);
 const byId=new Map(dex.list.map(p=>[p.id,p.num]));
 const mons=Object.keys(index).map(Number).map(id=>({id,name:ko.get(id)||index[id].nameEn||("No."+id),en:index[id].nameEn||""}))
  .sort((a,b)=>(byId.get(a.id)??a.id)-(byId.get(b.id)??b.id)||a.id-b.id);
-const themeNames={flooded:"침수 동굴",volcanic:"화산 동굴",crystal:"수정 동굴",dark:"어둠 동굴",galleries:"갱도",ancient:"고대 동굴",lush:"수풀 동굴",industrial:"공업 동굴",frozen:"빙결 동굴",ossuary:"유골 동굴",hideout:"아지트",meteor:"운석 동굴"};
 const tasteNames={atk:"매운맛(공격)",spa:"신맛(특공)",def:"떫은맛(방어)",spd:"단맛(특방)",spe:"쓴맛(스피드)"};
 const teamTransferKey="pokecatch-guide:team-sim:v1";
 
 function opts(){
  const mode=$("#mode").value;
  const rows=available[mode]||[];
- $("#target").innerHTML=rows.map(x=>'<option value="'+x.id+'">'+(mode==="underground"?(themeNames[x.id]||x.id):(ko.get(x.id)||index[x.id]?.nameEn||("No."+x.id))+" · #"+x.id)+'</option>').join("");
+ $("#target").innerHTML=rows.map(x=>'<option value="'+x.id+'">'+(mode==="underground"?caveLabel(x.id):(ko.get(x.id)||index[x.id]?.nameEn||("No."+x.id))+" · #"+x.id)+'</option>').join("");
  const tier=$("#tier"),tierWrap=$("#tier-wrap"),floorWrap=$("#from-floor-wrap");
  $("#stage-label").textContent=mode==="underground"?"평균 도달 층":"평균 진행 단계";
  tierWrap.hidden=mode==="underground";

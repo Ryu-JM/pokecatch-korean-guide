@@ -1,16 +1,17 @@
 import {parseBox} from "./engine/utils/box.mjs";
 import targets from "./engine/data/win-targets.json" with {type:"json"};
 import {askCalc,lastCalc,saveCalc} from "./calc-store.mjs";
+import {caveNames,caveTypes} from "./cave-names.mjs";
 import {track} from "./progress.mjs";
 import {$,BOX_KEY,dex,dexLink,esc,readBox,tone} from "./site-common.mjs";
 
 const STATE_KEY="pokecatch-underground-v1";
-const CAVES={flooded:["침수 동굴","water"],volcanic:["화산 동굴","fire"],crystal:["수정 동굴","psychic"],dark:["어둠 동굴","dark"],ancient:["고대 동굴","fairy"],galleries:["갱도","normal"],lush:["수풀 동굴","grass"],industrial:["공업 동굴","steel"],frozen:["빙결 동굴","ice"],ossuary:["유골 동굴","ground"],hideout:["아지트","fighting"],meteor:["운석 동굴","dragon"]};
+const CAVE_TONE={flooded:"water",volcanic:"fire",crystal:"psychic",dark:"dark",ancient:"fairy",galleries:"normal",lush:"grass",industrial:"steel",frozen:"ice",ossuary:"ground",hideout:"fighting",meteor:"dragon"};
 // 재화. 주얼은 같은 등급 원석 하나를 하나로 센다. 가격은 조각으로 살 때 값이다.
 const amount=i=>plan=>plan.geodes[i];
 const GOALS={eq:["전체 (조각으로 환산)","조각",p=>p.eq],g2:["드문 주얼 (조각 340개)","드문 주얼",amount(2)],g1:["조금 드문 주얼 (조각 170개)","조금 드문 주얼",amount(1)],g0:["흔한 주얼 (조각 100개)","흔한 주얼",amount(0)],g3:["전설의 주얼 (조각 1,000개)","전설의 주얼",amount(3)],g4:["지존의 주얼 (조각 5,000개)","지존의 주얼",amount(4)],shards:["조각","조각",p=>p.shards]};
 const saved=(()=>{try{return JSON.parse(localStorage.getItem(STATE_KEY))||{}}catch{return {}}})();
-const state={caves:Array.isArray(saved.caves)?saved.caves.filter(k=>CAVES[k]):[],goal:GOALS[saved.goal]?saved.goal:"eq",by:["hour","day"].includes(saved.by)?saved.by:"mix",night:saved.night===true};
+const state={caves:Array.isArray(saved.caves)?saved.caves.filter(k=>caveNames[k]):[],goal:GOALS[saved.goal]?saved.goal:"eq",by:["hour","day"].includes(saved.by)?saved.by:"mix",night:saved.night===true};
 // 오늘 이미 보낸 팀. Box나 게임의 날짜(파리 시간)가 바뀌면 새로 시작한다.
 const SENT="under-sent",today=()=>[new Date().toLocaleDateString("en-CA",{timeZone:"Europe/Paris"}),box];
 const readSent=()=>{const last=lastCalc(SENT,today());return last?.fresh?last.value:[]};
@@ -42,7 +43,7 @@ function hero(id,title,text,label="",big=""){
   el.innerHTML="<h1>"+title+"</h1><p>"+text+"</p>"+window.pkBig(id,dex.name(id),false)+(big?'<div class="foot"><div class="rate"><span>'+label+"</span><strong>"+big+"</strong></div></div>":"");
 }
 function drawCaves(){
-  $("#caves").innerHTML=Object.entries(CAVES).map(([k,[name,type]])=>'<button type="button" class="cave" data-cave="'+k+'" aria-pressed="'+state.caves.includes(k)+'" style="--c:'+window.pkTone([type])+'">'+name+"</button>").join("");
+  $("#caves").innerHTML=Object.entries(caveNames).map(([k,name])=>'<button type="button" class="cave" data-cave="'+k+'" aria-pressed="'+state.caves.includes(k)+'" style="--c:'+window.pkTone([CAVE_TONE[k]])+'"><b>'+name+"</b><small>"+caveTypes[k]+"</small></button>").join("");
   $("#cave-count").textContent=state.caves.length+"/"+slots;
   $("#sent").innerHTML=sent.length?"<span>오늘 "+sent.length+"번 보냈어요. "+(left()?left()+"번 남았고, 보낸 포켓몬은 빼고 짜요.":"")+'</span><button type="button" class="btn">처음부터 다시</button>':"";
 }
@@ -59,7 +60,7 @@ function draw(){
   }).join("")+"</div></section>";
   const later=plan.count-now.length;
   const member=k=>{const m=mons[Number(k.split(":")[1])];return '<a class="slot" href="'+dexLink(m.id)+'">'+window.pkImage(m.id,dex.name(m.id),84,m.shiny)+"<b>"+esc(dex.name(m.id))+"</b><small>Lv."+m.level+" · 랭크 "+m.rank+"</small></a>"};
-  const order='<section><h2>지금 보낼 팀</h2><p class="muted">'+shown.start+'층에서 시작해요. 같은 포켓몬은 하루에 한 번만 써요.</p><div class="trips">'+now.map(t=>'<article class="trip" style="--c:'+window.pkTone([CAVES[t.theme][1]])+'"><h4>'+CAVES[t.theme][0]+"</h4><p>약 "+Math.round(t.meanFloor)+"층까지 · "+span(t.minutes)+'</p><div class="party three">'+t.order.map(member).join("")+"</div></article>").join("")+'</div><div class="send">'+(current?'<button type="button" class="btn main" data-send>이 팀들을 보냈어요</button>':"")+'<p class="muted">'+(!current?"Box나 조건이 바뀐 뒤라 다시 계산해야 보낸 팀을 적어 둘 수 있어요.":later?"팀이 돌아오면 그 자리에 새 동굴이 무작위로 나와요. 보낸 뒤 버튼을 누르면 새로 보이는 동굴로 남은 "+(left()-now.length)+"번을 이어서 짤 수 있어요.":"오늘 보낼 마지막 팀이에요.")+"</p></div></section>";
+  const order='<section><h2>지금 보낼 팀</h2><p class="muted">'+shown.start+'층에서 시작해요. 같은 포켓몬은 하루에 한 번만 써요.</p><div class="trips">'+now.map(t=>'<article class="trip" style="--c:'+window.pkTone([CAVE_TONE[t.theme]])+'"><h4>'+caveNames[t.theme]+" <small>"+caveTypes[t.theme]+"</small></h4><p>약 "+Math.round(t.meanFloor)+"층까지 · "+span(t.minutes)+'</p><div class="party three">'+t.order.map(member).join("")+"</div></article>").join("")+'</div><div class="send">'+(current?'<button type="button" class="btn main" data-send>이 팀들을 보냈어요</button>':"")+'<p class="muted">'+(!current?"Box나 조건이 바뀐 뒤라 다시 계산해야 보낸 팀을 적어 둘 수 있어요.":later?"팀이 돌아오면 그 자리에 새 동굴이 무작위로 나와요. 보낸 뒤 버튼을 누르면 새로 보이는 동굴로 남은 "+(left()-now.length)+"번을 이어서 짤 수 있어요.":"오늘 보낼 마지막 팀이에요.")+"</p></div></section>";
   $("#plan").innerHTML=shallow+(plan.count<left()?'<p class="notice">보낼 수 있는 포켓몬이 모자라 남은 '+left()+"번 중 "+plan.count+"번만 짰어요.</p>":"")+table+order+'<p class="source">게임 v'+targets.version+" 규칙과 보상 확률로 내 Box의 팀을 싸워 보게 한 결과예요. 하루 전체는 다음에 나올 동굴을 아무 동굴이나 넣어 어림한 값이에요. 걸리는 시간도 어림값이고, 주얼은 같은 등급 원석 하나를 하나로 셌어요. 게임에서 직접 재 본 값은 아니에요.</p>";
 }
 function stop(){for(const w of workers)w.terminate();workers=[];busy=false}
