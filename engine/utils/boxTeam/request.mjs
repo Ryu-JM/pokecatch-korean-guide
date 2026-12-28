@@ -32,7 +32,7 @@ function targetIssue(mode,t,ug,simulation){
       const fits=Number.isInteger(slots)&&slots>0&&slots<=4&&maxTrips===(ug?.maxTrips??tripLimit(slots))&&
         (!ug||slots===ug.slots)&&Array.isArray(starts)&&starts.length&&
         starts.every(f=>(ug?.starts??data.underground.starts).includes(f))&&
-        Array.isArray(themes)&&themes.length>0&&themes.length<=maxTrips&&
+        Array.isArray(themes)&&themes.length>0&&themes.length<=available.underground.length&&
         themes.every(id=>available.underground.some(row=>row.id===id));
       return fits?null:'INVALID_TARGET';
     }

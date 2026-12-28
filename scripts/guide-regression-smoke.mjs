@@ -272,7 +272,7 @@ try {
   });
   await page.goto(base+"underground.html?regression=1",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelector("#cave-count")?.innerText.trim()==="0/4",{},{timeout:30000});
-  assert.equal(await page.locator("[data-cave]").count(),6,"all six cave themes should be selectable");
+  assert.equal(await page.locator("[data-cave]").count(),12,"all twelve cave themes should be selectable");
   for(const key of ["flooded","crystal","dark"])await page.locator('[data-cave="'+key+'"]').click();
   assert.equal((await page.locator("#cave-count").innerText()).trim(),"3/4","cave selector should follow the unlocked slots");
   assert.deepEqual(errors,[],"uncaught errors in underground planner: "+JSON.stringify(errors));

@@ -46,30 +46,3 @@ export function bestRoster(rows,count,caps,budget,accept){
   search(choices,count,0);
   return {best,expanded,pruned,limited:expanded>=budget};
 }
-
-// One representative per cave and set of individuals during shortlisting.
-// Keep the winning row intact, including its actual order and starting floor.
-export function shortlistRosters(rows,profiles,count,budget,diversify){
-  const unique=new Map();
-  for(const row of rows){
-    const key=JSON.stringify([row.theme,[...row.order].sort()]);
-    const old=unique.get(key);
-    if(!old||row.eq>old.eq||row.eq===old.eq&&row.minutes<old.minutes)unique.set(key,row);
-  }
-  const pool=[...unique.values()],finalists=new Set();
-  let expanded=0,pruned=0,limited=false;
-  function pick(caps,allowed){
-    const found=bestRoster(pool,count,caps,budget,team=>allowed(team)&&team.slice());
-    for(const row of found.best??[])finalists.add(row);
-    expanded+=found.expanded;pruned+=found.pruned;limited||=found.limited;
-  }
-  pick(profiles.caps,team=>profiles.visits(team));
-  pick(profiles.quickCaps,team=>profiles.visits(team)===profiles.minimum);
-  if(diversify){
-    // Retain substitutes from a balanced packing even when that particular
-    // packing cannot be dispatched as-is. Only verified rows get scheduled.
-    const cap=Math.ceil(count/profiles.slots);
-    pick(Object.fromEntries(Object.keys(profiles.caps).map(k=>[k,Math.min(cap,profiles.caps[k])])),()=>true);
-  }
-  return {finalists:[...finalists],expanded,pruned,limited};
-}

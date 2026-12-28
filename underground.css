@@ -4,6 +4,11 @@
 .caves{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .cave{min-height:56px;padding:0 10px;border:3px solid transparent;border-radius:16px;background:var(--gray);font-weight:800;cursor:pointer;color:var(--soft)}
 .cave[aria-pressed=true]{background:var(--c);border-color:var(--ink);color:var(--ink)}
+.cave-field>.sent{align-items:center;margin:12px 0 0}
+.sent .btn{flex:none;min-height:44px;padding:0 16px}
+.sent:empty{display:none!important}
+.send{margin-top:18px}
+.send .muted{margin-top:10px}
 .under .hero{min-height:440px}
 .under .setup{justify-content:flex-end}
 .under #plan>*{margin-top:44px}
@@ -22,8 +27,6 @@
 .floor-table b{font-size:19px}
 .floor-table em{font-style:normal;font-size:13px;background:var(--ink);color:#fff;border-radius:99px;padding:4px 9px;margin-left:6px;vertical-align:2px}
 .floor-table i{position:absolute;left:16px;bottom:5px;height:4px;max-width:calc(100% - 32px);border-radius:4px;background:#ffb800}
-.wave{margin-top:28px}
-.wave h3 small{color:var(--soft);font-weight:700;margin-left:6px}
 .trips{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
 .trip{border-radius:22px;padding:18px;background:var(--c)}
 .trip h4{font-size:19px}

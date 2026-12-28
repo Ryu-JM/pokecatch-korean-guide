@@ -1,14 +1,14 @@
-// Native 0.6.342 (weights unchanged since 0.6.292). Expected drops conditional on a fully cleared floor.
+// Expected drops conditional on a fully cleared floor. lootVersion is the last game build whose weights were compared by scripts/update-win-data.mjs.
 // Weights stay in draw order for the offline event parity harness.
 import targets from '../data/win-targets.json' with {type:'json'};
 
-export const lootVersion='89eb0ac82c';
+export const lootVersion='4683d5b759';
 export const bands=[1,25,50,75,100,150,200];
 export const shardUnits=[1,1,1,1,2,2,2],guardUnits=[1,1,1,1,2,3,3];
 export const prices=[108.1388,181.388,359.8,1000,5000];
 const bonus={1:1,25:1,50:1.05,75:1.1,100:1.15,150:1.3};
-const wall={1:45000,25:40000,50:35000,75:30000,100:25000,150:10000};
-const weights={
+const {wall}=targets.underground;
+export const weights={
   money:[800,765,730,709.5,653,617,617],
   shards:[20,20,20,20,20,20,20],
   rare:[2,2,6,6,12,12,12],
@@ -43,8 +43,11 @@ export function poolFor(i,guard,profile){
   }
   return pool;
 }
-export function stepCost(start,alive){
-  return .83+wall[start]*[1.8,1.8,1.2,1][alive]/2800;
+// Digging time of one floor. Deep floors share one short time whatever the start.
+export const wallMs=(start,floor)=>floor>=wall.deep.FROM?wall.deep.MS:wall.from[start];
+export function digMs(start,end){
+  const deep=Math.max(0,end-Math.max(start,wall.deep.FROM)+1);
+  return Math.max(0,end-start+1-deep)*wall.from[start]+deep*wall.deep.MS;
 }
 export const durationMs=(steps,extra)=>(Math.round(steps+extra)+1)*2800;
 
@@ -88,5 +91,5 @@ export function estimateMinutes(start,end){
   // 36 paired scenarios: allow more battle steps deeper down, a terminal
   // encounter even at zero clears, and a small allowance for injured parties.
   const steps=21+count*(2.4+(start+end)/66);
-  return durationMs(steps,count*stepCost(start,3)*1.015)/60000;
+  return durationMs(steps,(count*.83+digMs(start,end)/2800)*1.015)/60000;
 }

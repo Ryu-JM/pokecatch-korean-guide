@@ -36,6 +36,7 @@ const hash = value => [...String(value)].reduce((n, c) => (n * 31 + c.charCodeAt
 
 for (const target of targets.underground.themes) {
   const old = legacy.themes.find(row => row.key === target.key);
+  if (!old) continue; // 추천 파티를 아직 계산하지 않은 동굴
   const candidateMap = new Map();
   for (const source of candidateKeys) {
     for (const team of old?.[source] ?? []) {

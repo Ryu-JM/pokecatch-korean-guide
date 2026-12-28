@@ -25,7 +25,7 @@ function rate(m){
       return attack*Math.sqrt(a.max*(s.def+s.spd)/(1+factor(t,a.types)))*(1+s.spe/600);
     }));
   }
-  return {m,scores,mean:sum(Object.values(scores))/6};
+  return {m,scores,mean:sum(Object.values(scores))/available.underground.length};
 }
 function fill(sorted,taken,first){
   const party=first?[first]:[];

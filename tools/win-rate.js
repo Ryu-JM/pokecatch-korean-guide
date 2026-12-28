@@ -9,7 +9,7 @@ const ko=formNames(dex.list,forms.forms);
 const byId=new Map(dex.list.map(p=>[p.id,p.num]));
 const mons=Object.keys(index).map(Number).map(id=>({id,name:ko.get(id)||index[id].nameEn||("No."+id),en:index[id].nameEn||""}))
  .sort((a,b)=>(byId.get(a.id)??a.id)-(byId.get(b.id)??b.id)||a.id-b.id);
-const themeNames={flooded:"침수 동굴",volcanic:"화산 동굴",crystal:"수정 동굴",dark:"어둠 동굴",galleries:"회랑 동굴",ancient:"고대 동굴"};
+const themeNames={flooded:"침수 동굴",volcanic:"화산 동굴",crystal:"수정 동굴",dark:"어둠 동굴",galleries:"갱도",ancient:"고대 동굴",lush:"수풀 동굴",industrial:"공업 동굴",frozen:"빙결 동굴",ossuary:"유골 동굴",hideout:"아지트",meteor:"운석 동굴"};
 const tasteNames={atk:"매운맛(공격)",spa:"신맛(특공)",def:"떫은맛(방어)",spd:"단맛(특방)",spe:"쓴맛(스피드)"};
 const teamTransferKey="pokecatch-guide:team-sim:v1";
 

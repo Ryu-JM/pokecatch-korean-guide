@@ -31,6 +31,16 @@ function extract(){
     if(C.MOVE_BLACKLIST.includes(key))r.blacklisted=true;
     return [key,r];
   };
+  // 지하통로: 모든 지역을 끝냈을 때 나오는 포켓몬으로 본다. 게임의 pools()와 같은 조건이다.
+  const underground=({THEMES,LOOT,WALL_MS,WALL_FROM,WALL_DEEP,START_BONUS,LOOT_MULT,...rule})=>{
+    const regions=T.STORY.REGIONS.filter(r=>r.dex&&!r.follows),last=Math.max(151,...regions.map(r=>r.dex[1])),[from,to]=regions.find(r=>r.key==='sinnoh').dex;
+    const grown=(a,b,types)=>T.POKEDEX.filter(p=>p.id>=a&&p.id<=b&&!p.legendary&&!p.mythical&&!p.baby&&!p.unique&&p.types.some(t=>types.includes(t))&&!(T.EVOLUTIONS[p.id]||[]).some(e=>e.to<=b&&G.DEX[e.to])).map(p=>p.id);
+    const total=id=>Object.values(G.DEX[id].stats).reduce((a,b)=>a+b,0);
+    return {rule:{size:rule.TEAM,starts:[1,...rule.START_FLOORS],extra:rule.EXTRA_FIGHTS,start:rule.LV0,step:rule.STEP,guard:rule.GUARD_EVERY,guardMult:rule.GUARD_MULT,cap:rule.FLOORS,camp:rule.CAMP,ranks:rule.FOE_RANKS,
+      wall:{from:{1:WALL_MS,...WALL_FROM},deep:WALL_DEEP}},
+      themes:THEMES.map(({key,types})=>({key,types,wild:grown(1,last,types),guard:grown(from,to,types).sort((a,b)=>total(b)-total(a)).slice(0,rule.GUARD_POOL)})),
+      loot:{bands:LOOT.BANDS,shards:LOOT.SHARDS,guardShards:LOOT.GUARD_SHARDS,mult:LOOT_MULT,bonus:START_BONUS,items:LOOT.ITEMS.map(({id,w})=>[id,w])}};
+  };
   return JSON.stringify({
     version:C.VERSION,
     stats:Object.fromEntries(T.POKEDEX.map(p=>[p.id,{base:p.stats,types:p.types,learn:p.learnAll.map(([level,key])=>[level,key])}])),
@@ -39,13 +49,13 @@ function extract(){
     chart:T.TYPE_CHART,weather:Object.fromEntries(Object.entries(C.WEATHER.TYPES).map(([k,w])=>[k,w.damage||{}])),
     zones:Z.ZONES.map(knobs),megaZones:Z.MEGA_ZONES.map(knobs),
     chapterRaids:T.MegaChapters.RAIDS.map(r=>({id:r.mega,hp:r.hp,power:r.power,chapter:T.MegaChapters.chapterOf(r.key)+1})),
-    boss:C.RAID.BOSS
+    boss:C.RAID.BOSS,underground:underground(C.UNDERGROUND)
   });
 }
 
 async function load(js){
   // 번들의 모듈 표를 밖에서 볼 수 있게 한다.
-  const open=js.replace(/([\w$]+)=\{get ART_STILL/,'$1=window.__T={get ART_STILL');
+  const open=js.replace(/([\w$]+)=\{(get ART_STILL|ART_STILL:void 0)/,'$1=window.__T={$2');
   if(open===js)throw Error('번들 구조가 바뀌어 모듈 표를 찾지 못했어요');
   const browser=await chromium.launch();
   try{
@@ -104,6 +114,19 @@ for(const now of game.chapterRaids){
 }
 set(targets.raid,'boss',game.boss,'이로치 레이드');
 
+// 지하통로의 규칙과 동굴. 전리품 확률은 undergroundBoxLoot.mjs에 있어서 같은지만 확인하고, 같으면 확인한 빌드를 적는다.
+const {rule,themes,loot}=game.underground,LOOT_FILE='engine/utils/undergroundBoxLoot.mjs';
+for(const [key,value] of Object.entries(rule))set(targets.underground,key,value,'지하통로');
+for(const theme of themes){
+  const old=targets.underground.themes.find(t=>t.key===theme.key);
+  if(old)for(const key of ['types','wild','guard'])set(old,key,theme[key],'동굴 '+theme.key);
+  else{targets.underground.themes.push(theme);changes.push('새 동굴 '+theme.key+' '+theme.types.join('·'))}
+}
+for(const {key} of targets.underground.themes)if(!themes.some(t=>t.key===key))changes.push('게임에서 사라진 동굴: '+key);
+const site=await import(new URL(LOOT_FILE,root)),sameLoot=isDeepStrictEqual(tidy([loot.bands,loot.shards,loot.guardShards,...rule.starts.map(f=>loot.mult*(loot.bonus[f]??1)),...loot.items.map(([,w])=>w)]),
+  tidy([site.bands,site.shardUnits,site.guardUnits,...rule.starts.map(site.multiplier),...Object.values(site.weights)]));
+if(!sameLoot)changes.push('지하통로 전리품 확률이 달라요. '+LOOT_FILE+'을 직접 고치고 lootVersion을 '+build+'로 바꾸세요');
+
 // 도감의 능력치와 추천 기술: 위력이 높은 순, 같으면 자기 타입이 먼저다.
 const english=k=>k.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
 const names=new Map(dexes[1].list.flatMap(p=>p.topMoves.map(m=>[m.name.toLowerCase().replace(/[’'.]/g,'').replaceAll(' ','-'),m.name])));
@@ -135,5 +158,6 @@ if(write){
   };
   for(const [f,d] of [['win-rules',rules],['win-targets',targets],['win-reference',reference],['box-rules',box],['pokemon-index',index]])
     for(const dir of ['engine/data/','data/'])await save(dir+f+'.json',d);
+  if(sameLoot){const url=new URL(LOOT_FILE,root);await writeFile(url,(await readFile(url,'utf8')).replace(/lootVersion='\w+'/,`lootVersion='${build}'`))}
   await save('data/pokedex.json',dexes[0]);await save('data-v2/pokedex.json',dexes[1]);
 }
