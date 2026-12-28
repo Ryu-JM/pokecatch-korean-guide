@@ -144,10 +144,10 @@ try {
   assert.equal(await page.locator("#growth .rm-stage").count(),4,"growth content should be contained in collapsible roadmap panels");
   const growthStages=page.locator("#growth .rm-stage");
   await ensureOpen(growthStages.nth(0));
-  await page.waitForFunction(()=>document.querySelectorAll("#rm-cave option").length===6 && document.querySelectorAll("#rm-rank option").length===6,{},{timeout:30000});
+  await page.waitForFunction(()=>document.querySelectorAll("#rm-cave option").length===12 && document.querySelectorAll("#rm-rank option").length===6,{},{timeout:30000});
   const undergroundSim=await page.evaluate(()=>fetch("../data/underground-conquest-parties.json").then(r=>r.json()));
   assert.equal(undergroundSim.schema,"pokecatch-underground-conquest-v4","underground should use the current zero-overlap simulation schema");
-  assert.equal(undergroundSim.themes.length,6,"all six caves should have simulated parties");
+  assert.equal(undergroundSim.themes.length,12,"all twelve caves should have simulated parties");
   for(const theme of undergroundSim.themes){
     assert.equal(theme.stages.length,6,theme.key+" should have R0-R5 data");
     for(const stage of theme.stages){
@@ -177,7 +177,7 @@ try {
   await page.locator("#rm-start-floor").selectOption("100");
   assert.ok((await page.locator("#rm-cave-teams").innerText()).includes("100F"),"underground result should update for selected starting floor");
   assert.ok((await page.locator("#underground-roadmap").innerText()).includes("페어리"),"current Ancient Cavern Fairy type update should be disclosed");
-  assert.ok((await page.locator("#underground-roadmap").innerText()).includes("수정 3팀"),"current official high-yield dispatch distribution should be disclosed");
+  assert.equal(await page.locator('#underground-roadmap a[href="underground.html#plan"]').count(),1,"cave roadmap should link to the twelve disjoint teams");
   await ensureOpen(growthStages.nth(1));
   await page.waitForFunction(()=>document.querySelectorAll("#rm-candy-type option").length===18,{},{timeout:30000});
   await page.locator("#rm-candy-tier").selectOption("r5");
@@ -277,45 +277,14 @@ try {
   assert.equal((await page.locator("#cave-count").innerText()).trim(),"3/4","cave selector should follow the unlocked slots");
   assert.deepEqual(errors,[],"uncaught errors in underground planner: "+JSON.stringify(errors));
 
-  await page.goto(base+"guides/underground.html?regression=alternatives",{waitUntil:"domcontentloaded"});
-  await page.waitForFunction(()=>document.querySelectorAll("#cave-picker [data-cave]").length===6,{},{timeout:30000});
-  await page.evaluate(()=>{localStorage.removeItem("pc-kr-underground-daily:4:5c4243f096");localStorage.removeItem("pc-kr-underground-daily:4:c3fc96bd86");});
-  await page.reload({waitUntil:"domcontentloaded"});
-  await page.waitForFunction(()=>document.querySelectorAll("#cave-picker [data-cave]").length===6);
-  const caveButtons=await page.locator("#cave-picker [data-cave]").all();
-  for(const cave of caveButtons.slice(0,4)) await cave.click();
-  await page.locator('#profile-picker [data-profile="allRobust"]').click();
-  await page.locator("#start-plan").click();
-  await page.waitForFunction(()=>document.querySelectorAll("#current-wave .alt-member").length>=3,{},{timeout:30000});
-  assert.ok(await page.locator("#current-wave [data-alt-open]").count()>0,"daily dispatch should expose per-slot alternative controls");
-  await page.locator("#current-wave [data-alt-open]").first().click();
-  const alternativeSelect=page.locator("#current-wave [data-alt-choice]").first();
-  await page.waitForFunction(()=>document.querySelector("#current-wave [data-alt-choice]")?.options.length>1);
-  const chosenToken=await alternativeSelect.locator("option").nth(1).getAttribute("value");
-  assert.ok(chosenToken,"replacement option should carry a stable party token");
-  await alternativeSelect.selectOption(chosenToken);
-  assert.ok(await page.locator("#current-wave [data-alt-reset]").count()>0,"selected alternative should be saved and visibly marked as changed");
-  const alternativeText=await page.locator("#current-wave").innerText();
-  assert.doesNotMatch(alternativeText,/[\u3400-\u9fff]/,"alternative party controls should be fully localized");
-  await page.reload({waitUntil:"domcontentloaded"});
-  await page.waitForFunction(()=>document.querySelectorAll("#current-wave [data-alt-reset]").length>0,{},{timeout:30000});
-  await page.locator("#current-wave [data-alt-reset]").first().click();
-  assert.equal(await page.locator("#current-wave [data-alt-reset]").count(),0,"reset should restore the original daily party");
-  assert.deepEqual(errors,[],"uncaught errors in underground alternative planner: "+JSON.stringify(errors));
-
-  await page.locator("#reserve-mode").selectOption("one");
-  assert.equal(await page.locator("#reserve-slot option").count(),22,"reserve planner should expose all 22 single-slot substitutions");
-  assert.ok(await page.locator("#reserve-result [data-reserve-choice]").count()>1,"single-slot reserve mode should compare replacement candidates");
-  await page.locator("#reserve-result [data-reserve-choice]").nth(1).click();
-  assert.equal(await page.locator('#reserve-result [data-reserve-choice][aria-pressed="true"]').count(),1,"single-slot replacement should have one active candidate");
-  await page.locator("#reserve-mode").selectOption("many");
-  await page.locator("#reserve-group").selectOption("3");
-  assert.equal(await page.locator("#reserve-result .reserve-plan-team").count(),10,"full reserve mode should render all ten substitute teams");
-  assert.equal(await page.locator("#reserve-result .reserve-member").count(),30,"full reserve mode should render thirty members");
-  assert.doesNotMatch(await page.locator("#reserve-planner").innerText(),/[\u3400-\u9fff]/,"reserve party reference should be fully localized");
-  assert.deepEqual(errors,[],"uncaught errors in reserve party planner: "+JSON.stringify(errors));
-  await page.locator("#reserve-mode").selectOption("one");
-  await page.locator('#reserve-result [data-reserve-sim="single"]').click();
+  await page.goto(base+"guides/underground.html?regression=plan",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.querySelectorAll("#plan-teams [data-sim]").length===12,{},{timeout:30000});
+  for(const pool of await page.locator("#plan-pool option").evaluateAll(x=>x.map(o=>o.value))){
+    await page.locator("#plan-pool").selectOption(pool);
+    assert.equal(await page.locator("#plan-teams .plan-trio>div").count(),36,pool+" should show one three-Pokémon team per cave");
+  }
+  assert.doesNotMatch(await page.locator("#plan").innerText(),/[\u3400-\u9fff]/,"cave teams should be fully localized");
+  await page.locator("#plan-teams [data-sim]").first().click();
   await page.waitForURL(url=>url.pathname.endsWith("/tools/win-rate.html"),{timeout:20000});
   await page.waitForFunction(()=>document.querySelector("#mode")?.value==="underground"&&document.querySelectorAll("#team .member").length===3,{},{timeout:20000});
   assert.equal(await page.locator("#from-floor").inputValue(),"150","underground simulator handoff should preserve the start floor");
@@ -435,5 +404,5 @@ try {
   }
   assert.deepEqual(koreanAudit,[],"visible Chinese remains on Korean guide pages: "+JSON.stringify(koreanAudit));
 
-  console.log("Guide regression smoke passed: 102 story gates, zero-overlap cave parties, four-slot daily underground planner with measured party alternatives, five-category Box advisor, regional leagues, legendary and Mega raids, world boss, tower, and shiny roadmaps.");
+  console.log("Guide regression smoke passed: 102 story gates, zero-overlap cave parties, one underground team per cave, five-category Box advisor, regional leagues, legendary and Mega raids, world boss, tower, and shiny roadmaps.");
 } finally { await browser.close(); }
