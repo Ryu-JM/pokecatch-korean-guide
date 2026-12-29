@@ -190,16 +190,18 @@ try {
   await page.waitForSelector("#plan .source", { timeout: 20000 });
   assert.equal(await page.locator("#plan").innerText(), planText, "The stored plan should survive a reload");
   assert.match(await page.locator("#calc").innerText(), /에 계산한 결과예요\.\s+다시 계산하기/);
-  // A changed Box keeps the old result and says that it is outdated.
+  // A changed Box hides the old plan, which could ask for work that is already done, and recalculates by itself.
   await page.evaluate(() => {
     const key = "pokecatch-korean-box-v1", box = JSON.parse(localStorage.getItem(key));
     box.mons.pop();
     localStorage.setItem(key, JSON.stringify(box));
+    window.sawOld = null;
+    new MutationObserver(() => { if (window.sawOld === null && document.querySelector(".calc")) window.sawOld = !!document.querySelector("#plan .source"); }).observe(document.body, { childList: true, subtree: true });
     dispatchEvent(new StorageEvent("storage", { key }));
   });
-  await page.waitForFunction(() => document.querySelector("#calc")?.innerText.includes("그 뒤로"), null, { timeout: 20000 });
-  assert.equal(await page.locator("#plan .source").count(), 1);
-  assert.match(await page.locator("#calc").innerText(), /그 뒤로 Box나 조건이 바뀌었어요/);
+  await page.waitForFunction(() => window.sawOld !== null && document.querySelector("#plan .source") && document.querySelector("#calc [data-calc]"), null, { timeout: 90000 });
+  assert.equal(await page.evaluate(() => window.sawOld), false, "The outdated plan should be hidden while the new Box is calculated");
+  assert.match(await page.locator("#calc").innerText(), /에 계산한 결과예요\.\s+다시 계산하기/);
   await page.locator("#raid-stage").selectOption("normal");
   await page.waitForFunction(() => document.querySelector("#hero h1")?.innerText.includes("일반") && !document.querySelector("#plan .source"));
   await calculate();
