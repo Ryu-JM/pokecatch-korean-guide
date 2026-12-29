@@ -402,8 +402,8 @@ function groupMove(foe,field){
 }
 function retaliate(foe,field,group,model,rand){
   if(foe.status==='freeze'||foe.status==='sleep'||foe.status==='paralysis'&&rand()<db.bossStatus.PARA_BLOCK)return;
-  // A smaller party fills the gauge faster: one point per full round of six.
-  foe.rage+=db.size/model.brought;
+  // v0.6.354: the gauge counts Pokémon still standing, so it fills faster after each knockout.
+  foe.rage+=db.size/Math.min(db.size,field.length);
   const burst=foe.rage>=db.rage-1e-9;
   if(burst)foe.rage=0;
   const raw=group.power/(db.enemyDamage[group.kind]??1);
@@ -530,7 +530,6 @@ function battle(group,model,side,rand,review,rotate){
 }
 export function fight(model,rand,groups=model.groups,observe){
   const side=model.allies.map(fresh);
-  model.brought=Math.min(db.size,side.length);
   const rotate=model.tower&&rotation(model,side);
   let exits=0,bossExits=0;
   let turns=0,stage=0,cleared=0,failure,stop,guardId,levelStop;

@@ -45,15 +45,9 @@ export function validMember(m){
 export function defaultMember(id,level=100){return {id,level,rank:0,shiny:false,shinyBonus:0,taste:'',tastePct:20,penalty:'spa',penaltyPct:20};}
 function check(ok){if(!ok)throw new RangeError('Invalid encounter');}
 
-// 0.6.332 LegendZones.knobs / eliteKnobs. The exported zone has a single
-// rotating opponent. Explicit forms have their own HP and damage multipliers
-// (identical across I–V, with separate shiny adjustments).
-const deoxys=new Map([
-  [386,  {zone:[14.43,0.549],elite:[12,1.03],    chroma:[12*0.97,1.03*0.85]}],
-  [38601,{zone:[17.61,0.866],elite:[10.2,2.39],  chroma:[10.2*0.8,2.39*1.04]}],
-  [38602,{zone:[4.96,1.048], elite:[3.54,2.4],   chroma:[3.54,2.4*0.85]}],
-  [38603,{zone:[6.16,1.152], elite:[6*1.13,1.51],chroma:[6*1.13*0.9,1.51]}]
-]);
+// Deoxys changes form every week. The exported zone has a single opponent, so
+// each form keeps its own HP and damage multipliers (scripts/update-win-data.mjs).
+const deoxys=new Map(Object.entries(data.deoxys).map(([id,x])=>[Number(id),x]));
 
 export function battlePlan(q,variant=0){
   const {target,team}=q;
@@ -86,7 +80,7 @@ export function battlePlan(q,variant=0){
     let {hp,power}=row;
     if(drive)({hp,power}=available.chroma.find(x=>x.id===649).chroma);
     else if(tier)({hp,power}=mode==='chroma'?row.chroma:row.tiers[tier-1]);
-    if(forme!==undefined)[hp,power]=deoxys.get(forme)[mode];
+    if(forme!==undefined)[hp,power]=mode==='elite'?deoxys.get(forme).elite[tier-1]:deoxys.get(forme)[mode];
     const shiny=mode==='chroma'||mode==='raid'||(mode==='chapterRaid'&&!!(row.shinyOnly||q.shinyFoe));
     if(!tier&&['worldCatch','chapterRaid','zone'].includes(mode)){
       const aura=(team.reduce((sum,m)=>sum+(m.shiny?1:Math.max(1,m.level/rules.cap*rules.rank**m.rank)),0)/team.length)**rules.aura;
@@ -101,7 +95,9 @@ export function battlePlan(q,variant=0){
     if(mode==='worldCatch')plan.catchRate=data.world.catch;
     Object.assign(plan,{zone,boss:true,weatherDamage:row.damage,counter:row.counter,burst:row.burst});
     plan.groups.push({kind:wild?'wild':'static',power,team:[{
-      id:forme??(tier?row.eliteId:row.id),rank:tier,level:row.level||100,shiny,hpPower:hp??power
+      id:forme??(tier?row.eliteId:row.id),rank:tier,level:row.level||100,shiny,hpPower:hp??power,
+      // Shiny Legendaries have their own stat bonus; every other shiny opponent uses rules.shinyFoe.
+      ...(mode==='chroma'?{shinyBonus:data.chromaBonus}:{})
     }]});
   }else if(mode==='gym'||mode==='league'){
     const bosses=mode==='gym'?[row]:row.chapters.map(id=>data.gyms.find(g=>g.id===id));
