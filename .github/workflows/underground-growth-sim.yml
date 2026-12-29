@@ -44,7 +44,8 @@ jobs:
             echo "Simulation data is unchanged."
           else
             git commit -m "Update underground growth simulation data"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
             # A push made with GITHUB_TOKEN does not start other workflows, so deploy explicitly.
             gh workflow run deploy-pages.yml --ref main
           fi
