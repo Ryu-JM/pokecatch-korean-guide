@@ -85,6 +85,13 @@ export function lootModel(profile={}){
   };
 }
 
+// 우정 보너스는 조각에만 붙고 원석 수는 그대로다. 팀에서 가장 높은 하나만 쓴다.
+export const friendLoot=team=>Math.max(0,...team.map(m=>m.loot??0));
+export const withFriend=(value,loot)=>!loot?value:(start,stats)=>{
+  const v=value(start,stats),shards=v.shards*(1+loot);
+  return {...v,shards,eq:shards+v.geodeEq};
+};
+
 // Planning estimate only. B1 returns a histogram, not per-floor HP/steps.
 export function estimateMinutes(start,end){
   const count=Math.max(0,end-start+1);

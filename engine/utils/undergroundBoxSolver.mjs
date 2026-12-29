@@ -4,7 +4,7 @@ import {createScheduler} from './boxTeam/scheduler.mjs';
 import {budgets,ranges,summarize} from './boxTeam/statistics.mjs';
 import {simulateBatch} from './winRate.mjs';
 import {themes,initialState,caveSequence,planDay,checkDay} from './undergroundBoxDay.mjs';
-import {lootModel,lootVersion} from './undergroundBoxLoot.mjs';
+import {friendLoot,lootModel,lootVersion,withFriend} from './undergroundBoxLoot.mjs';
 import {candidateRows,moveTrials,searchLimits} from './undergroundBoxCandidates.mjs';
 
 const rules=version+'/under-5/'+lootVersion;
@@ -100,7 +100,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
         return fail('invalid','INVALID_BOX');
       box=parseBox(JSON.stringify(input.box));
       // The native expedition sandbox omits the setting. Do not edit the import.
-      scope=requestContext({...input,revision,box:{...box,autoSwitch:true},mode:'underground'});
+      scope=requestContext({...input,friends:input.friends??[],revision,box:{...box,autoSwitch:true},mode:'underground'});
       if(scope.status!=='ready')return fail(scope.status,scope.reason??'MISSING_CONTEXT',{missing:scope.missing});
       const visible=scope.target.themes;
       scope={...scope,target:{...scope.target,themes}};
@@ -110,7 +110,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
       throw error;
     }
     if(initial.now>windowMinutes||initial.trips.some(t=>t.end>windowMinutes))return fail('invalid','INVALID_WINDOW');
-    const stamp=JSON.stringify([rules,revision,box]);
+    const friends=input.friends??[],stamp=JSON.stringify([rules,revision,box,friends]);
     if(stamp!==snapshot){cache.clear();reports.clear();scheduler.clear();snapshot=stamp;}
     const reportKey=JSON.stringify([quality,seeds,themeSeed,input.target,input.context,input.night,profile,minGain,windowMinutes,resume,cap]);
     if(reports.has(reportKey)){
@@ -124,7 +124,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
     const left=pool.tripUpperBound-initial.trips.length;
     const topics=caveSequence(initial.visible,left,themeSeed);
     const options={sequence:topics,left,slots:scope.target.slots,window:windowMinutes,budget:searchLimits[quality].width*200};
-    const value=lootModel(profile);
+    const loot=lootModel(profile),value=row=>withFriend(loot,friendLoot(row.order.map(k=>scope.stock.byKey.get(k))));
     const draft=left>0?candidateRows(available,left,scope.target.starts,topics,quality):{rows:[],coverage:{}};
     if(draft.provedEmpty&&!initial.trips.length)return fail('impossible','NO_LEGAL_TEAM',{pool,coverage:draft.coverage});
     let computed=0,reused=0,lastYield=performance.now();
@@ -151,7 +151,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
           await tick();lastYield=performance.now();
         }
       }
-      return value(row.fromFloor,summarize(q,batches));
+      return value(row)(row.fromFloor,summarize(q,batches));
     }
     const rows=[];
     for(const row of draft.rows){
@@ -174,7 +174,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
       const original=candidate(row);
       const team=orderedTeam(scope,original).baseline;
       let best=row.eq,chosen=original;
-      for(const change of moveTrials(team,searchLimits[quality].edits)){
+      for(const change of moveTrials(team.filter(m=>m.source!=='friend'),searchLimits[quality].edits)){
         const edited={...original,changes:[change]};
         const val=await screen(edited);
         if(job.cancelled)return cancelled();
@@ -188,7 +188,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
     if(finalists.length){
       // Use B1's cancellable worker, paired blocks and cache. It exposes
       // floor histograms only; recompute loot and edit acceptance locally.
-      const report=await scheduler.start({box:{...box,autoSwitch:true},mode:'underground',
+      const report=await scheduler.start({box:{...box,autoSwitch:true},friends,mode:'underground',
         revision,target:scope.target,context:input.context,night:scope.night,quality,seeds,candidates},
         p=>progress({...p,jobId:job.id})).result;
       if(job.cancelled||report.status==='cancelled')return cancelled();
@@ -196,7 +196,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
       if(report.rejected.length)throw Error('FINALIST_REJECTED');
       computed+=report.computed??0;
       reused+=report.reused??0;
-      verified=report.plans.map((plan,i)=>checkedRow(finalists[i],plan,value,minGain));
+      verified=report.plans.map((plan,i)=>checkedRow(finalists[i],plan,value(finalists[i]),minGain));
       // Keep the original as an alternative when a better-yielding edit
       // would occupy the slot longer and could crowd out another trip.
       for(const [i,t] of verified.slice().entries())if(t.changes.length&&t.minutes>t.baseline.minutes){
