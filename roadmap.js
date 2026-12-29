@@ -103,10 +103,20 @@ function tradeItem(p){
   const region=g.REGIONS.find(r=>r.key===p.region)?.name,why=[];
   if(uses.length)why.push((p.goal===p.id?"":"이로치 "+esc(josa(dex.name(p.goal),"으로/로"))+" 진화시키면 ")+uses.join(", ")+"에 써요.");
   if(p.added.length&&!(uses.length&&!p.up&&p.need>5))why.push((p.added.length>1?(p.item?"진화까지 하면 ":"진화시키면서 ")+region+" 이로치 도감이 "+p.added.length+"칸 차요.":region+" 이로치 도감이 1칸 차요.")+(p.up?" "+region+" 이로치의 능력치 보너스가 "+p.bonus+"%로 올라요.":p.need?" "+p.need+"칸 더 채우면 "+region+" 이로치의 능력치 보너스가 "+(p.bonus+2)+"%가 돼요.":""));
-  return todoItem(p.id,"이로치 "+esc(dex.name(p.id)),why.join(" "),"",true);
+  return todoItem(p.id,"이로치 "+esc(dex.name(p.id)),why.join(" ")+giveHtml(p),"",true);
+}
+const dayKo=t=>new Date(t).toLocaleString("ko-KR",{month:"long",day:"numeric",hour:"numeric"});
+const giveHtml=p=>!box?"":p.mine.length?'<div class="give"><span>'+(p.sure?"내놓을 이로치":"세 칸짜리는 없어요. 두 칸(절반쯤 성사)")+'</span>'+p.mine.map(m=>'<span class="give-mon">'+window.pkImage(m.id,"",32,true)+esc(dex.name(m.id))+(m.until?" <small>"+dayKo(m.until)+"까지 세 칸</small>":"")+'</span>').join("")+'</div>':'<div class="give"><span>지금 내놓을 만한 이로치가 없어요.</span></div>';
+function prepareHtml(t){
+  if(!t.prepare.length)return "";
+  const n=t.picks.length;
+  return '<h4>준비해 두면 좋은 이로치</h4>'+(t.prepareLevel===3?"":'<p class="muted">추천 포켓몬의 인기가 높아 막대 세 칸이 되는 이로치가 없어서, 절반쯤 성사되는 두 칸으로 골랐어요.</p>')+'<ol class="todo small">'+t.prepare.map(x=>{
+    const spots=dex.byId.get(x.id).habitats||[],how=x.parent?"이로치 "+esc(josa(dex.name(x.parent),"을/를"))+" 키우미집에 맡기면 알에서 "+(x.egg===x.id?"":"이로치 "+esc(josa(dex.name(x.egg),"이/가"))+" ")+"1/16 확률로 나와요."+(x.egg===x.id?"":" 진화시켜서 내놓으세요."):spots.slice(0,2).map(s=>esc(place(s))).join(" 또는 ")+"에서 만나요.";
+    return todoItem(x.id,"이로치 "+esc(dex.name(x.id)),(x.covers===n?"위 추천 "+(n>1?n+"마리 모두":"포켓몬")+"에":"위 추천 "+n+"마리 중 "+x.covers+"마리에")+" 막대 "+(t.prepareLevel===3?"세":"두")+" 칸이에요. "+how,"",true);
+  }).join("")+'</ol>';
 }
 async function drawPost(turn){
-  const [snowball,legend,rank,taste,shiny,places,caves,market,grid]=await Promise.all(["snowball","legend-challenges-v2-lite","rank-priority","taste-priority","shiny-priority","legendaries","underground-growth-sim","trade-market","pokedex-grid"].map(load));
+  const [snowball,legend,rank,taste,shiny,places,caves,market,grid,shinyDemand]=await Promise.all(["snowball","legend-challenges-v2-lite","rank-priority","taste-priority","shiny-priority","legendaries","underground-growth-sim","trade-market","pokedex-grid","shiny-demand"].map(load));
   if(turn!==drawing)return null;
   $("#starter-field").hidden=true;
   const manual=state.caught.filter(id=>dex.byId.has(id)).map(id=>({id,level:100,rank:0,shiny:false,up:{},manual:true})),owned=g.indexBox([...(box?.mons||[]),...manual.filter(m=>!box?.mons.some(x=>x.id===m.id))]);
@@ -154,7 +164,7 @@ async function drawPost(turn){
   if(dailyInput)parts.push(dailyPart(turn,dailyInput));
   if(parts.length)calc=mergeCalc(parts,"아직 계산하지 않았어요. 계산하기를 누르면 도전할 엘리트"+(box?"와 사탕 공장, 포록 보스 팀":"")+"을 찾아요.");
   const growHtml='<section id="grow">'+head(5,"핵심 포켓몬 키우기","여러 콘텐츠에 두루 쓰이는 포켓몬이에요. 주얼이 남으면 위에서부터 키우세요.")+'<ol class="todo">'+(grow.join("")||'<li><span></span><div>추천할 육성이 남아 있지 않아요.</div></li>')+'</ol></section>';
-  const trade='<section id="trade">'+head(6,"이로치 교환하기","하루 교환 한도에 맞춰 골랐어요. 이로치는 같은 등급끼리만 바꿀 수 있어요.")+(box?"":'<p class="notice">'+link("./tools/box.html","Box를 가져오면")+" 이미 가진 이로치를 빼고 골라요.</p>")+g.tradePlan({shiny,market,grid,box,dex}).map(t=>'<div class="trade"><h3>'+RARITY[t.rarity]+" <small>"+t.limit+"마리</small></h3>"+(t.picks.length?'<ol class="todo">'+t.picks.map(tradeItem).join("")+"</ol>":'<p class="muted">이 등급에서 새로 영입할 이로치가 없어요.</p>')+"</div>").join("")+"</section>";
+  const trade='<section id="trade">'+head(6,"이로치 교환하기","하루 교환 한도에 맞춰 골랐어요. 이로치는 같은 등급끼리만 바꿀 수 있어요. 제안을 올릴 때 수요 막대가 세 칸이면 2시간 안에 꼭 성사돼요. 오늘 인기로 골랐으니 올리기 전에 화면에서 막대를 확인하세요.")+(box?"":'<p class="notice">'+link("./tools/box.html","Box를 가져오면")+" 이미 가진 이로치를 빼고 골라요.</p>")+g.tradeOffers({plan:g.tradePlan({shiny,market,grid,box,dex}),demand:g.createDemand(shinyDemand),market,grid,shiny,box,dex}).map(t=>'<div class="trade"><h3>'+RARITY[t.rarity]+" <small>"+t.limit+"마리</small></h3>"+(t.picks.length?'<ol class="todo">'+t.picks.map(tradeItem).join("")+"</ol>"+prepareHtml(t):'<p class="muted">이 등급에서 새로 영입할 이로치가 없어요.</p>')+"</div>").join("")+"</section>";
   return (notices?'<div>'+notices+'</div>':"")+pathHtml+party+cave+daily+growHtml+trade+elite+
     '<p class="source">게임 v0.5.21~v0.6.354 자료와 여러 공략을 종합한 추천이에요. 최신 버전과 다를 수 있어요.</p>';
 }

@@ -92,5 +92,9 @@
 .result{margin-top:18px}
 #cave>p:last-child{margin-top:14px}
 
+.trade h4{margin-top:18px;font-size:16px}
+.give{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px}.give>span:first-child{font-weight:700;color:var(--soft)}
+.give-mon{display:inline-flex;align-items:center;gap:4px;padding:2px 10px 2px 4px;border:1px solid var(--line);border-radius:99px;font-weight:700}.give-mon .pk-image{width:32px;height:32px}.give-mon small{font-weight:400;color:var(--soft)}
+.todo.small{margin-top:4px!important}.todo.small .pk-image{width:56px;height:56px}.todo.small b{font-size:16px}
 .trade{margin-top:28px}.trade h3 small{margin-left:6px;color:var(--soft);font-weight:700}
 #plan .party+details{margin-top:20px}
