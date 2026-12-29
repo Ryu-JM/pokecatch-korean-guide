@@ -20,10 +20,9 @@ async function download(){
 }
 
 // 페이지 안에서 실행된다. T는 게임의 모듈 표다.
-function extract(){
+function extract(eliteIds){
   const T=window.__T,C=T.CONFIG,G=T.Game,Z=T.LegendZones,S=T.STATUS;
-  const knobs=z=>{const k=Z.knobs(z.id,z.id);return {id:z.id,hp:k.hp??C.LEGEND_ZONE.HP,power:k.power??C.LEGEND_ZONE.POWER,weather:z.weather||'clear',damage:z.weatherDamage,
-    adj:Z.ELITE_ADJ[z.id],tiers:[1,2,3,4,5].map(t=>Z.eliteKnobs(z.id,z.id,t,false)),chroma:Z.eliteKnobs(z.id,z.id,5,true)}};
+  const knobs=z=>{const k=Z.knobs(z.id,z.id);return {id:z.id,hp:k.hp??C.LEGEND_ZONE.HP,power:k.power??C.LEGEND_ZONE.POWER,weather:z.weather||'clear',damage:z.weatherDamage}};
   const move=([key,m])=>{
     const hits=C.MULTI_HIT[key],power=G.movePower(key),status=S.MOVES[key],r={type:m.type,cat:m.cat,power,accuracy:G.moveAcc(key)/100};
     if(status){r.effect=status[0];r.chance=(power>0?Math.min(status[1],S.capOf(key)):Math.min(m.acc||status[1],S.capOf(key)))/100}
@@ -47,6 +46,8 @@ function extract(){
     moves:Object.fromEntries(Object.entries(T.MOVES).map(move)),
     immunity:Object.fromEntries(['burn','freeze','paralysis','sleep','poison','confusion'].map(e=>[e,T.POKEDEX.filter(p=>!S.canGet({uid:'x',id:p.id,level:100,foe:true},e)).map(p=>p.id)])),
     chart:T.TYPE_CHART,weather:Object.fromEntries(Object.entries(C.WEATHER.TYPES).map(([k,w])=>[k,w.damage||{}])),
+    // 배회하는 전설은 구역 표에 없지만 엘리트와 이로치 난이도가 있어서, 사이트에 있는 번호로 값을 읽는다.
+    elites:Object.fromEntries(eliteIds.map(id=>[id,{adj:Z.ELITE_ADJ[id],tiers:[1,2,3,4,5].map(t=>Z.eliteKnobs(id,id,t,false)),chroma:Z.eliteKnobs(id,id,5,true)}])),
     zones:Z.ZONES.map(knobs),megaZones:Z.MEGA_ZONES.map(knobs),
     chapterRaids:T.MegaChapters.RAIDS.map(r=>({id:r.mega,hp:r.hp,power:r.power,chapter:T.MegaChapters.chapterOf(r.key)+1})),
     boss:C.RAID.BOSS,shinyFoe:C.SHINY_STAT_BONUS,chromaBonus:Math.round((C.ELITE.CHROMA.STAT??C.SHINY_STAT_BONUS)*100),
@@ -55,7 +56,7 @@ function extract(){
   });
 }
 
-async function load(js){
+async function load(js,eliteIds){
   // 번들의 모듈 표를 밖에서 볼 수 있게 한다.
   const open=js.replace(/([\w$]+)=\{(get ART_STILL|ART_STILL:void 0)/,'$1=window.__T={$2');
   if(open===js)throw Error('번들 구조가 바뀌어 모듈 표를 찾지 못했어요');
@@ -67,7 +68,7 @@ async function load(js){
     await page.goto(HOME);
     await page.addScriptTag({content:`window.LANG_PICK={pref:'fr',lang:'fr',LANGS:['fr']};window.LANG_FILES={fr:[]};window.CDN='${HOME}';window.BUILD='';`});
     await page.addScriptTag({content:open});
-    return JSON.parse(await page.evaluate(extract));
+    return JSON.parse(await page.evaluate(extract,eliteIds));
   }finally{await browser.close()}
 }
 
@@ -79,10 +80,11 @@ function set(row,key,value,label){
   row[key]=tidy(value);
 }
 
-const {build,js}=await download(),game=await load(js);
 const [rules,targets,reference,box,index,...dexes]=await Promise.all([
   ...['win-rules','win-targets','win-reference','box-rules','pokemon-index'].map(f=>read('engine/data/'+f+'.json')),read('data/pokedex.json'),read('data-v2/pokedex.json')]);
 
+const {build,js}=await download(),bosses=[...targets.zones,...targets.extraZones].filter(z=>z.tiers);
+const game=await load(js,bosses.map(z=>z.id));
 const known=id=>Object.hasOwn(rules.stats,id),unknown=Object.keys(game.stats).filter(id=>!known(id));
 const relearned=new Set();
 for(const id of Object.keys(rules.stats)){
@@ -102,16 +104,17 @@ const row=(list,id)=>list.find(z=>z.id===id);
 for(const now of [...game.zones,...game.megaZones]){
   const old=row([...targets.zones,...targets.extraZones],now.id);
   if(!old){changes.push('사이트에 없는 전설 구역: '+now.id);continue}
-  const label='구역 '+now.id,elite=row(game.zones,old.eliteId)??now;
+  const label='구역 '+now.id;
   for(const key of ['hp','power','weather'])set(old,key,now[key],label);
   if(now.damage)set(old,'damage',now.damage,label);
   else delete old.damage;
-  if(!old.tiers)continue;
+}
+for(const old of bosses){
   // 테오키스는 매주 폼이 바뀌어서 폼마다 값이 따로 있다.
-  const form=old.id===386&&game.deoxys[old.eliteId],knob=([hp,power])=>({hp,power});
-  set(old,'adj',elite.adj,label);
-  set(old,'tiers',form?form.elite.map(knob):elite.tiers,label);
-  set(old,'chroma',form?knob(form.chroma):elite.chroma,label);
+  const now=game.elites[old.id],form=old.id===386&&game.deoxys[old.eliteId],knob=([hp,power])=>({hp,power}),label='엘리트 '+old.id;
+  set(old,'adj',now.adj,label);
+  set(old,'tiers',form?form.elite.map(knob):now.tiers,label);
+  set(old,'chroma',form?knob(form.chroma):now.chroma,label);
 }
 for(const now of game.chapterRaids){
   const old=row(targets.chapterRaids,now.id);
