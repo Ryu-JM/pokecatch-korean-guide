@@ -26,18 +26,31 @@ const isMega=id=>beingOf({id})==='mega';
 const pools=new Map(route.mainSteps.map(s=>[s.foeId,teamsOf(s.foeId)]));
 for(const [i,p] of routes.entries()){
   const caught=new Set();
+  // 첫 파티로 잡던 단계는 로드맵의 첫 전설 파티로 맞춘다.
+  const start=p.starters.ids.join(),early=plan.firstLegendTeam.ids;
   for(const step of p.mainSteps){
+    if(step.teamIds.join()===start&&start!==early.join()&&measure(step,early).winRate>=GOAL){step.teamIds=early;delete step.teamNamesZh;}
     let best={ids:step.teamIds,...measure(step,step.teamIds)};
-    if(best.winRate<GOAL)for(const ids of pools.get(step.foeId)??[]){
-      if(ids.some(id=>family(id)===family(step.foeId)||legend(id)&&!caught.has(id)&&!caught.has(family(id))))continue;
+    const usable=id=>family(id)!==family(step.foeId)&&(!legend(id)||caught.has(id)||caught.has(family(id))),others=pools.get(step.foeId)??[];
+    if(best.winRate<GOAL)for(const ids of others){
+      if(!ids.every(usable))continue;
       // 80%가 넘으면 메가진화 없이 바로 꾸릴 수 있는 파티를 먼저 고른다.
       const r=measure(step,ids),rank=x=>[Math.min(x.winRate,GOAL),-x.ids.filter(isMega).length,x.winRate],a=rank({ids,...r}),b=rank(best),i=a.findIndex((v,i)=>v!==b[i]);
       if(i>=0&&a[i]>b[i])best={ids,...r};
+    }
+    // 그대로 쓸 파티가 없으면, 다른 추천 파티의 포켓몬으로 한 자리씩 바꿔 본다.
+    for(let better=best.winRate<GOAL;better;){
+      better=false;
+      for(const id of new Set(others.flat()))if(usable(id)&&!best.ids.some(x=>family(x)===family(id))&&(!isMega(id)||!best.ids.some(isMega)))for(let i=0;i<best.ids.length;i++){
+        const ids=best.ids.map((x,j)=>j===i?id:x),r=measure(step,ids);
+        if(r.winRate>best.winRate){best={ids,...r};better=best.winRate<GOAL;break;}
+      }
     }
     if(best.ids!==step.teamIds)console.log('루트 '+i,step.foeId,measure(step,step.teamIds).winRate+'%',step.teamIds.join(),'→',best.winRate+'%',best.ids.join());
     const {ids,...r}=best;if(ids!==step.teamIds)delete step.teamNamesZh;Object.assign(step,r,{teamIds:ids});caught.add(step.foeId);
     if(r.winRate<GOAL)console.log('루트 '+i,step.foeId,r.winRate+'% (바꿀 파티 없음)');
   }
+  p.starters={ids:early,minStepWinRate:Math.min(...p.mainSteps.filter(s=>s.teamIds.join()===early.join()).map(s=>s.winRate))};
 }
 const first=plan.firstLegendTeam;
 first.winRate=Object.fromEntries(route.mainSteps.filter(s=>stage(s).mode!=='elite').map(s=>[s.foeId,Math.round(measure(s,first.ids).winRate)]).filter(([,r])=>r>=GOAL).sort((a,b)=>a[0]-b[0]));

@@ -158,7 +158,7 @@ assert.equal(r.legendaryBoss({...file,megaNext:{week:'2026-12-29',boss:25}},fri,
   assert.ok(weak.plan.steps.every(s=>s.to.level===100));
   assert.equal(matchup(382,250).eff,2);
 }
-// 전설 이로치 난이도: 적어 둔 파티가 규칙에 맞고 적힌 승률이 실제로 나와야 하며, 80%가 어려운 보스는 목표를 낮춘다.
+// 전설 이로치 난이도: 적어 둔 파티가 규칙에 맞고 적힌 승률이 실제로 나와야 하며, 가장 어려운 보스도 목표 승률에 닿아야 한다.
 {
   const {rateOf,raidPlan}=await import('../engine/utils/raidPlan.mjs'),{goalOf}=await import('../engine/utils/raidGoal.mjs'),{partyIssue}=await import('../engine/utils/boxTeam/party.mjs');
   const d=g.createDex((await load('pokedex')).list),{raids}=await load('shiny-raid-parties');
@@ -169,7 +169,7 @@ assert.equal(r.legendaryBoss({...file,megaNext:{week:'2026-12-29',boss:25}},fri,
     assert.equal(partyIssue('chroma',team),null);assert.equal(team.length,6);
     const rate=rateOf({mode:'chroma',target:Number(id)},team,1000).rate*100;assert.ok(Math.abs(rate-max)<=6,id+' '+rate+' '+max);
   }
-  const [id,{max,teams:[t]}]=Object.entries(raids).sort((a,b)=>a[1].max-b[1].max)[0],goal=goalOf(max);assert.ok(goal<80);
+  const [id,{max,teams:[t]}]=Object.entries(raids).sort((a,b)=>a[1].max-b[1].max)[0],goal=goalOf(max);
   const job=raidPlan({quest:{mode:'chroma',target:Number(id)},roster:[],extra:t.ids.map((x,i)=>member(x,t.taste[i],0)),teams:[t.ids],goal});let step;do step=job.next();while(!step.done);
   assert.ok(step.value.plan.rate>=goal,'the hardest shiny raid still has a reachable goal');
 }

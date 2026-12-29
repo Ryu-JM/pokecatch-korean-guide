@@ -22,7 +22,7 @@ async function download(){
 // 페이지 안에서 실행된다. T는 게임의 모듈 표다.
 function extract(eliteIds){
   const T=window.__T,C=T.CONFIG,G=T.Game,Z=T.LegendZones,S=T.STATUS;
-  const knobs=z=>{const k=Z.knobs(z.id,z.id);return {id:z.id,hp:k.hp??C.LEGEND_ZONE.HP,power:k.power??C.LEGEND_ZONE.POWER,weather:z.weather||'clear',damage:z.weatherDamage}};
+  const knobs=z=>{const k=Z.knobs(z.id,z.id);return {id:z.id,hp:k.hp??C.LEGEND_ZONE.HP,power:k.power??C.LEGEND_ZONE.POWER,weather:z.weather||'clear',damage:z.weatherDamage,night:!!(z.night||z.when==='night'||z.moon)}};
   const move=([key,m])=>{
     const hits=C.MULTI_HIT[key],power=G.movePower(key),status=S.MOVES[key],r={type:m.type,cat:m.cat,power,accuracy:G.moveAcc(key)/100};
     if(status){r.effect=status[0];r.chance=(power>0?Math.min(status[1],S.capOf(key)):Math.min(m.acc||status[1],S.capOf(key)))/100}
@@ -106,6 +106,7 @@ for(const now of [...game.zones,...game.megaZones]){
   if(!old){changes.push('사이트에 없는 전설 구역: '+now.id);continue}
   const label='구역 '+now.id;
   for(const key of ['hp','power','weather'])set(old,key,now[key],label);
+  if(!!old.night!==now.night)set(old,'night',now.night,label);
   if(now.damage)set(old,'damage',now.damage,label);
   else delete old.damage;
 }

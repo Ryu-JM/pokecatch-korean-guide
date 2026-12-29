@@ -90,7 +90,7 @@ function prepareGroup(group,model,offset,matchups,memo){
     mon.boss=boss;
     mon.elite=tier;
     const matchup=a=>{
-      const out=choices(a,mon,weather,q.night,model.tower),incoming=choices(mon,a,weather,q.night,model.tower);
+      const out=choices(a,mon,weather,model.night,model.tower),incoming=choices(mon,a,weather,model.night,model.tower);
       const counter=(model.counter&&named(incoming,model.counter))||
         (zone&&!model.counter&&middleStab(incoming))||weakest(incoming)||incoming.main;
       return {out,incoming,counter,burst:model.burst&&named(incoming,model.burst)||undefined,value:Math.log2(incoming.turns/out.turns)};
