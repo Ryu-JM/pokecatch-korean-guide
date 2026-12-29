@@ -123,7 +123,7 @@ async function drawPost(turn){
   const need=goal?.members.filter(m=>m.state!=="ready")||[];
   const grow=[];
   const r=R.next[0];
-  if(r)grow.push(todoItem(r.id,esc(dex.name(r.id))+" 랭크 "+r.now+" → "+r.target,"같은 타입 주얼 "+r.gems+"개가 필요해요. 조각으로 사면 "+r.shards.toLocaleString("ko-KR")+"개. 랭크업하면 레벨이 "+rank.mechanics.resetLevel+"로 돌아가요."+(r.megaFirst?" 랭크를 올리면 메가진화할 수 없으니, 메가로 쓸 개체라면 메가진화부터 하세요.":"")));
+  if(r)grow.push(todoItem(r.id,esc(dex.name(r.id))+" 랭크 "+r.now+" → "+r.target,"같은 타입 주얼 "+r.gems+"개가 필요해요. 조각으로 사면 "+r.shards.toLocaleString("ko-KR")+"개. 랭크업하면 레벨이 "+rank.mechanics.resetLevel+"로 돌아가요."));
   if(T[0])grow.push(todoItem(T[0].id,esc(dex.name(T[0].id))+" "+statKo[T[0].stat]+" 맛 취향 "+T[0].have+" → "+T[0].need,"포록을 먹여 "+statKo[T[0].stat]+"을 최대 20% 올려요."));
   if(!r&&R.missing[0])grow.push(todoItem(R.missing[0].id,esc(dex.name(R.missing[0].id))+" 영입","엘리트와 지하통로에서 가장 많이 쓰이는 핵심 포켓몬이에요.",link(dexLink(R.missing[0].id),"획득 정보")));
   const s=S.next[0];
@@ -192,7 +192,7 @@ async function raidList(kind){
 const legend=id=>dex.byId.get(id)?.rarity==="legendary";
 function raidMember(id,owned){
   const m=g.eliteMember(id,owned,dex),have=m.state==="ready"||m.state==="train"?"box":m.state,s=dex.byId.get(id).stats;
-  return {...g.simMember(m),level:have==="box"?m.mine.level:100,best:s.atk>=s.spa?"atk":"spa",legend:legend(id),have,start:have==="box"?m.mine.rank:0,...(have==="evolve"?{from:m.from}:{})};
+  return {...g.simMember(m),level:have==="box"?m.mine.level:100,best:s.atk>=s.spa?"atk":"spa",legend:legend(id),have,start:g.raised(m)?.rank??0,...(have==="evolve"?{from:m.from}:{})};
 }
 // 같은 종은 한 마리만 나갈 수 있는 난이도가 있어, 종마다 능력치 합이 가장 높은 한 마리를 쓴다(이로치 보너스와 맛 취향까지 본다).
 function raidRoster(){

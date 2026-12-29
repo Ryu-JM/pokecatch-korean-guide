@@ -110,10 +110,15 @@ assert.ok(withFirst([589,625,376].map(id=>mon(id))).team.ids.includes(589),'a Bo
 // 추천 팀은 자료를 다시 계산할 때마다 바뀌므로, 지금 자료의 한 팀을 가지고 있다고 놓고 확인한다.
 const caveTeam=caves.themes.find(t=>t.key==='galleries').stages.find(s=>s.rank===4).teamIds,cave=g.cavePlan(caves,g.indexBox(caveTeam.map((id,i)=>mon(id,100,{rank:i?2:4}))),dex);
 assert.deepEqual([cave.members.map(m=>m.id),cave.done,cave.total],[caveTeam,1,caveTeam.length]);
-assert.equal(g.memberPlan(72481,100,g.indexBox([mon(248,100,{rank:2})]),dex).state,'catch','a ranked species cannot Mega Evolve');
+{
+  // v0.6.354에서도 랭크를 올린 포켓몬은 메가진화할 수 있고 랭크를 물려받는다. 보통 진화 재료의 랭크는 세지 않는다.
+  const mega=g.eliteMember(72481,g.indexBox([mon(248,100,{rank:3})]),dex),plain=g.eliteMember(248,g.indexBox([mon(247,100,{rank:3})]),dex);
+  assert.deepEqual([mega.state,g.simMember(mega).rank,mega.need.level,mega.need.rank],['evolve',3,false,false],'a ranked species keeps its rank when it Mega Evolves');
+  assert.deepEqual([plain.state,g.simMember(plain).rank,plain.need.rank],['evolve',0,true]);
+}
 const pick=(m,o)=>g.rankPlan(rank,g.indexBox(m),dex,{...conf.rank,...o}).next;
 assert.equal(pick([mon(250),mon(64602)])[0].id,64602);
-assert.ok(pick([mon(248)])[0].megaFirst);assert.equal(pick([mon(248)],{skip:new Set([248])}).length,0);
+assert.equal(pick([mon(248)],{skip:new Set([248])}).length,0);
 assert.equal(pick([mon(589,100,{rank:2})]).length,0,'no rank 3 for a non-shiny');
 assert.equal(pick([mon(589,100,{rank:2,shiny:true})])[0].target,3);
 const row={id:1,elite:1,hasBoss:true};

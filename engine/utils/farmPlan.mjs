@@ -1,5 +1,5 @@
 // 방치 효율: 깬 챕터에서 갈 수 있는 경로를 고르고, 내 Box로 바로 돌릴 수 있는 것과 더 키워야 하는 것을 나눈다.
-import {FULL_TASTE,LAST_CHAPTER,REGIONS,eliteMember,regionOf} from './growthRoadmap.mjs';
+import {FULL_TASTE,LAST_CHAPTER,REGIONS,eliteMember,raised,regionOf} from './growthRoadmap.mjs';
 
 // 지역마다 리그 마지막 챕터. 리그를 깨기 전에는 그 지역에서 얻은 포켓몬만 쓸 수 있다.
 export const LEAGUE_END={kanto:14,johto:30,hoenn:48,sinnoh:65,unova:83,kalos:101};
@@ -13,10 +13,10 @@ export function canFarm(route,cleared){
 }
 // 자료는 랭크 0과 완전히 키운 상태(랭크 5, 맛 취향 최대) 두 가지뿐이라, 그 사이는 랭크 0 기준으로 본다.
 export function farmMember(id,route,owned,dex){
-  const m=eliteMember(id,owned,dex),full=route.tier==='full',mine=m.state==='evolve'?null:m.mine;
+  const m=eliteMember(id,owned,dex),full=route.tier==='full',mine=raised(m);
   const fed=Math.max(0,...Object.values(mine?.up||{}));
   const need={level:!mine||mine.level<route.level,rank:full&&(mine?.rank??0)<5,taste:full&&fed<FULL_TASTE};
-  return {...m,level:route.level,need,state:mine?(need.level||need.rank||need.taste?'train':'ready'):m.state};
+  return {...m,level:route.level,need,state:mine&&!m.keeps?(need.level||need.rank||need.taste?'train':'ready'):m.state};
 }
 const COST={catch:8,evolve:5};
 export function farmPlan({routes,kind,mode,cleared,owned,dex}){
