@@ -90,6 +90,11 @@ export function candidateRows(members,limit,starts,topics,quality){
       const p=fill(sorted,new Set(),m);
       if(p){usedHeads.add(m.key);top.push(p);add(p,levels[0]);}
     }
+    // 조금 약한 친구라도 우정 보너스 덕에 더 벌 수 있으니 동굴마다 앞선 친구 몇 마리는 꼭 넣어 본다.
+    for(const m of sorted.filter(m=>m.source==='friend').slice(0,config.heads)){
+      const p=fill(sorted,new Set(),m);
+      if(p)add(arrange(p),levels[0]);
+    }
     if(!top.length&&exhaustive.length)top.push(exhaustive[0]);
     for(const p of top.slice(0,config.variants)){
       for(const perm of orders.slice(1,quality==='deep'?6:quality==='standard'?3:2))
