@@ -3,7 +3,7 @@ import {megaMethod} from "./engine/utils/megaMethod.mjs";
 import * as raid from "./engine/utils/raidSchedule.mjs";
 import {GOAL,goalOf} from "./engine/utils/raidGoal.mjs";
 import {statsOf} from "./engine/utils/winStats.mjs";
-import {askCalc,lastCalc,saveCalc} from "./calc-store.mjs";
+import {askCalc,lastCalc as storedCalc,saveCalc} from "./calc-store.mjs";
 import {track} from "./progress.mjs";
 import {$,BOX_KEY,dayFile,dex,dexLink,esc,img,load,partyHtml,pokedex,read,readBox,tone,typeKo} from "./site-common.mjs";
 
@@ -239,8 +239,8 @@ function dailyRoster(){
 const DAILY_STEPS={bloc:[[.3,"보스 16마리와 하나씩 싸워 보는 중"],[.8,"누구를 키우면 좋은지 찾는 중"],[1,"키운 뒤의 결과를 확인하는 중"]],candy:[[.15,"내 포켓몬을 한 마리씩 싸워 보게 하는 중"],[.55,"지금 낼 수 있는 가장 센 팀을 찾는 중"],[.8,"누구를 어디까지 키우면 좋은지 찾는 중"],[1,"18가지 타입으로 다시 확인하는 중"]]};
 function dailyState(cave,elite){
   const roster=dailyRoster(),key=[VERSION,2,cave,roster.map(m=>[m.key,m.level,m.rank,m.taste,m.shinyBonus])];let last=lastCalc("daily",key);
-  // 예전 방식으로 저장한 결과도 새로 계산할 때까지는 보여준다.
-  if(!last){const old=read(OLD_DAILY_KEY,null);if(old?.result?.candy!==undefined&&old.result.bloc!==undefined)last={fresh:old.stamp===JSON.stringify(key.slice(1)),value:{roster,result:old.result}}}
+  // 예전 방식으로 저장한 결과도 Box가 그대로면 쓴다.
+  if(!last&&!outdated){const old=read(OLD_DAILY_KEY,null);if(old?.result?.candy!==undefined&&old.result.bloc!==undefined)last=freshOnly({fresh:old.stamp===JSON.stringify(key.slice(1)),value:{roster,result:old.result}})}
   return {cave,elite,roster,key,last};
 }
 function dailyPart(turn,{cave,roster,key,last}){
@@ -348,10 +348,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-stage]");i
 $("#raid-stage").addEventListener("change",e=>{state.raid={...state.raid,stage:e.target.value};save();draw()});
 
 // 이 화면에서 버튼으로 시작하는 계산. drawPost와 drawTarget이 채운다.
-let calc=null;
+let calc=null,outdated=false;
+// Box나 규칙이 바뀌기 전의 결과는 이미 끝낸 일을 다시 시키므로 보여주지 않고, 그 자리에서 다시 계산한다.
+const freshOnly=last=>{if(last&&!last.fresh){outdated=true;return null}return last};
+const lastCalc=(slot,key)=>freshOnly(storedCalc(slot,key));
 function mergeCalc(parts,first){
   const done=parts.map(p=>p.last).filter(Boolean),ats=done.map(l=>l.at).filter(Boolean),partial=done.length<parts.length;
-  return {parts,first,last:done.length?{at:ats.length===done.length?Math.min(...ats):0,fresh:!partial&&done.every(l=>l.fresh),partial}:null};
+  return {parts,first,outdated,last:done.length?{at:ats.length===done.length?Math.min(...ats):0,fresh:!partial&&done.every(l=>l.fresh),partial}:null};
 }
 const ask=error=>{if(calc)askCalc($("#calc"),{...calc,error},()=>draw(true))};
 function cancelCalc(){
@@ -359,10 +362,10 @@ function cancelCalc(){
   if(simWaiting.size){simWorker?.terminate();simWorker=null;simWaiting.clear()}
 }
 // 바뀐 것만 계산한다. 모두 그대로면 전부 다시 계산한다.
-async function runCalc(turn){
+async function runCalc(turn,changed=false){
   const stale=calc.parts.filter(p=>!p.last?.fresh),parts=stale.length?stale:calc.parts,all=parts.reduce((n,p)=>n+p.weight,0),bar=$("#calc");
   let from=0;const spans=parts.map(p=>{const s=[from/all,p.weight/all];from+=p.weight;return s});
-  bar.hidden=false;const set=track(bar,parts.flatMap((p,i)=>p.steps.map(([v,text])=>[spans[i][0]+v*spans[i][1],text])),{note:"결과는 저장돼서 새로고침해도 남아요"});
+  bar.hidden=false;const set=track(bar,parts.flatMap((p,i)=>p.steps.map(([v,text])=>[spans[i][0]+v*spans[i][1],text])),{note:changed?"Box나 게임 규칙이 바뀌어서 새로 계산하고 있어요":"결과는 저장돼서 새로고침해도 남아요"});
   const show=async save=>{if(turn!==drawing)return;save();await paint(turn)};
   try{
     for(const [i,p] of parts.entries()){
@@ -374,7 +377,7 @@ async function runCalc(turn){
   }catch(e){console.error(e);if(turn===drawing){cancelCalc();ask("계산하지 못했어요. 다시 눌러 주세요.")}}
 }
 async function paint(turn){
-  calc=null;dailyInput=null;
+  calc=null;dailyInput=null;outdated=false;
   const html=await (phase==="story"?drawStory(turn):phase==="target"?drawTarget(turn):drawPost(turn));
   if(html===null||turn!==drawing)return false;
   $("#plan").innerHTML=html;
@@ -393,7 +396,7 @@ async function draw(run=false){
   $("#plan").setAttribute("aria-labelledby","tab-"+phase);
   try{
     if(!await paint(turn)||!calc)return;
-    if(run===true||run&&!calc.last)runCalc(turn);else ask();
+    if(run===true||run&&!calc.last||calc.outdated)runCalc(turn,calc.outdated);else ask();
   }catch(e){
     console.error(e);
     if(turn===drawing)$("#plan").innerHTML='<p class="notice">로드맵 자료를 불러오지 못했어요. 새로고침해 주세요.</p>';
@@ -417,5 +420,5 @@ draw();
 // 게임에서 북마크로 막 넘어왔을 때 한 번만 알린다.
 try{
   const u=JSON.parse(sessionStorage.getItem("pokecatch-box-updated"));sessionStorage.removeItem("pokecatch-box-updated");
-  if(Number.isInteger(u?.count)){const more=u.count-u.before;$("#updated").textContent="내 Box를 "+u.count+"마리로 바꿨어요."+(more>0?" 지난번보다 "+more+"마리 늘었어요.":"")+" 스토리 이후와 목표 레이드는 계산하기를 누르면 새 Box 기준으로 바뀌어요.";$("#updated").hidden=false}
+  if(Number.isInteger(u?.count)){const more=u.count-u.before;$("#updated").textContent="내 Box를 "+u.count+"마리로 바꿨어요."+(more>0?" 지난번보다 "+more+"마리 늘었어요.":"")+" 스토리 이후와 목표 레이드는 새 Box로 다시 계산해요.";$("#updated").hidden=false}
 }catch{}
