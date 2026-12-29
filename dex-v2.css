@@ -43,3 +43,4 @@
 .source-note{font-size:14px;color:var(--soft);margin-top:8px!important}
 @media(max-width:1000px){.dex-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.filter-row{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.dex-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.filter-row{display:flex;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.filter-row select{width:auto;flex:none}.dex-modal{padding:0;place-items:end center}.modal-panel{max-height:94vh;border-radius:28px 28px 0 0}.modal-head{grid-template-columns:minmax(0,1fr);gap:8px;padding:24px 22px}.modal-head .pk-big{height:210px}.modal-head h2{font-size:34px}.modal-section{padding:24px 22px 0}.moves{grid-template-columns:1fr}}
+.form-note{white-space:pre-line}

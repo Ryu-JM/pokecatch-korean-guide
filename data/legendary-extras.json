@@ -7,7 +7,7 @@
       "unlockKo": "성도 리그 클리어",
       "unlockEn": "Clear Johto League",
       "pokemonEn": "Raikou (#243)",
-      "weather": "폭풍",
+      "weather": "뇌우",
       "weatherEn": "Storm",
       "ids": [
         243
@@ -22,7 +22,7 @@
       "unlockKo": "성도 리그 클리어",
       "unlockEn": "Clear Johto League",
       "pokemonEn": "Entei (#244)",
-      "weather": "맑음",
+      "weather": "쾌청",
       "weatherEn": "Sunny",
       "ids": [
         244
@@ -84,7 +84,7 @@
       "unlockKo": "하나 리그 클리어",
       "unlockEn": "Clear Unova League",
       "pokemonEn": "Tornadus (#641)",
-      "weather": "강풍",
+      "weather": "돌풍",
       "weatherEn": "Gale",
       "ids": [
         641
@@ -99,7 +99,7 @@
       "unlockKo": "하나 리그 클리어",
       "unlockEn": "Clear Unova League",
       "pokemonEn": "Thundurus (#642)",
-      "weather": "폭풍",
+      "weather": "뇌우",
       "weatherEn": "Storm",
       "ids": [
         642
@@ -119,9 +119,9 @@
       "location": "Victory Road",
       "weaknessKo": "불꽃 / 바위 / 땅",
       "weaknessEn": "fire / rock / ground",
-      "weather": "맑음",
+      "weather": "쾌청",
       "weatherEn": "Sunny",
-      "locationKo": "승리의 길"
+      "locationKo": "챔피언로드"
     },
     {
       "id": 145,
@@ -131,9 +131,9 @@
       "location": "Power Plant",
       "weaknessKo": "전기 / 비행 / 강철",
       "weaknessEn": "electric / flying / steel",
-      "weather": "폭풍",
+      "weather": "뇌우",
       "weatherEn": "Storm",
-      "locationKo": "발전소"
+      "locationKo": "무인발전소"
     },
     {
       "id": 144,
@@ -157,7 +157,7 @@
       "weaknessEn": "psychic / Ghost / fighting",
       "weather": "무관",
       "weatherEn": "Any",
-      "locationKo": "블루시티 동굴"
+      "locationKo": "블루동굴"
     },
     {
       "id": 151,
@@ -169,7 +169,7 @@
       "weaknessEn": "psychic / normal / grass",
       "weather": "무관",
       "weatherEn": "Any",
-      "locationKo": "야생 랜덤 / 외딴섬"
+      "locationKo": "야생 랜덤 / 머나먼 외딴섬"
     },
     {
       "id": 243,
@@ -179,7 +179,7 @@
       "location": "Route 38",
       "weaknessKo": "전기 / 노말 / 강철",
       "weaknessEn": "electric / normal / steel",
-      "weather": "폭풍",
+      "weather": "뇌우",
       "weatherEn": "Storm",
       "locationKo": "38번도로"
     },
@@ -191,7 +191,7 @@
       "location": "Burned Tower",
       "weaknessKo": "불꽃 / 땅 / 바위",
       "weaknessEn": "fire / ground / rock",
-      "weather": "맑음",
+      "weather": "쾌청",
       "weatherEn": "Sunny",
       "locationKo": "불탄탑"
     },
@@ -215,7 +215,7 @@
       "location": "Whirl Islands",
       "weaknessKo": "에스퍼 / 비행 / 물",
       "weaknessEn": "psychic / flying / water",
-      "weather": "폭풍",
+      "weather": "뇌우",
       "weatherEn": "Storm",
       "locationKo": "소용돌이섬"
     },
@@ -229,7 +229,7 @@
       "weaknessEn": "fire / flying / ground",
       "weather": "무관",
       "weatherEn": "Any",
-      "locationKo": "인주시티 탑"
+      "locationKo": "방울탑"
     },
     {
       "id": 251,
@@ -250,8 +250,8 @@
       "nameKo": "메가 뮤츠 · 메가진화 X",
       "formKo": "메가진화 X",
       "nameEn": "Mega Mewtwo X (#71501)",
-      "conditionKo": "칼로스 리그 클리어 및 뮤츠 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 블루시티 동굴의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
-      "location": "블루시티 동굴",
+      "conditionKo": "칼로스 리그 클리어 및 뮤츠 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 블루동굴의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계를 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계가 열립니다.",
+      "location": "블루동굴",
       "conditionEn": "Clear the Kalos League and own Mewtwo. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Cerulean Cave. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
     {
@@ -259,8 +259,8 @@
       "nameKo": "메가 뮤츠 · 메가진화 Y",
       "formKo": "메가진화 Y",
       "nameEn": "Mega Mewtwo Y (#71502)",
-      "conditionKo": "칼로스 리그 클리어 및 뮤츠 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 블루시티 동굴의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
-      "location": "블루시티 동굴",
+      "conditionKo": "칼로스 리그 클리어 및 뮤츠 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 블루동굴의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계를 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계가 열립니다.",
+      "location": "블루동굴",
       "conditionEn": "Clear the Kalos League and own Mewtwo. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Cerulean Cave. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
     {
@@ -268,7 +268,7 @@
       "nameKo": "메가 라티아스 · 메가진화",
       "formKo": "메가진화",
       "nameEn": "Mega Latias (#73801)",
-      "conditionKo": "칼로스 리그 클리어 및 라티아스 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 남쪽의 외딴섬의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
+      "conditionKo": "칼로스 리그 클리어 및 라티아스 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 남쪽의 외딴섬의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계를 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계가 열립니다.",
       "location": "남쪽의 외딴섬",
       "conditionEn": "Clear the Kalos League and own Latias. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Southern Island. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
@@ -277,7 +277,7 @@
       "nameKo": "메가 라티오스 · 메가진화",
       "formKo": "메가진화",
       "nameEn": "Mega Latios (#73811)",
-      "conditionKo": "칼로스 리그 클리어 및 라티오스 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 남쪽의 외딴섬의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
+      "conditionKo": "칼로스 리그 클리어 및 라티오스 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 남쪽의 외딴섬의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계를 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계가 열립니다.",
       "location": "남쪽의 외딴섬",
       "conditionEn": "Clear the Kalos League and own Latios. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Southern Island. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
@@ -286,7 +286,7 @@
       "nameKo": "원시 가이오가 · 원시회귀",
       "formKo": "원시회귀",
       "nameEn": "Primal Kyogre (#73821)",
-      "conditionKo": "칼로스 리그 클리어 및 가이오가 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 각성의 사당의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
+      "conditionKo": "칼로스 리그 클리어 및 가이오가 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 각성의 사당의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계를 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계가 열립니다.",
       "location": "각성의 사당",
       "conditionEn": "Clear the Kalos League and own Kyogre. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Cave of Origin. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
@@ -295,7 +295,7 @@
       "nameKo": "원시 그란돈 · 원시회귀",
       "formKo": "원시회귀",
       "nameEn": "Primal Groudon (#73831)",
-      "conditionKo": "칼로스 리그 클리어 및 그란돈 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 각성의 사당의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
+      "conditionKo": "칼로스 리그 클리어 및 그란돈 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 각성의 사당의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계를 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계가 열립니다.",
       "location": "각성의 사당",
       "conditionEn": "Clear the Kalos League and own Groudon. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Cave of Origin. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
@@ -304,7 +304,7 @@
       "nameKo": "메가 레쿠쟈 · 메가진화",
       "formKo": "메가진화",
       "nameEn": "Mega Rayquaza (#73841)",
-      "conditionKo": "칼로스 리그 클리어 및 레쿠쟈 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 하늘기둥의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
+      "conditionKo": "칼로스 리그 클리어 및 레쿠쟈 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 하늘기둥의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계를 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계가 열립니다.",
       "location": "하늘기둥",
       "conditionEn": "Clear the Kalos League and own Rayquaza. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Sky Pillar. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     },
@@ -313,8 +313,8 @@
       "nameKo": "메가 디안시 · 메가진화",
       "formKo": "메가진화",
       "nameEn": "Mega Diancie (#77191)",
-      "conditionKo": "칼로스 리그 클리어 및 디안시 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 반사동굴의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계을 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계이 열립니다.",
-      "location": "반사동굴",
+      "conditionKo": "칼로스 리그 클리어 및 디안시 보유가 필요합니다. 화요일(파리 시간)에 이벤트 페이지에서 해당 보스를 확인한 뒤 비춤의 동굴의 전설 메가 레이드에 참가하세요. 일반 폼 포획 단계에서 엘리트 I 기준 전투를 이기면 포획 기회 1회(성공률 1%)가 주어집니다. 실패하면 포획 단계를 다시 진행할 수 있습니다. 포획에 성공해야 엘리트 I가 해금되며, 엘리트 V를 클리어하면 이로치 포획 단계가 열립니다.",
+      "location": "비춤의 동굴",
       "conditionEn": "Clear the Kalos League and own Diancie. On Tuesday (Paris time), check the event page for this boss before joining the Legendary Mega Raid at Reflection Cave. Win the separate normal-form capture battle (Elite I battle stats) for one throw with a 1% catch rate. Retry the capture battle after a miss. Only a successful catch unlocks Elite I. Defeat Elite V to unlock the Shiny capture battle."
     }
   ],
@@ -327,7 +327,7 @@
       "location": "Desert Ruins",
       "solutionKo": "파티에 격투 타입 포켓몬을 한 마리 이상 넣으세요.",
       "solutionEn": "Bring any Fighting-type Pokémon in your party",
-      "locationKo": "사막 유적"
+      "locationKo": "사막유적"
     },
     {
       "id": 379,
@@ -337,7 +337,7 @@
       "location": "Ancient Tomb",
       "solutionKo": "파티에 비행 타입 포켓몬을 한 마리 이상 넣으세요.",
       "solutionEn": "Bring any Flying-type Pokémon in your party",
-      "locationKo": "고대 무덤"
+      "locationKo": "고대무덤"
     },
     {
       "id": 378,
@@ -347,7 +347,7 @@
       "location": "Island Cave",
       "solutionKo": "방 안으로 들어가 움직이지 않고 기다리면 해금됩니다.",
       "solutionEn": "Enter the chamber and wait still to unlock",
-      "locationKo": "작은 섬 동굴"
+      "locationKo": "작은섬굴"
     },
     {
       "id": 486,
@@ -367,7 +367,7 @@
       "location": "Moor of Icirrus",
       "solutionKo": "코바르온·테라키온·비리디온을 함께 파티에 넣으세요.",
       "solutionEn": "Bring Cobalion, Terrakion, and Virizion together",
-      "locationKo": "설화의 습지"
+      "locationKo": "설화의 습지초원"
     },
     {
       "id": 645,

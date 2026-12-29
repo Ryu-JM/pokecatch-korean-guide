@@ -164,7 +164,7 @@ const megaKo=(id,baseId,chapterRaid)=>{
   if(chapterRaid)return esc(chapterRaid.placeKo+" 메가 레이드("+chapterRaid.weatherKo+")에서 이기면 메가스톤이 나와요.");
   return ({wild:"야생 "+esc(base)+" 계열을 쓰러뜨리면 메가스톤이 나와요."+(places?" 장소: "+places+".":""),rank5:"랭크 5인 "+esc(josa(base,"을/를"))+" 한 마리 만들면 메가스톤을 받아요.",
     tower:"배틀타워 "+m.floor+"층에 도달하면 메가스톤을 받아요.",eggs:esc(josa(base,"을/를"))+" 키우미집에 두고 알 25개를 부화시키면 메가스톤을 받아요.",hatch:esc(josa(base,"을/를"))+" 알에서 부화시키면 메가스톤을 받아요.",
-    geode:"지하통로 150층부터 나오는 지존의 원석에서 메가스톤이 나와요.",coin:"미르게임코너 코인 푸셔 경품으로 메가스톤을 받아요.",battle:places+"에서 "+esc(josa(base,"을/를"))+" 데리고 싸우면 메가스톤이 나와요.",
+    geode:"지하통로 150층부터 나오는 지존의 원석에서 메가스톤이 나와요.",coin:"미르시티 게임코너 코인 푸셔 경품으로 메가스톤을 받아요.",battle:places+"에서 "+esc(josa(base,"을/를"))+" 데리고 싸우면 메가스톤이 나와요.",
     korrina:"마스터타워에서 코르니를 이기면 메가스톤을 받아요."})[m.kind]||"메가스톤 획득 조건은 도감에서 확인하세요.";
 };
 const GEM_PRICE={legendary:1000,rare:340,uncommon:170},roman=["","I","II","III","IV","V"];
