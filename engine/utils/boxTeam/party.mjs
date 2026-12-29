@@ -25,12 +25,14 @@ export function partyIssue(mode,team,encounter){
   // identity. League and first-clear/capture stages use Game.eliteTeam.
   const elite=['elite','league','chroma','mega'].includes(mode==='elite'?encounter??mode:mode);
   const seen=new Set(),individuals=new Set();
-  let legends=0;
+  let legends=0,friends=0;
   for(const [i,m] of team.entries()){
     if(m.key!==undefined){
       if(individuals.has(m.key))return 'DUPLICATE_INDIVIDUAL';
       individuals.add(m.key);
     }
+    // 팀마다 친구 포켓몬은 하나만 빌릴 수 있다.
+    if(m.source==='friend'&&++friends>1)return 'FRIEND_LIMIT';
     const key=elite?speciesOf(m):beingOf(m);
     if(seen.has(key))return key==='mega'?'MEGA_LIMIT':'DUPLICATE_FAMILY';
     seen.add(key);

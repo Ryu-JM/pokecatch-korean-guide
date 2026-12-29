@@ -231,10 +231,18 @@ try {
   });
   await page.goto(base + "underground.html?interaction-smoke=1", { waitUntil: "domcontentloaded" });
   await page.locator('[data-cave="flooded"]').click();
+  // A borrowed Pokémon added by hand joins the plan and is listed with its cave.
+  await page.locator("#friend-field summary").click();
+  await page.locator("#friend-mon").fill("한카리아스");
+  await page.locator("#friend-mon").press("Enter");
+  await page.locator("#friend-add button").click();
+  assert.equal(await page.locator("[data-friend]").count(), 1);
   await calculate();
   await page.waitForFunction(() => /^[1-9]\d?%$/.test(document.querySelector("#hero .calc strong")?.textContent ?? ""), null, { polling: 20, timeout: 30000 });
   await page.waitForSelector("#plan .source", { timeout: 90000 });
   assert.equal(await page.locator("[data-start]").count(), 3, "Only unlocked start floors should be compared");
+  assert.equal(await page.locator("#plan .borrow li").count(), await page.locator("#plan .trip .lent").count());
+  assert.match(await page.locator("#plan").innerText(), /친구창에서 데려갈 포켓몬/, "The plan should say which friends to borrow");
   await page.locator("#goal").selectOption("g2");
   await page.locator("#by").selectOption("day");
   assert.match(await page.locator("#hero").innerText(), /층부터[\s\S]*드문 주얼/, "The recommendation should name the floor and the resource");

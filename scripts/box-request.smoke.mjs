@@ -43,4 +43,14 @@ const unknownScope=requestContext({...input,revision:2,box:unknownBox},unknownSt
 assert.equal(unknownScope.status,"ready","missing region link must not block an underground plan");
 assert.equal(unknownScope.eligibility.every(x=>x.reason===""),true,"unknown region metadata does not silently exclude members");
 assert.equal(capacity(unknownScope).possible,true,"unknown region metadata still permits team planning");
+// 친구 포켓몬: 지하통로에서만, 팀마다 한 마리
+const lent=[448,445].map(id=>({id,level:100,rank:5,shiny:true,loot:.15})),friendScope=requestContext({...input,friends:lent});
+const [one,two]=friendScope.stock.members.slice(6).map(m=>m.key),plan=order=>orderedTeam(friendScope,{order,theme:target.themes[0],fromFloor:1});
+assert.deepEqual([one,two],["1:6","1:7"],"friends' Pokémon follow the owned Box");
+assert.equal(plan([one,...order.slice(0,2)]).status,"ready","one borrowed Pokémon fits a team");
+assert.equal(plan([one,two,order[0]]).reason,"FRIEND_LIMIT","a team borrows at most one Pokémon");
+const offScope=requestContext({...input,friends:[{...lent[0],off:true}]});
+assert.equal(orderedTeam(offScope,{order:[one,...order.slice(0,2)],theme:target.themes[0],fromFloor:1}).status,"unavailable","an excluded friend is never sent");
+const {lootModel,withFriend}=await import("../engine/utils/undergroundBoxLoot.mjs"),loot=lootModel(),stats={counts:{120:1},n:1},plainLoot=loot(50,stats),boosted=withFriend(loot,.15)(50,stats);
+assert.ok(Math.abs(boosted.shards-plainLoot.shards*1.15)<1e-9&&boosted.geodeEq===plainLoot.geodeEq,"friendship raises shards but not geodes");
 console.log("Box request smoke passed: inventory, context gates, unknown-region fallback, legal teams and daily dispatch validation.");

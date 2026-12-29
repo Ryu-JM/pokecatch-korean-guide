@@ -8,13 +8,21 @@ import {beingOf,boxModes,editMoves,effectiveSwitch,partyIssue} from './party.mjs
 
 export const version='box-team-2/'+db.version+'/'+db.build;
 export const tripLimit=slots=>[0,8,9,10,10][slots];
-export function inventory(revision,input){
+// 친구가 빌려준 포켓몬. 내 Box 뒤에 이어 붙여 번호로 구분한다. 맛 취향은 알 수 없어 없는 것으로 본다.
+export const FRIEND_SHINY=10,FRIENDS_MAX=200;
+function borrowed(list){
+  if(!Array.isArray(list)||list.length>FRIENDS_MAX||list.some(m=>!Object.hasOwn(db.stats,m?.id)||!Number.isInteger(m.level)||m.level<1||m.level>100||
+    !Number.isInteger(m.rank)||m.rank<0||m.rank>db.maxRank||typeof m.shiny!=='boolean'||!(m.loot>=0&&m.loot<=.5)))throw new RangeError('Invalid friends');
+  return list.map(({id,level,rank,shiny,loot,off})=>({id,level,rank,shiny,source:'friend',away:false,up:{},h:'',ban:[],taste:'',
+    shinyBonus:shiny?FRIEND_SHINY:0,loot,off:!!off}));
+}
+export function inventory(revision,input,friends=[]){
   if(!(Number.isSafeInteger(revision)&&revision>=0)&&
     !(typeof revision==='string'&&revision.length&&!revision.includes(':')))throw new RangeError('Invalid revision');
   if(!sameBuild||[rules,data].some(r=>r.build!==db.build||r.version!==db.version))
     throw new Error('RULE_MISMATCH');
   const box=parseBox(JSON.stringify(input));
-  const members=boxMembers(box).map((m,i)=>({...m,key:revision+':'+i}));
+  const members=[...boxMembers(box),...borrowed(friends)].map((m,i)=>({...m,key:revision+':'+i}));
   const ug=box.underground;
   return {revision,members,byKey:new Map(members.map(m=>[m.key,m])),autoSwitch:box.autoSwitch,
     factory:box.factoryIndices?.map(i=>members[i].key),
@@ -47,6 +55,7 @@ function targetIssue(mode,t,ug,simulation){
 // "away" flag and cannot tell which side of an unfinished link hosts a zone.
 export function availability(m,mode,target,context,linkTo){
   // A guide team can be assembled after pickup. Keep checking the member's region.
+  if(m.source==='friend')return mode!=='underground'||m.off?'FRIEND':'';
   if(m.source==='daycare'&&context.simulation!==true)return 'DAYCARE';
   if(m.source==='under'){
     if(mode!=='underground'||context.snapshot==='now')return 'UNDERGROUND_BUSY';
@@ -81,7 +90,7 @@ function factoryContext(stock,c){
   return {running,inCandy:[...occupied],uncertain};
 }
 
-export function requestContext(input,stock=inventory(input.revision,input.box)){
+export function requestContext(input,stock=inventory(input.revision,input.box,input.friends)){
   const {mode,context={}}=input;
   const invalid={status:'invalid',reason:'INVALID_CONTEXT'};
   if(!context||typeof context!=='object'||Array.isArray(context))return invalid;
@@ -140,10 +149,10 @@ export function capacity(scope){
   const eligible=scope.stock.members.filter(m=>!scope.byKey.get(m.key));
   const available=eligible.length;
   if(scope.mode!=='underground')return {available,possible:available>0};
-  const required=3*scope.target.maxTrips;
+  const required=3*scope.target.maxTrips,own=eligible.filter(m=>m.source!=='friend').length;
   const groups=new Set(eligible.map(beingOf)).size;
-  return {available,required,groups,possible:available>=3&&groups>=3,
-    tripUpperBound:groups<3?0:Math.min(scope.target.maxTrips,Math.floor(available/3)),
+  return {available,required,groups,possible:available>=3&&own>=2&&groups>=3,
+    tripUpperBound:groups<3?0:Math.min(scope.target.maxTrips,Math.floor(available/3),Math.floor(own/2)),
     shortfall:Math.max(0,required-available)};
 }
 
