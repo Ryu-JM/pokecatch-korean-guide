@@ -89,7 +89,9 @@ function cost(ids,{rank,taste}){
   const gems=rank?'共 '+rank*SIZE+' 阶/'+rank*(rank+1)/2*SIZE+' 颗宝石('+(ids.some(legend)?'含传说'+rank+'阶':'0传说阶')+')':'0 宝石';
   return mega+gems+' · 0 闪 · 6 口味(共96颗)';
 }
-function solve({stage,count},starts){
+function solve({stage,count,old=[]},starts){
+  // 지금 올라와 있는 파티에서도 출발해, 새 추천이 예전 추천보다 약해지지 않게 한다.
+  starts=[...old,...starts];
   // 육성할수록 강해지므로 반씩 좁혀 80%가 되는 가장 낮은 단계를 찾는다.
   const found=new Map(),at=i=>found.get(i)??found.set(i,search(stage,LEVELS[i],starts)).get(i);
   let i=0,hi=LEVELS.length-1;
@@ -130,6 +132,7 @@ else{
     else if(find('zone',id)){jobs.push({stage:deoxys(id)?{mode:'elite',encounter:'zone',target:386,forme:id,tier:0}:{mode:find('zone',id).kind,target:id,tier:0},count:5,save:['zone',id,'normal']});elites(id,5,['zone',id,'elites'])}
     else throw Error('추천 파티 자료에 없는 보스: '+id);
   }
+  for(const j of jobs){const [k,id,part,key]=j.save,now=find(k,id)?.[part],row=key===undefined?now:now?.[key];j.old=(row?.top5??row?.top3??[]).slice(0,2).map(t=>t.ids)}
   const queue=ids.map(id=>jobs.filter(j=>j.save[1]===id));let done=0;
   await Promise.all(Array.from({length:Math.min(ids.length,availableParallelism())},()=>new Promise((ok,fail)=>{
     const worker=new Worker(new URL(import.meta.url)),next=()=>{const job=queue.shift();if(job)worker.postMessage(job);else{worker.terminate();ok()}};

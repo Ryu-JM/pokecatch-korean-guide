@@ -49,7 +49,9 @@ function extract(){
     chart:T.TYPE_CHART,weather:Object.fromEntries(Object.entries(C.WEATHER.TYPES).map(([k,w])=>[k,w.damage||{}])),
     zones:Z.ZONES.map(knobs),megaZones:Z.MEGA_ZONES.map(knobs),
     chapterRaids:T.MegaChapters.RAIDS.map(r=>({id:r.mega,hp:r.hp,power:r.power,chapter:T.MegaChapters.chapterOf(r.key)+1})),
-    boss:C.RAID.BOSS,underground:underground(C.UNDERGROUND)
+    boss:C.RAID.BOSS,shinyFoe:C.SHINY_STAT_BONUS,chromaBonus:Math.round((C.ELITE.CHROMA.STAT??C.SHINY_STAT_BONUS)*100),
+    deoxys:Object.fromEntries([386,38601,38602,38603].map(id=>{const pair=({hp,power})=>[hp,power],z=Z.knobs(386,id);
+      return [id,{zone:[z.hp??C.LEGEND_ZONE.HP,z.power??C.LEGEND_ZONE.POWER],elite:[1,2,3,4,5].map(t=>pair(Z.eliteKnobs(386,id,t,false))),chroma:pair(Z.eliteKnobs(386,id,5,true))}]})),underground:underground(C.UNDERGROUND)
   });
 }
 
@@ -104,8 +106,12 @@ for(const now of [...game.zones,...game.megaZones]){
   for(const key of ['hp','power','weather'])set(old,key,now[key],label);
   if(now.damage)set(old,'damage',now.damage,label);
   else delete old.damage;
-  // 매주 폼이 바뀌는 테오키스의 엘리트 값은 winModes.mjs에 따로 있다.
-  if(old.tiers&&old.eliteId===old.id)for(const key of ['adj','tiers','chroma'])set(old,key,elite[key],label);
+  if(!old.tiers)continue;
+  // 테오키스는 매주 폼이 바뀌어서 폼마다 값이 따로 있다.
+  const form=old.id===386&&game.deoxys[old.eliteId],knob=([hp,power])=>({hp,power});
+  set(old,'adj',elite.adj,label);
+  set(old,'tiers',form?form.elite.map(knob):elite.tiers,label);
+  set(old,'chroma',form?knob(form.chroma):elite.chroma,label);
 }
 for(const now of game.chapterRaids){
   const old=row(targets.chapterRaids,now.id);
@@ -113,6 +119,9 @@ for(const now of game.chapterRaids){
   for(const key of ['hp','power','chapter'])set(old,key,now[key],'챕터 레이드 '+now.id);
 }
 set(targets.raid,'boss',game.boss,'이로치 레이드');
+set(targets,'deoxys',game.deoxys,'테오키스 폼');
+set(targets,'chromaBonus',game.chromaBonus,'이로치 전설 능력치 보너스(%)');
+set(rules,'shinyFoe',game.shinyFoe,'이로치 상대 능력치 보너스');
 
 // 지하통로의 규칙과 동굴. 전리품 확률은 undergroundBoxLoot.mjs에 있어서 같은지만 확인하고, 같으면 확인한 빌드를 적는다.
 const {rule,themes,loot}=game.underground,LOOT_FILE='engine/utils/undergroundBoxLoot.mjs';
