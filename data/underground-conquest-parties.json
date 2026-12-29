@@ -1,8 +1,8 @@
 {
   "schema": "pokecatch-underground-conquest-v4",
-  "generatedAt": "2026-12-29T04:13:20.871Z",
-  "gameVersion": "0.6.35",
-  "build": "4683d5b759",
+  "generatedAt": "2026-12-29T04:29:52.571Z",
+  "gameVersion": "0.6.354",
+  "build": "94ea9c5723",
   "assumptions": {
     "partySize": 3,
     "partyLevel": 100,
