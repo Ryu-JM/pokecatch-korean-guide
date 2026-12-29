@@ -37,12 +37,9 @@ export function createDex(list){
 
 const better=(a,b)=>!b||a.rank>b.rank||a.rank===b.rank&&(a.level>b.level||a.level===b.level&&a.shiny&&!b.shiny);
 export function indexBox(mons=[]){
-  const owned=new Map(),unranked=new Map();
-  for(const m of mons){
-    if(better(m,owned.get(m.id)))owned.set(m.id,m);
-    if(!m.rank&&better(m,unranked.get(m.id)))unranked.set(m.id,m);
-  }
-  return Object.assign(owned,{unranked});
+  const owned=new Map();
+  for(const m of mons)if(better(m,owned.get(m.id)))owned.set(m.id,m);
+  return owned;
 }
 // 리그를 깨기 전에는 그 지역에서 얻은 포켓몬만 쓸 수 있다. 지역을 아는 파일만 걸러낸다.
 export function regionMons(box,regionKey){
@@ -55,9 +52,9 @@ export function regionMons(box,regionKey){
 export function memberPlan(id,level,owned,dex){
   const mine=owned.get(id);
   if(mine)return mine.level>=level?{id,level,state:'ready',mine}:{id,level,state:'train',mine};
-  // 랭크를 올린 포켓몬은 메가진화할 수 없어서 랭크 0인 개체만 재료로 본다.
-  const p=dex.byId.get(id),pool=from=>p?.category==='mega'&&from===p.num?owned.unranked:owned;
-  for(const from of dex.earlier(id))if(pool(from).has(from))return {id,level,state:'evolve',from,mine:pool(from).get(from)};
+  // 메가진화는 레벨과 랭크, 맛 취향을 그대로 물려받는다. 그래서 랭크를 올린 개체도 재료가 되고 그 랭크부터 센다.
+  const p=dex.byId.get(id);
+  for(const from of dex.earlier(id))if(owned.has(from))return {id,level,state:'evolve',from,mine:owned.get(from),...(p?.category==='mega'&&from===p.num?{keeps:true}:{})};
   return {id,level,state:'catch'};
 }
 const memberScore=m=>m.state==='ready'?1:m.state==='train'?.9-.5*(m.level-m.mine.level)/m.level:m.state==='evolve'?.5:0;
@@ -75,6 +72,9 @@ export function pickTeam(teams,owned,dex){
   }
   return best;
 }
+
+// 지금 모습 그대로거나 메가진화만 남은 개체. 진화 전 포켓몬은 키운 정도를 치지 않는다.
+export const raised=m=>m.state==='evolve'&&!m.keeps?null:m.mine;
 
 export function detectStarter(starters,owned,dex){
   const has=s=>[...owned.keys()].some(id=>id===s||dex.earlier(id).includes(s));
@@ -118,7 +118,7 @@ export function rankPlan(rank,owned,dex,{first=[],normalMax=5,skip=new Set()}={}
   for(const [pool,data] of Object.entries(rank.pools))for(const item of data.items){
     const mine=invested(item.id,owned,dex),now=mine?.rank??0,target=now<item.plan.startRank?item.plan.startRank:Math.min(now+1,item.plan.endRank);
     items.push({id:item.id,tier:item.tier,order:item.rank,pool,mine,now,target,done:!!mine&&now>=item.plan.startRank,
-      finished:!!mine&&(now>=item.plan.endRank||!mine.shiny&&now>=normalMax),megaFirst:!!mine&&!!dex?.megas(item.id).length&&mine.id===item.id&&!now,gems:total(target)-total(now),shards:(total(target)-total(now))*item.shardPrice});
+      finished:!!mine&&(now>=item.plan.endRank||!mine.shiny&&now>=normalMax),gems:total(target)-total(now),shards:(total(target)-total(now))*item.shardPrice});
   }
   const early=i=>first.includes(i.id)?first.indexOf(i.id):first.length;
   const byNeed=(a,b)=>Number(a.done)-Number(b.done)||early(a)-early(b)||S_FIRST[a.tier]-S_FIRST[b.tier]||a.order-b.order;
@@ -203,7 +203,7 @@ export function legendPlan({snowball,bosses,owned,dex,firstTeam=null}){
 // 지하통로는 한 팀에 주얼을 몰아준다. 랭크를 가장 많이 올려 둔 팀을 이어서 키우고, 같으면 더 깊이 가는 팀을 고른다.
 export function cavePlan(sim,owned,dex,goalRank=4){
   const rows=sim.themes.flatMap(t=>t.stages.filter(s=>s.rank>=goalRank).map(s=>{
-    const members=s.teamIds.map(id=>{const m=memberPlan(id,100,owned,dex),rank=m.state==='ready'||m.state==='train'?m.mine.rank:0;return {...m,rank,done:rank>=goalRank};});
+    const members=s.teamIds.map(id=>{const m=memberPlan(id,100,owned,dex),rank=raised(m)?.rank??0;return {...m,rank,done:rank>=goalRank&&m.state!=='evolve'};});
     const score=members.reduce((n,m)=>n+Math.min(m.rank,goalRank)+(m.state==='catch'?0:m.state==='evolve'?.5:1),0);
     return {theme:t.key,rank:s.rank,floor:Math.round((s.floors.find(f=>f.fromFloor===1)||s.floors[0]).meanFloor),members,score,done:members.filter(m=>m.done).length,total:members.length};
   }));
@@ -214,13 +214,13 @@ export const ELITE_FORM={elite_487_1:48701,elite_644_1:64601,elite_643_1:64602,e
 // 추천 파티 자료는 예전 버전에서 계산한 것이라 승률은 쓰지 않는다. 후보 파티만 가져와 현재 엔진으로 다시 계산한다.
 export const ELITE_GOAL_RANK=1;
 export function eliteMember(id,owned,dex){
-  const m=memberPlan(id,100,owned,dex),stats=dex.byId.get(id)?.stats||{},stat=(stats.atk??0)>=(stats.spa??0)?'atk':'spa',mine=m.state==='evolve'?null:m.mine;
+  const m=memberPlan(id,100,owned,dex),stats=dex.byId.get(id)?.stats||{},stat=(stats.atk??0)>=(stats.spa??0)?'atk':'spa',mine=raised(m);
   const fed=Object.entries(mine?.up||{}).sort((a,b)=>b[1]-a[1])[0];
-  return {...m,stat:fed&&fed[1]>=FULL_TASTE?fed[0]:stat,need:{level:m.state!=='ready',taste:!(fed&&fed[1]>=FULL_TASTE),rank:(mine?.rank??0)<ELITE_GOAL_RANK}};
+  return {...m,stat:fed&&fed[1]>=FULL_TASTE?fed[0]:stat,need:{level:(mine?.level??0)<100,taste:!(fed&&fed[1]>=FULL_TASTE),rank:(mine?.rank??0)<ELITE_GOAL_RANK}};
 }
 // 시뮬레이터 입력. goal이면 Lv.100, 맛 취향, 랭크 1까지 키운 상태로 만든다.
 export function simMember(m,goal=false){
-  const mine=m.state==='evolve'?null:m.mine,taste=m.need?.taste===false||goal?m.stat:'',penalty=mine?.h&&mine.h!==taste?mine.h:taste==='spa'?'atk':'spa';
+  const mine=raised(m),taste=m.need?.taste===false||goal?m.stat:'',penalty=mine?.h&&mine.h!==taste?mine.h:taste==='spa'?'atk':'spa';
   return {id:m.id,level:goal?100:mine?.level??100,rank:goal?Math.max(ELITE_GOAL_RANK,mine?.rank??0):mine?.rank??0,shiny:!!mine?.shiny,shinyBonus:mine?.shinyBonus??0,
     taste,tastePct:20,penalty,penaltyPct:20,...(mine?.ban?.length?{ban:mine.ban}:{})};
 }
