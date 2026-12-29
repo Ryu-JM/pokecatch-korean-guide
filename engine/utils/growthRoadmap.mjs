@@ -189,6 +189,56 @@ export function tradePlan({shiny,market,grid,box,dex,limits=TRADE_LIMITS}){
   return ['common','uncommon','rare'].map(rarity=>({rarity,limit:limits[rarity],picks:picks.filter(p=>p.rarity===rarity)}));
 }
 
+// 이로치 교환의 수요. 내 이로치의 인기를 받을 이로치의 인기로 나눈 값으로 막대 0~3칸이 정해지고, 세 칸이면 반드시 성사된다.
+// 인기는 고정값이고, 가장 최근 지방의 포켓몬만 공개일부터 줄어드는 덤이 붙는다.
+const DAY=864e5,NO_EGG=new Set([137,132,442,479,556,707]);
+export function createDemand(data,now=Date.now()){
+  const latest=REGIONS_DEX[data.latest.region],since=Date.parse(data.latest.since),bonus=day=>1+(data.latest.bonus-1)*.5**(Math.max(0,day)/data.latest.halfDays),today=Math.floor((now-since)/DAY);
+  const isLatest=id=>id>=latest[0]&&id<=latest[1],score=(id,day=today)=>data.score[id]*(isLatest(id)?bonus(day):1);
+  const level=(give,want,day=today)=>{const r=score(give,day)/score(want,day);return data.demand.filter(x=>r>=x).length;};
+  // 세 칸이 끝나는 시각. 덤이 다 빠져도 세 칸이면 null.
+  const until=(give,want)=>{
+    if(level(give,want)<3||level(give,want,1e6)===3)return null;
+    let day=today;while(level(give,want,day)===3)day++;
+    return since+day*DAY;
+  };
+  return {has:id=>data.score[id]>0,score,level,until,seen:id=>data.seen[id]||0};
+}
+const REGIONS_DEX={kalos:[650,721]};
+
+// 교환 추천마다 내놓을 만한 내 이로치와, 등급마다 미리 구해 두면 여러 추천에 통하는 이로치를 고른다.
+export function tradeOffers({plan,demand,market,grid,shiny,box,dex}){
+  const banned=new Set([...market.noShiny,...market.quest]),core=new Set(shiny.items.map(i=>i.id)),family=id=>dex.earlier(id).at(-1)??id;
+  const base=id=>grid.baseById[id]??id,ok=(id,rarity)=>{const p=dex.byId.get(id);return p?.category==='regular'&&p.rarity===rarity&&!banned.has(id)&&demand.has(id);};
+  const shinies=(box?.mons||[]).filter(m=>m.shiny&&dex.byId.get(m.id)?.category!=='mega').map(m=>({...m,base:base(m.id)})),counts=new Map();
+  for(const m of shinies)counts.set(m.base,(counts.get(m.base)||0)+1);
+  // 랭크나 맛 취향을 올린 개체는 내놓으라고 하지 않는다.
+  const spare=[...new Set(shinies.filter(m=>!m.rank&&!m.away&&!Object.values(m.up||{}).some(Boolean)).map(m=>m.base))];
+  const parents=new Map();for(const m of shinies)if(!NO_EGG.has(m.base)&&!banned.has(m.base)&&!parents.has(family(m.base)))parents.set(family(m.base),m.base);
+  return plan.map(t=>{
+    const used=new Map(),keep=id=>(core.has(id)||dex.megas(id).length>0)&&counts.get(id)===1;
+    const picks=t.picks.map(p=>{
+      const all=spare.filter(id=>ok(id,t.rarity)&&family(id)!==family(p.id)).map(id=>({id,level:demand.level(id,p.id),until:demand.until(id,p.id)}));
+      const best=all.some(x=>x.level===3)?3:2;
+      // 여러 콘텐츠에 쓰거나 메가진화할 수 있는 이로치가 한 마리뿐이면 다른 것이 없을 때만 보여 준다. 세 칸이면 확실하므로 인기가 덜한 것부터 내놓아 인기 있는 이로치를 아낀다.
+      const fit=all.filter(x=>x.level===best),free=fit.filter(x=>!keep(x.id)),mine=(free.length?free:fit).sort((a,b)=>(used.get(a.id)||0)-(used.get(b.id)||0)||(best===3?-1:1)*(demand.score(b.id)-demand.score(a.id))).slice(0,3);
+      if(mine[0])used.set(mine[0].id,(used.get(mine[0].id)||0)+1);
+      return {...p,mine,sure:best===3&&mine.length>0};
+    });
+    const wanted=new Set(t.picks.map(p=>family(p.id))),seenFamily=new Set();
+    const find=need=>[...dex.byId.values()].filter(p=>ok(p.id,t.rarity)&&!counts.has(p.id)&&!wanted.has(family(p.id))).map(p=>{
+      const parent=parents.get(family(p.id))??null;
+      return {id:p.id,parent,egg:family(p.id),covers:picks.filter(x=>(need===3||!x.mine.length)&&demand.level(p.id,x.id)>=need).length,seen:demand.seen(p.id)};
+    }).filter(x=>x.covers&&(x.parent||x.seen&&dex.byId.get(x.id).habitats?.length))
+      .sort((a,b)=>b.covers-a.covers||!!b.parent-!!a.parent||b.seen-a.seen||a.id-b.id).filter(x=>!seenFamily.has(family(x.id))&&seenFamily.add(family(x.id)));
+    // 받을 이로치의 인기가 아주 높으면 세 칸이 되는 것이 없어서, 그때만 내놓을 것이 없는 추천에 맞춰 두 칸짜리를 고른다.
+    const strong=find(3),level=strong.length?3:2,prepare=strong.length?strong:find(2);
+    // 이미 가진 이로치의 알로 얻는 쪽이 훨씬 빨라서 두 자리까지 먼저 준다.
+    const eggs=prepare.filter(x=>x.parent).slice(0,2),rest=prepare.filter(x=>!eggs.includes(x));
+    return {...t,picks,prepareLevel:level,prepare:[...eggs,...rest].slice(0,3)};
+  });
+}
+
 export function legendPlan({snowball,bosses,owned,dex,firstTeam=null}){
   const plans=[snowball.mainSteps,...snowball.plans.map(p=>p.mainSteps)],normal=new Map(bosses.map(b=>[b.foeId,b.normal?.top5||[]]));
   const steps=snowball.mainSteps.map(s=>({...s,owned:owned.has(s.foeId),blockedBy:s.prereqs.map(p=>p.id).filter(id=>!owned.has(id))}));

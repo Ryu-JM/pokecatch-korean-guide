@@ -98,6 +98,23 @@ assert.deepEqual([{shiny:true,shinyBonus:14},{}].map(x=>g.simMember(g.eliteMembe
   }
 }
 
+// 교환에 내놓을 이로치: 막대 칸 수는 게임과 같은 기준이고, 칼로스 덤은 날짜가 지나면 줄어든다.
+{
+  const load=name=>readFile(new URL('../data/'+name+'.json',import.meta.url),'utf8').then(JSON.parse);
+  const [market,grid,data]=await Promise.all(['trade-market','pokedex-grid','shiny-demand'].map(load)),day=d=>Date.parse(d+'T08:00:00Z');
+  const now=g.createDemand(data,day('2026-12-29')),later=g.createDemand(data,day('2027-01-03'));
+  assert.equal(data.gameVersion,'0.6.354');
+  assert.deepEqual([now.level(693,212),later.level(693,212),now.level(229,212),later.level(229,212)],[3,2,3,3],'the Kalos bonus fades, other demand stays');
+  assert.equal(new Date(now.until(693,212)).toISOString(),'2027-01-02T00:00:00.000Z');assert.equal(now.until(229,212),null);
+  const offers=mons=>{const box={mons},plan=g.tradePlan({shiny,market,grid,box,dex});return g.tradeOffers({plan,demand:now,market,grid,shiny,box,dex});};
+  const s=(id,extra)=>({id,shiny:true,level:100,rank:0,up:{},...extra}),none=offers([]),some=offers([s(228),s(709),s(615),s(149,{rank:3}),s(130,{up:{atk:5}}),{id:92,level:100,rank:0}]);
+  assert.ok(none.every(t=>t.picks.every(p=>!p.mine.length)));
+  const mine=some.flatMap(t=>t.picks.flatMap(p=>p.mine.map(m=>[t.rarity,m.id])));
+  assert.ok(mine.length&&mine.every(([r,id])=>[228,709,615].includes(id)&&dex.byId.get(id).rarity===r),'only spare shinies of the same rarity are offered');
+  const egg=some[0].prepare.find(x=>x.id===708);assert.equal(egg?.parent,709,'a shiny parent makes its family easy to prepare');
+  for(const t of [...none,...some])for(const x of t.prepare){assert.equal(dex.byId.get(x.id).rarity,t.rarity);assert.ok(x.covers>0&&![...market.noShiny,...market.quest].includes(x.id));}
+}
+
 // 성장 계획 설정: 첫 전설 파티, 지하통로 팀, 랭크 추천 규칙.
 const [conf,caves]=await Promise.all(['growth-plan','underground-growth-sim'].map(load)),first=conf.firstLegendTeam;
 for(const [foe,rate] of Object.entries(first.winRate)){
