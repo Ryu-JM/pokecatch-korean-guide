@@ -205,3 +205,16 @@ for (const text of ['ㄹ', '로', '롶', '로파', '로팦', '로파파', ' 로�
   assert.ok(searchSim(text).some(p => p.id === 272), 'simulator search keeps 로파파 for ' + text);
 assert.equal(searchSim('피카츄')[0].id, 25);
 assert.equal(searchSim('없는포켓몬').length, 0);
+
+// 도감에 나오는 문장·진화 조건·기술 이름에 영어가 남아 있으면 안 된다. 새 문장은 habitat-ko.js, 새 기술은 data/move-names-ko.json에 넣는다.
+{
+  globalThis.window = {};
+  globalThis.document = { currentScript: { src: 'https://example.com/pokemon-images.js' } };
+  for (const file of ['../pokemon-images.js', '../habitat-ko.js']) (0, eval)(await readFile(new URL(file, import.meta.url), 'utf8'));
+  const moveNames = await read('../data/move-names-ko.json'), allowed = /%p|DD래리어트|Lv\.|NPC|Esc|TV|BP|P2|(?<![A-Za-z])[IVXYn](?:I|V)*(?![A-Za-z])/g, left = new Set();
+  for (const list of [dex.list, pokedexLegacy.list]) for (const p of list) {
+    const l = p.legendInfo, texts = [...p.habitats, ...p.evolvesTo.map(e => e.condition), p.formNoteEn, l?.placeEn, l?.envEn, l?.condEn].filter(Boolean).map(x => window.pkHabitatKo(x, list));
+    for (const text of [...texts, ...p.topMoves.map(m => window.pkMoveKo(m.name, moveNames))]) if (/[A-Za-z{}@]|undefined/.test(text.replace(allowed, ''))) left.add(p.id + ' ' + text);
+  }
+  assert.deepEqual([...left], [], 'Pokédex text without a Korean translation');
+}
