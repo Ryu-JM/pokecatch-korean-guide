@@ -73,7 +73,9 @@ export function battlePlan(q,variant=0){
   if(mode==='mega')tier=1;
   const ranked=['elite','league','mega','chroma'].includes(mode);
   check(int(tier,ranked?1:0,ranked||mode==='zone'&&row.tiers?5:0));
-  const plan={mode,tier,weather:row.weather||'clear',groups:[],catchRate:0,condition:q};
+  // Legendary zones, raids and events ignore the clock. Only moon-phase zones are always at night.
+  const night=['zone','elite','mega','chroma','chapterRaid','raid','event'].includes(mode)?!!row.night:q.night;
+  const plan={mode,tier,night,weather:row.weather||'clear',groups:[],catchRate:0,condition:q};
   if(['zone','elite','mega','chroma','roam','chapterRaid','event','worldCatch','raid'].includes(mode)){
     const wild=['chapterRaid','roam'].includes(mode);
     const zone=!wild&&!['event','raid'].includes(mode);
