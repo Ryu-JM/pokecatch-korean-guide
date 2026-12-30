@@ -121,7 +121,7 @@ export function createUndergroundSolver({workerFactory,events=globalThis.window}
     if(!pool.possible)return fail('impossible','NO_LEGAL_TEAM',{pool});
     if(cap===0)return fail('not-found','BUDGET_EXHAUSTED',{pool,checked:0});
     const available=scope.stock.members.filter(m=>!scope.byKey.get(m.key)&&!initial.used.has(m.key));
-    const left=pool.tripUpperBound-initial.trips.length;
+    const left=Math.min(pool.tripUpperBound,scope.target.maxTrips-initial.spent)-initial.trips.length;
     const topics=caveSequence(initial.visible,left,themeSeed);
     const options={sequence:topics,left,slots:scope.target.slots,window:windowMinutes,budget:searchLimits[quality].width*200};
     const loot=lootModel(profile),value=row=>withFriend(loot,friendLoot(row.order.map(k=>scope.stock.byKey.get(k))));

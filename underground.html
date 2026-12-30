@@ -15,6 +15,7 @@
 <header class="topbar"><a class="brand" href="./">PokeCatch 로드맵</a><nav aria-label="주요 메뉴"><a href="./">홈</a><a href="./roadmap.html">로드맵</a><a href="./shiny.html">이로치</a><a href="./strategies.html">파티</a><a href="./farming.html">방치</a><a href="./dex.html">도감</a><a href="./simulator.html">시뮬레이터</a></nav><a class="mybox" href="./tools/box.html" id="box-link">내 Box</a></header>
 <main id="underground">
   <div id="cave-field" class="cave-field"><p><span>지금 게임에 보이는 동굴</span><span id="cave-count"></span></p><div id="caves" class="caves"></div><p id="sent" class="sent"></p></div>
+  <details id="used-field" class="friend-field"><summary>오늘 보낸 포켓몬 <span id="used-count"></span></summary><p class="muted">이미 지하통로에 보낸 포켓몬을 누르면 추천에서 빼요. 다시 누르면 풀려요. 게임에서 "Box 추출"을 누르면 오늘 보낸 포켓몬이 저절로 표시돼요.</p><div class="used-find"><label class="wide"><span>포켓몬 찾기</span><input id="used-q" type="search" placeholder="포켓몬 이름" autocomplete="off"></label><label><span>오늘 보낸 횟수</span><select id="used-trips"></select></label></div><div id="used-list" class="friend-list"></div><p id="used-more" class="muted"></p></details>
   <details id="friend-field" class="friend-field"></details>
   <div class="setup">
     <label><span>얻고 싶은 재화</span><select id="goal"></select></label>
