@@ -224,6 +224,17 @@ try {
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelector("#plan .source")?.innerText.includes("내 Box를"), null, { timeout: 20000 });
 
+  // Borrowed Pokémon: one already in this team is only in the save, one parked in another team is still free, one lent today is not.
+  await page.goto(base + "underground.html?interaction-smoke=0", { waitUntil: "domcontentloaded" });
+  const lent = await page.evaluate(async url => {
+    const { parseLend, parisDay } = await import(url);
+    const cell = (uid, id, title, mark) => `<div class="pc-cell${mark ? " evt-lock" : ""}" data-uid="${uid}" title="${title}"><span class="rk-n">V</span><div class="sprbox"><img src="assets/pokemon/shiny/${id}.png" data-id="${id}"></div>${mark ? `<span class="lvl evt-cd">${mark}</span>` : ""}</div>`;
+    const html = '<div class="evt-lend-lv"><em>+6%</em></div><div class="evt-lend-grid">' + cell("f:a:1", 445, "한카리아스 Lv.100 · 지우#1234의 대여") + cell("f:b:1", 248, "마기라스 Lv.100 · 팀 2", "팀 2") + cell("f:a:2", 94, "팬텀 Lv.100 · 오늘 이미 빌렸어: 5시간 10분 후에 돌아와", "5시간") + cell("f:b:2", 700, "님피아 Lv.100 · 아직 끝내지 않은 지방", "칼로스") + "</div>";
+    const { mons, hidden } = parseLend(html, { day: parisDay(), used: { "f:a:2": 1 }, copies: { "f:a:3": { id: 448, level: 100, rank: 5, lent: { from: "a", name: "지우#1234" } }, "f:b:1": { id: 248, level: 100, rank: 5, shiny: true, lent: { from: "b", name: "이슬#1" } } } }, "4");
+    return [hidden, ...mons.map(m => [m.id, m.name, m.loot, m.off].join())];
+  }, base + "friend-mons.mjs");
+  assert.deepEqual(lent, [3, "445,지우,0.06,false", "248,이슬,0.06,false", "94,지우,0.06,true", "448,지우,0.06,false"]);
+
   // Underground: every start floor is simulated and the goal re-ranks them without a new run.
   await page.addInitScript(() => {
     const owned = [6, 9, 130, 149, 94, 65, 248, 212, 445, 448, 462, 467, 464, 473, 609, 637].map(id => ({ id, level: 100, rank: 2, shiny: false, source: "box", away: false, up: {}, h: "", ban: [] }));

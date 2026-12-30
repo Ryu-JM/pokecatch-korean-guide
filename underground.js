@@ -56,7 +56,7 @@ function drawFriends(open=$("#friend-field").open){
   const el=$("#friend-field"),list=friends.mons,away=sentFriends(),free=list.filter((m,i)=>!m.off&&!away.has(i)).length,old=friends.at!==friends.day;
   const chip=(m,i)=>'<button type="button" data-friend="'+i+'" aria-pressed="'+!m.off+'"'+(away.has(i)?" disabled":"")+">"+window.pkImage(m.id,"",44,m.shiny)+"<span><b>"+esc(dex.name(m.id))+"</b><small>"+(away.has(i)?"오늘 보냄":m.off?"뺌":"랭크 "+m.rank+(m.level<100?" · Lv."+m.level:"")+(m.name?" · "+esc(m.name):""))+"</small></span></button>";
   el.innerHTML="<summary>친구 포켓몬 <span>"+(list.length?"빌릴 수 있는 "+free+"마리":"아직 없어요")+"</span></summary>"+
-    (list.length?'<p class="muted">누구를 빌리면 좋을지 함께 계산해요. 오늘 이미 빌렸거나 쓰고 싶지 않은 포켓몬은 눌러서 빼세요.'+(old?" "+friends.at.slice(5).replace("-","월 ")+"일에 가져온 목록이라 친구가 그 뒤에 바꿨을 수 있어요.":"")+'</p><div class="friend-list">'+list.map(chip).join("")+"</div>":'<p class="muted">친구창의 포켓몬을 가져오면 누구를 어느 동굴에 데려갈지까지 골라요.</p>')+
+    (friends.hidden?'<p class="notice">친구 포켓몬 '+friends.hidden+"마리가 빠졌어요. 게임의 그 화면에서 검색이나 필터를 끄고 다시 가져오세요.</p>":"")+(list.length&&old?'<p class="notice">'+friends.at.slice(5).replace("-","월 ")+"일에 가져온 목록이에요. 오늘 목록으로 바꾸려면 게임에서 친구 포켓몬 화면을 연 채 다시 가져오세요.</p>":"")+(list.length?'<p class="muted">누구를 빌리면 좋을지 함께 계산해요. 오늘 이미 빌렸거나 쓰고 싶지 않은 포켓몬은 눌러서 빼세요.'+'</p><div class="friend-list">'+list.map(chip).join("")+"</div>":'<p class="muted">친구창의 포켓몬을 가져오면 누구를 어느 동굴에 데려갈지까지 골라요.</p>')+
     '<p class="muted">게임에서 지하통로 팀 고르기의 "친구가 빌려준 포켓몬"을 연 채 "Box 추출"을 누르면 한 번에 가져와요. <a href="./tools/box.html#friends">가져오는 방법</a></p>'+
     '<form id="friend-add"><label class="wide"><span>직접 추가</span><input id="friend-mon" type="text" placeholder="포켓몬 이름" autocomplete="off"></label><label><span>랭크</span><select id="friend-rank">'+[5,4,3,2,1,0].map(r=>"<option>"+r+"</option>").join("")+'</select></label><label><span>모습</span><select id="friend-shiny"><option value="">일반</option><option value="1">이로치</option></select></label><button class="btn">추가</button></form>'+
     (list.length&&!away.size?'<button type="button" class="btn" data-friend-clear>목록 비우기</button>':"");
@@ -168,7 +168,7 @@ $("#plan").addEventListener("click",e=>{
 });
 $("#plan").addEventListener("click",e=>{const b=e.target.closest("[data-start]");if(b){picked=Number(b.dataset.start);const y=scrollY;draw();scrollTo(0,y)}});
 $("#friend-field").addEventListener("click",e=>{
-  if(e.target.closest("[data-friend-clear]")){friends.mons=[];return keepFriends()}
+  if(e.target.closest("[data-friend-clear]")){friends.mons=[];friends.hidden=0;return keepFriends()}
   const m=friends.mons[e.target.closest("[data-friend]")?.dataset.friend];if(m){m.off=!m.off;keepFriends()}
 });
 $("#friend-field").addEventListener("submit",e=>{
