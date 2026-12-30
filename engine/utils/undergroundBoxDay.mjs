@@ -36,16 +36,19 @@ export function checkDay(scope,trips){
   return null;
 }
 
-// Resume only from teams already sent and collected today, on the same Box.
+// Resume from teams already sent and collected today, on the same Box. A caller that
+// does not know the exact teams gives the members already used and the number of trips.
 export function initialState(scope,visible,resume){
-  const trips=Array.isArray(resume?.trips??[])?(resume?.trips??[]).map(t=>({...t,protected:true})):null,now=resume?.now??0;
+  const trips=Array.isArray(resume?.trips??[])?(resume?.trips??[]).map(t=>({...t,protected:true})):null,now=resume?.now??0,gone=resume?.used??[],spent=resume?.sent??0;
   if(resume&&(resume.revision!==scope.stock.revision||!trips||
     !Number.isFinite(now)||now<0||trips.some(t=>!(t.claim<=now)||!Number.isFinite(t.eq))||
+    !Array.isArray(gone)||gone.some(k=>!scope.stock.byKey.has(k))||
+    !Number.isInteger(spent)||spent<0||spent+trips.length>scope.target.maxTrips||
     checkDay(scope,trips)))throw new RangeError('INVALID_PREFIX');
   if(new Set(visible).size!==visible.length)throw new RangeError('CONFLICTING_THEMES');
-  return {now,visible,trips,
+  return {now,visible,trips,spent,
     wave:trips.length?Math.max(...trips.map(t=>t.wave+1)):0,
-    used:new Set(trips.flatMap(t=>t.order))};
+    used:new Set([...gone,...trips.flatMap(t=>t.order)])};
 }
 
 // The game rolls the next cave among those that are not shown, so only the

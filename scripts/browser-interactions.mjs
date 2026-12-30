@@ -235,6 +235,18 @@ try {
   }, base + "friend-mons.mjs");
   assert.deepEqual(lent, [3, "445,지우,0.06,false", "248,이슬,0.06,false", "94,지우,0.06,true", "448,지우,0.06,false"]);
 
+  // Pokémon the game already sent today are marked by the bookmark, by their place in the stored Box.
+  const day = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris" });
+  const mon = (uid, id, lent) => ({ uid, id, level: 100, rank: 1, reg: "kanto", lent });
+  const played = { mons: [mon("x", 25, true), mon("a", 6), mon("b", 94)], dex: {}, under: { day, sent: 2, used: { b: 1, d: 1, "f:c:1": 1 }, extra: 0, slots: [{ mons: [mon("d", 9)] }] } };
+  const importing = await browser.newContext(), fresh = await importing.newPage();
+  await fresh.goto(base + "tools/box.html?interaction-smoke=2#box=j." + Buffer.from(JSON.stringify(played)).toString("base64"), { waitUntil: "domcontentloaded", referer: "https://pokecatch-online.app/" });
+  await fresh.waitForURL(/roadmap/, { timeout: 20000 });
+  await fresh.goto(base + "underground.html?interaction-smoke=3", { waitUntil: "domcontentloaded" });
+  await fresh.waitForFunction(() => document.querySelector("#used-count").textContent === "2마리 · 2번", null, { timeout: 20000 });
+  assert.deepEqual(await fresh.locator('[data-used][aria-pressed="true"]').evaluateAll(x => x.map(b => b.dataset.used)), ["1", "2"]);
+  await importing.close();
+
   // Underground: every start floor is simulated and the goal re-ranks them without a new run.
   await page.addInitScript(() => {
     const owned = [6, 9, 130, 149, 94, 65, 248, 212, 445, 448, 462, 467, 464, 473, 609, 637].map(id => ({ id, level: 100, rank: 2, shiny: false, source: "box", away: false, up: {}, h: "", ban: [] }));
@@ -265,10 +277,23 @@ try {
   await page.locator("[data-send]").click();
   assert.match(await page.locator("#sent").innerText(), /1번 보냈어요/);
   assert.equal(await page.locator('[data-cave][aria-pressed="true"]').count(), 0, "Sending teams should clear the caves");
+  // Pokémon sent outside the site can be marked by hand; they leave the plan and survive a reload.
+  assert.match(await page.locator("#used-count").innerText(), /마리 · 1번/, "Sending teams should mark their Pokémon");
+  await page.locator("#sent button").click();
+  await page.locator("#used-field summary").click();
+  for (const name of ["리자몽", "거북왕", "망나뇽", "팬텀"]) {
+    await page.locator("#used-q").fill(name);
+    await page.locator("[data-used]").first().click();
+    assert.equal(await page.locator("[data-used]").first().getAttribute("aria-pressed"), "true");
+  }
+  assert.equal(await page.locator("#used-count").innerText(), "4마리 · 2번");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#used-count").textContent === "4마리 · 2번", null, { timeout: 20000 });
   await page.locator('[data-cave="lush"]').click();
   await calculate();
   await page.waitForSelector("#plan .source", { timeout: 90000 });
   assert.equal(await page.locator("[data-start]").count(), 3, "Every start floor should still be compared after sending");
+  assert.doesNotMatch(await page.locator("#plan .trips").innerText(), /리자몽|거북왕|망나뇽|팬텀/, "Marked Pokémon should not be sent again");
   await page.locator("#sent button").click();
   assert.equal(await page.locator("#sent").innerText(), "");
   // Daily teams: the candy factory and the bloc boss fill in after the page is shown.

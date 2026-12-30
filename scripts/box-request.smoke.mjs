@@ -53,4 +53,9 @@ const offScope=requestContext({...input,friends:[{...lent[0],off:true}]});
 assert.equal(orderedTeam(offScope,{order:[one,...order.slice(0,2)],theme:target.themes[0],fromFloor:1}).status,"unavailable","an excluded friend is never sent");
 const {lootModel,withFriend}=await import("../engine/utils/undergroundBoxLoot.mjs"),loot=lootModel(),stats={counts:{120:1},n:1},plainLoot=loot(50,stats),boosted=withFriend(loot,.15)(50,stats);
 assert.ok(Math.abs(boosted.shards-plainLoot.shards*1.15)<1e-9&&boosted.geodeEq===plainLoot.geodeEq,"friendship raises shards but not geodes");
+// 이미 보낸 포켓몬과 횟수만 알아도 남은 원정을 짤 수 있다.
+const {initialState}=await import("../engine/utils/undergroundBoxDay.mjs"),resumed=initialState(scope,target.themes,{revision:1,now:0,trips:[],used:[order[0]],sent:3});
+assert.deepEqual([[...resumed.used],resumed.spent],[[order[0]],3]);
+assert.throws(()=>initialState(scope,target.themes,{revision:1,now:0,trips:[],used:["1:99"],sent:0}),/INVALID_PREFIX/);
+assert.throws(()=>initialState(scope,target.themes,{revision:1,now:0,trips:[],used:[],sent:9}),/INVALID_PREFIX/);
 console.log("Box request smoke passed: inventory, context gates, unknown-region fallback, legal teams and daily dispatch validation.");

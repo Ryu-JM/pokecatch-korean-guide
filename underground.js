@@ -3,8 +3,10 @@ import targets from "./engine/data/win-targets.json" with {type:"json"};
 import {askCalc,lastCalc,saveCalc} from "./calc-store.mjs";
 import {caveNames,caveTypes} from "./cave-names.mjs";
 import {parisDay,readFriends,saveFriends} from "./friend-mons.mjs";
-import {attachPicker} from "./pokemon-picker.mjs";
+import {attachPicker,createSearch} from "./pokemon-picker.mjs";
 import {track} from "./progress.mjs";
+import {TEAM,readUsed,saveUsed} from "./under-used.mjs";
+import rules from "./engine/data/win-rules.json" with {type:"json"};
 import {$,BOX_KEY,dex,dexLink,esc,pokedex,readBox,tone} from "./site-common.mjs";
 
 const STATE_KEY="pokecatch-underground-v1";
@@ -14,17 +16,17 @@ const amount=i=>plan=>plan.geodes[i];
 const GOALS={eq:["전체 (조각으로 환산)","조각",p=>p.eq],g2:["드문 주얼 (조각 340개)","드문 주얼",amount(2)],g1:["조금 드문 주얼 (조각 170개)","조금 드문 주얼",amount(1)],g0:["흔한 주얼 (조각 100개)","흔한 주얼",amount(0)],g3:["전설의 주얼 (조각 1,000개)","전설의 주얼",amount(3)],g4:["지존의 주얼 (조각 5,000개)","지존의 주얼",amount(4)],shards:["조각","조각",p=>p.shards]};
 const saved=(()=>{try{return JSON.parse(localStorage.getItem(STATE_KEY))||{}}catch{return {}}})();
 const state={caves:Array.isArray(saved.caves)?saved.caves.filter(k=>caveNames[k]):[],goal:GOALS[saved.goal]?saved.goal:"eq",by:["hour","day"].includes(saved.by)?saved.by:"mix",night:saved.night===true};
-// 오늘 이미 보낸 팀. Box나 게임의 날짜(파리 시간)가 바뀌면 새로 시작한다.
-const SENT="under-sent",today=()=>[parisDay(),box,...(friends.mons.length?[friends.mons.map(m=>[m.id,m.level,m.rank,m.shiny,m.name])]:[])];
-const readSent=()=>{const last=lastCalc(SENT,today());return last?.fresh?last.value:[]};
 const save=()=>{try{localStorage.setItem(STATE_KEY,JSON.stringify(state))}catch{}};
 
 let current=false,raw=readBox(),box=null,rows=[],mons=[],picked=null,run=0,workers=[],busy=false;
 try{if(raw)box=parseBox(JSON.stringify(raw))}catch(e){console.error(e)}
 const friends=readFriends();friends.mons=friends.mons.filter(m=>dex.byId.has(m.id));
 const cave=box?.underground,slots=cave?.slots??4,trips=[0,8,9,10,10][slots];
-let sent=cave?readSent():[];
-const left=()=>trips-sent.length,need=()=>sent.length?1:slots;
+// 오늘 보낸 포켓몬(gone.mons, 친구는 내 Box 뒤의 번호)과 보낸 횟수. 저장할 때는 Box 파일의 순서로 바꾼다.
+const rawIndex=(raw?.mons??[]).flatMap((m,i)=>Object.hasOwn(rules.stats,m.id)?[i]:[]),own=box?.mons.length??0;
+const gone=(()=>{const s=readUsed();return {count:cave?Math.min(s.count,trips):0,mons:new Set(cave?[...s.mons.map(i=>rawIndex.indexOf(i)).filter(i=>i>=0),...s.friends.filter(i=>friends.mons[i]).map(i=>own+i)]:[])}})();
+const keepGone=()=>saveUsed({count:gone.count,mons:[...gone.mons].filter(i=>i<own).map(i=>rawIndex[i]),friends:[...gone.mons].filter(i=>i>=own).map(i=>i-own)});
+const left=()=>Math.max(0,trips-gone.count),need=()=>gone.count?1:slots;
 const starts=targets.underground.starts.filter(f=>f<=Math.max(1,cave?.best??1));
 
 // 예전에 가져온 Box에는 최고 층이 0으로 들어 있을 수 있다.
@@ -48,10 +50,29 @@ function hero(id,title,text,label="",big=""){
 function drawCaves(){
   $("#caves").innerHTML=Object.entries(caveNames).map(([k,name])=>'<button type="button" class="cave" data-cave="'+k+'" aria-pressed="'+state.caves.includes(k)+'" style="--c:'+window.pkTone([CAVE_TONE[k]])+'"><b>'+name+"</b><small>"+caveTypes[k]+"</small></button>").join("");
   $("#cave-count").textContent=state.caves.length+"/"+slots;
-  $("#sent").innerHTML=sent.length?"<span>오늘 "+sent.length+"번 보냈어요. "+(left()?left()+"번 남았고, 보낸 포켓몬은 빼고 짜요.":"")+'</span><button type="button" class="btn">처음부터 다시</button>':"";
+  $("#sent").innerHTML=gone.count||gone.mons.size?"<span>"+(gone.count?"오늘 "+gone.count+"번 보냈어요. ":"")+(left()?left()+"번 남았고, 보낸 포켓몬은 빼고 짜요.":"")+'</span><button type="button" class="btn">처음부터 다시</button>':"";
+}
+// 오늘 보낸 포켓몬. 찾기 칸이 비었으면 보낸 포켓몬과 랭크가 높은 포켓몬을, 이름을 적으면 그 포켓몬을 보여준다.
+const FIND_MAX=24,strong=(a,b)=>box.mons[b].rank-box.mons[a].rank||box.mons[b].level-box.mons[a].level||a-b;
+const findMon=createSearch(pokedex.list.map(m=>({id:m.id,num:m.num,name:dex.name(m.id),en:m.name})));
+function drawUsed(){
+  const q=$("#used-q").value.trim(),mine=[...gone.mons].filter(i=>i<own),order=q?new Map(findMon(q).map((m,i)=>[m.id,i])):null;
+  const rest=box.mons.map((_,i)=>i).filter(i=>(q||!gone.mons.has(i))&&(!order||order.has(box.mons[i].id))).sort((a,b)=>(order?order.get(box.mons[a].id)-order.get(box.mons[b].id):0)||strong(a,b));
+  const shown=[...(q?[]:mine),...rest.slice(0,q?FIND_MAX:8)];
+  $("#used-count").textContent=(mine.length?mine.length+"마리":"없어요")+(gone.count?" · "+gone.count+"번":"");
+  $("#used-trips").innerHTML=Array.from({length:trips+1},(_,n)=>'<option value="'+n+'"'+(n===gone.count?" selected":"")+">"+n+"번</option>").join("");
+  $("#used-list").innerHTML=shown.map(i=>{const m=box.mons[i],on=gone.mons.has(i);return '<button type="button" data-used="'+i+'" aria-pressed="'+on+'">'+window.pkImage(m.id,"",44,m.shiny)+"<span><b>"+esc(dex.name(m.id))+"</b><small>"+(on?"보냄 · ":"")+"랭크 "+m.rank+" · Lv."+m.level+(m.shiny?" · 이로치":"")+"</small></span></button>"}).join("");
+  $("#used-more").textContent=q&&!rest.length?"내 Box에 그 포켓몬이 없어요.":rest.length>(q?FIND_MAX:8)?"더 있어요. 이름을 적어 찾아 보세요.":"";
+}
+const goneChanged=()=>{keepGone();drawCaves();drawFriends();drawUsed();show()};
+// 한 번에 세 마리씩 보내므로, 고른 수에 맞춰 횟수도 함께 바꾼다. 횟수를 따로 고쳐 두었으면 모자랄 때만 늘린다.
+function markGone(i){
+  const trip=()=>Math.min(trips,Math.ceil(gone.mons.size/TEAM)),before=trip();
+  gone.mons.has(i)?gone.mons.delete(i):gone.mons.add(i);
+  gone.count=gone.count===before?trip():Math.max(gone.count,trip());goneChanged();
 }
 // 친구 포켓몬 목록. 누르면 이번 계산에서 빼거나 다시 넣는다.
-const sentFriends=()=>new Set(sent.flatMap(t=>t.order).map(k=>Number(k.split(":")[1])-box.mons.length));
+const sentFriends=()=>new Set([...gone.mons].filter(i=>i>=own).map(i=>i-own));
 function drawFriends(open=$("#friend-field").open){
   const el=$("#friend-field"),list=friends.mons,away=sentFriends(),free=list.filter((m,i)=>!m.off&&!away.has(i)).length,old=friends.at!==friends.day;
   const chip=(m,i)=>'<button type="button" data-friend="'+i+'" aria-pressed="'+!m.off+'"'+(away.has(i)?" disabled":"")+">"+window.pkImage(m.id,"",44,m.shiny)+"<span><b>"+esc(dex.name(m.id))+"</b><small>"+(away.has(i)?"오늘 보냄":m.off?"뺌":"랭크 "+m.rank+(m.level<100?" · Lv."+m.level:"")+(m.name?" · "+esc(m.name):""))+"</small></span></button>";
@@ -62,7 +83,7 @@ function drawFriends(open=$("#friend-field").open){
     (list.length&&!away.size?'<button type="button" class="btn" data-friend-clear>목록 비우기</button>':"");
   el.open=open;
 }
-const keepFriends=()=>{saveFriends(friends);if(sent.length)saveCalc(SENT,today(),sent);drawFriends();show()};
+const keepFriends=()=>{saveFriends(friends);drawFriends();show()};
 // 지금 보낼 팀에 넣을 친구 포켓몬
 function borrowList(lent,saved){
   if(!friends.mons.length)return "";
@@ -75,9 +96,9 @@ function draw(){
   const top=recommend(),shown=rows.find(r=>r.start===picked)||top,plan=shown.plan,day=mostDay(),hour=mostHour();
   const now=plan.trips.filter(t=>!t.conditional),lead=[...now].sort((a,b)=>b.eq-a.eq)[0],id=mons[Number(lead.order[0].split(":")[1])].id;
   const against=state.by==="mix"&&shown===top&&day!==shown?" 하루 최대량("+day.start+"층부터 "+num(of(day.plan))+"개)보다 적지만 훨씬 빨리 끝나요.":state.by==="hour"&&day!==shown?" 모두 합친 양은 "+day.start+"층부터가 "+num(of(day.plan))+"개로 가장 많아요.":state.by==="day"&&hour!==shown?" 시간당으로는 "+hour.start+"층부터가 가장 많아요.":"";
-  hero(id,shown.start+"층부터<br>"+(shown===top?"시작하세요":"시작하면"),(sent.length?"남은 ":"하루 ")+plan.count+"번을 모두 보내면 "+unit()+" "+"약 "+num(of(plan))+"개를 벌어요."+against,"한 팀이 1시간에 "+unit(),num(hourly(plan))+"개");
+  hero(id,shown.start+"층부터<br>"+(shown===top?"시작하세요":"시작하면"),(gone.count?"남은 ":"하루 ")+plan.count+"번을 모두 보내면 "+unit()+" "+"약 "+num(of(plan))+"개를 벌어요."+against,"한 팀이 1시간에 "+unit(),num(hourly(plan))+"개");
   const score=r=>state.by==="day"?of(r.plan):hourly(r.plan),max=Math.max(...rows.map(score));
-  const table='<section><h2>시작 층 비교</h2><p class="muted">하루에 보낼 수 있는 횟수가 정해져 있어서, 깊은 층부터 시작하면 시간당은 많아도 하루 양은 줄 수 있어요. 층을 누르면 그 층에서 시작하는 팀을 보여줘요.</p><div class="floor-table"><div class="floor-head"><span>시작</span><span>도착</span><span>한 팀 시간</span><span>1시간에</span><span>'+(sent.length?"남은 원정":"하루 전체")+'</span></div>'+rows.map(r=>{
+  const table='<section><h2>시작 층 비교</h2><p class="muted">하루에 보낼 수 있는 횟수가 정해져 있어서, 깊은 층부터 시작하면 시간당은 많아도 하루 양은 줄 수 있어요. 층을 누르면 그 층에서 시작하는 팀을 보여줘요.</p><div class="floor-table"><div class="floor-head"><span>시작</span><span>도착</span><span>한 팀 시간</span><span>1시간에</span><span>'+(gone.count?"남은 원정":"하루 전체")+'</span></div>'+rows.map(r=>{
     const p=r.plan,mean=p.trips.reduce((s,t)=>s+t.meanFloor,0)/p.count;
     return '<button type="button" data-start="'+r.start+'" aria-pressed="'+(r===shown)+'"><b>'+r.start+"층"+(r===top?' <em>추천</em>':"")+"</b><span>"+Math.round(mean)+"층</span><span>"+span(teamHours(p)*60/p.count)+"</span><strong>"+num(hourly(p))+"</strong><strong>"+num(of(p))+'</strong><i style="width:'+Math.max(2,score(r)/max*100)+'%"></i></button>';
   }).join("")+"</div></section>";
@@ -90,7 +111,7 @@ function draw(){
 function stop(){for(const w of workers)w.terminate();workers=[];busy=false}
 // 동굴 조합과 시간대마다 마지막 결과를 따로 저장한다.
 const slot=()=>"under2-"+[...state.caves].sort().join("-")+(state.night?"-night":"");
-const conditions=()=>[targets.version,targets.build,box,...(friends.mons.some(m=>!m.off)?[friends.mons]:[]),...(sent.length?[sent.flatMap(t=>t.order)]:[])];
+const conditions=()=>[targets.version,targets.build,box,...(friends.mons.some(m=>!m.off)?[friends.mons]:[]),...(gone.count||gone.mons.size?[[gone.count,...[...gone.mons].sort((a,b)=>a-b)]]:[])];
 const ask=(last,error)=>askCalc($("#calc"),{last,error,first:"동굴을 다 골랐으면 계산하기를 누르세요. 시작할 수 있는 "+starts.length+"개 층을 비교해요."},compute);
 // 저장해 둔 지난 결과를 보여준다. 계산은 버튼을 눌러야 시작한다.
 function show(error){
@@ -98,7 +119,7 @@ function show(error){
   if(!cave)return;
   $("#plan").innerHTML=shallow;
   if(!left())return hero(462,"오늘 원정을<br>다 보냈어요","내일 다시 새로 보이는 동굴을 골라 주세요.");
-  if(state.caves.length<need())return hero(462,"동굴을<br>골라 주세요",sent.length?"새로 보이는 동굴을 위에서 누르세요. 한 자리만 비었으면 하나만 골라도 돼요.":"게임의 지하통로에 지금 보이는 동굴 "+slots+"개를 위에서 누르세요.");
+  if(state.caves.length<need())return hero(462,"동굴을<br>골라 주세요",gone.count?"새로 보이는 동굴을 위에서 누르세요. 한 자리만 비었으면 하나만 골라도 돼요.":"게임의 지하통로에 지금 보이는 동굴 "+slots+"개를 위에서 누르세요.");
   const last=lastCalc(slot(),conditions());ask(last,error);
   if(!last)return hero(462,"시작 층을<br>비교해 보세요","내 Box로 시작할 수 있는 "+starts.length+"개 층에서 하루 원정을 미리 돌려 봐요.");
   ({rows,mons}=last.value);current=last.fresh;
@@ -122,7 +143,7 @@ function compute(){
   const next=w=>{
     const start=queue.shift();if(start===undefined)return;
     paint(start,0,"시작");
-    w.postMessage({id:start,input:{box,friends:friends.mons,target:{slots,maxTrips:trips,starts:[start],themes:state.caves},context:{unlocked:true,snapshot:"new-day",returnedBeforeStart:true,factoryRunning:false,...(sent.length?{undergroundResume:{revision:0,now:0,trips:sent}}:{})},mode:"underground",night:state.night,quality:"quick",windowMinutes:1440,themeSeed:7027,seeds:{screen:13001,verify:23001},profile:{}}});
+    w.postMessage({id:start,input:{box,friends:friends.mons,target:{slots,maxTrips:trips,starts:[start],themes:state.caves},context:{unlocked:true,snapshot:"new-day",returnedBeforeStart:true,factoryRunning:false,...(gone.count||gone.mons.size?{undergroundResume:{revision:0,now:0,trips:[],sent:gone.count,used:[...gone.mons].map(i=>"0:"+i)}}:{})},mode:"underground",night:state.night,quality:"quick",windowMinutes:1440,themeSeed:7027,seeds:{screen:13001,verify:23001},profile:{}}});
   };
   const finish=()=>{
     if(--left)return;
@@ -152,7 +173,7 @@ $("#caves").addEventListener("click",e=>{
   else state.caves=[...state.caves,key].slice(-slots);
   save();drawCaves();show();
 });
-$("#sent").addEventListener("click",e=>{if(e.target.closest("button")){sent=[];saveCalc(SENT,today(),sent);drawCaves();drawFriends();show()}});
+$("#sent").addEventListener("click",e=>{if(e.target.closest("button")){gone.count=0;gone.mons.clear();goneChanged()}});
 $("#goal").innerHTML=Object.entries(GOALS).map(([k,[name]])=>'<option value="'+k+'">'+name+"</option>").join("");
 $("#goal").value=state.goal;$("#by").value=state.by;
 $("#goal").addEventListener("change",e=>{state.goal=e.target.value;picked=null;save();draw()});
@@ -162,11 +183,15 @@ $("#night").addEventListener("change",e=>{state.night=e.target.value==="true";sa
 $("#plan").addEventListener("click",e=>{
   if(!e.target.closest("[data-send]"))return;
   const shown=rows.find(r=>r.start===picked)||recommend();
-  // 이미 다녀온 것으로 치고 시각은 모두 0으로 둔다. 자리는 남은 팀만 짜는 데 쓰인다.
-  sent=[...sent,...shown.plan.trips.filter(t=>!t.conditional).map(t=>({...t,start:0,end:0,claim:0}))];
-  saveCalc(SENT,today(),sent);state.caves=[];save();drawCaves();drawFriends();show();scrollTo(0,0);
+  const teams=shown.plan.trips.filter(t=>!t.conditional);
+  for(const t of teams)for(const k of t.order)gone.mons.add(Number(k.split(":")[1]));
+  gone.count=Math.min(trips,gone.count+teams.length);
+  state.caves=[];save();goneChanged();scrollTo(0,0);
 });
 $("#plan").addEventListener("click",e=>{const b=e.target.closest("[data-start]");if(b){picked=Number(b.dataset.start);const y=scrollY;draw();scrollTo(0,y)}});
+$("#used-q").addEventListener("input",drawUsed);
+$("#used-list").addEventListener("click",e=>{const b=e.target.closest("[data-used]");if(!b)return;const i=b.dataset.used;markGone(Number(i));$('[data-used="'+i+'"]')?.focus()});
+$("#used-trips").addEventListener("change",e=>{gone.count=Number(e.target.value);goneChanged()});
 $("#friend-field").addEventListener("click",e=>{
   if(e.target.closest("[data-friend-clear]")){friends.mons=[];friends.hidden=0;return keepFriends()}
   const m=friends.mons[e.target.closest("[data-friend]")?.dataset.friend];if(m){m.off=!m.off;keepFriends()}
@@ -182,10 +207,10 @@ addEventListener("storage",e=>{if(e.key===BOX_KEY)location.reload()});
 
 $("#box-link").textContent=raw?"내 Box "+raw.mons.length+"마리":"내 Box 불러오기";
 state.caves=state.caves.slice(0,slots);
-drawCaves();if(cave)drawFriends(false);
+drawCaves();if(cave){drawFriends(false);drawUsed()}
 if(cave)show();
 else{
-  $("#cave-field").hidden=$("#friend-field").hidden=true;
+  $("#cave-field").hidden=$("#friend-field").hidden=$("#used-field").hidden=true;
   hero(462,"내 Box가<br>필요해요",box?"가져온 Box에 지하통로 정보가 없어요. 지하통로를 연 뒤 Box를 다시 가져오세요.":"지하통로는 가진 포켓몬으로 팀을 짜요. Box를 가져오면 몇 층부터 누구를 보낼지 계산해요.");
   $("#plan").innerHTML='<p><a class="btn main" href="./tools/box.html">Box 가져오기</a></p>';
 }

@@ -15,6 +15,7 @@ on:
       - 'calc-store.mjs'
       - 'cave-names.mjs'
       - 'friend-mons.mjs'
+      - 'under-used.mjs'
       - 'raid-plan.worker.mjs'
       - 'team-plan.worker.mjs'
       - 'underground-plan.worker.mjs'
@@ -76,6 +77,7 @@ jobs:
           node --check --input-type=module < team-optimizer.worker.mjs
           node --check --input-type=module < calc-store.mjs
           node --check --input-type=module < friend-mons.mjs
+          node --check --input-type=module < under-used.mjs
           node --check --input-type=module < underground.js
           find engine/utils -name '*.mjs' -print0 | while IFS= read -r -d '' file; do node --check --input-type=module < "$file"; done
           for file in guides/*.js reference/*.js tools/*.js; do
