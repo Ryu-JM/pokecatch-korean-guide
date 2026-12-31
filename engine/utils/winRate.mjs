@@ -18,10 +18,20 @@ export function averageFainted(alive,n){
   return alive.reduce((sum,count)=>sum+(n-count),0)/n;
 }
 
-export function captureRates(rate,catchRate){
+// Since v0.6.40 mega raid bosses get easier to catch from the 250th try.
+function averageThrows(catchRate,pity){
+  let sum=0,left=1;
+  for(let i=1;left>1e-12;i++){
+    sum+=left;
+    left*=1-Math.min(1,catchRate+Math.max(0,i-pity.from)*pity.step);
+  }
+  return sum;
+}
+
+export function captureRates(rate,catchRate,pity){
   const chance=rate*catchRate;
   return {catchRate,catchChance:chance,catchIn100:-Math.expm1(100*Math.log1p(-chance)),
-    attempts:chance?1/chance:null};
+    attempts:!chance?null:pity?averageThrows(catchRate,pity)/rate:1/chance};
 }
 
 export function interval(wins, n) {
@@ -45,7 +55,7 @@ function createModel(input,variant=0){
     const partyMode=input.mode==='elite'&&['zone','roam','chapterRaid'].includes(input.encounter)
       ?input.encounter:input.mode;
     // 이로치 레이드의 함께하는 포켓몬은 내 포켓몬과 같은 종이어도 된다.
-    const conflict=input.mode==='raid'?partyIssue('raid',team.filter((m,i)=>!m.ally&&i<2)):boxModes.includes(input.mode)?partyIssue(partyMode,team):new Set(team.map(m=>pairKey(input.mode,m))).size!==team.length;
+    const conflict=input.mode==='raid'?partyIssue('raid',team.filter((m,i)=>!m.ally&&i<2)):boxModes.includes(input.mode)?partyIssue(partyMode,team):partyIssue(input.mode,team)==='ARCEUS_FOE'||new Set(team.map(m=>pairKey(input.mode,m))).size!==team.length;
     if(incomplete||team.length>limit||conflict)throw new RangeError('Invalid party');
   }
   const model=battlePlan(input.mode==='underground'
@@ -111,6 +121,7 @@ export function simulateBatch(input,onProgress=()=>{},memo){
   const batch={seed,n:runs,wins:0,exits:0,damage:0,turns:0,counts:{}};
   if(mode==='elite'&&!input.tieRule)batch.party=partyTotals(input.team.length);
   if(mode==='elite'&&model.catchRate)batch.catchRate=model.catchRate;
+  if(mode==='elite'&&model.pity)batch.pity=model.pity;
   // Bloc is timed and Underground always fields one per side. Neither
   // can encounter a three-way speed tie. Only paired replays need traces.
   if(mode==='elite'||mode==='candy'){
@@ -206,7 +217,7 @@ export function simulate(input,progress=()=>{}){
         ...(floors||bloc?{mean:(floors?input.fromFloor-1:0)+stats.stage/done}:{})});
     }
   }
-  const n=done,rate=stats.wins/n,chance=rate*model.catchRate;
+  const n=done,rate=stats.wins/n;
   const depth=floors?depthSummary(input,stats,floors):undefined;
   const report=depth
     ?climbReport(input,depth,floors,stats,model.allies,(j,observe)=>runTrial(model,seed,j,climb,observe))
@@ -217,7 +228,6 @@ export function simulate(input,progress=()=>{}){
     ...(stats.steps!==undefined&&{avgSteps:stats.steps/n}),
     avgDamage:stats.total/n,avgStage:stats.stage/n,avgCleared:stats.cleared/n,
     ...(['elite','zone','roam','mega','chroma','chapterRaid','league'].includes(model.mode)&&{avgFainted:averageFainted(stats.alive,n)}),
-    catchRate:model.catchRate,catchChance:chance,catchIn100:-Math.expm1(100*Math.log1p(-chance)),
-    attempts:chance?1/chance:null,interval:interval(stats.wins,n),avgTurns:stats.turns/n,
+    ...captureRates(rate,model.catchRate,model.pity),interval:interval(stats.wins,n),avgTurns:stats.turns/n,
     enemies:model.foes.map(m=>m.id)};
 }

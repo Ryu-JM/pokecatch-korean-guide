@@ -71,7 +71,7 @@ export function summarize(condition,batches){
       out.avgSteps=steps/n;
       if(directDefeats!==undefined)out.directDefeats=directDefeats;
     }
-    return {...out,wins,rate,interval:interval(wins,n),...captureRates(rate,batches[0].catchRate??0)};
+    return {...out,wins,rate,interval:interval(wins,n),...captureRates(rate,batches[0].catchRate??0,batches[0].pity)};
   }
   const rows=Object.entries(counts).map(([k,v])=>[Number(k),v]).sort((a,b)=>a[0]-b[0]);
   const at=index=>{

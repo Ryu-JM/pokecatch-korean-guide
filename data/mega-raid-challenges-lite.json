@@ -1,7 +1,7 @@
 {
-  "gameVersion": "0.6.354",
-  "build": "94ea9c5723",
-  "generatedAt": "2026-12-29T04:34:46.939Z",
+  "gameVersion": "0.6.401",
+  "build": "facbf5cb7b",
+  "generatedAt": "2026-12-31T03:50:56.168Z",
   "totalBosses": 8,
   "rules": "여섯 마리 모두 Lv.100, 이로치 없음, 같은 랭크. 전설·환상과 메가진화는 한 마리씩. 승률 80%가 되는 가장 낮은 육성 단계의 파티이며 승률은 1,000번 싸운 결과(scripts/update-raid-teams.mjs).",
   "bosses": [
@@ -28,8 +28,8 @@
         "en": "Psychic Supreme Gem"
       },
       "capture": {
-        "minTierLabel": "R1",
-        "minCostSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+        "minTierLabel": "口味·R0",
+        "minCostSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
         "top3": [
           {
             "ids": [
@@ -38,146 +38,146 @@
               442,
               282,
               103,
-              55501
+              518
             ],
-            "winRate": 100,
-            "avgTurns": 9.1,
-            "avgKo": 0.22,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 96.1,
+            "avgTurns": 10.1,
+            "avgKo": 1.26,
+            "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+            "tierLabel": "口味·R0"
           },
           {
             "ids": [
               249,
               72821,
               442,
-              518,
+              282,
               103,
               55501
             ],
-            "winRate": 100,
-            "avgTurns": 10,
-            "avgKo": 0.4,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 95.5,
+            "avgTurns": 10.5,
+            "avgKo": 1.61,
+            "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+            "tierLabel": "口味·R0"
           },
           {
             "ids": [
-              442,
               72821,
+              442,
               282,
-              55501,
+              579,
               518,
               103
             ],
-            "winRate": 100,
-            "avgTurns": 10.2,
-            "avgKo": 0.45,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 86.7,
+            "avgTurns": 11.3,
+            "avgKo": 2.14,
+            "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+            "tierLabel": "口味·R0"
           }
         ]
       },
       "elites": {
         "1": {
+          "minTierLabel": "口味·R0",
+          "minCostSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+          "top3": [
+            {
+              "ids": [
+                720,
+                72821,
+                442,
+                282,
+                103,
+                518
+              ],
+              "winRate": 96.1,
+              "avgTurns": 10.1,
+              "avgKo": 1.26,
+              "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "口味·R0"
+            },
+            {
+              "ids": [
+                249,
+                72821,
+                442,
+                282,
+                103,
+                55501
+              ],
+              "winRate": 95.5,
+              "avgTurns": 10.5,
+              "avgKo": 1.61,
+              "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "口味·R0"
+            },
+            {
+              "ids": [
+                73021,
+                442,
+                282,
+                55501,
+                518,
+                103
+              ],
+              "winRate": 87.3,
+              "avgTurns": 11.3,
+              "avgKo": 2.09,
+              "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "口味·R0"
+            }
+          ]
+        },
+        "2": {
           "minTierLabel": "R1",
           "minCostSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
           "top3": [
             {
               "ids": [
-                48701,
+                720,
                 72821,
                 442,
                 282,
                 103,
-                55501
+                518
               ],
-              "winRate": 100,
-              "avgTurns": 8.8,
-              "avgKo": 0.39,
+              "winRate": 86.2,
+              "avgTurns": 10.8,
+              "avgKo": 2.21,
               "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R1"
             },
             {
               "ids": [
-                720,
-                72821,
-                518,
+                249,
+                73021,
+                442,
                 282,
                 103,
-                55501
+                518
               ],
-              "winRate": 100,
-              "avgTurns": 9.6,
-              "avgKo": 0.43,
+              "winRate": 85.2,
+              "avgTurns": 12.1,
+              "avgKo": 2.44,
               "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R1"
             },
             {
               "ids": [
-                477,
+                249,
                 72821,
                 442,
                 282,
                 103,
                 55501
               ],
-              "winRate": 99.8,
-              "avgTurns": 9.7,
-              "avgKo": 1.08,
-              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
+              "winRate": 84.8,
+              "avgTurns": 11.4,
+              "avgKo": 2.62,
+              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R1"
-            }
-          ]
-        },
-        "2": {
-          "minTierLabel": "R2",
-          "minCostSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
-          "top3": [
-            {
-              "ids": [
-                720,
-                72821,
-                442,
-                579,
-                477,
-                55501
-              ],
-              "winRate": 100,
-              "avgTurns": 10.6,
-              "avgKo": 1.15,
-              "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R2"
-            },
-            {
-              "ids": [
-                48701,
-                72821,
-                518,
-                282,
-                103,
-                55501
-              ],
-              "winRate": 99.9,
-              "avgTurns": 10.7,
-              "avgKo": 0.65,
-              "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R2"
-            },
-            {
-              "ids": [
-                250,
-                72821,
-                442,
-                282,
-                103,
-                477
-              ],
-              "winRate": 99.9,
-              "avgTurns": 10,
-              "avgKo": 0.89,
-              "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R2"
             }
           ]
         },
@@ -192,26 +192,26 @@
                 442,
                 282,
                 103,
-                55501
+                518
               ],
               "winRate": 100,
-              "avgTurns": 11.6,
-              "avgKo": 0.39,
+              "avgTurns": 9.1,
+              "avgKo": 0.47,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             },
             {
               "ids": [
-                250,
                 72821,
+                720,
                 442,
-                579,
                 103,
+                579,
                 55501
               ],
-              "winRate": 100,
-              "avgTurns": 12,
-              "avgKo": 0.45,
+              "winRate": 99.9,
+              "avgTurns": 9.3,
+              "avgKo": 0.58,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             },
@@ -221,12 +221,12 @@
                 282,
                 442,
                 103,
-                55501,
-                623
+                579,
+                55501
               ],
-              "winRate": 99.3,
-              "avgTurns": 12.7,
-              "avgKo": 1.3,
+              "winRate": 99,
+              "avgTurns": 10,
+              "avgKo": 0.74,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             }
@@ -238,16 +238,16 @@
           "top3": [
             {
               "ids": [
-                48701,
+                720,
                 72821,
                 442,
                 282,
                 103,
-                55501
+                518
               ],
               "winRate": 100,
-              "avgTurns": 13.4,
-              "avgKo": 0.4,
+              "avgTurns": 9.8,
+              "avgKo": 0.46,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             },
@@ -256,28 +256,28 @@
                 250,
                 72821,
                 442,
-                477,
+                282,
                 103,
                 55501
               ],
-              "winRate": 100,
-              "avgTurns": 13.6,
-              "avgKo": 1.22,
+              "winRate": 99.3,
+              "avgTurns": 9.3,
+              "avgKo": 0.66,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             },
             {
               "ids": [
-                477,
+                623,
                 72821,
                 442,
                 282,
                 103,
-                55501
+                518
               ],
-              "winRate": 99.8,
-              "avgTurns": 14.9,
-              "avgKo": 1.25,
+              "winRate": 97,
+              "avgTurns": 10.5,
+              "avgKo": 1.57,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             }
@@ -289,6 +289,21 @@
           "top3": [
             {
               "ids": [
+                720,
+                72821,
+                442,
+                282,
+                103,
+                518
+              ],
+              "winRate": 99.6,
+              "avgTurns": 10,
+              "avgKo": 0.63,
+              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R5"
+            },
+            {
+              "ids": [
                 250,
                 72821,
                 442,
@@ -296,46 +311,31 @@
                 103,
                 55501
               ],
-              "winRate": 100,
-              "avgTurns": 15.7,
-              "avgKo": 0.35,
+              "winRate": 98.4,
+              "avgTurns": 9.6,
+              "avgKo": 0.88,
               "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             },
             {
               "ids": [
-                720,
-                72821,
-                442,
-                103,
-                709,
-                282
-              ],
-              "winRate": 100,
-              "avgTurns": 15.9,
-              "avgKo": 1.17,
-              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R5"
-            },
-            {
-              "ids": [
-                48701,
+                671,
                 72821,
                 442,
                 282,
-                477,
-                55501
+                103,
+                518
               ],
-              "winRate": 100,
-              "avgTurns": 15.4,
-              "avgKo": 1.33,
-              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
+              "winRate": 92.2,
+              "avgTurns": 11.6,
+              "avgKo": 1.98,
+              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             }
           ]
         }
       },
-      "gameVersion": "0.6.354"
+      "gameVersion": "0.6.401"
     },
     {
       "rotationOrder": 2,
@@ -360,58 +360,109 @@
         "en": "Dragon Supreme Gem"
       },
       "capture": {
-        "minTierLabel": "R1",
-        "minCostSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+        "minTierLabel": "裸面板 R0",
+        "minCostSummary": "1 Mega · 全员裸面板 R0",
         "top3": [
           {
             "ids": [
-              589,
               72821,
+              589,
               282,
               483,
-              671,
+              376,
               625
             ],
-            "winRate": 100,
-            "avgTurns": 9.7,
-            "avgKo": 0.64,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 98.2,
+            "avgTurns": 10.5,
+            "avgKo": 1.21,
+            "costSummary": "1 Mega · 全员裸面板 R0",
+            "tierLabel": "裸面板 R0"
           },
           {
             "ids": [
-              589,
               72821,
+              589,
               282,
               483,
               248,
-              709
+              477
             ],
-            "winRate": 100,
-            "avgTurns": 9.4,
-            "avgKo": 1.37,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 96.5,
+            "avgTurns": 10.1,
+            "avgKo": 2.04,
+            "costSummary": "1 Mega · 全员裸面板 R0",
+            "tierLabel": "裸面板 R0"
           },
           {
             "ids": [
-              589,
               72821,
               282,
-              483,
-              212,
-              623
+              589,
+              376,
+              248,
+              671
             ],
-            "winRate": 99.7,
-            "avgTurns": 9.9,
-            "avgKo": 1.18,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 88,
+            "avgTurns": 12.7,
+            "avgKo": 2.54,
+            "costSummary": "1 Mega · 全员裸面板 R0",
+            "tierLabel": "裸面板 R0"
           }
         ]
       },
       "elites": {
         "1": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                72821,
+                589,
+                282,
+                483,
+                376,
+                625
+              ],
+              "winRate": 98.2,
+              "avgTurns": 10.5,
+              "avgKo": 1.21,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                72821,
+                589,
+                282,
+                483,
+                248,
+                477
+              ],
+              "winRate": 96.5,
+              "avgTurns": 10.1,
+              "avgKo": 2.04,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                72821,
+                282,
+                589,
+                376,
+                248,
+                671
+              ],
+              "winRate": 88,
+              "avgTurns": 12.7,
+              "avgKo": 2.54,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        },
+        "2": {
           "minTierLabel": "R1",
           "minCostSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
           "top3": [
@@ -421,48 +472,48 @@
                 72821,
                 282,
                 483,
+                376,
+                248
+              ],
+              "winRate": 99,
+              "avgTurns": 9.1,
+              "avgKo": 1.07,
+              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R1"
+            },
+            {
+              "ids": [
+                589,
+                72821,
+                282,
+                483,
                 671,
                 625
               ],
-              "winRate": 100,
-              "avgTurns": 9.7,
-              "avgKo": 0.64,
+              "winRate": 98.2,
+              "avgTurns": 8.9,
+              "avgKo": 1.16,
               "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R1"
             },
             {
               "ids": [
+                589,
                 72821,
                 282,
-                589,
                 483,
-                477,
-                248
-              ],
-              "winRate": 100,
-              "avgTurns": 9.3,
-              "avgKo": 1.23,
-              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R1"
-            },
-            {
-              "ids": [
-                72821,
-                282,
-                589,
-                483,
-                623,
+                468,
                 709
               ],
-              "winRate": 99.5,
+              "winRate": 97.2,
               "avgTurns": 9.6,
-              "avgKo": 1.7,
+              "avgKo": 1.96,
               "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R1"
             }
           ]
         },
-        "2": {
+        "3": {
           "minTierLabel": "R2",
           "minCostSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
           "top3": [
@@ -473,26 +524,11 @@
                 483,
                 589,
                 625,
-                212
+                376
               ],
-              "winRate": 100,
-              "avgTurns": 11.2,
-              "avgKo": 0.8,
-              "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R2"
-            },
-            {
-              "ids": [
-                72821,
-                282,
-                589,
-                483,
-                477,
-                709
-              ],
-              "winRate": 100,
-              "avgTurns": 11.2,
-              "avgKo": 1.71,
+              "winRate": 94.5,
+              "avgTurns": 9.7,
+              "avgKo": 1.5,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             },
@@ -505,30 +541,45 @@
                 671,
                 248
               ],
-              "winRate": 99.8,
-              "avgTurns": 11.2,
-              "avgKo": 0.87,
+              "winRate": 92.7,
+              "avgTurns": 9.4,
+              "avgKo": 1.81,
+              "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R2"
+            },
+            {
+              "ids": [
+                282,
+                72821,
+                483,
+                700,
+                625,
+                248
+              ],
+              "winRate": 85.7,
+              "avgTurns": 9.9,
+              "avgKo": 2.65,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             }
           ]
         },
-        "3": {
+        "4": {
           "minTierLabel": "R3",
           "minCostSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
           "top3": [
             {
               "ids": [
+                282,
                 72821,
-                589,
-                477,
-                625,
                 483,
-                282
+                589,
+                248,
+                376
               ],
-              "winRate": 100,
-              "avgTurns": 12.4,
-              "avgKo": 1.33,
+              "winRate": 91.2,
+              "avgTurns": 10,
+              "avgKo": 1.81,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             },
@@ -538,48 +589,33 @@
                 282,
                 483,
                 589,
-                700,
-                248
-              ],
-              "winRate": 99.9,
-              "avgTurns": 12.9,
-              "avgKo": 1.03,
-              "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R3"
-            },
-            {
-              "ids": [
-                72821,
-                589,
-                64601,
                 625,
-                212,
-                282
+                671
               ],
-              "winRate": 98.6,
-              "avgTurns": 12.9,
-              "avgKo": 1.59,
+              "winRate": 89.7,
+              "avgTurns": 9.7,
+              "avgKo": 2.08,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             }
           ]
         },
-        "4": {
+        "5": {
           "minTierLabel": "R4",
           "minCostSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
           "top3": [
             {
               "ids": [
-                72821,
                 282,
+                72821,
                 483,
                 589,
                 248,
-                212
+                376
               ],
-              "winRate": 100,
-              "avgTurns": 14.9,
-              "avgKo": 1.15,
+              "winRate": 86.4,
+              "avgTurns": 10.4,
+              "avgKo": 2.22,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             },
@@ -589,85 +625,19 @@
                 282,
                 483,
                 589,
-                625,
-                477
+                671,
+                625
               ],
-              "winRate": 100,
-              "avgTurns": 14.3,
-              "avgKo": 1.44,
+              "winRate": 82.4,
+              "avgTurns": 10.2,
+              "avgKo": 2.56,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
-            },
-            {
-              "ids": [
-                72821,
-                282,
-                483,
-                589,
-                623,
-                445
-              ],
-              "winRate": 99.6,
-              "avgTurns": 14.9,
-              "avgKo": 1.99,
-              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R4"
-            }
-          ]
-        },
-        "5": {
-          "minTierLabel": "R5",
-          "minCostSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
-          "top3": [
-            {
-              "ids": [
-                72821,
-                282,
-                483,
-                589,
-                625,
-                212
-              ],
-              "winRate": 99.9,
-              "avgTurns": 17.3,
-              "avgKo": 1.23,
-              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R5"
-            },
-            {
-              "ids": [
-                72821,
-                282,
-                483,
-                589,
-                477,
-                248
-              ],
-              "winRate": 99.9,
-              "avgTurns": 16.5,
-              "avgKo": 1.69,
-              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R5"
-            },
-            {
-              "ids": [
-                72821,
-                282,
-                483,
-                589,
-                445,
-                149
-              ],
-              "winRate": 99.8,
-              "avgTurns": 17.4,
-              "avgKo": 2.01,
-              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R5"
             }
           ]
         }
       },
-      "gameVersion": "0.6.354"
+      "gameVersion": "0.6.401"
     },
     {
       "rotationOrder": 3,
@@ -699,43 +669,43 @@
               74601,
               644,
               598,
-              230,
-              709,
-              407
-            ],
-            "winRate": 97.8,
-            "avgTurns": 9.8,
-            "avgKo": 1.56,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
-          },
-          {
-            "ids": [
-              71811,
-              644,
               460,
-              230,
               709,
-              598
+              62
             ],
-            "winRate": 97.3,
-            "avgTurns": 10.4,
-            "avgKo": 1.84,
+            "winRate": 100,
+            "avgTurns": 9.3,
+            "avgKo": 0.36,
             "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
             "tierLabel": "R1"
           },
           {
             "ids": [
-              71811,
+              74601,
               644,
               598,
               103,
               709,
               407
             ],
-            "winRate": 96.5,
-            "avgTurns": 10,
-            "avgKo": 1.64,
+            "winRate": 100,
+            "avgTurns": 9.2,
+            "avgKo": 0.46,
+            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+            "tierLabel": "R1"
+          },
+          {
+            "ids": [
+              74601,
+              644,
+              598,
+              230,
+              709,
+              652
+            ],
+            "winRate": 100,
+            "avgTurns": 9.4,
+            "avgKo": 0.8,
             "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
             "tierLabel": "R1"
           }
@@ -751,28 +721,13 @@
                 74601,
                 644,
                 598,
-                171,
-                709,
+                103,
+                591,
                 407
               ],
-              "winRate": 98.3,
-              "avgTurns": 10,
-              "avgKo": 1.44,
-              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R1"
-            },
-            {
-              "ids": [
-                71811,
-                644,
-                598,
-                230,
-                709,
-                407
-              ],
-              "winRate": 97.4,
-              "avgTurns": 10.3,
-              "avgKo": 1.6,
+              "winRate": 100,
+              "avgTurns": 9.5,
+              "avgKo": 0.29,
               "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R1"
             },
@@ -781,13 +736,28 @@
                 74601,
                 644,
                 598,
-                62,
+                460,
                 709,
-                591
+                62
               ],
-              "winRate": 96.8,
-              "avgTurns": 9.8,
-              "avgKo": 1.32,
+              "winRate": 100,
+              "avgTurns": 9.3,
+              "avgKo": 0.36,
+              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R1"
+            },
+            {
+              "ids": [
+                74601,
+                644,
+                598,
+                143,
+                709,
+                407
+              ],
+              "winRate": 100,
+              "avgTurns": 9.3,
+              "avgKo": 0.57,
               "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R1"
             }
@@ -803,12 +773,12 @@
                 644,
                 598,
                 230,
-                709,
+                591,
                 407
               ],
-              "winRate": 97.8,
-              "avgTurns": 11.1,
-              "avgKo": 1.57,
+              "winRate": 100,
+              "avgTurns": 10.2,
+              "avgKo": 0.45,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             },
@@ -816,14 +786,14 @@
               "ids": [
                 74601,
                 644,
-                591,
-                3,
+                652,
+                103,
                 407,
                 598
               ],
-              "winRate": 97,
-              "avgTurns": 11.3,
-              "avgKo": 0.99,
+              "winRate": 99.9,
+              "avgTurns": 9.6,
+              "avgKo": 0.68,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             },
@@ -832,13 +802,13 @@
                 74601,
                 644,
                 598,
-                171,
-                407,
-                460
+                455,
+                709,
+                62
               ],
-              "winRate": 96.7,
-              "avgTurns": 11.5,
-              "avgKo": 1.47,
+              "winRate": 99.9,
+              "avgTurns": 9.7,
+              "avgKo": 0.97,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             }
@@ -852,14 +822,14 @@
               "ids": [
                 74601,
                 644,
-                3,
+                171,
                 598,
                 709,
                 407
               ],
-              "winRate": 98,
-              "avgTurns": 12.4,
-              "avgKo": 1.3,
+              "winRate": 99.4,
+              "avgTurns": 10.6,
+              "avgKo": 1.06,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             },
@@ -867,29 +837,29 @@
               "ids": [
                 74601,
                 644,
-                171,
-                598,
+                103,
+                460,
                 709,
-                230
+                598
               ],
-              "winRate": 95.7,
-              "avgTurns": 13.9,
-              "avgKo": 1.77,
+              "winRate": 98.9,
+              "avgTurns": 10,
+              "avgKo": 1.36,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             },
             {
               "ids": [
-                74601,
+                272,
                 644,
-                62,
+                71811,
                 598,
                 709,
-                591
+                407
               ],
-              "winRate": 95.5,
-              "avgTurns": 12.9,
-              "avgKo": 1.42,
+              "winRate": 98.7,
+              "avgTurns": 11.1,
+              "avgKo": 1.41,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             }
@@ -901,46 +871,46 @@
           "top3": [
             {
               "ids": [
-                644,
-                74601,
-                3,
-                407,
-                709,
-                598
-              ],
-              "winRate": 97.6,
-              "avgTurns": 14.2,
-              "avgKo": 1.28,
-              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R4"
-            },
-            {
-              "ids": [
-                644,
-                74601,
-                3,
-                407,
-                45,
-                103
-              ],
-              "winRate": 95.8,
-              "avgTurns": 15.2,
-              "avgKo": 1.52,
-              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R4"
-            },
-            {
-              "ids": [
                 74601,
                 644,
                 171,
                 598,
                 709,
-                230
+                407
               ],
-              "winRate": 95.6,
-              "avgTurns": 16,
-              "avgKo": 1.87,
+              "winRate": 98.7,
+              "avgTurns": 11,
+              "avgKo": 1.31,
+              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R4"
+            },
+            {
+              "ids": [
+                644,
+                74601,
+                407,
+                598,
+                591,
+                103
+              ],
+              "winRate": 98.2,
+              "avgTurns": 10.8,
+              "avgKo": 1.06,
+              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R4"
+            },
+            {
+              "ids": [
+                644,
+                71811,
+                652,
+                407,
+                709,
+                598
+              ],
+              "winRate": 97.7,
+              "avgTurns": 10.8,
+              "avgKo": 1.78,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             }
@@ -952,16 +922,31 @@
           "top3": [
             {
               "ids": [
+                74601,
+                644,
+                171,
+                598,
+                709,
+                407
+              ],
+              "winRate": 97.4,
+              "avgTurns": 11.4,
+              "avgKo": 1.55,
+              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R5"
+            },
+            {
+              "ids": [
                 644,
                 74601,
-                407,
+                103,
                 3,
                 709,
                 598
               ],
-              "winRate": 97.1,
-              "avgTurns": 16.2,
-              "avgKo": 1.36,
+              "winRate": 97.3,
+              "avgTurns": 11.1,
+              "avgKo": 1.41,
               "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             },
@@ -970,35 +955,20 @@
                 644,
                 71811,
                 407,
+                3,
                 709,
-                598,
-                45
+                598
               ],
-              "winRate": 94.5,
-              "avgTurns": 17.1,
-              "avgKo": 1.97,
-              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R5"
-            },
-            {
-              "ids": [
-                644,
-                74601,
-                709,
-                407,
-                45,
-                103
-              ],
-              "winRate": 94.4,
-              "avgTurns": 16.6,
-              "avgKo": 2.04,
+              "winRate": 95.8,
+              "avgTurns": 11.7,
+              "avgKo": 1.57,
               "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             }
           ]
         }
       },
-      "gameVersion": "0.6.354"
+      "gameVersion": "0.6.401"
     },
     {
       "rotationOrder": 4,
@@ -1023,105 +993,75 @@
         "en": "Rock Supreme Gem"
       },
       "capture": {
-        "minTierLabel": "R1",
-        "minCostSummary": "1 Mega · 共 6 阶/6 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
+        "minTierLabel": "口味·R0",
+        "minCostSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
         "top3": [
           {
             "ids": [
               72081,
-              208,
-              530,
-              376,
-              598,
-              462
-            ],
-            "winRate": 99.6,
-            "avgTurns": 8.9,
-            "avgKo": 2,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
-          },
-          {
-            "ids": [
-              72081,
               31,
-              530,
               376,
-              598,
-              306
+              383,
+              530,
+              437
             ],
-            "winRate": 98.6,
-            "avgTurns": 8.3,
-            "avgKo": 2.26,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 92.8,
+            "avgTurns": 10.4,
+            "avgKo": 2.47,
+            "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+            "tierLabel": "口味·R0"
           },
           {
             "ids": [
               72081,
-              395,
-              530,
-              376,
+              383,
+              208,
               598,
-              483
+              530,
+              437
             ],
-            "winRate": 98.6,
-            "avgTurns": 8.4,
-            "avgKo": 2.87,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 82.5,
+            "avgTurns": 11.2,
+            "avgKo": 2.27,
+            "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+            "tierLabel": "口味·R0"
           }
         ]
       },
       "elites": {
         "1": {
-          "minTierLabel": "R1",
-          "minCostSummary": "1 Mega · 共 6 阶/6 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
+          "minTierLabel": "口味·R0",
+          "minCostSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
           "top3": [
             {
               "ids": [
                 72081,
-                208,
-                530,
-                376,
-                598,
-                462
-              ],
-              "winRate": 99.6,
-              "avgTurns": 8.9,
-              "avgKo": 2,
-              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R1"
-            },
-            {
-              "ids": [
-                72081,
                 31,
-                530,
                 376,
-                598,
-                306
+                383,
+                530,
+                437
               ],
-              "winRate": 98.6,
-              "avgTurns": 8.3,
-              "avgKo": 2.26,
-              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R1"
+              "winRate": 92.8,
+              "avgTurns": 10.4,
+              "avgKo": 2.47,
+              "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "口味·R0"
             },
             {
               "ids": [
                 72081,
-                395,
-                530,
-                376,
+                383,
+                208,
                 598,
-                483
+                530,
+                437
               ],
-              "winRate": 98.6,
-              "avgTurns": 8.4,
-              "avgKo": 2.87,
-              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R1"
+              "winRate": 82.5,
+              "avgTurns": 11.2,
+              "avgKo": 2.27,
+              "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "口味·R0"
             }
           ]
         },
@@ -1131,16 +1071,16 @@
           "top3": [
             {
               "ids": [
-                72081,
-                383,
-                462,
-                530,
+                73761,
+                31,
                 376,
-                598
+                383,
+                530,
+                437
               ],
               "winRate": 100,
               "avgTurns": 8.8,
-              "avgKo": 1.42,
+              "avgKo": 0.37,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             },
@@ -1150,28 +1090,28 @@
                 383,
                 31,
                 530,
-                462,
-                208
+                376,
+                598
               ],
               "winRate": 100,
-              "avgTurns": 9.4,
-              "avgKo": 1.8,
+              "avgTurns": 8.5,
+              "avgKo": 0.51,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             },
             {
               "ids": [
                 72081,
+                31,
+                306,
+                383,
                 530,
-                376,
-                598,
-                462,
-                208
+                437
               ],
-              "winRate": 99.5,
-              "avgTurns": 10.1,
-              "avgKo": 2.11,
-              "costSummary": "1 Mega · 共 12 阶/18 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
+              "winRate": 100,
+              "avgTurns": 9,
+              "avgKo": 0.52,
+              "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             }
           ]
@@ -1182,16 +1122,31 @@
           "top3": [
             {
               "ids": [
-                72081,
+                73061,
                 383,
+                31,
                 530,
                 376,
-                598,
-                462
+                598
               ],
               "winRate": 100,
-              "avgTurns": 10.1,
-              "avgKo": 1.46,
+              "avgTurns": 8.7,
+              "avgKo": 0.76,
+              "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R3"
+            },
+            {
+              "ids": [
+                73761,
+                31,
+                376,
+                383,
+                530,
+                306
+              ],
+              "winRate": 100,
+              "avgTurns": 8.9,
+              "avgKo": 1.03,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             },
@@ -1201,28 +1156,13 @@
                 383,
                 31,
                 530,
-                376,
-                208
+                306,
+                598
               ],
               "winRate": 100,
-              "avgTurns": 9.9,
-              "avgKo": 1.64,
+              "avgTurns": 9.1,
+              "avgKo": 1.03,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R3"
-            },
-            {
-              "ids": [
-                72081,
-                530,
-                208,
-                376,
-                598,
-                306
-              ],
-              "winRate": 99.4,
-              "avgTurns": 11.5,
-              "avgKo": 2.77,
-              "costSummary": "1 Mega · 共 18 阶/36 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             }
           ]
@@ -1233,16 +1173,31 @@
           "top3": [
             {
               "ids": [
-                72081,
+                73061,
                 383,
-                476,
+                31,
                 530,
                 376,
                 598
               ],
               "winRate": 100,
-              "avgTurns": 12,
-              "avgKo": 1.51,
+              "avgTurns": 9.1,
+              "avgKo": 0.9,
+              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R4"
+            },
+            {
+              "ids": [
+                72081,
+                383,
+                464,
+                530,
+                376,
+                598
+              ],
+              "winRate": 100,
+              "avgTurns": 9.2,
+              "avgKo": 1.32,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             },
@@ -1253,27 +1208,12 @@
                 31,
                 530,
                 376,
-                208
+                601
               ],
               "winRate": 100,
-              "avgTurns": 11.3,
-              "avgKo": 1.65,
+              "avgTurns": 9.4,
+              "avgKo": 1.51,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R4"
-            },
-            {
-              "ids": [
-                72081,
-                208,
-                530,
-                376,
-                598,
-                395
-              ],
-              "winRate": 99.4,
-              "avgTurns": 13,
-              "avgKo": 2.87,
-              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             }
           ]
@@ -1284,53 +1224,53 @@
           "top3": [
             {
               "ids": [
-                72081,
+                73061,
                 383,
-                376,
+                31,
                 530,
-                462,
+                376,
                 598
               ],
               "winRate": 100,
-              "avgTurns": 13.2,
-              "avgKo": 1.53,
+              "avgTurns": 9.5,
+              "avgKo": 1.01,
               "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             },
             {
               "ids": [
-                306,
                 72081,
                 383,
+                376,
                 530,
-                208,
-                376
+                395,
+                598
               ],
               "winRate": 100,
-              "avgTurns": 13.4,
-              "avgKo": 2.22,
+              "avgTurns": 9.6,
+              "avgKo": 1.21,
               "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             },
             {
               "ids": [
-                72081,
+                73761,
+                383,
                 376,
-                598,
                 530,
-                462,
-                208
+                464,
+                598
               ],
-              "winRate": 99.9,
-              "avgTurns": 15.4,
-              "avgKo": 2.45,
-              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
+              "winRate": 100,
+              "avgTurns": 9.5,
+              "avgKo": 1.36,
+              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             }
           ]
         }
       },
-      "gameVersion": "0.6.354"
+      "gameVersion": "0.6.401"
     },
     {
       "rotationOrder": 5,
@@ -1354,105 +1294,45 @@
         "en": "Psychic Supreme Gem"
       },
       "capture": {
-        "minTierLabel": "R1",
-        "minCostSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+        "minTierLabel": "裸面板 R0",
+        "minCostSummary": "1 Mega · 全员裸面板 R0",
         "top3": [
           {
             "ids": [
-              376,
               72001,
-              442,
               435,
-              71301,
-              687
-            ],
-            "winRate": 99.9,
-            "avgTurns": 7.8,
-            "avgKo": 0.51,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
-          },
-          {
-            "ids": [
+              442,
+              73021,
               589,
-              72001,
-              442,
-              435,
-              452,
               687
             ],
-            "winRate": 99.9,
-            "avgTurns": 7.6,
-            "avgKo": 0.55,
-            "costSummary": "共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
-          },
-          {
-            "ids": [
-              71301,
-              442,
-              675,
-              687,
-              435,
-              589
-            ],
-            "winRate": 97.7,
-            "avgTurns": 7.3,
-            "avgKo": 1.09,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 84.2,
+            "avgTurns": 13.9,
+            "avgKo": 2.67,
+            "costSummary": "1 Mega · 全员裸面板 R0",
+            "tierLabel": "裸面板 R0"
           }
         ]
       },
       "elites": {
         "1": {
-          "minTierLabel": "R1",
-          "minCostSummary": "共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
           "top3": [
             {
               "ids": [
-                452,
                 72001,
-                442,
                 435,
+                442,
+                73021,
                 589,
                 687
               ],
-              "winRate": 99.9,
-              "avgTurns": 7.6,
-              "avgKo": 0.55,
-              "costSummary": "共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R1"
-            },
-            {
-              "ids": [
-                589,
-                72001,
-                442,
-                435,
-                71301,
-                376
-              ],
-              "winRate": 99.8,
-              "avgTurns": 7.5,
-              "avgKo": 0.65,
-              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R1"
-            },
-            {
-              "ids": [
-                197,
-                72001,
-                442,
-                435,
-                71301,
-                687
-              ],
-              "winRate": 99.6,
-              "avgTurns": 7.8,
-              "avgKo": 0.54,
-              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R1"
+              "winRate": 84.2,
+              "avgTurns": 13.9,
+              "avgKo": 2.67,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
             }
           ]
         },
@@ -1470,8 +1350,23 @@
                 687
               ],
               "winRate": 100,
-              "avgTurns": 8.3,
-              "avgKo": 0.37,
+              "avgTurns": 10.5,
+              "avgKo": 0.25,
+              "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R2"
+            },
+            {
+              "ids": [
+                717,
+                435,
+                442,
+                589,
+                71301,
+                687
+              ],
+              "winRate": 99.9,
+              "avgTurns": 10,
+              "avgKo": 0.16,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             },
@@ -1485,8 +1380,8 @@
                 687
               ],
               "winRate": 99.8,
-              "avgTurns": 8.5,
-              "avgKo": 0.43,
+              "avgTurns": 10.6,
+              "avgKo": 0.29,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             }
@@ -1498,46 +1393,46 @@
           "top3": [
             {
               "ids": [
-                687,
                 589,
-                71301,
-                717,
+                452,
                 442,
-                435
+                72001,
+                687,
+                71301
               ],
-              "winRate": 100,
-              "avgTurns": 9.1,
-              "avgKo": 0.22,
+              "winRate": 99.9,
+              "avgTurns": 10.9,
+              "avgKo": 0.5,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             },
             {
               "ids": [
-                452,
-                72001,
-                442,
                 589,
-                71301,
-                687
+                717,
+                442,
+                435,
+                687,
+                71301
               ],
-              "winRate": 100,
-              "avgTurns": 9.4,
+              "winRate": 99.8,
+              "avgTurns": 10.4,
               "avgKo": 0.35,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             },
             {
               "ids": [
-                687,
+                143,
                 452,
-                71301,
-                212,
                 442,
-                435
+                435,
+                687,
+                71301
               ],
-              "winRate": 96.8,
-              "avgTurns": 10.5,
-              "avgKo": 1.15,
+              "winRate": 95.7,
+              "avgTurns": 12.3,
+              "avgKo": 1.41,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             }
@@ -1549,31 +1444,31 @@
           "top3": [
             {
               "ids": [
-                435,
-                717,
-                71301,
-                687,
-                442,
-                589
-              ],
-              "winRate": 100,
-              "avgTurns": 10.4,
-              "avgKo": 0.17,
-              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R4"
-            },
-            {
-              "ids": [
                 452,
                 72001,
-                442,
                 589,
-                71301,
-                435
+                435,
+                442,
+                71301
               ],
-              "winRate": 100,
-              "avgTurns": 10.7,
-              "avgKo": 0.38,
+              "winRate": 99.8,
+              "avgTurns": 11.1,
+              "avgKo": 0.69,
+              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R4"
+            },
+            {
+              "ids": [
+                687,
+                72001,
+                589,
+                435,
+                442,
+                72121
+              ],
+              "winRate": 99.5,
+              "avgTurns": 11.7,
+              "avgKo": 0.7,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             },
@@ -1583,12 +1478,12 @@
                 589,
                 442,
                 71301,
-                452,
+                430,
                 435
               ],
-              "winRate": 99.9,
-              "avgTurns": 11.1,
-              "avgKo": 0.38,
+              "winRate": 96.8,
+              "avgTurns": 11.5,
+              "avgKo": 1.53,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             }
@@ -1600,53 +1495,53 @@
           "top3": [
             {
               "ids": [
+                442,
                 687,
+                72001,
                 589,
-                71301,
+                435,
+                71301
+              ],
+              "winRate": 99.7,
+              "avgTurns": 11.5,
+              "avgKo": 0.58,
+              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R5"
+            },
+            {
+              "ids": [
+                452,
                 717,
                 442,
-                435
-              ],
-              "winRate": 100,
-              "avgTurns": 11.9,
-              "avgKo": 0.14,
-              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R5"
-            },
-            {
-              "ids": [
-                452,
-                72001,
-                442,
                 589,
                 71301,
                 435
               ],
-              "winRate": 100,
-              "avgTurns": 12.3,
-              "avgKo": 0.35,
+              "winRate": 98.3,
+              "avgTurns": 11.3,
+              "avgKo": 0.86,
               "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             },
             {
               "ids": [
-                452,
                 687,
-                442,
                 589,
+                442,
+                435,
                 71301,
-                435
+                430
               ],
-              "winRate": 99.9,
-              "avgTurns": 12.7,
-              "avgKo": 0.33,
+              "winRate": 94.7,
+              "avgTurns": 12.1,
+              "avgKo": 1.78,
               "costSummary": "1 Mega · 共 30 阶/90 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             }
           ]
         }
       },
-      "gameVersion": "0.6.354"
+      "gameVersion": "0.6.401"
     },
     {
       "rotationOrder": 6,
@@ -1677,15 +1572,45 @@
           {
             "ids": [
               483,
+              73061,
+              306,
+              476,
+              462,
+              248
+            ],
+            "winRate": 99.8,
+            "avgTurns": 11.5,
+            "avgKo": 1.4,
+            "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+            "tierLabel": "口味·R0"
+          },
+          {
+            "ids": [
+              483,
               72481,
               462,
               476,
               699,
               306
             ],
-            "winRate": 80.7,
-            "avgTurns": 13.5,
-            "avgKo": 3.15,
+            "winRate": 99.5,
+            "avgTurns": 11,
+            "avgKo": 1.42,
+            "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+            "tierLabel": "口味·R0"
+          },
+          {
+            "ids": [
+              483,
+              73031,
+              306,
+              476,
+              462,
+              409
+            ],
+            "winRate": 97.7,
+            "avgTurns": 10.9,
+            "avgKo": 1.94,
             "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
             "tierLabel": "口味·R0"
           }
@@ -1699,104 +1624,119 @@
             {
               "ids": [
                 483,
+                73061,
+                306,
+                476,
+                462,
+                248
+              ],
+              "winRate": 99.8,
+              "avgTurns": 11.5,
+              "avgKo": 1.4,
+              "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "口味·R0"
+            },
+            {
+              "ids": [
+                483,
                 72481,
                 462,
                 476,
                 699,
                 306
               ],
-              "winRate": 80.7,
-              "avgTurns": 13.5,
-              "avgKo": 3.15,
+              "winRate": 99.5,
+              "avgTurns": 11,
+              "avgKo": 1.42,
               "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "口味·R0"
             }
           ]
         },
         "2": {
+          "minTierLabel": "R1",
+          "minCostSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+          "top3": [
+            {
+              "ids": [
+                483,
+                73061,
+                306,
+                462,
+                476,
+                248
+              ],
+              "winRate": 97.7,
+              "avgTurns": 12.4,
+              "avgKo": 1.98,
+              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R1"
+            },
+            {
+              "ids": [
+                483,
+                72481,
+                306,
+                462,
+                476,
+                699
+              ],
+              "winRate": 97.1,
+              "avgTurns": 12,
+              "avgKo": 2,
+              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R1"
+            },
+            {
+              "ids": [
+                483,
+                462,
+                476,
+                306,
+                409,
+                73031
+              ],
+              "winRate": 92.9,
+              "avgTurns": 12,
+              "avgKo": 2.56,
+              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R1"
+            }
+          ]
+        },
+        "3": {
           "minTierLabel": "R2",
           "minCostSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
           "top3": [
             {
               "ids": [
                 483,
-                409,
+                476,
                 248,
                 306,
-                699,
-                73031
+                72481,
+                462
               ],
-              "winRate": 100,
-              "avgTurns": 9.7,
-              "avgKo": 1.07,
+              "winRate": 85.8,
+              "avgTurns": 13.2,
+              "avgKo": 2.94,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             },
             {
               "ids": [
                 483,
-                409,
-                248,
-                526,
+                476,
                 699,
-                72481
+                306,
+                73061,
+                462
               ],
-              "winRate": 100,
-              "avgTurns": 9.6,
-              "avgKo": 1.21,
+              "winRate": 82.9,
+              "avgTurns": 13.9,
+              "avgKo": 3.03,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
-            },
-            {
-              "ids": [
-                483,
-                409,
-                365,
-                306,
-                699,
-                72481
-              ],
-              "winRate": 100,
-              "avgTurns": 9.8,
-              "avgKo": 1.39,
-              "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R2"
-            }
-          ]
-        },
-        "3": {
-          "minTierLabel": "R3",
-          "minCostSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
-          "top3": [
-            {
-              "ids": [
-                483,
-                409,
-                248,
-                306,
-                699,
-                73031
-              ],
-              "winRate": 100,
-              "avgTurns": 11.1,
-              "avgKo": 1.08,
-              "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R3"
-            },
-            {
-              "ids": [
-                483,
-                409,
-                248,
-                526,
-                699,
-                72481
-              ],
-              "winRate": 100,
-              "avgTurns": 11,
-              "avgKo": 1.23,
-              "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R3"
             }
           ]
         },
@@ -1807,15 +1747,30 @@
             {
               "ids": [
                 483,
-                409,
+                306,
                 526,
+                476,
+                699,
+                73031
+              ],
+              "winRate": 100,
+              "avgTurns": 9.7,
+              "avgKo": 0.99,
+              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R4"
+            },
+            {
+              "ids": [
+                483,
+                306,
+                464,
                 248,
                 699,
                 73031
               ],
               "winRate": 100,
-              "avgTurns": 12.4,
-              "avgKo": 1.22,
+              "avgTurns": 9.2,
+              "avgKo": 1.07,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             },
@@ -1823,29 +1778,14 @@
               "ids": [
                 483,
                 409,
-                464,
+                369,
                 306,
                 699,
                 73031
               ],
               "winRate": 100,
-              "avgTurns": 12.6,
-              "avgKo": 1.26,
-              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R4"
-            },
-            {
-              "ids": [
-                483,
-                409,
-                365,
-                526,
-                699,
-                72481
-              ],
-              "winRate": 100,
-              "avgTurns": 12.5,
-              "avgKo": 1.67,
+              "avgTurns": 9,
+              "avgKo": 1.56,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             }
@@ -1858,52 +1798,52 @@
             {
               "ids": [
                 483,
-                409,
+                306,
                 526,
+                476,
+                699,
+                72481
+              ],
+              "winRate": 100,
+              "avgTurns": 10.3,
+              "avgKo": 1.16,
+              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R5"
+            },
+            {
+              "ids": [
+                483,
+                306,
+                47903,
                 248,
                 699,
                 73031
               ],
-              "winRate": 100,
-              "avgTurns": 14.2,
-              "avgKo": 1.25,
+              "winRate": 99.9,
+              "avgTurns": 9.7,
+              "avgKo": 1.32,
               "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             },
             {
               "ids": [
                 483,
-                72481,
-                699,
                 306,
-                409,
-                471
-              ],
-              "winRate": 100,
-              "avgTurns": 14.3,
-              "avgKo": 1.69,
-              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R5"
-            },
-            {
-              "ids": [
-                483,
-                409,
                 464,
-                471,
+                248,
                 699,
-                73031
+                72481
               ],
-              "winRate": 100,
-              "avgTurns": 13.6,
-              "avgKo": 1.74,
+              "winRate": 99.8,
+              "avgTurns": 9.8,
+              "avgKo": 1.48,
               "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             }
           ]
         }
       },
-      "gameVersion": "0.6.354"
+      "gameVersion": "0.6.401"
     },
     {
       "rotationOrder": 7,
@@ -1928,8 +1868,8 @@
         "en": "Dragon Supreme Gem"
       },
       "capture": {
-        "minTierLabel": "R1",
-        "minCostSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+        "minTierLabel": "裸面板 R0",
+        "minCostSummary": "1 Mega · 全员裸面板 R0",
         "top3": [
           {
             "ids": [
@@ -1940,11 +1880,11 @@
               376,
               625
             ],
-            "winRate": 99.9,
-            "avgTurns": 8.9,
-            "avgKo": 0.55,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 99.4,
+            "avgTurns": 11.9,
+            "avgKo": 0.99,
+            "costSummary": "1 Mega · 全员裸面板 R0",
+            "tierLabel": "裸面板 R0"
           },
           {
             "ids": [
@@ -1952,34 +1892,85 @@
               72821,
               282,
               483,
-              248,
+              143,
               700
             ],
-            "winRate": 99.9,
-            "avgTurns": 8.7,
-            "avgKo": 0.86,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 97.9,
+            "avgTurns": 12.6,
+            "avgKo": 1.37,
+            "costSummary": "1 Mega · 全员裸面板 R0",
+            "tierLabel": "裸面板 R0"
           },
           {
             "ids": [
-              130,
               72821,
               282,
-              483,
-              248,
-              625
+              589,
+              625,
+              477,
+              376
             ],
-            "winRate": 97,
-            "avgTurns": 8.8,
-            "avgKo": 1.59,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 91.7,
+            "avgTurns": 13.7,
+            "avgKo": 2.45,
+            "costSummary": "1 Mega · 全员裸面板 R0",
+            "tierLabel": "裸面板 R0"
           }
         ]
       },
       "elites": {
         "1": {
+          "minTierLabel": "裸面板 R0",
+          "minCostSummary": "1 Mega · 全员裸面板 R0",
+          "top3": [
+            {
+              "ids": [
+                589,
+                72821,
+                282,
+                483,
+                376,
+                625
+              ],
+              "winRate": 99.4,
+              "avgTurns": 11.9,
+              "avgKo": 0.99,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                589,
+                72821,
+                282,
+                483,
+                143,
+                700
+              ],
+              "winRate": 97.9,
+              "avgTurns": 12.6,
+              "avgKo": 1.37,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            },
+            {
+              "ids": [
+                72821,
+                282,
+                589,
+                625,
+                477,
+                376
+              ],
+              "winRate": 91.7,
+              "avgTurns": 13.7,
+              "avgKo": 2.45,
+              "costSummary": "1 Mega · 全员裸面板 R0",
+              "tierLabel": "裸面板 R0"
+            }
+          ]
+        },
+        "2": {
           "minTierLabel": "R1",
           "minCostSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
           "top3": [
@@ -1992,9 +1983,9 @@
                 376,
                 625
               ],
-              "winRate": 99.9,
-              "avgTurns": 8.9,
-              "avgKo": 0.55,
+              "winRate": 99.8,
+              "avgTurns": 10.3,
+              "avgKo": 0.7,
               "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R1"
             },
@@ -2005,11 +1996,11 @@
                 282,
                 483,
                 248,
-                700
+                671
               ],
-              "winRate": 99.9,
-              "avgTurns": 8.7,
-              "avgKo": 0.86,
+              "winRate": 99.6,
+              "avgTurns": 10,
+              "avgKo": 0.95,
               "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R1"
             },
@@ -2018,19 +2009,19 @@
                 589,
                 72821,
                 282,
-                212,
-                248,
+                483,
+                623,
                 700
               ],
-              "winRate": 96.3,
-              "avgTurns": 10,
-              "avgKo": 1.68,
-              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(0传说阶) · 0 闪 · 6 口味(共96颗)",
+              "winRate": 98.8,
+              "avgTurns": 10.3,
+              "avgKo": 1.43,
+              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R1"
             }
           ]
         },
-        "2": {
+        "3": {
           "minTierLabel": "R2",
           "minCostSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
           "top3": [
@@ -2043,45 +2034,15 @@
                 376,
                 625
               ],
-              "winRate": 99.7,
-              "avgTurns": 10.2,
-              "avgKo": 0.65,
-              "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R2"
-            },
-            {
-              "ids": [
-                589,
-                72821,
-                282,
-                483,
-                248,
-                671
-              ],
-              "winRate": 99.7,
-              "avgTurns": 9.9,
-              "avgKo": 0.86,
-              "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R2"
-            },
-            {
-              "ids": [
-                589,
-                72821,
-                483,
-                282,
-                212,
-                477
-              ],
-              "winRate": 99.1,
-              "avgTurns": 10.3,
-              "avgKo": 1.31,
+              "winRate": 93.1,
+              "avgTurns": 11.3,
+              "avgKo": 1.82,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             }
           ]
         },
-        "3": {
+        "4": {
           "minTierLabel": "R3",
           "minCostSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
           "top3": [
@@ -2094,24 +2055,9 @@
                 376,
                 625
               ],
-              "winRate": 100,
-              "avgTurns": 11.7,
-              "avgKo": 0.69,
-              "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R3"
-            },
-            {
-              "ids": [
-                72821,
-                282,
-                483,
-                589,
-                700,
-                248
-              ],
-              "winRate": 99.8,
-              "avgTurns": 11.4,
-              "avgKo": 1.05,
+              "winRate": 86.2,
+              "avgTurns": 11.9,
+              "avgKo": 2.31,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             },
@@ -2119,67 +2065,16 @@
               "ids": [
                 589,
                 72821,
-                282,
-                483,
-                67101,
-                671
-              ],
-              "winRate": 99.6,
-              "avgTurns": 12,
-              "avgKo": 0.88,
-              "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R3"
-            }
-          ]
-        },
-        "4": {
-          "minTierLabel": "R4",
-          "minCostSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
-          "top3": [
-            {
-              "ids": [
-                589,
-                72821,
                 483,
                 282,
-                376,
+                248,
                 706
               ],
-              "winRate": 100,
-              "avgTurns": 13.9,
-              "avgKo": 0.8,
-              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R4"
-            },
-            {
-              "ids": [
-                282,
-                72821,
-                483,
-                589,
-                625,
-                709
-              ],
-              "winRate": 99.5,
-              "avgTurns": 12.9,
-              "avgKo": 1.51,
-              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R4"
-            },
-            {
-              "ids": [
-                282,
-                72821,
-                483,
-                589,
-                477,
-                623
-              ],
-              "winRate": 99.3,
-              "avgTurns": 13.2,
-              "avgKo": 1.9,
-              "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R4"
+              "winRate": 81.6,
+              "avgTurns": 11.3,
+              "avgKo": 2.87,
+              "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R3"
             }
           ]
         },
@@ -2189,21 +2084,6 @@
           "top3": [
             {
               "ids": [
-                589,
-                72821,
-                483,
-                282,
-                376,
-                248
-              ],
-              "winRate": 100,
-              "avgTurns": 15.7,
-              "avgKo": 1,
-              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R5"
-            },
-            {
-              "ids": [
                 282,
                 72821,
                 483,
@@ -2212,30 +2092,45 @@
                 706
               ],
               "winRate": 100,
-              "avgTurns": 14.8,
-              "avgKo": 1.17,
+              "avgTurns": 9.2,
+              "avgKo": 0.62,
               "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             },
             {
               "ids": [
+                589,
                 72821,
+                483,
+                282,
+                623,
+                248
+              ],
+              "winRate": 100,
+              "avgTurns": 9.1,
+              "avgKo": 1.07,
+              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R5"
+            },
+            {
+              "ids": [
                 282,
                 483,
                 589,
-                623,
-                477
+                72481,
+                706,
+                248
               ],
-              "winRate": 99.6,
-              "avgTurns": 15.3,
-              "avgKo": 2.05,
+              "winRate": 100,
+              "avgTurns": 8.9,
+              "avgKo": 1.17,
               "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             }
           ]
         }
       },
-      "gameVersion": "0.6.354"
+      "gameVersion": "0.6.401"
     },
     {
       "rotationOrder": 8,
@@ -2260,23 +2155,38 @@
         "en": "Ground Supreme Gem"
       },
       "capture": {
-        "minTierLabel": "R1",
-        "minCostSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+        "minTierLabel": "口味·R0",
+        "minCostSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
         "top3": [
           {
             "ids": [
               73821,
               226,
-              130,
-              272,
+              131,
+              279,
+              186,
+              272
+            ],
+            "winRate": 88.5,
+            "avgTurns": 11.2,
+            "avgKo": 2.29,
+            "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+            "tierLabel": "口味·R0"
+          },
+          {
+            "ids": [
+              73821,
+              226,
+              131,
+              365,
               186,
               80
             ],
-            "winRate": 99.7,
-            "avgTurns": 8.1,
-            "avgKo": 0.94,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 85.3,
+            "avgTurns": 10.9,
+            "avgKo": 2.35,
+            "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+            "tierLabel": "口味·R0"
           },
           {
             "ids": [
@@ -2287,48 +2197,48 @@
               134,
               365
             ],
-            "winRate": 99.7,
-            "avgTurns": 7.7,
-            "avgKo": 1.12,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
-          },
-          {
-            "ids": [
-              73821,
-              226,
-              693,
-              272,
-              134,
-              80
-            ],
-            "winRate": 99.6,
-            "avgTurns": 7.5,
-            "avgKo": 1.88,
-            "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-            "tierLabel": "R1"
+            "winRate": 81.7,
+            "avgTurns": 10.5,
+            "avgKo": 2.57,
+            "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+            "tierLabel": "口味·R0"
           }
         ]
       },
       "elites": {
         "1": {
-          "minTierLabel": "R1",
-          "minCostSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
+          "minTierLabel": "口味·R0",
+          "minCostSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
           "top3": [
             {
               "ids": [
                 73821,
                 226,
-                130,
-                272,
+                131,
+                279,
+                186,
+                272
+              ],
+              "winRate": 88.5,
+              "avgTurns": 11.2,
+              "avgKo": 2.29,
+              "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "口味·R0"
+            },
+            {
+              "ids": [
+                73821,
+                226,
+                131,
+                365,
                 186,
                 80
               ],
-              "winRate": 99.7,
-              "avgTurns": 8.1,
-              "avgKo": 0.94,
-              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R1"
+              "winRate": 85.3,
+              "avgTurns": 10.9,
+              "avgKo": 2.35,
+              "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "口味·R0"
             },
             {
               "ids": [
@@ -2339,11 +2249,11 @@
                 134,
                 365
               ],
-              "winRate": 99.7,
-              "avgTurns": 7.7,
-              "avgKo": 1.12,
-              "costSummary": "1 Mega · 共 6 阶/6 颗宝石(含传说1阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R1"
+              "winRate": 81.7,
+              "avgTurns": 10.5,
+              "avgKo": 2.57,
+              "costSummary": "1 Mega · 0 宝石 · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "口味·R0"
             }
           ]
         },
@@ -2355,44 +2265,44 @@
               "ids": [
                 73821,
                 226,
+                350,
+                134,
+                365,
+                279
+              ],
+              "winRate": 100,
+              "avgTurns": 8,
+              "avgKo": 0.39,
+              "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R2"
+            },
+            {
+              "ids": [
+                73821,
+                134,
                 365,
                 272,
                 186,
                 80
               ],
-              "winRate": 99.8,
-              "avgTurns": 8.7,
-              "avgKo": 0.93,
+              "winRate": 100,
+              "avgTurns": 8.2,
+              "avgKo": 0.39,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             },
             {
               "ids": [
                 73821,
-                226,
+                365,
                 130,
                 693,
                 186,
                 80
               ],
-              "winRate": 99.6,
-              "avgTurns": 9,
-              "avgKo": 1.27,
-              "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R2"
-            },
-            {
-              "ids": [
-                73821,
-                226,
-                693,
-                272,
-                134,
-                365
-              ],
-              "winRate": 99.6,
-              "avgTurns": 8.6,
-              "avgKo": 1.95,
+              "winRate": 100,
+              "avgTurns": 8.4,
+              "avgKo": 0.66,
               "costSummary": "1 Mega · 共 12 阶/18 颗宝石(含传说2阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R2"
             }
@@ -2406,44 +2316,44 @@
               "ids": [
                 73821,
                 226,
-                272,
-                350,
+                134,
+                365,
                 186,
-                80
+                350
               ],
-              "winRate": 99.9,
-              "avgTurns": 10,
-              "avgKo": 1.18,
+              "winRate": 100,
+              "avgTurns": 8.6,
+              "avgKo": 0.85,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             },
             {
               "ids": [
                 73821,
-                226,
+                350,
                 272,
                 134,
                 365,
                 80
               ],
               "winRate": 99.8,
-              "avgTurns": 9.7,
-              "avgKo": 1.62,
+              "avgTurns": 8.2,
+              "avgKo": 1.48,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             },
             {
               "ids": [
                 73821,
-                226,
-                130,
-                503,
                 186,
+                279,
+                134,
+                365,
                 80
               ],
-              "winRate": 99.6,
-              "avgTurns": 10.6,
-              "avgKo": 1.43,
+              "winRate": 99.7,
+              "avgTurns": 8.6,
+              "avgKo": 0.77,
               "costSummary": "1 Mega · 共 18 阶/36 颗宝石(含传说3阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R3"
             }
@@ -2457,14 +2367,14 @@
               "ids": [
                 73821,
                 226,
-                693,
                 365,
                 279,
-                80
+                80,
+                368
               ],
-              "winRate": 99.8,
-              "avgTurns": 11.1,
-              "avgKo": 1.78,
+              "winRate": 99.9,
+              "avgTurns": 8.7,
+              "avgKo": 1.43,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             },
@@ -2473,13 +2383,13 @@
                 73821,
                 226,
                 365,
-                272,
-                186,
-                80
+                279,
+                199,
+                693
               ],
-              "winRate": 99.7,
-              "avgTurns": 11.5,
-              "avgKo": 1.02,
+              "winRate": 99.9,
+              "avgTurns": 8.8,
+              "avgKo": 1.43,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             },
@@ -2488,13 +2398,13 @@
                 73821,
                 226,
                 365,
-                350,
-                593,
-                80
+                134,
+                80,
+                693
               ],
-              "winRate": 99.7,
-              "avgTurns": 11.3,
-              "avgKo": 2.3,
+              "winRate": 99.9,
+              "avgTurns": 8.6,
+              "avgKo": 1.65,
               "costSummary": "1 Mega · 共 24 阶/60 颗宝石(含传说4阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R4"
             }
@@ -2508,14 +2418,14 @@
               "ids": [
                 73821,
                 226,
-                80,
+                350,
                 272,
                 134,
                 365
               ],
               "winRate": 100,
-              "avgTurns": 12.7,
-              "avgKo": 1.73,
+              "avgTurns": 8.9,
+              "avgKo": 1.63,
               "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             },
@@ -2523,36 +2433,36 @@
               "ids": [
                 73821,
                 226,
-                80,
-                272,
-                593,
-                693
-              ],
-              "winRate": 99.9,
-              "avgTurns": 12.7,
-              "avgKo": 2.13,
-              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
-              "tierLabel": "R5"
-            },
-            {
-              "ids": [
-                73821,
-                226,
-                593,
-                272,
                 365,
-                59301
+                279,
+                80,
+                350
               ],
               "winRate": 99.9,
-              "avgTurns": 13.1,
-              "avgKo": 2.33,
+              "avgTurns": 8.9,
+              "avgKo": 1.4,
+              "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
+              "tierLabel": "R5"
+            },
+            {
+              "ids": [
+                73821,
+                226,
+                365,
+                279,
+                186,
+                368
+              ],
+              "winRate": 99.5,
+              "avgTurns": 9.2,
+              "avgKo": 1.34,
               "costSummary": "1 Mega · 共 30 阶/90 颗宝石(含传说5阶) · 0 闪 · 6 口味(共96颗)",
               "tierLabel": "R5"
             }
           ]
         }
       },
-      "gameVersion": "0.6.354"
+      "gameVersion": "0.6.401"
     }
   ]
 }

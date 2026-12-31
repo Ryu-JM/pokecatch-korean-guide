@@ -72,8 +72,10 @@ export function towerFloor(floor,date=referenceDay){
   const schedule=calendarRandom(week+'|floor|'+floor);
   const ids=shuffle(pool,schedule).slice(0,cfg.size);
   const ranks=Math.min(ids.length*5,points);
+  // v0.6.40: 깊은 층에서는 앞에서부터 한 마리씩 이로치로 나온다.
+  const shinies=cfg.shiny?cfg.shiny.floors.filter(at=>floor>=at).length:0;
   return {theme,names:boss?null:namePool(ids,schedule()),team:ids.map((id,i)=>({id,level,rank:Math.floor(ranks/ids.length)+Number(i<ranks%ids.length),
-    statMult:1+cfg.over*Math.max(0,points-ranks)}))};
+    statMult:1+cfg.over*Math.max(0,points-ranks),...(i<shinies?{shiny:true,shinyBonus:cfg.shiny.stat}:{})}))};
 }
 function candyEncounter(floor,date,type){
   const cfg=data.candy,pool=cfg.pools[type];

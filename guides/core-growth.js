@@ -1,7 +1,7 @@
 const ko=s=>{let t=String(s??"");const rules=[
 ["对战塔 75 层以上商店 250 BP 兑换，百变怪最多存 4 颗（每颗作用于下 1 颗蛋）","배틀타워 75층 이상 상점에서 250 BP로 교환. 메타몽은 최대 4개까지 보관할 수 있으며, 열매 1개당 다음 알 1개에 효과가 적용됩니다."],
 ["主攻或速度单项最高 ×1.20（+20%）","주력 공격 또는 스피드 단일 능력치 최대 ×1.20(+20%)"],
-["培育屋产糖果效率 ×10；普通宠孵蛋易获取","키우미집 사탕 생산 효율 ×10 · 일반 포켓몬은 알 부화로 획득 가능"],
+["培育屋经验 ×5；普通宠孵蛋易获取","키우미집 경험치 ×5 · 일반 포켓몬은 알 부화로 획득 가능"],
 ["普通宠孵蛋易获取","일반 포켓몬은 알 부화로 획득 가능"],
 ["对战塔商店 20 BP 换口味糖，性价比极高","배틀타워 상점에서 20 BP로 맛 사탕 교환 · 효율이 높음"],
 ["突破精英 I 骑拉帝纳/捷克罗姆硬门槛关键档","엘리트 I 기라티나·제크로무 공략의 핵심 성장 단계"],
@@ -55,7 +55,7 @@ fetch("../data/priority.json").then(r=>{if(!r.ok)throw Error("성장 데이터�
 document.querySelector("#cards").innerHTML=p.growthTable.map(x=>'<article class="card"><b>'+ko(x.item)+'</b><h3>'+ko(x.statMult)+'</h3><p class="muted">'+ko(x.extra)+'</p></article>').join("");
 const m=p.pensionMechanics;
 document.querySelector("#unlock").innerHTML='<b>해금 조건:</b> '+ko(m.unlock);
-const items=[["야생 이로치 확률",m.wildShinyRate],["기본 알 이로치 확률",m.eggBaseShinyRate],["이로치 부모 포함 알",m.eggShinyParentRate],["이로치 부모 + 벨루열매",m.eggShinyParentWithBerry],["알 생성 시간",m.eggTimeHours+"시간"],["알 부화 시간",m.hatchTimeHours+"시간"],["키우미집 사탕 생산 주기",m.candyIntervalMin+"분"]];
+const items=[["야생 이로치 확률",m.wildShinyRate],["기본 알 이로치 확률",m.eggBaseShinyRate],["이로치 부모 포함 알",m.eggShinyParentRate],["이로치 부모 + 벨루열매",m.eggShinyParentWithBerry],["알 생성 시간",m.eggTimeHours+"시간"],["알 부화 시간",m.hatchTimeHours+"시간"],["키우미집 경험치 획득 주기",m.candyIntervalMin+"분"]];
 document.querySelector("#breeding").innerHTML=items.map(([a,b])=>'<article class="card"><span>'+a+'</span><div class="rate">'+ko(b)+'</div></article>').join("");
 document.querySelector("#berry").innerHTML='<b>벨루열매 획득 및 사용</b><p>'+ko(m.belueBerrySource)+'</p>';
 document.querySelector("#noEgg").innerHTML=m.noEggNames.map(n=>'<span class="pill">'+ko(n)+'</span>').join(" ");

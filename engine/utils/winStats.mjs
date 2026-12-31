@@ -3,6 +3,9 @@ import targets from '../data/win-targets.json' with {type:'json'};
 import box from '../data/box-rules.json' with {type:'json'};
 import {tastePenalty} from './winModes.mjs';
 
+// Eruption-type moves weaken with lost HP, so party search rates them by the game's own average.
+export const usualPower=m=>m.power*(m.powerHp&&!m.powerHp.low?db.hpMean:1);
+
 export function tasteBoost(points){
   const {max,cap,linear}=box.taste;
   const n=Math.min(max,points)/max;
