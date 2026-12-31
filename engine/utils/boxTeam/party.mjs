@@ -24,6 +24,8 @@ export function partyIssue(mode,team,encounter){
   // Ordinary zones, roaming and chapter raids use the normal two-colour
   // identity. League and first-clear/capture stages use Game.eliteTeam.
   const elite=['elite','league','chroma','mega'].includes(mode==='elite'?encounter??mode:mode);
+  // v0.6.40: Arceus can no longer be sent against Arceus.
+  if(['worldboss','worldCatch'].includes(mode)&&team.some(m=>rules.singles[m.id]===493))return 'ARCEUS_FOE';
   const seen=new Set(),individuals=new Set();
   let legends=0,friends=0;
   for(const [i,m] of team.entries()){

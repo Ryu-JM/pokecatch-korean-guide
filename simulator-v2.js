@@ -5,7 +5,7 @@ import {caveLabel} from "./cave-names.mjs";
 import {available,defaultMember,tastePenalty,modeLimit,challengeStage} from "./engine/utils/winModes.mjs";
 import {parseBox} from "./engine/utils/box.mjs";
 import {BONUS_MAX as MAX_BONUS,shinyBonusOf} from "./engine/utils/shinyBonus.mjs";
-import {pairKey} from "./engine/utils/boxTeam/party.mjs";
+import {pairKey,partyIssue} from "./engine/utils/boxTeam/party.mjs";
 import index from "./engine/data/pokemon-index.json" with {type:"json"};
 import dex from "./data/pokedex.json" with {type:"json"};
 import forms from "./data/pokemon-forms.json" with {type:"json"};
@@ -89,6 +89,7 @@ function collectInput(){
  if(mode==='roam')input.masterBall=$("#master-ball").value==="true";
  if(mode==='duel')input.enemies=getEnemies();
  const mine=input.mode==='raid'?input.team.slice(0,2):input.team,partyMode=mode==="elite"?input.encounter||mode:mode,twin=mine.find((m,i)=>mine.slice(0,i).some(a=>pairKey(partyMode,a)===pairKey(partyMode,m)));if(twin){$("#status").textContent=mine.filter(m=>m.id===twin.id).some(m=>m.shiny!==twin.shiny)?"이 전투에는 같은 포켓몬의 이로치와 일반을 함께 넣을 수 없습니다.":"같은 포켓몬을 중복 선택할 수 없습니다.";return null}
+ if(partyIssue(mode,input.team)==="ARCEUS_FOE"){$("#status").textContent="아르세우스는 아르세우스와 싸울 수 없습니다. 다른 포켓몬으로 바꿔 주세요.";return null}
  if(!Number.isInteger(input.seed)||input.seed<0||input.seed>2147483647){$("#status").textContent="난수 시드는 0~2147483647 정수여야 합니다.";return null}
  if(['tower','candy','underground'].includes(mode)&&(!Number.isInteger(input.fromFloor)||input.fromFloor<1)){$("#status").textContent="시작 층은 1 이상의 정수여야 합니다.";return null}
  if(mode==='worldboss'&&(!Number.isInteger(input.targetDmg)||input.targetDmg<1)){$("#status").textContent="목표 피해량을 1 이상으로 입력해 주세요.";return null}

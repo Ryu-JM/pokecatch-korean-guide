@@ -22,6 +22,9 @@ export function legendaryBoss(file,period,knownIds){
   const id=typeof entry.boss==='string'&&/^[1-9]\d*$/.test(entry.boss)?Number(entry.boss):entry.boss;
   return Number.isSafeInteger(id)&&knownIds.includes(id)?id:null;
 }
+// v0.6.40부터 화요일마다 한 묶음이 함께 열려 그중에서 상대를 고른다. 일정에는 묶음의 대표 하나만 적혀 있다.
+const GROUPS=[[71501,71502],[77191],[73801,73811],[73821,73831,73841]];
+export const legendaryGroup=id=>GROUPS.find(g=>g.includes(id))??(id?[id]:[]);
 export const REGION_KEYS=['kanto','johto','hoenn','sinnoh','unova','kalos'];
 export function dailyRow(row,isKnown){return row&&REGION_KEYS.every(k=>Number.isSafeInteger(row[k])&&isKnown(row[k]))?row:null;}
 

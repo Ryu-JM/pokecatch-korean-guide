@@ -92,6 +92,7 @@ export function battlePlan(q,variant=0){
     if(mode==='raid')hp*=(team.reduce((sum,m,i)=>sum+(m.shiny||m.ally||i>=raidParty.own?1:Math.max(1,m.level/rules.cap*rules.rank**m.rank)),0)/team.length);
     if(!tier&&mode==='zone')plan.catchRate=data.normalCatch;
     if(mode==='chroma'||mode==='mega')plan.catchRate=data.catchRate;
+    if(row.mega&&(mode==='chroma'||mode==='mega'))plan.pity=data.pity;
     if(mode==='roam')plan.catchRate=q.masterBall?1:data.roamCatch;
     if(mode==='raid')plan.catchRate=data.raid.catch;
     if(mode==='worldCatch')plan.catchRate=data.world.catch;

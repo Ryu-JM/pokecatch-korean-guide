@@ -1,5 +1,6 @@
 import db from '../data/win-rules.json' with {type:'json'};
 import {unit} from './winCombat.mjs';
+import {usualPower} from './winStats.mjs';
 import {available} from './winModes.mjs';
 import {beingOf,moveOptions,partyIssue} from './boxTeam/party.mjs';
 
@@ -20,7 +21,7 @@ function rate(m){
   const scores={};
   for(const {id,types} of available.underground){
     scores[id]=sum(types.map(t=>{
-      const attack=Math.max(1,...a.moves.map(v=>(v.power||0)*(v.accuracy??1)*
+      const attack=Math.max(1,...a.moves.map(v=>usualPower(v)*(v.accuracy??1)*
         (v.cat==='phys'?s.atk:s.spa)*factor(v.type,[t])*(a.types.includes(v.type)?1.5:1)));
       return attack*Math.sqrt(a.max*(s.def+s.spd)/(1+factor(t,a.types)))*(1+s.spe/600);
     }));
@@ -129,7 +130,7 @@ export function moveTrials(team,limit){
       else disable.push(row);
     }
   }
-  const power=k=>{const v=db.moves[k];return (v.power||0)*(v.accuracy??1);};
+  const power=k=>{const v=db.moves[k];return usualPower(v)*(v.accuracy??1);};
   restore.sort((a,b)=>power(b.restore[0])-power(a.restore[0]));
   // Prefer inaccurate moves for a disable trial; editMoves checks legality.
   disable.sort((a,b)=>(db.moves[a.disable[0]].accuracy??1)-(db.moves[b.disable[0]].accuracy??1));

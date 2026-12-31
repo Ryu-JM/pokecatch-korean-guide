@@ -42,8 +42,8 @@ $("#mega-prev").addEventListener("click",()=>{if(megaDay>0){megaDay--;showMega()
 $("#mega-next").addEventListener("click",()=>{if(megaDay<MEGA_DAYS){megaDay++;showMega()}});
 async function drawLegend(period,file,now){
   const {bosses}=await load("mega-raid-challenges-lite"),id=raid.legendaryBoss(file,period,bosses.map(b=>b.foeId)),end=period.active?period.closes:period.opens,left=Math.max(0,Math.ceil((end-now)/3600000));
-  const time='<time>'+(period.active?"지금 열림":dayText.format(period.opens))+'<small>'+(period.active?"종료":"시작")+"까지 "+(left>=48?Math.floor(left/24)+"일":left+"시간")+'</small></time>',boss=bosses.find(b=>b.foeId===id);
-  put($("#legend"),boss?'<div class="raid" data-key="legend"><div class="boss">'+img(id,60)+'<div><b>'+esc(dex.name(id))+'</b><span class="muted">'+boss.types.map(t=>typeKo[t]).join(" · ")+'</span></div>'+time+'</div>'+raidTeam(boss.capture?.top3,'mega-'+id+'-normal')+'</div>'
+  const time='<time>'+(period.active?"지금 열림":dayText.format(period.opens))+'<small>'+(period.active?"종료":"시작")+"까지 "+(left>=48?Math.floor(left/24)+"일":left+"시간")+'</small></time>',open=raid.legendaryGroup(id).map(x=>bosses.find(b=>b.foeId===x)).filter(Boolean);
+  put($("#legend"),open.length?(open.length>1?'<p class="muted">'+open.length+'마리가 함께 열려요. 마음에 드는 상대를 골라 도전하고, 도중에 바꿔도 돼요.</p>':"")+open.map(boss=>'<div class="raid" data-key="legend-'+boss.foeId+'"><div class="boss">'+img(boss.foeId,60)+'<div><b>'+esc(dex.name(boss.foeId))+'</b><span class="muted">'+boss.types.map(t=>typeKo[t]).join(" · ")+'</span></div>'+time+'</div>'+raidTeam(boss.capture?.top3,'mega-'+boss.foeId+'-normal')+'</div>').join("")
     :'<div class="raid none"><div class="boss"><div><b>보스 확인 전</b><span class="muted">'+clock.format(period.opens)+'부터 하루 동안</span></div>'+time+'</div></div>');
 }
 async function drawRaids(){

@@ -39,10 +39,13 @@ export function search(target,start,ms){
   }
   return {team:top,rate:rateOf(quest,top,10000).rate};
 }
+const elites=new Map([...json('data/legend-challenges-v2-lite.json').bosses,...json('data/mega-raid-challenges-lite.json').bosses].map(b=>[b.foeId,(b.elites?.[5]?.top5??b.elites?.[5]?.top3)??[]]));
 const old=existsSync(at(FILE))?json(FILE).raids:{},raids={};
 for(const target of targets.shinyTargets){
   const saved=old[target];if(only&&!only.includes(target)){if(saved)raids[target]=saved;continue;}
-  const first=saved?.teams[0],{team,rate}=search(target,first?.ids.map((id,i)=>member(id,first.taste[i])),seconds*1000);
+  // 적힌 파티와 엘리트 V 추천 파티 가운데 가장 센 파티에서 시작한다.
+  const first=saved?.teams[0],starts=[first?.ids.map((id,i)=>member(id,first.taste[i])),...(elites.get(target)??[]).map(t=>t.ids.map(id=>member(id)))].filter(t=>t?.length===6&&!partyIssue('chroma',t));
+  const start=starts.map(t=>({t,s:rateOf({mode:'chroma',target},t,1000).score})).sort((a,b)=>b.s-a.s)[0]?.t,{team,rate}=search(target,start,seconds*1000);
   raids[target]={max:Math.round(rate*100),teams:[{ids:team.map(m=>m.id),taste:team.map(m=>m.taste)}]};
   console.log(target,raids[target].max+'%');
 }

@@ -5,7 +5,7 @@ import { RAID_OWN } from './raidAllies.mjs';
 import { available, battlePlan, climbing, defaultMember, modeLimit } from './winModes.mjs';
 import { counterValue } from './counterTeam.mjs';
 import { pairKey, partyIssue } from './boxTeam/party.mjs';
-import { statsOf } from './winStats.mjs';
+import { statsOf, usualPower } from './winStats.mjs';
 import dex from '../../data-v2/pokedex.json' with { type: 'json' };
 import index from '../data/pokemon-index.json' with { type: 'json' };
 import rules from '../data/win-rules.json' with { type: 'json' };
@@ -30,7 +30,7 @@ function strength(m, types) {
   for (const [level, key] of me.learn) {
     const k = rules.moves[key];
     if (level > m.level || !k || k.blacklisted || !k.power || m.ban?.includes(key)) continue;
-    best = Math.max(best, k.power * k.accuracy * (me.types.includes(k.type) ? 1.5 : 1) * factor(k.type, types) * (k.cat === 'spec' ? s.spa : s.atk));
+    best = Math.max(best, usualPower(k) * k.accuracy * (me.types.includes(k.type) ? 1.5 : 1) * factor(k.type, types) * (k.cat === 'spec' ? s.spa : s.atk));
   }
   return best * (s.hp + s.def + s.spd);
 }

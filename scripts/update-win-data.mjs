@@ -22,12 +22,15 @@ async function download(){
 // 페이지 안에서 실행된다. T는 게임의 모듈 표다.
 function extract(eliteIds){
   const T=window.__T,C=T.CONFIG,G=T.Game,Z=T.LegendZones,S=T.STATUS;
-  const knobs=z=>{const k=Z.knobs(z.id,z.id);return {id:z.id,hp:k.hp??C.LEGEND_ZONE.HP,power:k.power??C.LEGEND_ZONE.POWER,weather:z.weather||'clear',damage:z.weatherDamage,night:!!(z.night||z.when==='night'||z.moon)}};
+  const knobs=z=>{const k=Z.knobs(z.id,z.id);return {id:z.id,hp:k.hp??C.LEGEND_ZONE.HP,power:k.power??C.LEGEND_ZONE.POWER,weather:z.weather||'clear',damage:z.weatherDamage,burst:z.burst,counter:z.counter,night:!!(z.night||z.when==='night'||z.moon)}};
   const move=([key,m])=>{
     const hits=C.MULTI_HIT[key],power=G.movePower(key),status=S.MOVES[key],r={type:m.type,cat:m.cat,power,accuracy:G.moveAcc(key)/100};
     if(status){r.effect=status[0];r.chance=(power>0?Math.min(status[1],S.capOf(key)):Math.min(m.acc||status[1],S.capOf(key)))/100}
     if(hits!=null){r.hits=hits;r.perHit=Array.isArray(hits)?hits[0]:m.power}
     if(C.MOVE_BLACKLIST.includes(key))r.blacklisted=true;
+    // 상대나 내 상태에 따라 두 배가 되는 기술, 남은 HP에 따라 위력이 달라지는 기술.
+    if(C.POWER_IF?.[key])r.powerIf=C.POWER_IF[key];
+    if(C.POWER_HP?.[key])r.powerHp=C.POWER_HP[key];
     return [key,r];
   };
   // 지하통로: 모든 지역을 끝냈을 때 나오는 포켓몬으로 본다. 게임의 pools()와 같은 조건이다.
@@ -38,7 +41,7 @@ function extract(eliteIds){
     return {rule:{size:rule.TEAM,starts:[1,...rule.START_FLOORS],extra:rule.EXTRA_FIGHTS,start:rule.LV0,step:rule.STEP,guard:rule.GUARD_EVERY,guardMult:rule.GUARD_MULT,cap:rule.FLOORS,camp:rule.CAMP,ranks:rule.FOE_RANKS,
       wall:{from:{1:WALL_MS,...WALL_FROM},deep:WALL_DEEP}},
       themes:THEMES.map(({key,types})=>({key,types,wild:grown(1,last,types),guard:grown(from,to,types).sort((a,b)=>total(b)-total(a)).slice(0,rule.GUARD_POOL)})),
-      loot:{bands:LOOT.BANDS,shards:LOOT.SHARDS,guardShards:LOOT.GUARD_SHARDS,mult:LOOT_MULT,bonus:START_BONUS,items:LOOT.ITEMS.map(({id,w})=>[id,w])}};
+      loot:{bands:LOOT.BANDS,shards:LOOT.SHARDS,guardShards:LOOT.GUARD_SHARDS,mult:LOOT_MULT,bonus:START_BONUS,items:LOOT.ITEMS.map(({id,w,g,guard})=>[id,w,guard?g??w:null])}};
   };
   return JSON.stringify({
     version:C.VERSION,
@@ -50,6 +53,9 @@ function extract(eliteIds){
     elites:Object.fromEntries(eliteIds.map(id=>[id,{adj:Z.ELITE_ADJ[id],tiers:[1,2,3,4,5].map(t=>Z.eliteKnobs(id,id,t,false)),chroma:Z.eliteKnobs(id,id,5,true)}])),
     zones:Z.ZONES.map(knobs),megaZones:Z.MEGA_ZONES.map(knobs),
     chapterRaids:T.MegaChapters.RAIDS.map(r=>({id:r.mega,hp:r.hp,power:r.power,chapter:T.MegaChapters.chapterOf(r.key)+1})),
+    gyms:Object.fromEntries(T.STORY.CHAPTERS.flatMap((c,i)=>c.steps.filter(s=>s.kind==='gym').map(s=>[i+1,s.power??1]))),
+    towerShiny:C.TOWER.SHINY&&{floors:C.TOWER.SHINY.FLOORS,stat:C.TOWER.SHINY.STAT},worldPower:Z.knobs(493,493).power,worldHp:Z.knobs(493,493).hp,
+    pity:C.MEGA_RAID.PITY&&{from:C.MEGA_RAID.PITY.FROM,step:C.MEGA_RAID.PITY.STEP},eliteBase:C.ELITE.BASE,hpMean:C.POWER_HP_MEAN,
     boss:C.RAID.BOSS,shinyFoe:C.SHINY_STAT_BONUS,chromaBonus:Math.round((C.ELITE.CHROMA.STAT??C.SHINY_STAT_BONUS)*100),
     deoxys:Object.fromEntries([386,38601,38602,38603].map(id=>{const pair=({hp,power})=>[hp,power],z=Z.knobs(386,id);
       return [id,{zone:[z.hp??C.LEGEND_ZONE.HP,z.power??C.LEGEND_ZONE.POWER],elite:[1,2,3,4,5].map(t=>pair(Z.eliteKnobs(386,id,t,false))),chroma:pair(Z.eliteKnobs(386,id,5,true))}]})),underground:underground(C.UNDERGROUND)
@@ -92,10 +98,13 @@ for(const id of Object.keys(rules.stats)){
   if(!now)throw Error('게임에서 사라진 포켓몬: '+id);
   const same=(a,b)=>isDeepStrictEqual(a.map(String).sort(),b.map(String).sort());
   set(rules.stats[id],'base',now.base,id);set(rules.stats[id],'types',now.types,id);
-  if(!same(rules.stats[id].learn,now.learn)){relearned.add(+id);set(rules.stats[id],'learn',now.learn,id)}
+  if(!same(rules.stats[id].learn,now.learn))relearned.add(+id);
+  // 위력이 같은 기술은 먼저 적힌 쪽을 쓰므로 순서까지 맞춘다.
+  set(rules.stats[id],'learn',now.learn,id);
 }
 const repowered=new Set(Object.keys(game.moves).filter(k=>rules.moves[k]?.power!==game.moves[k].power));
-for(const [key,move] of Object.entries(game.moves))set(rules.moves,key,move,'기술');
+// 명중률은 반올림하지 않는다. 끝자리가 달라지면 위력이 같은 두 기술의 순서가 바뀐다.
+for(const [key,move] of Object.entries(game.moves)){set(rules.moves,key,move,'기술');rules.moves[key]=move}
 for(const [effect,ids] of Object.entries(game.immunity))set(rules.immunity,effect,ids.filter(known),'면역');
 for(const [type,row] of Object.entries(game.chart))for(const [t,x] of Object.entries(row))if((rules.chart[type][t]??1)!==x)set(rules.chart[type],t,x,'상성 '+type);
 for(const [key,damage] of Object.entries(game.weather))set(rules.weather,key,damage,'날씨');
@@ -105,7 +114,7 @@ for(const now of [...game.zones,...game.megaZones]){
   const old=row([...targets.zones,...targets.extraZones],now.id);
   if(!old){changes.push('사이트에 없는 전설 구역: '+now.id);continue}
   const label='구역 '+now.id;
-  for(const key of ['hp','power','weather'])set(old,key,now[key],label);
+  for(const key of ['hp','power','weather','burst','counter'])set(old,key,now[key],label);
   if(!!old.night!==now.night)set(old,'night',now.night,label);
   if(now.damage)set(old,'damage',now.damage,label);
   else delete old.damage;
@@ -126,6 +135,22 @@ set(targets.raid,'boss',game.boss,'이로치 레이드');
 set(targets,'deoxys',game.deoxys,'테오키스 폼');
 set(targets,'chromaBonus',game.chromaBonus,'이로치 전설 능력치 보너스(%)');
 set(rules,'shinyFoe',game.shinyFoe,'이로치 상대 능력치 보너스');
+set(rules,'elite',{hp:game.eliteBase.hp,power:game.eliteBase.power},'엘리트 기본값');
+set(rules,'hpMean',game.hpMean,'남은 HP로 정해지는 위력의 어림값');
+set(targets,'pity',game.pity,'메가 레이드 포획 확률 증가');
+set(targets.tower,'shiny',game.towerShiny,'배틀타워 이로치 상대');
+set(targets.world,'hp',game.worldHp,'월드보스 포획전');set(targets.world,'power',game.worldPower,'월드보스 포획전');
+// 관장의 세기가 바뀌면 미리 적어 둔 HP도 같은 식으로 다시 구한다.
+for(const gym of targets.gyms){
+  const power=game.gyms[gym.id];
+  if(power===undefined||power===gym.power)continue;
+  const scale=p=>rules.gymScale*p*Math.max(1,rules.size/gym.team.length)**rules.gymExp;
+  const hp=p=>gym.team.map(([id,level])=>Math.floor((Math.floor(2*rules.stats[id].base.hp*level/100)+level+10)*Math.min(rules.maxHpScale,1+rules.levelScale*level/100)*rules.hpBoost*scale(p)));
+  if(!isDeepStrictEqual(hp(gym.power),reference.hp[gym.id]))throw Error('관장 '+gym.id+' HP 식이 맞지 않아요');
+  set(reference.hp,gym.id,hp(power),'관장 HP');
+  for(const route of rules.chapterRoutes[gym.id]??[])for(const battle of route)if(battle[0]==='gym'){battle[2]=power;battle[3].forEach((m,i)=>{m[2]=hp(power)[i]})}
+  set(gym,'power',power,'관장 '+gym.id);
+}
 
 // 지하통로의 규칙과 동굴. 전리품 확률은 undergroundBoxLoot.mjs에 있어서 같은지만 확인하고, 같으면 확인한 빌드를 적는다.
 const {rule,themes,loot}=game.underground,LOOT_FILE='engine/utils/undergroundBoxLoot.mjs';
@@ -136,8 +161,8 @@ for(const theme of themes){
   else{targets.underground.themes.push(theme);changes.push('새 동굴 '+theme.key+' '+theme.types.join('·'))}
 }
 for(const {key} of targets.underground.themes)if(!themes.some(t=>t.key===key))changes.push('게임에서 사라진 동굴: '+key);
-const site=await import(new URL(LOOT_FILE,root)),sameLoot=isDeepStrictEqual(tidy([loot.bands,loot.shards,loot.guardShards,...rule.starts.map(f=>loot.mult*(loot.bonus[f]??1)),...loot.items.map(([,w])=>w)]),
-  tidy([site.bands,site.shardUnits,site.guardUnits,...rule.starts.map(site.multiplier),...Object.values(site.weights)]));
+const site=await import(new URL(LOOT_FILE,root)),sameLoot=isDeepStrictEqual(tidy([loot.bands,loot.shards,loot.guardShards,...rule.starts.map(f=>loot.mult*(loot.bonus[f]??1)),...loot.items.map(([,w])=>w),...loot.items.map(([,,g])=>g)]),
+  tidy([site.bands,site.shardUnits,site.guardUnits,...rule.starts.map(site.multiplier),...Object.values(site.weights),...Object.keys(site.weights).map(k=>site.guardWeights(k))]));
 if(!sameLoot)changes.push('지하통로 전리품 확률이 달라요. '+LOOT_FILE+'을 직접 고치고 lootVersion을 '+build+'로 바꾸세요');
 
 // 도감의 능력치와 추천 기술: 위력이 높은 순, 같으면 자기 타입이 먼저다.

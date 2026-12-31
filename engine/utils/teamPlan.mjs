@@ -1,6 +1,6 @@
 // 매일 도는 콘텐츠의 팀 키우기. 상대가 날마다 바뀌므로 모든 상대를 고르게 이기는 팀을 찾고, 들인 노력에 비해 가장 많이 좋아지는 일부터 고른다.
 import {simulate,simulateBatch} from './winRate.mjs';
-import {statsOf} from './winStats.mjs';
+import {statsOf,usualPower} from './winStats.mjs';
 import {available} from './winModes.mjs';
 import {counterTeam} from './counterTeam.mjs';
 import {partyIssue} from './boxTeam/party.mjs';
@@ -95,7 +95,7 @@ function power(m,boss){
   const me=rules.stats[m.id],foe=rules.stats[boss].types;let best=0,stat='atk';
   for(const [lv,key] of me.learn){
     const k=rules.moves[key];if(lv>m.level||!k||k.blacklisted||!k.power||m.ban?.includes(key))continue;
-    const own=k.cat==='spec'?'spa':'atk',v=k.power*k.accuracy*(me.types.includes(k.type)?1.5:1)*factor(k.type,foe)*me.base[own];
+    const own=k.cat==='spec'?'spa':'atk',v=usualPower(k)*k.accuracy*(me.types.includes(k.type)?1.5:1)*factor(k.type,foe)*me.base[own];
     if(v>best){best=v;stat=own;}
   }
   const bulk=(me.base.hp+me.base.def+me.base.spd)/300;
@@ -106,7 +106,7 @@ function sturdy(m,boss){
   const s=statsOf(m),me=rules.stats[m.id],foe=rules.stats[boss].types;let best=0;
   for(const [lv,key] of me.learn){
     const k=rules.moves[key];if(lv>m.level||!k||k.blacklisted||!k.power||m.ban?.includes(key))continue;
-    best=Math.max(best,k.power*k.accuracy*(me.types.includes(k.type)?1.5:1)*factor(k.type,foe)*(k.cat==='spec'?s.spa:s.atk));
+    best=Math.max(best,usualPower(k)*k.accuracy*(me.types.includes(k.type)?1.5:1)*factor(k.type,foe)*(k.cat==='spec'?s.spa:s.atk));
   }
   return best*Math.sqrt(total(Object.values(s)));
 }

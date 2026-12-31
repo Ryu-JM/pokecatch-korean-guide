@@ -3,6 +3,25 @@ import {statsOf,towerOrder} from './winStats.mjs';
 
 const moves=Object.fromEntries(Object.entries(db.moves).map(([key,m])=>[key,{...m,key}]));
 const fallback={...moves.struggle,typeless:true};
+// v0.6.40: 병상첨병처럼 상태이상이면 두 배가 되는 기술과, 분화처럼 남은 HP에 따라 위력이 달라지는 기술.
+const varies=m=>!!(m.powerIf||m.powerHp);
+const byHp=m=>!!(m.powerHp||m.powerIf?.half);
+const share=(hp,max)=>Math.min(1,Math.max(0,hp/max));
+function powerScale(m,a,v,own){
+  const {powerHp:h,powerIf:w}=m;
+  if(h){
+    if(h.low){
+      const n=Math.floor(48*share(a.hp,own));
+      return h.low.find(([upTo])=>n<=upTo)[1]/m.power;
+    }
+    return Math.max(1/m.power,h.foe?share(v.hp,v.mon.max):share(a.hp,own));
+  }
+  if(!w)return 1;
+  const on=w.foe?w.foe.includes(v.status):w.self?w.self.includes(a.status):v.hp*2<=v.mon.max;
+  // Facade also ignores the attack loss from a burn.
+  return on?w.fullAtk&&a.status==='burn'?2/0.75:2:1;
+}
+const freshScale=m=>m.powerHp?.low?m.powerHp.low.at(-1)[1]/m.power:1;
 const immunity=Object.fromEntries(Object.entries(db.immunity).map(([effect,ids])=>[effect,new Set(ids)]));
 export function unit(m,tier,boost,scale=1,enemy=false){
   const {id,level}=m;
@@ -28,7 +47,7 @@ function against(types){
   if(!row)typings.set(key,row=Object.fromEntries(Object.keys(db.chart).map(type=>[type,factor(type,types)])));
   return row;
 }
-function choices(a,b,weather,night,tower){
+function choices(a,b,weather,night){
   const original=a;
   if(a.transform&&b.id!==a.id)a=a.transform(b.id);
   const damage=[],effects=[];
@@ -46,15 +65,16 @@ function choices(a,b,weather,night,tower){
     const boost=eff*(stab?1.5:1)*(move.typeless?1:(weather[move.type]??1)*(night?db.night[move.type]??1:1));
     const physical=move.cat==='phys';
     const slope=base*(physical?a.stats.atk/b.stats.def:a.stats.spa/b.stats.spd);
-    const score=(slope*move.power+2)*boost*move.accuracy;
-    damage.push({move,eff,stab,slope,physical,score,towerBoost:tower?boost:undefined,mult:boost*gap});
+    // Matchups are rated at full HP without status problems.
+    const start=freshScale(move),score=(slope*move.power*start+2)*boost*move.accuracy;
+    damage.push({move,eff,stab,slope,physical,start,score,boost,own:a.max,varies:varies(move),mult:boost*gap});
   }
   const main=damage.reduce((a,b)=>b.score>a.score?b:a);
   // At large level gaps even the best incoming attack can round down to zero.
   // The game rates a hit at a minimum of one HP before weighting by accuracy.
-  const hit=Math.max(1,Math.floor((main.slope*main.move.power+2)*main.mult*0.925));
+  const hit=Math.max(1,Math.floor((main.slope*main.move.power*main.start+2)*main.mult*0.925));
   const turns=Math.max(1,b.max/(hit*main.move.accuracy));
-  return {damage,effects,main,turns};
+  return {damage,effects,main,turns,byHp:damage.some(x=>byHp(x.move))};
 }
 const named=(opts,key)=>opts.damage.find(x=>!x.move.typeless&&x.move.key===key);
 // The middle same-type attack by power, without repeats.
@@ -90,7 +110,7 @@ function prepareGroup(group,model,offset,matchups,memo){
     mon.boss=boss;
     mon.elite=tier;
     const matchup=a=>{
-      const out=choices(a,mon,weather,model.night,model.tower),incoming=choices(mon,a,weather,model.night,model.tower);
+      const out=choices(a,mon,weather,model.night),incoming=choices(mon,a,weather,model.night);
       const counter=(model.counter&&named(incoming,model.counter))||
         (zone&&!model.counter&&middleStab(incoming))||weakest(incoming)||incoming.main;
       return {out,incoming,counter,burst:model.burst&&named(incoming,model.burst)||undefined,value:Math.log2(incoming.turns/out.turns)};
@@ -217,13 +237,16 @@ function mod(physical,a,b){
   const down=physical?b.status==='sleep':b.status==='freeze';
   return (up?0.75:1)/(down?0.75:1);
 }
+// The game does not count the bonus of a move that also cures its target.
+function expected(x,a,b){
+  const scale=x.varies&&!x.move.powerIf?.cure?powerScale(x.move,a,b,x.own):1;
+  return (x.slope*x.move.power*scale*mod(x.physical,a,b)+2)*x.boost*x.move.accuracy;
+}
 function best(opts,a,b){
-  if(!a.status&&!b.status)return opts.main;
+  if(!a.status&&!b.status&&!opts.byHp)return opts.main;
   let score=0,selected=opts.main;
   for(const x of opts.damage){
-    const modifier=mod(x.physical,a,b);
-    const s=x.towerBoost===undefined?x.score*modifier:
-      (x.slope*x.move.power*modifier+2)*x.towerBoost*x.move.accuracy;
+    const s=expected(x,a,b);
     if(s>score){score=s;selected=x;}
   }
   return selected;
@@ -233,7 +256,7 @@ function finisher(opts,a,v,scale){
   for(const x of opts.damage){
     const m=x.move;
     const power=m.hits==='2-5'?2*m.perHit:m.power;
-    const min=Math.max(1,Math.floor((x.slope*mod(x.physical,a,v)*power+2)*x.mult*0.85));
+    const min=Math.max(1,Math.floor((x.slope*mod(x.physical,a,v)*power*(x.varies?powerScale(m,a,v,x.own):1)+2)*x.mult*0.85));
     if(Math.round(min*scale)<v.hp)continue;
     if(!selected||m.accuracy>selected.move.accuracy||
       m.accuracy===selected.move.accuracy&&m.power>selected.move.power)selected=x;
@@ -266,7 +289,7 @@ function hit(a,v,opts,scale,rand,forced,review,onStatus){
     while(count<5&&(roll-=db.hitOdds[count-2])>0)count++;
   }
   let amount=0;
-  const base=slope*mod(physical,a,v);
+  const base=slope*mod(physical,a,v)*(attack.varies?powerScale(move,a,v,attack.own):1);
   for(let i=0;i<count;i++){
     const power=Array.isArray(hits)?hits[i]:hits?move.perHit:move.power;
     const crit=rand()<db.crit?db.critMult:1;
@@ -284,6 +307,10 @@ function hit(a,v,opts,scale,rand,forced,review,onStatus){
   // The in-game damage meter credits the full last hit, including overkill.
   a.damage+=amount;
   v.hp-=amount;
+  if(v.hp>0&&move.powerIf?.cure&&move.powerIf.foe.includes(v.status)){
+    if(v.status==='paralysis')v.status='';
+    else unlock(v);
+  }
   if(!forced&&v.hp>0){
     if(v.status==='freeze'&&move.type==='fire')unlock(v);
     const effect=move.effect==='tri'?['burn','paralysis','freeze'][Math.floor(rand()*3)]:move.effect;
@@ -377,7 +404,7 @@ function target(a,enemies,rand){
   let key=-1,selected;
   for(const foe of enemies){
     const x=best(foe.mon.options[a.index].out,a,foe);
-    const value=x.move.power*x.eff/foe.hp*(0.95+rand()*0.1);
+    const value=x.move.power*(x.varies?powerScale(x.move,a,foe,x.own):1)*x.eff/foe.hp*(0.95+rand()*0.1);
     if(value>key){key=value;selected=foe;}
   }
   return selected;
@@ -390,7 +417,7 @@ function groupMove(foe,field){
     const options=foe.mon.options[a.index].incoming;
     for(const x of options.damage){
       if(x.move.typeless)continue;
-      const amount=x.score*mod(x.physical,foe,a);
+      const amount=expected(x,foe,a);
       scores.set(x.move.key,(scores.get(x.move.key)??0)+amount);
     }
   }
