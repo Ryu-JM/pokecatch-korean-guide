@@ -48,7 +48,7 @@ function member(id,tier){
 const legal=team=>!partyIssue('candy',team.map(id=>({id,shiny:false})));
 const key=team=>[...team].sort((a,b)=>a-b).join();
 // 추천 파티는 100층 언저리에서 끝나므로 상대를 그 위까지만 만든다.
-const TOP=160,MEMO_LIMIT=150000,memo=new Map();let calls=0;
+const TOP=160,MEMO_LIMIT=60000,memo=new Map();let calls=0;
 // 날짜마다 runs번씩 싸워 마지막으로 깬 층의 분포를 돌려준다.
 function floors(team,type,tier,runs,{dates=DATES,from=1}={}){
   // 기억한 상성이 너무 많아지면 비운다.

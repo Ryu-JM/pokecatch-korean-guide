@@ -54,7 +54,7 @@ const key=team=>team.map(m=>m.id+m.taste).join();
 const rough=id=>{const s=rules.stats[id].base;return Math.max(s.atk,s.spa)*1.8+s.hp+(s.def+s.spd)/2+s.spe/2};
 const byStats=[...ids].sort((a,b)=>rough(b)-rough(a));
 const entrants=[...byStats.filter(id=>!legend(id)&&!mega(id)).slice(0,170),...byStats.filter(id=>legend(id)&&!mega(id)),...byStats.filter(mega)];
-const MEMO_LIMIT=150000;
+const MEMO_LIMIT=60000;
 
 function cave({theme,rank,before}){
   const from=rank?DEEP:1,memo=new Map(),cache=new Map();let calls=0;
