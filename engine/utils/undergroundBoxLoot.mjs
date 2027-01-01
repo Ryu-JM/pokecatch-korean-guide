@@ -2,7 +2,7 @@
 // Weights stay in draw order for the offline event parity harness.
 import targets from '../data/win-targets.json' with {type:'json'};
 
-export const lootVersion='facbf5cb7b';
+export const lootVersion='8d943327fc';
 export const bands=[1,25,50,75,100,150,200,250];
 export const shardUnits=[1,1,1,1,2,2,2,2],guardUnits=[1,1,1,1,2,3,3,3];
 export const prices=[108.1388,181.388,359.8,1000,5000];

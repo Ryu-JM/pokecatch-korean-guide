@@ -1,5 +1,6 @@
 // 보스 추천 파티를 사이트의 전투 엔진으로 다시 찾는다. 게임에서 보스 수치가 바뀌면 그 보스만 골라 돌린다.
 // 실행: node scripts/update-raid-teams.mjs 717 71501 ...
+// 엘리트의 일부 단계만 바뀌었으면 642:4,5처럼 단계를 붙여 그 단계만 돌린다.
 // 번호를 주지 않으면 지금 게임 버전으로 계산하지 않은 보스를 모두 돌린다. --list는 그 목록만 보여 준다.
 // 지역 엘리트 리그는 지역 이름(kanto johto hoenn sinnoh unova kalos)이나 league로 돌린다.
 // 여섯 마리 모두 Lv.100, 이로치 없음, 같은 랭크로 두고, 승률 80%가 되는 가장 낮은 육성 단계를 찾는다.
@@ -118,18 +119,19 @@ else{
   const REGIONS=targets.leagues.map(l=>l.region);
   const data=Object.fromEntries(await Promise.all(Object.entries(files).map(async([k,f])=>[k,await read(f)])));
   const jobs=[],find=(k,id)=>k==='league'?data.league.leagues.find(l=>l.region===id):data[k].bosses.find(b=>b.foeId===id);
-  const asked=process.argv.slice(2).filter(x=>x!=='--list').flatMap(x=>x==='league'?REGIONS:REGIONS.includes(x)?x:Number(x));
+  const only=new Map();
+  const asked=process.argv.slice(2).filter(x=>x!=='--list').flatMap(x=>{if(x==='league')return REGIONS;if(REGIONS.includes(x))return x;const [id,tiers]=x.split(':');if(tiers)only.set(Number(id),tiers.split(',').map(Number));return Number(id)});
   const stale=Object.entries(data).flatMap(([k,d])=>k==='league'?d.leagues.filter(l=>l.gameVersion!==targets.version).map(l=>l.region):d.bosses.filter(b=>(b.gameVersion??(k==='mega'?d.gameVersion:0))!==targets.version).map(b=>b.foeId));
   const ids=asked.length?asked:[...new Set(stale)];
   if(process.argv.includes('--list')){console.log(ids.join(' '));process.exit()}
   // 테오키스의 다른 폼은 엘리트에서 일반 폼(#386)의 폼 교체로 나온다. 게노세크트 카세트 폼은 엘리트가 없다.
   const deoxys=id=>id>38600&&id<38604,noElite=id=>!deoxys(id)&&find('zone',id)?.hasElite===false;
-  const elites=(id,count,save)=>{if(!noElite(id))for(const tier of [1,2,3,4,5])jobs.push({stage:{mode:'elite',target:deoxys(id)?386:id,tier,...(deoxys(id)?{forme:id}:{})},count,save:[...save,tier]})};
+  const elites=(id,count,save)=>{if(!noElite(id))for(const tier of only.get(id)??[1,2,3,4,5])jobs.push({stage:{mode:'elite',target:deoxys(id)?386:id,tier,...(deoxys(id)?{forme:id}:{})},count,save:[...save,tier]})};
   for(const id of ids){
     if(REGIONS.includes(id))for(const tier of [1,2,3,4,5])jobs.push({stage:{mode:'league',target:id,tier},count:3,save:['league',id,'elites',tier]});
-    else if(find('mega',id)){jobs.push({stage:{mode:'mega',target:id,tier:1},count:3,save:['mega',id,'capture']});elites(id,3,['mega',id,'elites'])}
+    else if(find('mega',id)){if(!only.has(id))jobs.push({stage:{mode:'mega',target:id,tier:1},count:3,save:['mega',id,'capture']});elites(id,3,['mega',id,'elites'])}
     else if(find('chapter',id))for(const key of Object.keys(find('chapter',id).encounters))jobs.push({stage:{mode:'chapterRaid',target:id,tier:0,...(key==='shiny'?{shinyFoe:true}:{})},count:3,save:['chapter',id,'encounters',key]});
-    else if(find('zone',id)){jobs.push({stage:deoxys(id)?{mode:'elite',encounter:'zone',target:386,forme:id,tier:0}:{mode:find('zone',id).kind,target:id,tier:0},count:5,save:['zone',id,'normal']});elites(id,5,['zone',id,'elites'])}
+    else if(find('zone',id)){if(!only.has(id))jobs.push({stage:deoxys(id)?{mode:'elite',encounter:'zone',target:386,forme:id,tier:0}:{mode:find('zone',id).kind,target:id,tier:0},count:5,save:['zone',id,'normal']});elites(id,5,['zone',id,'elites'])}
     else throw Error('추천 파티 자료에 없는 보스: '+id);
   }
   for(const j of jobs){const [k,id,part,key]=j.save,now=find(k,id)?.[part],row=key===undefined?now:now?.[key];j.old=(row?.top5??row?.top3??[]).slice(0,2).map(t=>t.ids)}
