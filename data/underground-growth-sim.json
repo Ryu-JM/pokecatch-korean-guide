@@ -1,8 +1,8 @@
 {
   "schema": "pokecatch-underground-growth-v2",
-  "generatedAt": "2026-12-31T06:49:42.316Z",
-  "gameVersion": "0.6.401",
-  "build": "facbf5cb7b",
+  "generatedAt": "2027-01-01T04:28:07.448Z",
+  "gameVersion": "0.6.41",
+  "build": "8d943327fc",
   "assumptions": {
     "partySize": 3,
     "partyLevel": 100,
