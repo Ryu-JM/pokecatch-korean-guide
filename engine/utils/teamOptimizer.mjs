@@ -44,7 +44,10 @@ function ownedMembers(input) {
     if (!index[id] || !rules.stats[id]) continue;
     const list = [input.candidateProfiles?.[id] ?? []].flat();
     for (const p of list.length ? list : [{}]) {
-      const m = { ...defaultMember(id, Number(p.level) || 100), ...p, id }, sum = total(m);
+      const m = { ...defaultMember(id, Number(p.level) || 100), ...p, id };
+      // 혼자서도 나갈 수 없는 포켓몬(월드보스의 아르세우스)은 후보에 넣지 않는다.
+      if (partyIssue(input.mode, [m], encounter)) continue;
+      const sum = total(m);
       // 함께 나갈 수 없는 같은 종은 능력치가 가장 높은 쪽만 남긴다.
       const key = pairKey(encounter, m);
       if (!(best.get(key)?.sum >= sum)) best.set(key, { m, sum });
