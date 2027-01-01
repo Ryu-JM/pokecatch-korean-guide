@@ -43,6 +43,8 @@ function extract(eliteIds){
       themes:THEMES.map(({key,types})=>({key,types,wild:grown(1,last,types),guard:grown(from,to,types).sort((a,b)=>total(b)-total(a)).slice(0,rule.GUARD_POOL)})),
       loot:{bands:LOOT.BANDS,shards:LOOT.SHARDS,guardShards:LOOT.GUARD_SHARDS,mult:LOOT_MULT,bonus:START_BONUS,items:LOOT.ITEMS.map(({id,w,g,guard})=>[id,w,guard?g??w:null])}};
   };
+  // 곱셈에서 생기는 아주 작은 소수 오차는 바뀐 수치로 보지 않는다.
+  const eliteKnobs=(...a)=>{const k=Z.eliteKnobs(...a);return {...k,hp:+k.hp.toFixed(9),power:+k.power.toFixed(9)}};
   return JSON.stringify({
     version:C.VERSION,
     stats:Object.fromEntries(T.POKEDEX.map(p=>[p.id,{base:p.stats,types:p.types,learn:p.learnAll.map(([level,key])=>[level,key])}])),
@@ -50,7 +52,7 @@ function extract(eliteIds){
     immunity:Object.fromEntries(['burn','freeze','paralysis','sleep','poison','confusion'].map(e=>[e,T.POKEDEX.filter(p=>!S.canGet({uid:'x',id:p.id,level:100,foe:true},e)).map(p=>p.id)])),
     chart:T.TYPE_CHART,weather:Object.fromEntries(Object.entries(C.WEATHER.TYPES).map(([k,w])=>[k,w.damage||{}])),
     // 배회하는 전설은 구역 표에 없지만 엘리트와 이로치 난이도가 있어서, 사이트에 있는 번호로 값을 읽는다.
-    elites:Object.fromEntries(eliteIds.map(id=>[id,{adj:Z.ELITE_ADJ[id],tiers:[1,2,3,4,5].map(t=>Z.eliteKnobs(id,id,t,false)),chroma:Z.eliteKnobs(id,id,5,true)}])),
+    elites:Object.fromEntries(eliteIds.map(id=>[id,{adj:Z.ELITE_ADJ[id],tiers:[1,2,3,4,5].map(t=>eliteKnobs(id,id,t,false)),chroma:eliteKnobs(id,id,5,true)}])),
     zones:Z.ZONES.map(knobs),megaZones:Z.MEGA_ZONES.map(knobs),
     chapterRaids:T.MegaChapters.RAIDS.map(r=>({id:r.mega,hp:r.hp,power:r.power,chapter:T.MegaChapters.chapterOf(r.key)+1})),
     gyms:Object.fromEntries(T.STORY.CHAPTERS.flatMap((c,i)=>c.steps.filter(s=>s.kind==='gym').map(s=>[i+1,s.power??1]))),
@@ -58,7 +60,7 @@ function extract(eliteIds){
     pity:C.MEGA_RAID.PITY&&{from:C.MEGA_RAID.PITY.FROM,step:C.MEGA_RAID.PITY.STEP},eliteBase:C.ELITE.BASE,hpMean:C.POWER_HP_MEAN,
     boss:C.RAID.BOSS,shinyFoe:C.SHINY_STAT_BONUS,chromaBonus:Math.round((C.ELITE.CHROMA.STAT??C.SHINY_STAT_BONUS)*100),
     deoxys:Object.fromEntries([386,38601,38602,38603].map(id=>{const pair=({hp,power})=>[hp,power],z=Z.knobs(386,id);
-      return [id,{zone:[z.hp??C.LEGEND_ZONE.HP,z.power??C.LEGEND_ZONE.POWER],elite:[1,2,3,4,5].map(t=>pair(Z.eliteKnobs(386,id,t,false))),chroma:pair(Z.eliteKnobs(386,id,5,true))}]})),underground:underground(C.UNDERGROUND)
+      return [id,{zone:[z.hp??C.LEGEND_ZONE.HP,z.power??C.LEGEND_ZONE.POWER],elite:[1,2,3,4,5].map(t=>pair(eliteKnobs(386,id,t,false))),chroma:pair(eliteKnobs(386,id,5,true))}]})),underground:underground(C.UNDERGROUND)
   });
 }
 
