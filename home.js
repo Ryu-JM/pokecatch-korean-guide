@@ -49,6 +49,8 @@ async function drawLegend(period,file,now){
 async function drawRaids(){
   const now=Date.now(),period=raid.legendaryWindow(now);
   $("#raid-day").textContent=dayText.format(now);
+  // 게임 기준은 파리 시간 1월 2일 0시부터 2주다.
+  $("#event").hidden=now<Date.UTC(2027,0,1,23)||now>=Date.UTC(2027,0,15,23);
   showMega();
   const file=await dayFile(period.day,now);
   await Promise.all([drawDaily(period,file),drawLegend(period,file,now).catch(()=>put($("#legend"),'<p class="muted">일정을 불러오지 못했어요.</p>'))]);
