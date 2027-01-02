@@ -89,8 +89,13 @@ try {
   const rateText = await page.locator("#rate").innerText();
   assert.match(rateText, /^\d+(?:\.\d+)?%$/, "Simulator should return a formatted win rate");
   assert.ok((await page.locator("#damage").innerText()).trim().length > 0, "Simulator should calculate average damage");
+  // 결과에 이어서 포켓몬마다 쓰는 기술과 잠그면 좋은 기술이 나온다.
+  await page.waitForFunction(() => document.querySelectorAll("#move-locks-list .move-lock").length > 0, null, { timeout: 90000 });
+  const lockText = await page.locator("#move-locks").innerText();
+  assert.equal(await page.locator("#move-locks-list .move-lock").count(), teamCount, "Every party member should list its moves");
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => !document.querySelector("#output").hidden, null, { timeout: 20000 });
+  assert.equal(await page.locator("#move-locks").innerText(), lockText, "Move lock suggestions should survive a reload");
   assert.equal(await page.locator("#rate").innerText(), rateText, "The last result should survive a reload");
   assert.match(await page.locator("#result-extra").innerText(), /지난 결과 · 일반 보스 · [^·]+ · 일반 ·/);
 

@@ -9,6 +9,7 @@ import {pairKey,partyIssue} from "./engine/utils/boxTeam/party.mjs";
 import index from "./engine/data/pokemon-index.json" with {type:"json"};
 import dex from "./data/pokedex.json" with {type:"json"};
 import forms from "./data/pokemon-forms.json" with {type:"json"};
+import moveNames from "./data/move-names-ko.json" with {type:"json"};
 import {formNames} from "./engine/utils/pokemonNames.mjs";
 import {attachPicker} from "./pokemon-picker.mjs";
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),typeKo={normal:'노말',fire:'불꽃',water:'물',electric:'전기',grass:'풀',ice:'얼음',fighting:'격투',poison:'독',ground:'땅',flying:'비행',psychic:'에스퍼',bug:'벌레',rock:'바위',ghost:'고스트',dragon:'드래곤',dark:'악',steel:'강철',fairy:'페어리'};
@@ -73,10 +74,11 @@ for(const [area,key] of [["#team","data-k"],["#enemy-team","data-enemy-k"]])atta
 for(const area of ["#team","#enemy-team"])$(area).addEventListener("change",e=>{if(e.target.matches('[data-k="shiny"],[data-enemy-k="shiny"]'))showMon(e.target.closest(".member"))});
 
 const SEARCH_STEPS={solo:"내 포켓몬을 한 마리씩 싸워 보게 하는 중",build:"센 포켓몬부터 파티를 짜는 중",improve:"포켓몬을 바꿔 가며 더 센 파티를 찾는 중",final:"상위 파티끼리 다시 겨루는 중"};
-let activeWorker,activeOptimizer;
+let activeWorker,activeOptimizer,activeLocks;
 let set;
 function setBusy(busy){$("#status").hidden=busy;$("#live").hidden=!busy;if(!busy)$("#live").innerHTML="";document.querySelectorAll("#mode,#target,#tier,#night,#runs,#seed,#special-fields input,#special-fields select,#team input,#team select,#enemy-count,#enemy-team input,#enemy-team select").forEach(el=>el.disabled=busy);$("#start").disabled=busy;$("#optimize").disabled=busy}
 function stop(){if(activeWorker){activeWorker.terminate();activeWorker=undefined}if(activeOptimizer){activeOptimizer.terminate();activeOptimizer=undefined}setBusy(false)}
+function stopLocks(){activeLocks?.terminate();activeLocks=undefined;$("#move-locks").hidden=true;$("#move-locks-live").innerHTML=""}
 const fmt=(v,d=2)=>Number.isFinite(Number(v))?Number(v).toFixed(d):'—';
 const mainTaste=up=>Object.entries(up).sort((a,b)=>b[1]-a[1])[0]?.[0]||"";
 function collectInput(){
@@ -107,12 +109,53 @@ function showResult(r,input,prefix=''){
  let extra=prefix+"표본 "+r.n.toLocaleString()+"회 · 시드 "+input.seed;if(r.depth)extra+=" · 평균 도달 층 "+fmt(r.depth.mean,1)+" · 중앙값 "+fmt(r.depth.median,1)+" · 범위 "+r.depth.low+"–"+r.depth.high;if(r.bloc)extra+=" · 평균 단계 "+fmt(r.bloc.avgStage,2);if(r.underground)extra+=" · 지하통로 리포트 생성 완료";$("#result-extra").textContent=extra;$("#status").textContent="완료";
 }
 function showCandidates(list){$("#optimizer-candidates").innerHTML=list.map((x,i)=>{const mon=mons.find(m=>m.id===x.id),name=mon?.name||("No."+x.id);return '<div class="optimizer-candidate">'+window.pkImage(x.id,name,42,x.shiny)+'<div><b>'+(i+1)+'. '+name+(x.shiny?' 이로치':'')+'</b><small>탐색 성과 '+Math.round(x.score).toLocaleString()+'</small></div></div>'}).join('');$("#optimizer-rank").hidden=false}
+// 잠그면 좋은 기술. 결과가 나온 뒤 같은 파티로 이어서 찾고, 그동안에도 결과는 볼 수 있다.
+const moveName=key=>{const [,base,type]=/^(judgment|techno-blast)-(\w+)$/.exec(key)||[];return base?moveNames[base]+"("+typeKo[type]+")":moveNames[key]||key};
+const share=x=>x<.01?"1% 미만":Math.round(x*100)+"%";
+// 차이가 작아도 같은 숫자로 보이지 않게 소수 첫째 자리까지 적는다.
+function lockSummary(l){
+  if(!l.metric)return "월드보스 방패 전투는 기술과 상관없이 피해량이 정해져서 잠글 기술이 없어요.";
+  const {before:a,after:b}=l,changed=l.members.some(m=>m.lock.length||m.unlock.length),pct=x=>(x*100).toFixed(1)+"%";
+  if(!changed)return "잠가서 확실히 나아지는 기술은 없어요. 지금 그대로 싸우면 돼요.";
+  const only=!l.members.some(m=>m.lock.length),how=only?"아래 기술의 잠금을 풀면 ":"아래처럼 바꾸면 ";
+  if(l.metric==="depth")return how+"평균 도달 층이 "+a.depth.toFixed(1)+"층에서 "+b.depth.toFixed(1)+"층으로 올라요.";
+  if(l.metric==="turns")return how+"평균 턴이 "+a.avgTurns.toFixed(1)+"턴에서 "+b.avgTurns.toFixed(1)+"턴으로 줄어요. 승률은 지금도 거의 100%예요.";
+  if(l.metric==="damage")return how+"평균 피해량이 "+Math.round((b.avgDamage/a.avgDamage-1)*100)+"% 늘어요."+(b.stage===undefined?" 그래도 승률은 "+pct(b.rate)+"라서 파티를 더 키워야 해요.":"");
+  return how+"승률이 "+pct(a.rate)+"에서 "+pct(b.rate)+"로 올라요.";
+}
+function showLocks(l){
+  $("#move-locks").hidden=false;$("#move-locks-live").innerHTML="";$("#move-locks-summary").textContent=lockSummary(l);
+  const line=(title,body,cls="")=>'<dt>'+title+'</dt><dd'+(cls&&' class="'+cls+'"')+'>'+body+'</dd>';
+  $("#move-locks-list").innerHTML=l.members.map(m=>{
+    const name=ko.get(m.id)||"No."+m.id,lock=m.lock.map(x=>"<b>"+esc(moveName(x.key))+"</b>").join(""),open=m.unlock.map(k=>"<b>"+esc(moveName(k))+"</b>").join("");
+    const use=m.use.map(x=>esc(moveName(x.key))+" "+share(x.share)).join(", ");
+    return '<article class="move-lock">'+window.pkImage(m.id,name,60,m.shiny)+'<div><h4>'+esc(name)+(m.shiny?" 이로치":"")+'</h4><dl>'+(lock?line("잠그기",lock,"lock"):"")+(open?line("잠금 풀기",open,"unlock"):"")+line(lock||open?"바꾼 뒤 쓰는 기술":"주로 쓰는 기술",use||"싸울 차례가 거의 없어요")+'</dl></div></article>';
+  }).join("")+(l.members.some(m=>m.lock.length||m.unlock.length)?'<p class="move-locks-how">게임에서 포켓몬 정보의 기술을 열고 기술을 누르면 잠기고, 한 번 더 누르면 풀려요.</p>':"");
+}
+function searchLocks(input,done){
+  stopLocks();$("#move-locks").hidden=false;$("#move-locks-summary").textContent="";$("#move-locks-list").innerHTML="";
+  const set=track($("#move-locks-live"),[[.8,"기술을 하나씩 잠가 가며 싸워 보는 중"],[.9,"꼭 필요한 잠금만 남기는 중"],[1,"찾은 잠금으로 다시 싸워 보는 중"]]);
+  const fail=text=>{stopLocks();$("#move-locks").hidden=false;$("#move-locks-list").innerHTML="";$("#move-locks-summary").textContent="잠글 기술을 찾지 못했어요: "+text};
+  try{
+    const worker=new Worker(new URL("./move-locks.worker.mjs",import.meta.url),{type:"module"});activeLocks=worker;
+    worker.onmessage=({data})=>{
+      if(activeLocks!==worker)return;
+      if(data.progress)set(data.progress.share);
+      else if(data.locks){stopLocks();showLocks(data.locks);done(data.locks)}
+      else fail(data.error||"알 수 없는 오류");
+    };
+    worker.onerror=e=>{if(activeLocks===worker)fail(e.message||"계산 실패")};
+    worker.postMessage(input);
+  }catch(e){fail(e.message)}
+}
 // 마지막 결과 하나를 저장해 두고, 새로고침하면 어떤 전투의 결과인지와 함께 다시 보여준다.
 const picked=id=>$(id).selectedOptions[0]?.textContent||"";
 function keepResult(r,input,prefix="",candidates=null){
   const {rate,avgDamage,avgStage,avgTurns,avgCleared,catchChance,interval,n,depth,bloc}=r,mode=$("#mode").value,tier=$("#tier").value;
   const battle=[picked("#mode"),mode==="duel"?"":picked("#target"),$("#tier-field").hidden?"":picked("#tier"),mode==="worldElite"?worldTypes().map(t=>typeKo[t]).join("·"):""].filter(Boolean).join(" · ");
-  saveCalc("simulator",null,{r:{rate,avgDamage,avgStage,avgTurns,avgCleared,catchChance,interval,n,depth,bloc:bloc&&{avgStage:bloc.avgStage}},seed:input.seed,mode,tier,target:String(input.target),prefix,candidates,battle,team:input.team.map(m=>(m.shiny?"이로치 ":"")+(ko.get(m.id)||"No."+m.id))});
+  const value={r:{rate,avgDamage,avgStage,avgTurns,avgCleared,catchChance,interval,n,depth,bloc:bloc&&{avgStage:bloc.avgStage}},seed:input.seed,mode,tier,target:String(input.target),prefix,candidates,battle,team:input.team.map(m=>(m.shiny?"이로치 ":"")+(ko.get(m.id)||"No."+m.id))};
+  saveCalc("simulator",null,value);
+  searchLocks(input,locks=>saveCalc("simulator",null,{...value,locks}));
 }
 function showLast(params){
   const last=lastCalc("simulator",null),v=last?.value;if(!v)return;
@@ -121,11 +164,12 @@ function showLast(params){
   const status=$("#status").textContent;
   showResult(v.r,{seed:v.seed},calcTime(last.at)+"에 계산한 지난 결과 · "+v.battle+" · 파티: "+v.team.join(", ")+" · "+v.prefix);
   if(v.candidates)showCandidates(v.candidates);
+  if(v.locks)showLocks(v.locks);
   $("#status").textContent=status;
 }
-$("#start").addEventListener("click",()=>{const input=collectInput();if(!input)return;stop();$("#output").hidden=true;$("#optimizer-rank").hidden=true;setBusy(true);set=track($("#live"),[[1,"전투를 준비하는 중"]]);
+$("#start").addEventListener("click",()=>{const input=collectInput();if(!input)return;stop();stopLocks();$("#output").hidden=true;$("#optimizer-rank").hidden=true;setBusy(true);set=track($("#live"),[[1,"전투를 준비하는 중"]]);
  try{const worker=new Worker(new URL("./engine/utils/winRate.worker.mjs",import.meta.url),{type:"module"});activeWorker=worker;worker.onmessage=({data})=>{if(activeWorker!==worker)return;if(data.progress){const p=data.progress;set(p.done/input.runs,p.done.toLocaleString()+" / "+input.runs.toLocaleString()+"번째 싸움")}else if(data.result){showResult(data.result,input);keepResult(data.result,input);stop()}else{$("#status").textContent="계산 오류: "+(data.error||"알 수 없는 오류");stop()}};worker.onerror=e=>{$("#status").textContent="Worker 오류: "+(e.message||"계산 실패");stop()};worker.postMessage(input)}catch(e){$("#status").textContent="Worker 시작 오류: "+e.message;stop()}});
-$("#optimize").addEventListener("click",()=>{const input=collectInput();if(!input)return;stop();$("#output").hidden=true;$("#optimizer-rank").hidden=true;setBusy(true);set=track($("#live"),[[1,"내 Box에서 후보를 고르는 중"]]);
+$("#optimize").addEventListener("click",()=>{const input=collectInput();if(!input)return;stop();stopLocks();$("#output").hidden=true;$("#optimizer-rank").hidden=true;setBusy(true);set=track($("#live"),[[1,"내 Box에서 후보를 고르는 중"]]);
  try{const worker=new Worker(new URL("./team-optimizer.worker.mjs",import.meta.url),{type:"module"});activeOptimizer=worker;worker.onmessage=({data})=>{if(activeOptimizer!==worker)return;if(data.progress){const p=data.progress;set(p.share,p.phase==="verify"?"찾은 파티로 확인하는 중 · "+p.done.toLocaleString()+" / "+p.total.toLocaleString()+"번째 싸움":SEARCH_STEPS[p.phase]+" · 지금까지 파티 "+p.done.toLocaleString()+"개")}else if(data.optimized){const result=data.optimized;result.team.forEach((member,i)=>{fillCard(document.querySelectorAll("#team .member")[i],member)});const prefix="후보 "+result.candidateCount.toLocaleString()+"마리 · 싸워 본 파티 "+result.evaluations.toLocaleString()+"개 · 최종 검증 ";showResult(result.result,input,prefix);showCandidates(result.rankedCandidates);keepResult(result.result,{...input,team:result.team},prefix,result.rankedCandidates.map(({id,shiny,score})=>({id,shiny,score})));stop()}else{$("#status").textContent="자동 탐색 오류: "+(data.error||"알 수 없는 오류");stop()}};worker.onerror=e=>{$("#status").textContent="탐색 Worker 오류: "+(e.message||"계산 실패");stop()};worker.postMessage(input)}catch(e){$("#status").textContent="탐색 시작 오류: "+e.message;stop()}});
 teamUI();opts();
 // A local Box party is passed explicitly from tools/box.html; no Box data is uploaded.

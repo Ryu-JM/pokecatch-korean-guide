@@ -46,6 +46,7 @@ on:
       - 'roadmap.html'
       - '404.html'
       - 'team-optimizer.worker.mjs'
+      - 'move-locks.worker.mjs'
       - '.github/workflows/simulator-smoke.yml'
   pull_request:
     paths:
@@ -75,6 +76,7 @@ jobs:
           done
           node --check --input-type=module < engine/utils/teamOptimizer.mjs
           node --check --input-type=module < team-optimizer.worker.mjs
+          node --check --input-type=module < move-locks.worker.mjs
           node --check --input-type=module < calc-store.mjs
           node --check --input-type=module < friend-mons.mjs
           node --check --input-type=module < under-used.mjs
@@ -101,5 +103,7 @@ jobs:
         run: node scripts/site-links.smoke.mjs
       - name: Run team optimizer smoke tests
         run: node scripts/optimizer.smoke.mjs
+      - name: Check move lock suggestions
+        run: node scripts/move-locks.smoke.mjs
       - name: Run win-rate engine smoke tests
         run: node engine/utils/winRate.smoke.mjs
