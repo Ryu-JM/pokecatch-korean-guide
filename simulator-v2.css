@@ -40,3 +40,18 @@
 .text-link{font-weight:800}#route-link{display:inline-grid;align-items:center;min-height:44px;margin-top:10px}
 .member .shiny-bonus{grid-column:1/-1}
 @media(max-width:520px){#team .member input,#enemy-team .member input{padding-inline:9px}#team .member-fields select,#enemy-team .member-fields select{padding-left:9px;padding-right:22px!important;background-position:right 7px center!important}.member input[type=number]{appearance:textfield}.member input::-webkit-inner-spin-button{display:none}}
+.move-locks{margin-top:32px}
+.move-locks-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.move-lock{display:flex;gap:14px;align-items:flex-start;background:var(--gray);border-radius:20px;padding:16px}
+.move-lock .pk-image{width:60px;height:60px;flex:none}
+.move-lock>div{min-width:0;flex:1}
+.move-lock h4{font-size:17px}
+.move-lock dl{margin:6px 0 0;font-size:15px}
+.move-lock dt{color:var(--soft);font-weight:700;font-size:14px}
+.move-lock dd{margin:2px 0 8px}
+.move-lock dd:last-child{margin-bottom:0}
+.move-lock :is(.lock,.unlock){display:flex;flex-wrap:wrap;gap:6px}
+.move-lock :is(.lock,.unlock) b{padding:4px 12px;border-radius:99px;background:var(--ink);color:#fff}
+.move-lock .unlock b{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.move-locks-how{grid-column:1/-1;margin:0;color:var(--soft);font-size:15px}
+@media(max-width:520px){.move-locks-list{grid-template-columns:minmax(0,1fr)}}

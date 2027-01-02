@@ -1,6 +1,7 @@
 import data from '../data/win-targets.json' with {type:'json'};
 import db from '../data/win-rules.json' with {type:'json'};
 import { parkMiller } from './winFloors.mjs';
+import { countMove } from './winCombat.mjs';
 
 function shield(model){
   const c=data.world,q=model.condition;
@@ -47,6 +48,7 @@ function blockBattle(model){
       const value=m.power*m.accuracy*(mon.types.includes(m.type)?1.5:1)*effectiveness(m,types)*attack;
       if(value>score){best=m;score=value;}
     }
+    if(best.key)countMove(mon,best.key);
     const special=best.cat==='spec';
     return stages.map(s=>damageBase(mon.level,best.power,special?mon.stats.spa:mon.stats.atk,special?s.spd:s.def)*
       (mon.types.includes(best.type)?1.5:1)*Math.max(0.25,effectiveness(best,types)));

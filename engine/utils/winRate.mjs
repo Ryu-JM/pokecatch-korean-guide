@@ -64,9 +64,10 @@ function createModel(input,variant=0){
   if(tower){
     model.tower={...towerRoster(team,input.fromFloor),autoSwitch:input.autoSwitch!==false};
     for(const row of model.tower.eligible){
-      if(row.forms)row.forms=row.forms.map(id=>unit({...team[row.index],id},0,db.hpBoost));
+      if(row.forms)row.forms=row.forms.map(id=>Object.assign(unit({...team[row.index],id},0,db.hpBoost),input.usage&&{usage:input.usage[row.index]}));
     }
   }
+  if(input.usage)model.allies.forEach((a,i)=>{a.usage=input.usage[i];});
   if(model.timed)model.runTimed=timedBattle(model);
   return model;
 }
@@ -163,6 +164,8 @@ export function simulateBatch(input,onProgress=()=>{},memo){
 export function simulate(input,progress=()=>{}){
   const {runs,seed,team}=input;
   if(![100,1000,10000].includes(runs)||!Number.isInteger(seed)||seed<0||seed>2147483647)throw new RangeError('Invalid sample');
+  // countMoves를 켜면 내 포켓몬마다 기술을 고른 횟수를 센다.
+  if(input.countMoves)input={...input,usage:team.map(()=>({}))};
   const model=createModel(input);
   const climb=model.floors?climbGroups(model):null;
   Object.assign(model,prepareGroups(model));
@@ -218,13 +221,15 @@ export function simulate(input,progress=()=>{}){
     }
   }
   const n=done,rate=stats.wins/n;
+  // 아래 보고서가 같은 싸움을 다시 돌리므로 먼저 옮겨 둔다.
+  const usage=input.usage?.map(row=>({...row}));
   const depth=floors?depthSummary(input,stats,floors):undefined;
   const report=depth
     ?climbReport(input,depth,floors,stats,model.allies,(j,observe)=>runTrial(model,seed,j,climb,observe))
     :undefined;
   const underground=input.mode==='underground'?report:undefined;
   const scheduled=report&&!underground?report:undefined;
-  return {...stats,n,rate,exits,depth,underground,scheduled,route:route?.result(),bloc:bloc?.result(n),
+  return {...stats,n,rate,...(usage&&{usage}),exits,depth,underground,scheduled,route:route?.result(),bloc:bloc?.result(n),
     ...(stats.steps!==undefined&&{avgSteps:stats.steps/n}),
     avgDamage:stats.total/n,avgStage:stats.stage/n,avgCleared:stats.cleared/n,
     ...(['elite','zone','roam','mega','chroma','chapterRaid','league','worldElite'].includes(model.mode)&&{avgFainted:averageFainted(stats.alive,n)}),

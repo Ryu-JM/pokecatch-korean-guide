@@ -286,12 +286,15 @@ function finisher(opts,a,v,scale){
   }
   return selected;
 }
+// 어떤 기술을 얼마나 쓰는지 센다. usage는 simulate에서 countMoves를 켰을 때만 있다.
+export const countMove=(mon,key)=>{if(mon.usage)mon.usage[key]=(mon.usage[key]??0)+1;};
 function hit(a,v,opts,scale,rand,forced,review,onStatus){
   let attack=forced??finisher(opts,a,v,scale);
   if(!attack){
     attack=best(opts,a,v);
     const status=opts.effects.findLast(m=>available(v,m.effect));
     if(status&&(rand()<db.statusChance||attack.move.typeless)){
+      countMove(a.mon,status.key);
       if(rand()<status.chance*statusChance(v,status.effect)){
         inflict(v,status.effect,a,rand);
         onStatus?.();
@@ -300,6 +303,7 @@ function hit(a,v,opts,scale,rand,forced,review,onStatus){
     }
   }
   const {move,slope,mult,physical}=attack;
+  countMove(a.mon,move.key);
   if(!a.miss&&rand()>move.accuracy){
     if(review&&!a.mon.enemy)review.misses++;
     a.miss=true;return 0;
