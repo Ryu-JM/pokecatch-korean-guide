@@ -100,7 +100,7 @@ function prepareGroup(group,model,offset,matchups,memo){
   const multiplier=gym?db.gymScale*power*Math.max(1,db.size/group.team.length)**db.gymExp:1;
   group.power=(gym?db.gymDamage:db.enemyDamage[group.kind])*power;
   group.offset=offset;
-  group.monsters=group.team.map((m,i)=>{
+  const prepareMon=(m,i)=>{
     const key=matchups&&[m.id,m.level,m.rank,m.statMult].join('/');
     const cached=matchups?.get(key);
     if(cached)return {...cached,index:offset+i};
@@ -109,11 +109,13 @@ function prepareGroup(group,model,offset,matchups,memo){
     mon.index=offset+i;
     mon.boss=boss;
     mon.elite=tier;
+    // 아르세우스 엘리트: HP가 3분의 1씩 줄 때마다 다음 타입으로 바뀌고, 심판의뭉치도 그 타입을 따른다.
+    const burst=m.forms&&moves[model.burst+'-'+mon.types[0]]?model.burst+'-'+mon.types[0]:model.burst;
     const matchup=a=>{
       const out=choices(a,mon,weather,model.night),incoming=choices(mon,a,weather,model.night);
       const fixed=(model.counter&&named(incoming,model.counter))||(zone&&!model.counter&&middleStab(incoming));
       const counter=fixed||weakest(incoming)||incoming.main;
-      return {out,incoming,counter,fixed:!!fixed,burst:model.burst&&named(incoming,model.burst)||undefined,value:Math.log2(incoming.turns/out.turns)};
+      return {out,incoming,counter,fixed:!!fixed,burst:burst&&named(incoming,burst)||undefined,value:Math.log2(incoming.turns/out.turns)};
     };
     // Only compute pairs that actually enter the rotating six, even with a full Box.
     if(model.tower){
@@ -134,6 +136,11 @@ function prepareGroup(group,model,offset,matchups,memo){
       });
     }else mon.options=allies.map(matchup);
     matchups?.set(key,mon);
+    return mon;
+  };
+  group.monsters=group.team.map((m,i)=>{
+    const mon=prepareMon(m,i);
+    if(m.forms)mon.phases=m.forms.map(id=>id===m.id?mon:prepareMon({...m,id},i));
     return mon;
   });
 }
@@ -181,6 +188,22 @@ function available(v,effect){
   if(v.status||immunity[effect]?.has(v.mon.id))return false;
   return !v.lock||!['freeze','sleep'].includes(effect);
 }
+// 타입이 바뀌기 전에는 HP가 그 경계 아래로 내려가지 않는다.
+const loseHp=(v,loss)=>{v.hp=v.floor?Math.max(v.floor,v.hp-loss):v.hp-loss;};
+const phaseFloor=(phases,at)=>at<phases.length-1?Math.max(1,Math.round(phases[at].max*(1-(at+1)/phases.length))):0;
+function startPhases(foe,rand){
+  const phases=[...foe.mon.phases];
+  for(let i=phases.length-1;i>0;i--){
+    const j=Math.floor(rand()*(i+1));
+    [phases[i],phases[j]]=[phases[j],phases[i]];
+  }
+  Object.assign(foe,{phases,phase:0,mon:phases[0],floor:phaseFloor(phases,0)});
+}
+function nextPhase(foe){
+  if(!foe.floor||foe.hp>foe.floor)return;
+  foe.mon=foe.phases[++foe.phase];
+  foe.floor=phaseFloor(foe.phases,foe.phase);
+}
 const fading=effect=>db.resist.ON.includes(effect);
 function statusChance(v,effect){
   const resist=fading(effect)?Math.max(db.resist.FLOOR,db.resist.STEP**v.resist):1;
@@ -214,7 +237,7 @@ function skippedBy(a,rand){
   if(a.confusion>0&&--a.confusion>0&&rand()<db.confusion){
     const {level,stats}=a.mon;
     const loss=Math.max(1,Math.floor((2*level/5+2)*40*stats.atk/stats.def/50+2));
-    a.hp-=loss;
+    loseHp(a,loss);
     // The native meter assigns status damage to the last poison/burn source.
     if(a.mon.enemy&&a.source)a.source.damage+=loss;
     return 'confusion';
@@ -227,7 +250,7 @@ function residual(a){
   if(status!=='burn'&&status!=='poison')return;
   const div=mon.boss?db.hurt[mon.elite]??db.bossHurt:8;
   const loss=Math.max(1,Math.floor(mon.max/div));
-  a.hp-=loss;
+  loseHp(a,loss);
   a.source.damage+=loss;
   if(++a.age>=(mon.boss?db.dotTurns:db.statusFx.DOT_TURNS))a.status='';
   return true;
@@ -306,7 +329,7 @@ function hit(a,v,opts,scale,rand,forced,review,onStatus){
   }
   // The in-game damage meter credits the full last hit, including overkill.
   a.damage+=amount;
-  v.hp-=amount;
+  loseHp(v,amount);
   if(v.hp>0&&move.powerIf?.cure&&move.powerIf.foe.includes(v.status)){
     if(v.status==='paralysis')v.status='';
     else unlock(v);
@@ -482,6 +505,7 @@ export function boundaryResult(mode,tier,side,enemies){
 }
 function battle(group,model,side,rand,review,rotate){
   const enemies=group.monsters.map(fresh);
+  for(const foe of enemies)if(foe.mon.phases)startPhases(foe,rand);
   const max=group.kind==='static'||model.boss?db.size:group.slots??(
     group.kind==='trainer'&&enemies.length>=3&&db.triple.REGIONS.includes(group.region)&&rand()<db.triple.CHANCE?3:
     group.kind==='trainer'&&enemies.length>=2&&rand()<db.double?2:1);
@@ -540,6 +564,7 @@ function battle(group,model,side,rand,review,rotate){
         const victims=field.filter(alive);
         if(victims.length)retaliate(front[0],victims,group,model,rand);
       }
+      if(front[0]?.floor)nextPhase(front[0]);
       if(!front.every(alive)||!field.every(alive)){
         const opponents=enemies.filter(alive).slice(0,Math.min(max,3));
         front=rotate||model.mode==='candy'?keepSlots(front,opponents):opponents;

@@ -55,7 +55,7 @@ function createModel(input,variant=0){
     const partyMode=input.mode==='elite'&&['zone','roam','chapterRaid'].includes(input.encounter)
       ?input.encounter:input.mode;
     // 이로치 레이드의 함께하는 포켓몬은 내 포켓몬과 같은 종이어도 된다.
-    const conflict=input.mode==='raid'?partyIssue('raid',team.filter((m,i)=>!m.ally&&i<2)):boxModes.includes(input.mode)?partyIssue(partyMode,team):partyIssue(input.mode,team)==='ARCEUS_FOE'||new Set(team.map(m=>pairKey(input.mode,m))).size!==team.length;
+    const conflict=input.mode==='raid'?partyIssue('raid',team.filter((m,i)=>!m.ally&&i<2)):boxModes.includes(input.mode)||input.mode==='worldElite'?partyIssue(partyMode,team):partyIssue(input.mode,team)==='ARCEUS_FOE'||new Set(team.map(m=>pairKey(input.mode,m))).size!==team.length;
     if(incomplete||team.length>limit||conflict)throw new RangeError('Invalid party');
   }
   const model=battlePlan(input.mode==='underground'
@@ -227,7 +227,7 @@ export function simulate(input,progress=()=>{}){
   return {...stats,n,rate,exits,depth,underground,scheduled,route:route?.result(),bloc:bloc?.result(n),
     ...(stats.steps!==undefined&&{avgSteps:stats.steps/n}),
     avgDamage:stats.total/n,avgStage:stats.stage/n,avgCleared:stats.cleared/n,
-    ...(['elite','zone','roam','mega','chroma','chapterRaid','league'].includes(model.mode)&&{avgFainted:averageFainted(stats.alive,n)}),
+    ...(['elite','zone','roam','mega','chroma','chapterRaid','league','worldElite'].includes(model.mode)&&{avgFainted:averageFainted(stats.alive,n)}),
     ...captureRates(rate,model.catchRate,model.pity),interval:interval(stats.wins,n),avgTurns:stats.turns/n,
     enemies:model.foes.map(m=>m.id)};
 }

@@ -57,6 +57,12 @@ function extract(eliteIds){
     chapterRaids:T.MegaChapters.RAIDS.map(r=>({id:r.mega,hp:r.hp,power:r.power,chapter:T.MegaChapters.chapterOf(r.key)+1})),
     gyms:Object.fromEntries(T.STORY.CHAPTERS.flatMap((c,i)=>c.steps.filter(s=>s.kind==='gym').map(s=>[i+1,s.power??1]))),
     towerShiny:C.TOWER.SHINY&&{floors:C.TOWER.SHINY.FLOORS,stat:C.TOWER.SHINY.STAT},worldPower:Z.knobs(493,493).power,worldHp:Z.knobs(493,493).hp,
+    // 아르세우스 엘리트: 세 가지 타입이 나오는 주로 놓고 값을 읽는다. 주마다 서버가 HP와 세기를 조금 바꿀 수 있어서 게임의 기본값을 쓴다.
+    worldElite:(()=>{
+      const now=Date.now();G.S.wb={fight:{first:now-36e5,n:1,fallAt:now-18e5,s2:now-6e4,types:['fire','water','grass'],type:'fire'}};
+      if(!T.WorldBoss.trio())throw Error('아르세우스 엘리트의 세 가지 타입을 만들지 못했어요');
+      return {tiers:[1,2,3,4,5].map(t=>eliteKnobs(493,493,t,false)),chroma:eliteKnobs(493,493,5,true)};
+    })(),
     pity:C.MEGA_RAID.PITY&&{from:C.MEGA_RAID.PITY.FROM,step:C.MEGA_RAID.PITY.STEP},eliteBase:C.ELITE.BASE,hpMean:C.POWER_HP_MEAN,
     boss:C.RAID.BOSS,shinyFoe:C.SHINY_STAT_BONUS,chromaBonus:Math.round((C.ELITE.CHROMA.STAT??C.SHINY_STAT_BONUS)*100),
     deoxys:Object.fromEntries([386,38601,38602,38603].map(id=>{const pair=({hp,power})=>[hp,power],z=Z.knobs(386,id);
@@ -142,6 +148,7 @@ set(rules,'hpMean',game.hpMean,'남은 HP로 정해지는 위력의 어림값');
 set(targets,'pity',game.pity,'메가 레이드 포획 확률 증가');
 set(targets.tower,'shiny',game.towerShiny,'배틀타워 이로치 상대');
 set(targets.world,'hp',game.worldHp,'월드보스 포획전');set(targets.world,'power',game.worldPower,'월드보스 포획전');
+set(targets.world,'tiers',game.worldElite.tiers,'아르세우스 엘리트');set(targets.world,'chroma',game.worldElite.chroma,'이로치 아르세우스');
 // 관장의 세기가 바뀌면 미리 적어 둔 HP도 같은 식으로 다시 구한다.
 for(const gym of targets.gyms){
   const power=game.gyms[gym.id];

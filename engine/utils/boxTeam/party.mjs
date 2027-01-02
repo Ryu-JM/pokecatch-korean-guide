@@ -15,7 +15,7 @@ const fixed=id=>mega.has(id)?'mega':rules.singles[id];
 export const beingOf=m=>fixed(m.id)??(m.shiny?'shiny:':'mon:')+m.id;
 export const speciesOf=m=>fixed(m.id)??'sp:'+m.id;
 // 리그·첫 클리어·포획 단계와 배틀타워를 빼면 같은 종의 이로치와 일반이 함께 나갈 수 있다. 같은 값이 나오면 중복이다.
-const oneColour=['elite','league','chroma','mega','tower'];
+const oneColour=['elite','league','chroma','mega','worldElite','tower'];
 export const pairKey=(mode,m)=>oneColour.includes(mode)||fixed(m.id)!==undefined?m.id:beingOf(m);
 const apart=[[643,64602],[644,64601]];
 export const teamApart=(a,b)=>apart.some(([x,y])=>a.id===x&&b.id===y||a.id===y&&b.id===x);
@@ -23,9 +23,9 @@ export const teamApart=(a,b)=>apart.some(([x,y])=>a.id===x&&b.id===y||a.id===y&&
 export function partyIssue(mode,team,encounter){
   // Ordinary zones, roaming and chapter raids use the normal two-colour
   // identity. League and first-clear/capture stages use Game.eliteTeam.
-  const elite=['elite','league','chroma','mega'].includes(mode==='elite'?encounter??mode:mode);
+  const elite=['elite','league','chroma','mega','worldElite'].includes(mode==='elite'?encounter??mode:mode);
   // v0.6.40: Arceus can no longer be sent against Arceus.
-  if(['worldboss','worldCatch'].includes(mode)&&team.some(m=>rules.singles[m.id]===493))return 'ARCEUS_FOE';
+  if(['worldboss','worldCatch','worldElite'].includes(mode)&&team.some(m=>rules.singles[m.id]===493))return 'ARCEUS_FOE';
   const seen=new Set(),individuals=new Set();
   let legends=0,friends=0;
   for(const [i,m] of team.entries()){

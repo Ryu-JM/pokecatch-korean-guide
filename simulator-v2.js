@@ -1,4 +1,4 @@
-// UI adapter for all 18 native battle-engine modes.
+// UI adapter for all 19 native battle-engine modes.
 import {calcTime,lastCalc,saveCalc} from "./calc-store.mjs";
 import {track} from "./progress.mjs";
 import {caveLabel} from "./cave-names.mjs";
@@ -15,7 +15,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>(
 const ko=formNames(dex.list,forms.forms),byId=new Map(dex.list.map(p=>[p.id,p.num]));
 const mons=Object.keys(index).map(Number).map(id=>({id,num:byId.get(id)??id,name:ko.get(id)||index[id].nameEn||("No."+id),en:index[id].nameEn||""})).sort((a,b)=>a.num-b.num||a.id-b.id);
 const defaults=[248,94,212,47,442,130,409,483,486,64601];
-function label(row,mode){const regions={kanto:'관동',johto:'성도',hoenn:'호연',sinnoh:'신오',unova:'하나',kalos:'칼로스'};if(mode==='candy')return typeKo[row.id]||row.id;if(mode==='underground')return caveLabel(row.id);if(mode==='worldboss')return '아르세우스';if(mode==='worldCatch')return '아르세우스 월드 포획';if(mode==='tower')return '일반 배틀타워';if(mode==='league')return (regions[row.id]||row.id)+' 리그';if(mode==='gym')return '체육관 #'+row.id;if(mode==='chapter')return window.pkChapter(row.id);if(mode==='event')return '이벤트 전투 #'+row.id;if(mode==='bloc'||mode==='raid'||mode==='duel')return ko.get(Number(row.id))||index[row.id]?.nameEn||('No.'+row.id);return ko.get(Number(row.id))||index[row.id]?.nameEn||row.nameKo||row.name||('No.'+row.id)}
+function label(row,mode){const regions={kanto:'관동',johto:'성도',hoenn:'호연',sinnoh:'신오',unova:'하나',kalos:'칼로스'};if(mode==='candy')return typeKo[row.id]||row.id;if(mode==='underground')return caveLabel(row.id);if(mode==='worldboss')return '아르세우스';if(mode==='worldCatch')return '아르세우스 월드 포획';if(mode==='worldElite')return '아르세우스';if(mode==='tower')return '일반 배틀타워';if(mode==='league')return (regions[row.id]||row.id)+' 리그';if(mode==='gym')return '체육관 #'+row.id;if(mode==='chapter')return window.pkChapter(row.id);if(mode==='event')return '이벤트 전투 #'+row.id;if(mode==='bloc'||mode==='raid'||mode==='duel')return ko.get(Number(row.id))||index[row.id]?.nameEn||('No.'+row.id);return ko.get(Number(row.id))||index[row.id]?.nameEn||row.nameKo||row.name||('No.'+row.id)}
 // 보스는 어느 전투 유형에서 골라도 일반, 엘리트 1~5, 이로치 난이도를 고를 수 있다. 값은 challengeStage의 단계(6은 이로치)와 같다.
 const BOSS_MODES=["elite","zone","roam","mega","chroma"],SHINY_STAGE=6,stageName=n=>n===0?"일반":n===SHINY_STAGE?"이로치":"엘리트 "+n+" (R"+n+")";
 function stageOptions(fallback){
@@ -24,12 +24,15 @@ function stageOptions(fallback){
   tier.innerHTML=stages.map(n=>'<option value="'+n+'">'+stageName(n)+'</option>').join("");
   tier.value=String(stages.includes(keep)?keep:stages[0]);tier.disabled=false;
 }
-function opts(){const mode=$("#mode").value,rows=available[mode]||[];$("#target").innerHTML=rows.map(x=>'<option value="'+String(x.id)+'">'+label(x,mode)+'</option>').join("");const tier=$("#tier");if(BOSS_MODES.includes(mode))stageOptions(mode==="chroma"?SHINY_STAGE:0);else if(mode==="league"){tier.innerHTML=[1,2,3,4,5].map(n=>'<option value="'+n+'">리그 R'+n+'</option>').join("");tier.disabled=false;}else{tier.innerHTML='<option value="0">기본 단계</option>';tier.disabled=true;}specialFields(mode);teamUI();enemyUI();routeLink()}
+function opts(){const mode=$("#mode").value,rows=available[mode]||[];$("#target").innerHTML=rows.map(x=>'<option value="'+String(x.id)+'">'+label(x,mode)+'</option>').join("");const tier=$("#tier");if(BOSS_MODES.includes(mode))stageOptions(mode==="chroma"?SHINY_STAGE:0);else if(mode==="league"){tier.innerHTML=[1,2,3,4,5].map(n=>'<option value="'+n+'">리그 R'+n+'</option>').join("");tier.disabled=false;}else if(mode==="worldElite"){tier.innerHTML=[1,2,3,4,5,SHINY_STAGE].map(n=>'<option value="'+n+'">'+(n===SHINY_STAGE?"이로치 포획":stageName(n))+'</option>').join("");tier.disabled=false;}else{tier.innerHTML='<option value="0">기본 단계</option>';tier.disabled=true;}specialFields(mode);teamUI();enemyUI();routeLink()}
 
+
+const worldTypes=()=>[...document.querySelectorAll(".world-type")].map(el=>el.value);
+document.querySelectorAll(".world-type").forEach(el=>el.innerHTML='<option value="">고르기</option>'+Object.entries(typeKo).map(([t,name])=>'<option value="'+t+'">'+name+'</option>').join(""));
 
 // 고른 상대를 목표로 하는 성장 루트는 로드맵에서 보여준다.
 function routeLink(){const mode=$("#mode").value,id=Number($("#target").value),name=ko.get(id),tier=Number($("#tier").value)||0,roam=[243,244,245,380,381,481,641,642].includes(id),mega=String(id).length===5&&/^(715|738|771)/.test(id);const kind={zone:"zone",roam:"roam",mega:"mega",chapterRaid:"chapter",chroma:mega?"mega":roam?"roam":"zone",elite:mega?"mega":roam?"roam":"zone"}[mode],a=$("#route-link");a.hidden=!kind||!name;if(!a.hidden){a.href="./roadmap.html?raid="+kind+"-"+id+"-"+(mode==="chapterRaid"?$("#shiny-foe").value==="true"?"shiny":"normal":tier===SHINY_STAGE?"shiny":tier||"normal");a.textContent=name+" 깨는 로드맵 보기"}}
-function specialFields(mode){const floor=['tower','candy','underground'].includes(mode),date=['tower','candy','underground'].includes(mode);$('#target-field').hidden=mode==='duel';$('#tier-field').hidden=mode!=='league'&&!BOSS_MODES.includes(mode);$('#special-fields').hidden=!(floor||mode==='bloc'||mode==='worldboss'||mode==='chapterRaid'||mode==='roam');$('#from-floor-field').hidden=!floor;$('#to-floor-field').hidden=!floor;$('#flavor-field').hidden=mode!=='bloc';$('#boost-field').hidden=mode!=='worldboss';$('#target-dmg-field').hidden=mode!=='worldboss';$('#date-field').hidden=!date;$('#shiny-foe-field').hidden=mode!=='chapterRaid';$('#master-ball-field').hidden=mode!=='roam'}
+function specialFields(mode){const floor=['tower','candy','underground'].includes(mode),date=['tower','candy','underground'].includes(mode);$('#target-field').hidden=mode==='duel';$('#tier-field').hidden=mode!=='league'&&mode!=='worldElite'&&!BOSS_MODES.includes(mode);$('#special-fields').hidden=!(floor||mode==='bloc'||mode==='worldboss'||mode==='worldElite'||mode==='chapterRaid'||mode==='roam');$('#from-floor-field').hidden=!floor;$('#to-floor-field').hidden=!floor;$('#flavor-field').hidden=mode!=='bloc';$('#boost-field').hidden=mode!=='worldboss';$('#target-dmg-field').hidden=mode!=='worldboss';document.querySelectorAll('.world-type-field').forEach(el=>el.hidden=mode!=='worldElite');$('#date-field').hidden=!date;$('#shiny-foe-field').hidden=mode!=='chapterRaid';$('#master-ball-field').hidden=mode!=='roam'}
 // 이로치 능력치 보너스. 내 Box가 있으면 이로치 도감에서 계산하고, 없으면 최대치로 둔다.
 const boxBonus=(()=>{try{const raw=localStorage.getItem("pokecatch-korean-box-v1");return raw?shinyBonusOf(parseBox(raw)):null}catch{return null}})();
 const bonusFor=(id,mine)=>mine&&boxBonus?boxBonus(id):MAX_BONUS;
@@ -85,14 +88,17 @@ function collectInput(){
  if(['tower','candy','underground'].includes(mode)){input.fromFloor=+$("#from-floor").value;const to=$("#to-floor").value;if(to)input.toFloor=+to;const date=$("#date").value;if(date)input.date=date}
  if(mode==='bloc')input.flavor=$("#flavor").value;
  if(mode==='worldboss'){input.targetDmg=+$("#target-dmg").value;input.boost=+$("#boost").value}
+ if(mode==='worldElite')input.worldTypes=worldTypes();
  if(mode==='chapterRaid')input.shinyFoe=$("#shiny-foe").value==="true";
  if(mode==='roam')input.masterBall=$("#master-ball").value==="true";
  if(mode==='duel')input.enemies=getEnemies();
  const mine=input.mode==='raid'?input.team.slice(0,2):input.team,partyMode=mode==="elite"?input.encounter||mode:mode,twin=mine.find((m,i)=>mine.slice(0,i).some(a=>pairKey(partyMode,a)===pairKey(partyMode,m)));if(twin){$("#status").textContent=mine.filter(m=>m.id===twin.id).some(m=>m.shiny!==twin.shiny)?"이 전투에는 같은 포켓몬의 이로치와 일반을 함께 넣을 수 없습니다.":"같은 포켓몬을 중복 선택할 수 없습니다.";return null}
  if(partyIssue(mode,input.team)==="ARCEUS_FOE"){$("#status").textContent="아르세우스는 아르세우스와 싸울 수 없습니다. 다른 포켓몬으로 바꿔 주세요.";return null}
+ const limit=["elite","worldElite"].includes(mode)&&partyIssue(mode,input.team,input.encounter);if(limit){$("#status").textContent=limit==="LEGEND_LIMIT"?"이 전투에는 전설·환상의 포켓몬을 한 마리만 넣을 수 있습니다.":limit==="MEGA_LIMIT"?"메가진화 포켓몬은 한 마리만 넣을 수 있습니다.":"이 전투에 함께 나갈 수 없는 포켓몬이 있습니다. 파티를 바꿔 주세요.";return null}
  if(!Number.isInteger(input.seed)||input.seed<0||input.seed>2147483647){$("#status").textContent="난수 시드는 0~2147483647 정수여야 합니다.";return null}
  if(['tower','candy','underground'].includes(mode)&&(!Number.isInteger(input.fromFloor)||input.fromFloor<1)){$("#status").textContent="시작 층은 1 이상의 정수여야 합니다.";return null}
  if(mode==='worldboss'&&(!Number.isInteger(input.targetDmg)||input.targetDmg<1)){$("#status").textContent="목표 피해량을 1 이상으로 입력해 주세요.";return null}
+ if(mode==='worldElite'&&(input.worldTypes.some(t=>!t)||new Set(input.worldTypes).size!==3)){$("#status").textContent="게임의 월드 보스 화면에 나온 이번 주 타입 세 가지를 서로 다르게 골라 주세요.";return null}
  return input;
 }
 function showResult(r,input,prefix=''){
@@ -104,7 +110,7 @@ function showCandidates(list){$("#optimizer-candidates").innerHTML=list.map((x,i
 const picked=id=>$(id).selectedOptions[0]?.textContent||"";
 function keepResult(r,input,prefix="",candidates=null){
   const {rate,avgDamage,avgStage,avgTurns,avgCleared,catchChance,interval,n,depth,bloc}=r,mode=$("#mode").value,tier=$("#tier").value;
-  const battle=[picked("#mode"),mode==="duel"?"":picked("#target"),$("#tier-field").hidden?"":picked("#tier")].filter(Boolean).join(" · ");
+  const battle=[picked("#mode"),mode==="duel"?"":picked("#target"),$("#tier-field").hidden?"":picked("#tier"),mode==="worldElite"?worldTypes().map(t=>typeKo[t]).join("·"):""].filter(Boolean).join(" · ");
   saveCalc("simulator",null,{r:{rate,avgDamage,avgStage,avgTurns,avgCleared,catchChance,interval,n,depth,bloc:bloc&&{avgStage:bloc.avgStage}},seed:input.seed,mode,tier,target:String(input.target),prefix,candidates,battle,team:input.team.map(m=>(m.shiny?"이로치 ":"")+(ko.get(m.id)||"No."+m.id))});
 }
 function showLast(params){
@@ -136,7 +142,7 @@ if(requestedMode&&Object.hasOwn(available,requestedMode)&&[...$("#mode").options
   $("#mode").value=requestedMode;opts();
   const requestedTarget=params.get('target');if(requestedTarget&&[...$("#target").options].some(o=>o.value===requestedTarget))$("#target").value=requestedTarget;
   stageOptions(requestedMode==="chroma"?SHINY_STAGE:0);
-  const requestedTier=['elite','league'].includes(requestedMode)?params.get('tier'):null;if(requestedTier&&[...$("#tier").options].some(o=>o.value===requestedTier))$("#tier").value=requestedTier;
+  const requestedTier=['elite','league','worldElite'].includes(requestedMode)?params.get('tier'):null;if(requestedTier&&[...$("#tier").options].some(o=>o.value===requestedTier))$("#tier").value=requestedTier;
   for(const [param,selector] of [['fromFloor','#from-floor'],['toFloor','#to-floor'],['flavor','#flavor'],['boost','#boost'],['shinyFoe','#shiny-foe'],['targetDmg','#target-dmg'],['date','#date']]){const value=params.get(param);if(value!==null&&$(selector))$(selector).value=value}
 }
 routeLink();
