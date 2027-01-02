@@ -84,10 +84,10 @@ function middleStab(opts){
   return stab.length<2?stab[0]:stab.sort((a,b)=>a.move.power-b.move.power)[(stab.length-1)>>1];
 }
 // The weakest attack besides the main one, off-type before same-type.
-function weakest(opts){
+function weakest(opts,main=opts.main){
   let low;
   for(const x of opts.damage){
-    if(x===opts.main||x.move.typeless)continue;
+    if(x===main||x.move.typeless)continue;
     if(!low||(x.stab===low.stab?x.move.power<low.move.power:!x.stab))low=x;
   }
   return low;
@@ -111,9 +111,9 @@ function prepareGroup(group,model,offset,matchups,memo){
     mon.elite=tier;
     const matchup=a=>{
       const out=choices(a,mon,weather,model.night),incoming=choices(mon,a,weather,model.night);
-      const counter=(model.counter&&named(incoming,model.counter))||
-        (zone&&!model.counter&&middleStab(incoming))||weakest(incoming)||incoming.main;
-      return {out,incoming,counter,burst:model.burst&&named(incoming,model.burst)||undefined,value:Math.log2(incoming.turns/out.turns)};
+      const fixed=(model.counter&&named(incoming,model.counter))||(zone&&!model.counter&&middleStab(incoming));
+      const counter=fixed||weakest(incoming)||incoming.main;
+      return {out,incoming,counter,fixed:!!fixed,burst:model.burst&&named(incoming,model.burst)||undefined,value:Math.log2(incoming.turns/out.turns)};
     };
     // Only compute pairs that actually enter the rotating six, even with a full Box.
     if(model.tower){
@@ -427,6 +427,12 @@ function groupMove(foe,field){
   }
   return choice;
 }
+// 정해진 반격 기술이 통하지 않으면 지금 가장 센 기술을 뺀 나머지에서 고른다. 바둥바둥처럼 HP나 상태에 따라 가장 센 기술이 바뀌면 반격 기술도 바뀐다.
+function counterOf(p,foe,victim){
+  if(p.fixed||!foe.status&&!victim.status&&!p.incoming.byHp)return p.counter;
+  const main=best(p.incoming,foe,victim);
+  return main===p.incoming.main?p.counter:weakest(p.incoming,main)||main;
+}
 function retaliate(foe,field,group,model,rand){
   if(foe.status==='freeze'||foe.status==='sleep'||foe.status==='paralysis'&&rand()<db.bossStatus.PARA_BLOCK)return;
   // v0.6.354: the gauge counts Pokémon still standing, so it fills faster after each knockout.
@@ -438,7 +444,7 @@ function retaliate(foe,field,group,model,rand){
   const burstKey=burst&&!model.burst?groupMove(foe,field):undefined;
   for(const victim of victims){
     const p=foe.mon.options[victim.index];
-    const attack=!burst?p.counter:burstKey?
+    const attack=!burst?counterOf(p,foe,victim):burstKey?
       p.incoming.damage.find(x=>x.move.key===burstKey):p.burst??best(p.incoming,foe,victim);
     if(attack)hit(foe,victim,p.incoming,raw*(burst?db.burst:db.counter),rand,attack);
     else if(!foe.miss&&rand()>moves[burstKey].accuracy)foe.miss=true;
