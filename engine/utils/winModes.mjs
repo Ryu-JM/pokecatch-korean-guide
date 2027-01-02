@@ -7,7 +7,7 @@ import dex from '../data/pokemon-index.json' with {type:'json'};
 import ref from '../data/win-reference.json' with {type:'json'};
 
 export const tastePenalty={atk:'spa',spa:'atk',def:'spa',spd:'atk',spe:'atk'};
-export const modes=['zone','elite','chroma','mega','chapterRaid','roam','league','gym','chapter','tower','candy','underground','bloc','worldboss','worldCatch','event','raid','duel'];
+export const modes=['zone','elite','chroma','mega','chapterRaid','roam','league','gym','chapter','tower','candy','underground','bloc','worldboss','worldCatch','worldElite','event','raid','duel'];
 export const climbing=['tower','candy','underground'];
 const zones=[...data.zones,...data.extraZones];
 // Stage calculators share all eligible bosses, but the two pickers must not overlap.
@@ -23,13 +23,15 @@ export function challengeStage(boss, stage) {
   // Some eligible forms use the default elite multipliers instead of a per-tier adjustment.
   return boss.tiers ? {mode:'elite',tier:stage} : null;
 }
+// 아르세우스는 그 주의 세 가지 타입을 오간다. 노말은 기본 폼이고 나머지는 플레이트 폼이다.
+export const arceusForms=Object.fromEntries(data.types.map(type=>[type,Number(Object.keys(rules.stats).find(id=>(id==='493'||/^493\d\d$/.test(id))&&rules.stats[id].types[0]===type))]));
 export const sameBuild=ref.version===data.version && ref.build===data.build;
 export const gyms=data.gyms.filter(g=>sameBuild && ref.hp[g.id]?.length===g.team.length);
 export const available={
   zone:data.zones,elite:zones.filter(z=>challengeStage(z,1)),chroma:zones.filter(z=>data.shinyTargets.includes(z.id)),
   mega:challengeRosters.mega,chapterRaid:data.chapterRaids,roam:data.extraZones.filter(z=>z.roam),
   league:data.leagues.map(x=>({...x,id:x.region})),gym:gyms,chapter:data.chapters,event:data.events,
-  bloc:data.bloc.bosses.map(id=>({id})),worldboss:[{id:data.world.id}],worldCatch:[data.world],
+  bloc:data.bloc.bosses.map(id=>({id})),worldboss:[{id:data.world.id}],worldCatch:[data.world],worldElite:[data.world],
   raid:data.raid.bosses,
   duel:Object.values(dex).map(p=>({id:p.id})),
   tower:[{id:'normal'}],candy:data.types.map(id=>({id})),underground:data.underground.themes.map(t=>({...t,id:t.key}))
@@ -71,19 +73,28 @@ export function battlePlan(q,variant=0){
   let tier=q.tier??0;
   if(mode==='chroma')tier=5;
   if(mode==='mega')tier=1;
-  const ranked=['elite','league','mega','chroma'].includes(mode);
+  const ranked=['elite','league','mega','chroma','worldElite'].includes(mode);
+  // 아르세우스 엘리트의 6단계는 이로치 포획전이고, 5단계와 같은 랭크로 싸운다.
+  const worldShiny=mode==='worldElite'&&tier===6;
+  if(worldShiny)tier=5;
   check(int(tier,ranked?1:0,ranked||mode==='zone'&&row.tiers?5:0));
   // Legendary zones, raids and events ignore the clock. Only moon-phase zones are always at night.
-  const night=['zone','elite','mega','chroma','chapterRaid','raid','event'].includes(mode)?!!row.night:q.night;
+  const night=['zone','elite','mega','chroma','chapterRaid','raid','event','worldElite'].includes(mode)?!!row.night:q.night;
   const plan={mode,tier,night,weather:row.weather||'clear',groups:[],catchRate:0,condition:q};
-  if(['zone','elite','mega','chroma','roam','chapterRaid','event','worldCatch','raid'].includes(mode)){
+  if(['zone','elite','mega','chroma','roam','chapterRaid','event','worldCatch','worldElite','raid'].includes(mode)){
     const wild=['chapterRaid','roam'].includes(mode);
     const zone=!wild&&!['event','raid'].includes(mode);
     let {hp,power}=row;
-    if(drive)({hp,power}=available.chroma.find(x=>x.id===649).chroma);
+    let forms;
+    if(mode==='worldElite'){
+      const types=q.worldTypes;
+      check(Array.isArray(types)&&types.length===3&&new Set(types).size===3&&types.every(t=>Object.hasOwn(arceusForms,t)));
+      forms=types.map(t=>arceusForms[t]);
+      ({hp,power}=worldShiny?row.chroma:row.tiers[tier-1]);
+    }else if(drive)({hp,power}=available.chroma.find(x=>x.id===649).chroma);
     else if(tier)({hp,power}=mode==='chroma'?row.chroma:row.tiers[tier-1]);
     if(forme!==undefined)[hp,power]=mode==='elite'?deoxys.get(forme).elite[tier-1]:deoxys.get(forme)[mode];
-    const shiny=mode==='chroma'||mode==='raid'||(mode==='chapterRaid'&&!!(row.shinyOnly||q.shinyFoe));
+    const shiny=mode==='chroma'||worldShiny||mode==='raid'||(mode==='chapterRaid'&&!!(row.shinyOnly||q.shinyFoe));
     if(!tier&&['worldCatch','chapterRaid','zone'].includes(mode)){
       const aura=(team.reduce((sum,m)=>sum+(m.shiny?1:Math.max(1,m.level/rules.cap*rules.rank**m.rank)),0)/team.length)**rules.aura;
       hp*=aura;power*=aura**2;
@@ -91,16 +102,16 @@ export function battlePlan(q,variant=0){
     // 이로치 레이드는 v0.6.311부터 내 포켓몬의 랭크만큼 보스 체력이 는다. 함께하는 포켓몬(3번째부터)은 1로 센다.
     if(mode==='raid')hp*=(team.reduce((sum,m,i)=>sum+(m.shiny||m.ally||i>=raidParty.own?1:Math.max(1,m.level/rules.cap*rules.rank**m.rank)),0)/team.length);
     if(!tier&&mode==='zone')plan.catchRate=data.normalCatch;
-    if(mode==='chroma'||mode==='mega')plan.catchRate=data.catchRate;
+    if(mode==='chroma'||mode==='mega'||worldShiny)plan.catchRate=data.catchRate;
     if(row.mega&&(mode==='chroma'||mode==='mega'))plan.pity=data.pity;
     if(mode==='roam')plan.catchRate=q.masterBall?1:data.roamCatch;
     if(mode==='raid')plan.catchRate=data.raid.catch;
     if(mode==='worldCatch')plan.catchRate=data.world.catch;
     Object.assign(plan,{zone,boss:true,weatherDamage:row.damage,counter:row.counter,burst:row.burst});
     plan.groups.push({kind:wild?'wild':'static',power,team:[{
-      id:forme??(tier?row.eliteId:row.id),rank:tier,level:row.level||100,shiny,hpPower:hp??power,
+      id:forms?.[0]??forme??(tier?row.eliteId:row.id),rank:tier,level:row.level||100,shiny,hpPower:hp??power,
       // Shiny Legendaries have their own stat bonus; every other shiny opponent uses rules.shinyFoe.
-      ...(mode==='chroma'?{shinyBonus:data.chromaBonus}:{})
+      ...(mode==='chroma'||worldShiny?{shinyBonus:data.chromaBonus}:{}),...(forms?{forms}:{})
     }]});
   }else if(mode==='gym'||mode==='league'){
     const bosses=mode==='gym'?[row]:row.chapters.map(id=>data.gyms.find(g=>g.id===id));

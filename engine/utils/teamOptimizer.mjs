@@ -20,7 +20,7 @@ function foesOf(input) {
   if (climbing.includes(input.mode)) return [];
   if (input.mode === 'bloc' || input.mode === 'worldboss') return [{ id: Number(input.target), level: 100 }];
   const team = [defaultMember(Number(Object.keys(rules.stats)[0]))];
-  return battlePlan({ ...input, team }).groups.flatMap(g => g.team).filter(f => rules.stats[f.id]);
+  return battlePlan({ ...input, team }).groups.flatMap(g => g.team.flatMap(f => f.forms?.map(id => ({ ...f, id })) ?? f)).filter(f => rules.stats[f.id]);
 }
 
 // 상대를 모를 때의 세기: 실제 능력치로 가장 세게 때리는 기술과 버티는 힘.

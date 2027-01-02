@@ -42,6 +42,9 @@ assert.ok(best.result.rate > .9, 'raised counters beat Primal Groudon: ' + best.
 assert.equal(partyIssue('mega', best.team), null, 'the suggested party follows the legendary and Mega limits');
 const damage = shiny => simulate({ mode: 'zone', target: 145, tier: 0, night: false, runs: 100, seed: 1, team: [{ ...defaultMember(6), ...shiny }] }).avgDamage;
 assert.ok(damage({ shiny: true, shinyBonus: 20 }) > damage({}), 'shiny bonus raises battle damage');
+// 이로치 아르세우스: 세 타입을 모두 보고 파티를 찾고, 전설은 한 마리만 넣는다.
+const worldElite = { mode: 'worldElite', target: 493, tier: 6, worldTypes: ['ghost', 'normal', 'ground'], night: false, runs: 100, seed: 7, team: [248, 94, 212, 47, 442, 130].map(id => defaultMember(id)), candidateProfiles: big, candidateIds: Object.keys(big).map(Number) };
+assert.equal(partyIssue('worldElite', optimizeTeam(worldElite, () => {}, { candidateLimit: 24, restarts: 1 }).team), null, 'shiny Arceus party follows the Elite limits');
 // 아르세우스는 아르세우스와 싸울 수 없다. Box에 있거나 Box가 없어도 오류 없이 빼고 찾는다.
 for (const mode of ['worldboss', 'worldCatch']) for (const candidateIds of [[248, 94, 212, 47, 442, 130, 150, 493, 49301], undefined]) {
   const world = optimizeTeam({ mode, target: available[mode][0].id, tier: 0, night: false, runs: 100, seed: 7, targetDmg: 100000, boost: 1, candidateIds, team: [248, 94, 212, 47, 442, 130].map(id => defaultMember(id)) }, () => {}, { restarts: 1 });

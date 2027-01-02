@@ -38,8 +38,8 @@ for (const page of pages) {
 }
 
 const simulator = await readFile(new URL('../simulator.html', import.meta.url), 'utf8');
-const modes = ['zone','elite','chroma','mega','chapterRaid','roam','league','gym','chapter','tower','candy','underground','bloc','worldboss','worldCatch','event','raid','duel'];
+const modes = ['zone','elite','chroma','mega','chapterRaid','roam','league','gym','chapter','tower','candy','underground','bloc','worldboss','worldCatch','worldElite','event','raid','duel'];
 for (const mode of modes) {
   assert.ok(simulator.includes('value="' + mode + '"'), 'simulator mode exists: ' + mode);
 }
-process.stdout.write('site link smoke tests passed: ' + pages.length + ' pages, all local references, and all 18 simulator modes.\\n');
+process.stdout.write('site link smoke tests passed: ' + pages.length + ' pages, all local references, and all 19 simulator modes.\\n');
