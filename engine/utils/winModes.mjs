@@ -25,6 +25,8 @@ export function challengeStage(boss, stage) {
 }
 // 아르세우스는 그 주의 세 가지 타입을 오간다. 노말은 기본 폼이고 나머지는 플레이트 폼이다.
 export const arceusForms=Object.fromEntries(data.types.map(type=>[type,Number(Object.keys(rules.stats).find(id=>(id==='493'||/^493\d\d$/.test(id))&&rules.stats[id].types[0]===type))]));
+// 고른 순서와 상관없이 같은 세 가지 타입이면 같은 이름이 되게 한다.
+export const worldKey=types=>[...types].sort((a,b)=>data.types.indexOf(a)-data.types.indexOf(b)).join(',');
 export const sameBuild=ref.version===data.version && ref.build===data.build;
 export const gyms=data.gyms.filter(g=>sameBuild && ref.hp[g.id]?.length===g.team.length);
 export const available={

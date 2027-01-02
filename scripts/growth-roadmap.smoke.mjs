@@ -195,6 +195,20 @@ assert.equal(r.legendaryBoss({...file,megaNext:{week:'2026-12-29',boss:25}},fri,
   const job=raidPlan({quest:{mode:'chroma',target:Number(id)},roster:[],extra:t.ids.map((x,i)=>member(x,t.taste[i],0)),teams:[t.ids],goal});let step;do step=job.next();while(!step.done);
   assert.ok(step.value.plan.rate>=goal,'the hardest shiny raid still has a reachable goal');
 }
+// 목표 레이드의 월드 보스: 세 가지 타입의 모든 조합에 파티가 있고, 타입을 몰라도 계산되며, 아르세우스는 파티에서 빠진다.
+{
+  const {rateOf,raidPlan,WORLD_WEEKS}=await import('../engine/utils/raidPlan.mjs'),{available,arceusForms,worldKey}=await import('../engine/utils/winModes.mjs'),{partyIssue}=await import('../engine/utils/boxTeam/party.mjs');
+  const d=g.createDex((await load('pokedex')).list),{weeks}=await load('world-raid-parties'),keys=Object.keys(weeks).filter(k=>k.includes(',')),types=Object.keys(arceusForms);
+  assert.equal(keys.length,816);assert.ok(keys.every(k=>worldKey(k.split(',').reverse())===k));assert.deepEqual(WORLD_WEEKS.flat().sort(),[...types].sort());
+  const member=(id,taste,rank=5)=>{const s=d.byId.get(id).stats,best=s.atk>=s.spa?'atk':'spa',low=best==='atk'?'spa':'atk';return {id,level:100,rank,shiny:false,shinyBonus:0,taste:rank?taste:'',tastePct:20,penalty:taste==='spa'?'atk':taste==='atk'?'spa':low,penaltyPct:20,best:taste,low,legend:d.byId.get(id).rarity==='legendary',have:'box',start:rank};};
+  for(const [k,w] of Object.entries(weeks))assert.equal(partyIssue(k==='capture'?'worldCatch':'worldElite',w.ids.map((id,i)=>member(id,w.taste[i]))),null,k);
+  for(const k of ['any','capture',keys[0],keys[400]]){
+    const w=weeks[k],quest=k==='capture'?{mode:'worldCatch',target:available.worldCatch[0].id}:{mode:'worldElite',target:493,tier:6,...(k==='any'?{}:{worldTypes:k.split(',')})},rate=rateOf(quest,w.ids.map((id,i)=>member(id,w.taste[i])),1000).rate*100;
+    assert.ok(Math.abs(rate-w.max.at(-1))<=6,k+' '+rate+' '+w.max);
+  }
+  const roster=[...weeks.any.ids.map((id,i)=>member(id,weeks.any.taste[i],0)),member(493,'atk'),member(143,'atk')],job=raidPlan({quest:{mode:'worldElite',target:493,tier:3},roster,teams:[weeks.any.ids]});let step;do step=job.next();while(!step.done);
+  const {team,plan}=step.value;assert.ok([...team,...(plan?.team||[])].every(m=>m.id!==493));assert.ok(step.value.now>=80||plan.rate>=80,'Arceus Elite without known types still has a plan');
+}
 // 방치 시뮬레이션이 원본 자료의 수치를 재현해야 한다.
 {
   const {estimate}=await import('../engine/utils/farmSim.mjs'),d=g.createDex((await load('pokedex')).list),{routes}=await load('farming-0.6.29'),calibration=await load('farming-calibration');

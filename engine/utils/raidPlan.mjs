@@ -2,7 +2,7 @@
 import {RAID_OWN,raidAllies} from './raidAllies.mjs';
 import {counterTeam} from './counterTeam.mjs';
 import {simulate,simulateBatch} from './winRate.mjs';
-import {modeLimit} from './winModes.mjs';
+import {arceusForms,modeLimit} from './winModes.mjs';
 import {GOAL} from './raidGoal.mjs';
 import {partyIssue} from './boxTeam/party.mjs';
 import rules from '../data/win-rules.json' with {type:'json'};
@@ -10,7 +10,16 @@ import rules from '../data/win-rules.json' with {type:'json'};
 const MAX_STEPS=40,SEED=20261222;
 const legal=(quest,team)=>!partyIssue(quest.mode,team);
 const plain=({have,from,key,...m})=>m;
+// 이번 주 아르세우스의 타입을 아직 모를 때는 18가지 타입을 한 번씩 만나는 여섯 주로 나눠 평균을 낸다.
+export const WORLD_WEEKS=[['fire','dragon','poison'],['water','psychic','rock'],['grass','steel','ghost'],['electric','dark','normal'],['ice','fairy','fighting'],['ground','flying','bug']];
+const weeksOf=quest=>quest.worldTypes?[quest.worldTypes]:WORLD_WEEKS;
 export function rateOf(quest,team,runs=100){
+  if(quest.mode==='worldElite'&&!quest.worldTypes){
+    const plan=team.map(plain),each=Math.ceil(runs/WORLD_WEEKS.length);let wins=0,damage=0;
+    for(const [i,worldTypes] of WORLD_WEEKS.entries())for(let at=0;at<each;at+=100){const n=Math.min(100,each-at),r=simulateBatch({night:false,...quest,worldTypes,seed:SEED+i*10000+at,runs:n,team:plan});wins+=r.wins;damage+=r.damage;}
+    const n=each*WORLD_WEEKS.length,rate=wins/n;
+    return {rate,score:rate+Math.min(.5,damage/n/2e6)};
+  }
   if(quest.mode==='raid'){
     // 함께하는 트레이너가 매번 달라 여러 조합의 평균을 낸다.
     const groups=raidAllies(quest.target),each=Math.ceil(runs/groups.length);let wins=0,damage=0;
@@ -36,6 +45,8 @@ const JOIN={box:0,train:1,evolve:2.5,catch:5};
 // goal: 이 승률(%)을 넘기면 깰 수 있다고 본다.
 export function* raidPlan({quest,roster,extra=[],teams=[],goal=GOAL}){
   const need=goal/100;
+  // 아르세우스는 아르세우스와 싸울 수 없는 것처럼, 혼자서도 나갈 수 없는 포켓몬은 미리 뺀다.
+  roster=roster.filter(m=>legal(quest,[m]));
   const size=quest.mode==='raid'?RAID_OWN:modeLimit(quest.mode),test=(team,runs)=>rateOf(quest,team,runs);
   const solo=function*(list,from,to){
     const rows=[];
@@ -57,7 +68,8 @@ export function* raidPlan({quest,roster,extra=[],teams=[],goal=GOAL}){
   }
   const byId=new Map(roster.map(m=>[m.id,m])),known=teams.map(ids=>ids.map(id=>byId.get(id))).filter(t=>t.length===size&&t.every(Boolean)&&legal(quest,t));
   // 게임의 '최적화'처럼 고른 팀도 싸워 본다.
-  if(rules.stats[quest.target]){const t=counterTeam(quest.mode,roster,quest.target,size);if(t.length===size&&legal(quest,t))known.push(t);}
+  const foes=quest.mode==='worldElite'?weeksOf(quest).flat().map(t=>arceusForms[t]):[quest.target];
+  if(foes.every(id=>rules.stats[id])){const t=counterTeam(quest.mode,roster,foes,size);if(t.length===size&&legal(quest,t))known.push(t);}
   for(const t of known){const r=test(t);if(r.score>now.score){team=t;now=r;}}
   for(let i=0;i<team.length&&now.rate<1;i++)for(const [n,m] of pool.entries()){
     if(n%5===4)yield .4+.1*(i+n/pool.length)/team.length;
@@ -109,10 +121,30 @@ export function* raidPlan({quest,roster,extra=[],teams=[],goal=GOAL}){
   }
   yield .95;
   const exact=t=>Math.round(rateOf(quest,t,1000).rate*100);
-  return {size,team,now:team.length?exact(team):0,plan:plan&&(yield* finish(quest,plan,exact,goal))};
+  return {size,team,now:team.length?exact(team):0,plan:plan&&(yield* finish(quest,plan,exact,goal,mine[0],find))};
 }
 // 같은 포켓몬에게 하는 일을 한 단계로 묶고, 단계마다 승률을 다시 잰다.
-function* finish(quest,{start,joined,steps,team},exact,goal){
+// 추천 파티에서 시작한 계획도 지금 내 파티에서 한 마리씩 바꿔 가는 순서로 보여준다. 승률이 많이 오르는 일부터 한다.
+function fromMine(quest,mine,team,find){
+  const same=(a,b)=>['level','rank','taste'].every(k=>a[k]===b[k]),rows=[];
+  let now=mine,todo=team.filter(m=>!mine.some(o=>o.id===m.id&&same(o,m)));
+  while(todo.length){
+    let best=null;
+    for(const m of todo){
+      const inside=now.some(o=>o.id===m.id);
+      for(const o of inside?now.filter(o=>o.id===m.id):now.filter(o=>!team.some(t=>t.id===o.id))){
+        const next=now.map(x=>x===o?m:x);if(!legal(quest,next))continue;
+        const s=rateOf(quest,next).score;if(!best||s>best.s)best={s,next,m,out:inside?null:o.id};
+      }
+    }
+    if(!best)return null;
+    rows.push({id:best.m.id,before:find(best.m.id),to:best.m,join:best.out!==null,out:best.out});
+    now=best.next;todo=todo.filter(m=>m!==best.m);
+  }
+  return rows;
+}
+function* finish(quest,{start,joined,steps,team},exact,goal,mine,find){
+  const moved=mine&&start.some(m=>!mine.some(o=>o.id===m.id))?fromMine(quest,mine,team,find):null;
   // 나중에 파티에서 빠지는 포켓몬에게 한 일은 필요 없다.
   const stay=new Set(team.map(m=>m.id)),work=new Map();
   const add=(id,part)=>{const w=work.get(id)||{id,parts:[],gain:0};w.parts.push(part);work.set(id,w);};
@@ -120,9 +152,9 @@ function* finish(quest,{start,joined,steps,team},exact,goal){
   for(const m of joined||[])if(stay.has(m.id))add(m.id,{type:'join',from:m});
   let last=0;
   for(const s of steps){if(stay.has(s.id)){add(s.id,s);work.get(s.id).gain+=s.rate-last;}last=s.rate;}
-  const goalOf=id=>team.find(m=>m.id===id),leaving=start.filter(m=>!stay.has(m.id)),base=start.map(m=>(joined||[]).find(x=>x.id===m.id&&x.have==='box')||m);
-  let rows=[];
-  for(const w of work.values()){
+  const goalOf=id=>team.find(m=>m.id===id),leaving=start.filter(m=>!stay.has(m.id)),base=moved?mine:start.map(m=>(joined||[]).find(x=>x.id===m.id&&x.have==='box')||m);
+  let rows=moved||[];
+  if(!moved)for(const w of work.values()){
     const inside=start.some(m=>m.id===w.id),out=inside?null:leaving.shift();
     if(inside||out)rows.push({id:w.id,before:w.parts[0].from,to:goalOf(w.id),join:w.parts[0].type==='join',out:out?.id??null});
   }
@@ -137,7 +169,7 @@ function* finish(quest,{start,joined,steps,team},exact,goal){
   const done=[];
   for(const [i,r] of rows.entries()){
     const t=build(rows.slice(0,i+1)),rest=rows.slice(i+1).filter(x=>!x.out&&x.before.have!=='box').length;
-    done.push({...r,rate:rest?null:exact(t)});yield .97+.03*(i+1)/rows.length;
+    done.push({...r,rate:rest||!legal(quest,t)?null:exact(t)});yield .97+.03*(i+1)/rows.length;
   }
   return {team:build(rows),rate:exact(build(rows)),steps:done};
 }
