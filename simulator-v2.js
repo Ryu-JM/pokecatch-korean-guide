@@ -29,9 +29,10 @@ function opts(){const mode=$("#mode").value,rows=available[mode]||[];$("#target"
 
 const worldTypes=()=>[...document.querySelectorAll(".world-type")].map(el=>el.value);
 document.querySelectorAll(".world-type").forEach(el=>el.innerHTML='<option value="">고르기</option>'+Object.entries(typeKo).map(([t,name])=>'<option value="'+t+'">'+name+'</option>').join(""));
+document.querySelectorAll(".world-type").forEach(el=>el.addEventListener("change",()=>routeLink()));
 
 // 고른 상대를 목표로 하는 성장 루트는 로드맵에서 보여준다.
-function routeLink(){const mode=$("#mode").value,id=Number($("#target").value),name=ko.get(id),tier=Number($("#tier").value)||0,roam=[243,244,245,380,381,481,641,642].includes(id),mega=String(id).length===5&&/^(715|738|771)/.test(id);const kind={zone:"zone",roam:"roam",mega:"mega",chapterRaid:"chapter",chroma:mega?"mega":roam?"roam":"zone",elite:mega?"mega":roam?"roam":"zone"}[mode],a=$("#route-link");a.hidden=!kind||!name;if(!a.hidden){a.href="./roadmap.html?raid="+kind+"-"+id+"-"+(mode==="chapterRaid"?$("#shiny-foe").value==="true"?"shiny":"normal":tier===SHINY_STAGE?"shiny":tier||"normal");a.textContent=name+" 깨는 로드맵 보기"}}
+function routeLink(){const mode=$("#mode").value,id=Number($("#target").value),name=ko.get(id),tier=Number($("#tier").value)||0,roam=[243,244,245,380,381,481,641,642].includes(id),mega=String(id).length===5&&/^(715|738|771)/.test(id);const kind={zone:"zone",roam:"roam",mega:"mega",chapterRaid:"chapter",worldCatch:"world",worldElite:"world",chroma:mega?"mega":roam?"roam":"zone",elite:mega?"mega":roam?"roam":"zone"}[mode],a=$("#route-link");a.hidden=!kind||!name;if(!a.hidden){a.href="./roadmap.html?raid="+kind+"-"+id+"-"+(mode==="chapterRaid"?$("#shiny-foe").value==="true"?"shiny":"normal":tier===SHINY_STAGE?"shiny":tier||"normal")+(mode==="worldElite"&&worldTypes().every(Boolean)?"&types="+worldTypes().join():"");a.textContent=name+" 깨는 로드맵 보기"}}
 function specialFields(mode){const floor=['tower','candy','underground'].includes(mode),date=['tower','candy','underground'].includes(mode);$('#target-field').hidden=mode==='duel';$('#tier-field').hidden=mode!=='league'&&mode!=='worldElite'&&!BOSS_MODES.includes(mode);$('#special-fields').hidden=!(floor||mode==='bloc'||mode==='worldboss'||mode==='worldElite'||mode==='chapterRaid'||mode==='roam');$('#from-floor-field').hidden=!floor;$('#to-floor-field').hidden=!floor;$('#flavor-field').hidden=mode!=='bloc';$('#boost-field').hidden=mode!=='worldboss';$('#target-dmg-field').hidden=mode!=='worldboss';document.querySelectorAll('.world-type-field').forEach(el=>el.hidden=mode!=='worldElite');$('#date-field').hidden=!date;$('#shiny-foe-field').hidden=mode!=='chapterRaid';$('#master-ball-field').hidden=mode!=='roam'}
 // 이로치 능력치 보너스. 내 Box가 있으면 이로치 도감에서 계산하고, 없으면 최대치로 둔다.
 const boxBonus=(()=>{try{const raw=localStorage.getItem("pokecatch-korean-box-v1");return raw?shinyBonusOf(parseBox(raw)):null}catch{return null}})();
@@ -143,6 +144,7 @@ if(requestedMode&&Object.hasOwn(available,requestedMode)&&[...$("#mode").options
   const requestedTarget=params.get('target');if(requestedTarget&&[...$("#target").options].some(o=>o.value===requestedTarget))$("#target").value=requestedTarget;
   stageOptions(requestedMode==="chroma"?SHINY_STAGE:0);
   const requestedTier=['elite','league','worldElite'].includes(requestedMode)?params.get('tier'):null;if(requestedTier&&[...$("#tier").options].some(o=>o.value===requestedTier))$("#tier").value=requestedTier;
+  if(requestedMode==='worldElite'){const types=params.get('types')?.split(',')||[];document.querySelectorAll('.world-type').forEach((el,i)=>{if([...el.options].some(o=>o.value===types[i]))el.value=types[i]})}
   for(const [param,selector] of [['fromFloor','#from-floor'],['toFloor','#to-floor'],['flavor','#flavor'],['boost','#boost'],['shinyFoe','#shiny-foe'],['targetDmg','#target-dmg'],['date','#date']]){const value=params.get(param);if(value!==null&&$(selector))$(selector).value=value}
 }
 routeLink();

@@ -113,7 +113,7 @@ function recordSteps(stats,result){
 export function simulateBatch(input,onProgress=()=>{},memo){
   const {mode,runs,seed}=input;
   if(mode==='underground'&&input.team?.length!==modeLimit(mode))throw new RangeError('Invalid party');
-  if(!boxModes.includes(mode)&&mode!=='raid'||!Number.isInteger(runs)||runs<1||runs>100||
+  if(!boxModes.includes(mode)&&mode!=='raid'&&mode!=='worldElite'||!Number.isInteger(runs)||runs<1||runs>100||
     !Number.isInteger(seed)||seed<1||seed+runs-1>2147483647)throw new RangeError('Invalid sample');
   const model=createModel(input);
   const climb=model.floors?climbGroups(model,memo):null;

@@ -6,6 +6,6 @@ self.onmessage=({data:{foe,...input}})=>{
     const job=raidPlan(input);let step;
     while(!(step=job.next()).done)self.postMessage({progress:step.value});
     const r=step.value,ids=new Set([...r.team,...(r.plan?.team||[])].map(m=>m.id));
-    self.postMessage({result:{...r,allies:input.quest.mode==='raid'?raidAllies(input.quest.target)[0]:[],why:Object.fromEntries([...ids].map(id=>[id,matchup(id,foe)]))}});
+    self.postMessage({result:{...r,allies:input.quest.mode==='raid'?raidAllies(input.quest.target)[0]:[],why:Object.fromEntries([...ids].map(id=>[id,Array.isArray(foe)?foe.map(([type,form])=>({...matchup(id,form),foe:type})):foe&&matchup(id,foe)]))}});
   }catch(e){self.postMessage({error:e.message})}
 };

@@ -18,8 +18,9 @@ export function counterValue(m,boss,level=100){
   const foe={id:boss,level},s=statsOf(m),f=statsOf(foe),hp=maxHp(m,s);
   return hit(m,s,foe,f)*hp/Math.max(1,hp/10,hit(foe,f,m,s));
 }
-export function counterTeam(mode,list,boss,size){
-  const team=[];
-  for(const {m} of list.map(m=>({m,v:counterValue(m,boss)})).sort((a,b)=>b.v-a.v))if(team.length<size&&!partyIssue(mode,[...team,m]))team.push(m);
+// bosses가 여럿이면 타입을 바꾸는 상대로 보고 평균을 낸다.
+export function counterTeam(mode,list,bosses,size){
+  const team=[],value=m=>[bosses].flat().reduce((n,id)=>n+counterValue(m,id),0);
+  for(const {m} of list.map(m=>({m,v:value(m)})).sort((a,b)=>b.v-a.v))if(team.length<size&&!partyIssue(mode,[...team,m]))team.push(m);
   return team;
 }
