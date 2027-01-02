@@ -5,6 +5,7 @@
 .cave{min-height:68px;padding:8px 6px;border:3px solid transparent;border-radius:16px;background:var(--gray);font-weight:800;cursor:pointer;color:var(--soft)}
 .cave[aria-pressed=true]{background:var(--c);border-color:var(--ink);color:var(--ink)}
 .cave-field>.sent{align-items:center;margin:12px 0 0}
+.cave-field>.swap-note{display:block;margin:12px 0 0;font-weight:400}
 .sent .btn{flex:none;min-height:44px;padding:0 16px}
 .sent:empty{display:none!important}
 .send{margin-top:18px}
